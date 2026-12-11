@@ -15,7 +15,8 @@ export function galleryStrip(photos) {
   return el('div', { class: 'gallery', role: 'list', 'aria-label': 'Photos' },
     usable.map((photo, i) => el('figure', { class: 'gallery__item', role: 'listitem' },
       el('button', { class: 'gallery__open', type: 'button', 'aria-label': `Open photo ${i + 1} of ${usable.length}`, onclick: () => openLightbox(usable, i) },
-        el('img', { src: thumbUrl(photo.src), alt: photo.caption ?? '', width: 720, height: 540, loading: 'lazy', decoding: 'async', onerror: (e) => e.target.closest('figure').remove() })),
+        // The first two tiles are on screen when the sheet opens: load them straight away, the first one first.
+        el('img', { src: thumbUrl(photo.src), alt: photo.caption ?? '', width: 720, height: 540, loading: i < 2 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : 'auto', decoding: 'async', onerror: (e) => e.target.closest('figure').remove() })),
       photo.caption && el('figcaption', {}, photo.caption))));
 }
 
@@ -32,21 +33,25 @@ export function openLightbox(photos, start = 0) {
   }
   const counter = el('span', { class: 'lb__count num' });
   const caption = el('div', { class: 'lb__caption' });
-  const track = el('div', { class: 'lb__track' },
-    photos.map((photo, i) => el('figure', { class: 'lb__slide' },
-      el('img', { src: photo.src, alt: photo.caption ?? '', decoding: 'async', loading: i === start ? 'eager' : 'lazy' }))));
+  // Full-size files load only for the shown photo and its neighbours (the next one is ready before the swipe),
+  // never the whole set: lazy-loading inside a horizontal scroller would fetch them all.
+  const imgs = photos.map((photo) => el('img', { alt: photo.caption ?? '', decoding: 'async',
+    onerror: (e) => { e.target.replaceWith(el('p', { class: 'lb__error' }, 'Photo unavailable offline')); } }));
+  const load = (i) => { const img = imgs[i]; if (img && !img.src) img.src = photos[i].src; };
+  const track = el('div', { class: 'lb__track' }, imgs.map((img) => el('figure', { class: 'lb__slide' }, img)));
   let shown = -1;
   const update = () => {
     const i = Math.min(photos.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
     if (i === shown) return;
     shown = i;
+    load(i); load(i + 1); load(i - 1);
     const photo = photos[i];
     const source = safeLink(photo.sourceUrl);
     counter.textContent = photos.length > 1 ? `${i + 1} / ${photos.length}` : '';
     caption.replaceChildren(...[
       photo.caption && el('p', {}, photo.caption),
       (photo.credit || source) && el('small', {}, photo.credit && `Photo: ${photo.credit}`, photo.credit && source && ' · ',
-        source && el('a', { href: source, target: '_blank', rel: 'noopener' }, 'Source')),
+        source && el('a', { href: source, target: '_blank', rel: 'noopener' }, /instagram\.com/i.test(source) ? 'View on Instagram' : 'Source')),
     ].filter(Boolean));
   };
   track.addEventListener('scroll', update, { passive: true });

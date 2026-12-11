@@ -1,1 +1,4246 @@
-[]
+[
+  {
+    "id": "senna-bar-kawowy",
+    "name": "Senna Bar Kawowy",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Kazimierza Wielkiego 68, 30-074 Kraków",
+    "lat": 50.073176,
+    "lng": 19.919117,
+    "desc": "Tiny neighbourhood specialty bar pouring single-origin filter from rotating guest roasters.",
+    "links": {
+      "instagram": "https://www.instagram.com/senna.bar.kawowy/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b1425a4c7c5:0x561292354481c283"
+    },
+    "hours": "Mon 9:00–16:00 · Tue–Fri 8:00–17:00 · Sat–Sun 9:00–16:00",
+    "rating": 4.9,
+    "reviewCount": 459,
+    "price": "20–40 zł per person",
+    "notes": "Small, few seats, closes 16:00–17:00. Not an \"Instagram interior\": come for the coffee.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/senna.bar.kawowy/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b1425a4c7c5:0x561292354481c283"
+      }
+    ],
+    "items": [
+      {
+        "name": "Filter of the day",
+        "type": "drink",
+        "desc": "Single-origin pour-over from a rotating guest micro-roaster; Still Coffee Roasters (The Hague, ultra-light) joined the rotation. (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/senna.bar.kawowy/p/DQ_0L_LDG91/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/senna-bar-kawowy/01-8d52195d.webp",
+        "credit": "@senna.bar.kawowy on Instagram, used with permission",
+        "caption": "Cappuccino beside coffee tin",
+        "sourceUrl": "https://www.instagram.com/senna.bar.kawowy/p/DBQ-tGyunSc/",
+        "hash": "8d52195dbb847e85"
+      },
+      {
+        "src": "photos/senna-bar-kawowy/04-f4f7131d.webp",
+        "credit": "@senna.bar.kawowy on Instagram, used with permission",
+        "caption": "Marbled ceramic cups",
+        "sourceUrl": "https://www.instagram.com/senna.bar.kawowy/p/C8USqQfIyzT/",
+        "hash": "f4f7131d453d54b1"
+      },
+      {
+        "src": "photos/senna-bar-kawowy/05-2eaa7edb.webp",
+        "credit": "@senna.bar.kawowy on Instagram, used with permission",
+        "caption": "Tea in a small cup",
+        "sourceUrl": "https://www.instagram.com/senna.bar.kawowy/p/C7MXjURIdg3/",
+        "hash": "2eaa7edb8782aa20"
+      }
+    ]
+  },
+  {
+    "id": "string-taste",
+    "name": "String Taste – Speciality Coffee",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Bożego Ciała 10/1, 31-059 Kraków",
+    "lat": 50.051783,
+    "lng": 19.943608,
+    "desc": "Specialty café inside an electric-guitar shop in Kazimierz with in-house roasted coffee and weekend brunch.",
+    "links": {
+      "instagram": "https://www.instagram.com/stringtastecafe/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bdd8d517af5:0x709b90d3e1ea387b",
+      "website": "https://stringtaste.coffee/"
+    },
+    "rating": 4.9,
+    "reviewCount": 995,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/stringtastecafe/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bdd8d517af5:0x709b90d3e1ea387b"
+      }
+    ],
+    "items": [
+      {
+        "name": "Espresso Geisha Supernatural",
+        "type": "drink",
+        "desc": "House-roasted Brazilian Geisha: peach, white tea, vanilla (Sep 2026).",
+        "link": "https://www.instagram.com/stringtastecafe/p/Dc8ppGTpI7a/"
+      },
+      {
+        "name": "Brioszka pumpkin spice latte",
+        "type": "pastry",
+        "desc": "Pumpkin brioche with espresso & white-chocolate ganache (autumn menu, Sep 2026).",
+        "price": 39,
+        "link": "https://www.instagram.com/stringtastecafe/p/Ddve6CaiuMj/"
+      },
+      {
+        "name": "Huevos rancheros",
+        "type": "dish",
+        "desc": "Eggs, corn tortilla, ranchero sauce, plantain (autumn menu, Sep 2026).",
+        "price": 42,
+        "link": "https://www.instagram.com/stringtastecafe/p/Ddve6CaiuMj/"
+      },
+      {
+        "name": "Talerz empanadas (8 szt.)",
+        "type": "dish",
+        "desc": "Plate of 8 empanadas, bestseller (autumn menu, Sep 2026).",
+        "price": 34,
+        "link": "https://www.instagram.com/stringtastecafe/p/Ddve6CaiuMj/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/string-taste/01-482342ce.webp",
+        "credit": "@stringtastecafe on Instagram, used with permission",
+        "caption": "Seating area with posters and dog",
+        "sourceUrl": "https://www.instagram.com/stringtastecafe/p/Db01LrdKy_a/",
+        "hash": "482342ce6b22e27c"
+      },
+      {
+        "src": "photos/string-taste/02-72d1ae1d.webp",
+        "credit": "@stringtastecafe on Instagram, used with permission",
+        "caption": "Brew bar wall with kettles and origins",
+        "sourceUrl": "https://www.instagram.com/stringtastecafe/p/DeclnwnKkhN/",
+        "hash": "72d1ae1de0ef3b9d"
+      },
+      {
+        "src": "photos/string-taste/03-bd9d680e.webp",
+        "credit": "@stringtastecafe on Instagram, used with permission",
+        "caption": "Focaccia with fig and rosemary",
+        "sourceUrl": "https://www.instagram.com/stringtastecafe/p/Dd_UZs3q3_Q/",
+        "hash": "bd9d680ee498c757"
+      },
+      {
+        "src": "photos/string-taste/04-46240592.webp",
+        "credit": "@stringtastecafe on Instagram, used with permission",
+        "caption": "Brunch plate with herbs",
+        "sourceUrl": "https://www.instagram.com/stringtastecafe/p/DemnxowCgCe/",
+        "hash": "46240592dc085fec"
+      },
+      {
+        "src": "photos/string-taste/05-d5214fe8.webp",
+        "credit": "@stringtastecafe on Instagram, used with permission",
+        "caption": "Brioche with fruit and granola",
+        "sourceUrl": "https://www.instagram.com/stringtastecafe/p/DaVozo4qSza/",
+        "hash": "d5214fe8876d5399"
+      }
+    ]
+  },
+  {
+    "id": "tociekawa",
+    "name": "Tociekawa – Serniki i kawa speciality",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "Długa 37, 31-147 Kraków",
+    "lat": 50.070026,
+    "lng": 19.937307,
+    "desc": "Busy local café with homemade cheesecakes, specialty coffee and house-made syrups.",
+    "links": {
+      "instagram": "https://www.instagram.com/tociekawa_dluga_krakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bc06657ffef:0x9e7becfa565d57f6"
+    },
+    "hours": "Mon–Thu 6:30–20:00 · Fri 6:30–19:00 · Sat–Sun 7:30–20:00",
+    "rating": 4.8,
+    "reviewCount": 2765,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/tociekawa_dluga_krakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bc06657ffef:0x9e7becfa565d57f6"
+      }
+    ],
+    "items": [
+      {
+        "name": "Honey Salted Rosemary",
+        "type": "drink",
+        "desc": "Honey, sea salt and fresh rosemary latte; also as matcha (winter menu, Nov 2026).",
+        "link": "https://www.instagram.com/tociekawa_dluga_krakow/p/Dfjx807Eab9/"
+      },
+      {
+        "name": "Carrot Cake Latte",
+        "type": "drink",
+        "desc": "House carrot-muscovado syrup with espresso and nutmeg foam (winter menu).",
+        "link": "https://www.instagram.com/tociekawa_dluga_krakow/p/Dfjx807Eab9/"
+      },
+      {
+        "name": "Lotus Biscoff",
+        "type": "drink",
+        "desc": "Lotus drink on oat milk with a biscuit on top (winter menu).",
+        "link": "https://www.instagram.com/tociekawa_dluga_krakow/p/Dfjx807Eab9/"
+      },
+      {
+        "name": "Serniki roślinne",
+        "type": "dessert",
+        "desc": "Plant-based cheesecakes: New York, Lotus, peach; all gluten-free except Lotus (Nov 2026).",
+        "link": "https://www.instagram.com/tociekawa_dluga_krakow/p/DgP33GdkRIw/",
+        "photo": "photos/tociekawa/03-12d56dd6.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/tociekawa/01-057eb0e1.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Window seating and espresso machine",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DY7CFagCFif/",
+        "hash": "057eb0e122bcaa45"
+      },
+      {
+        "src": "photos/tociekawa/02-7f7e3ee3.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Garden table with coffee",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DcYbhCfiGIu/",
+        "hash": "7f7e3ee39f3df326"
+      },
+      {
+        "src": "photos/tociekawa/03-12d56dd6.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Cheesecake slices on wooden table",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DgP33GdkRIw/",
+        "hash": "12d56dd606b020ab"
+      },
+      {
+        "src": "photos/tociekawa/04-dbfc1fc7.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Pear almond pastry",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DfHgqd_kQk8/",
+        "hash": "dbfc1fc79a2f7b45"
+      },
+      {
+        "src": "photos/tociekawa/05-6dfe6438.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Raspberry pastry on a plate",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/Db2vsQICETn/",
+        "hash": "6dfe643841a1ff4f"
+      },
+      {
+        "src": "photos/tociekawa/06-c83ce5c8.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Blueberry cream bun",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DaurVV_iJtP/",
+        "hash": "c83ce5c8a020071d"
+      },
+      {
+        "src": "photos/tociekawa/07-7e6c8176.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Strawberry crumble pastries",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DZpI_qSCKUO/",
+        "hash": "7e6c8176c6a689f6"
+      },
+      {
+        "src": "photos/tociekawa/08-8efcfad4.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Glazed cinnamon rolls",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DZkCpuACEmr/",
+        "hash": "8efcfad4b4a36235"
+      },
+      {
+        "src": "photos/tociekawa/09-57763a3d.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Layered iced matcha drink",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DcGQyluiJUj/",
+        "hash": "57763a3d4ae02b22"
+      },
+      {
+        "src": "photos/tociekawa/10-84bcb1db.webp",
+        "credit": "@tociekawa_dluga_krakow on Instagram, used with permission",
+        "caption": "Purple layered iced latte",
+        "sourceUrl": "https://www.instagram.com/tociekawa_dluga_krakow/p/DaSwlhDiMhU/",
+        "hash": "84bcb1db386c90ab"
+      }
+    ]
+  },
+  {
+    "id": "coppa-specialty-coffee-tiramisu",
+    "name": "COPPA Specialty Coffee & Tiramisu",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "Mazowiecka 60, 30-019 Kraków",
+    "lat": 50.0756,
+    "lng": 19.923664,
+    "desc": "Bright tiramisu bar and specialty café near UEK with several daily tiramisu flavours (no alcohol).",
+    "links": {
+      "instagram": "https://www.instagram.com/coppaspecialty/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b320a59492d:0x560ae61dda9e1de9",
+      "website": "https://coppaspecialty.cafe/"
+    },
+    "hours": "Mon–Fri 8:00–19:00 · Sat–Sun 9:30–18:00",
+    "rating": 4.7,
+    "reviewCount": 166,
+    "price": "20–40 zł per person",
+    "notes": "Filter refills reportedly 8 zł (from an invited creator post, not the venue).",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/coppaspecialty/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b320a59492d:0x560ae61dda9e1de9"
+      }
+    ],
+    "items": [
+      {
+        "name": "Tiramisu Pralina z orzecha laskowego",
+        "type": "dessert",
+        "desc": "Hazelnut-praline tiramisu with crunchy topping (flavours rotate).",
+        "link": "https://www.instagram.com/coppaspecialty/p/Dd53ZzEurhE/",
+        "photo": "photos/coppa-specialty-coffee-tiramisu/06-e24ed20d.webp"
+      },
+      {
+        "name": "Loaded Biscoff Latte",
+        "type": "drink",
+        "desc": "Winter menu 2026.",
+        "link": "https://www.instagram.com/coppaspecialty/p/Dgjvl6ICNj4/",
+        "photo": "photos/coppa-specialty-coffee-tiramisu/03-b6567663.webp"
+      },
+      {
+        "name": "Matcha Apple Pie",
+        "type": "drink",
+        "desc": "Winter menu 2026.",
+        "link": "https://www.instagram.com/coppaspecialty/p/Dgjvl6ICNj4/",
+        "photo": "photos/coppa-specialty-coffee-tiramisu/03-b6567663.webp"
+      },
+      {
+        "name": "Grzaniec Wiśnie w rumie",
+        "type": "drink",
+        "desc": "Mulled wine with rum cherries (winter menu, alcoholic).",
+        "link": "https://www.instagram.com/coppaspecialty/p/Dgjvl6ICNj4/",
+        "photo": "photos/coppa-specialty-coffee-tiramisu/03-b6567663.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/01-bf5d507b.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Sunny window tables and wooden chairs",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Db_GsImiNRd/",
+        "hash": "bf5d507bca5e9aad"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/02-87796a53.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Laptop table by the window",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/DgFdqeDuaFn/",
+        "hash": "87796a53232f03fa"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/03-b6567663.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Iced caramel coffee with cream",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Dgjvl6ICNj4/",
+        "hash": "b6567663a05b4efc"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/04-ec1d6927.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Cappuccino with latte art",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/DfzpqQ-kQCw/",
+        "hash": "ec1d69273e21f2b2"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/05-c4bcb9d3.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Latte art and iced coffee",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/DeejfEqubfg/",
+        "hash": "c4bcb9d36f7c59d7"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/06-e24ed20d.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Hazelnut tiramisu in a glass",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Dd53ZzEurhE/",
+        "hash": "e24ed20d7ca09e70"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/07-11a26bdd.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Matcha latte with bunny art",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Ddjc8Wmszj_/",
+        "hash": "11a26bdda335451c"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/08-e2e56061.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Tiramisu with takeaway cup",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/DdWdJFRI57P/",
+        "hash": "e2e56061c8dfcc15"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/09-fdc64d4a.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Iced milk coffee on tile",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Dck270LOEi5/",
+        "hash": "fdc64d4a30ad23ad"
+      },
+      {
+        "src": "photos/coppa-specialty-coffee-tiramisu/10-dab66fc4.webp",
+        "credit": "@coppaspecialty on Instagram, used with permission",
+        "caption": "Green iced matcha drink",
+        "sourceUrl": "https://www.instagram.com/coppaspecialty/p/Db5EhvAudCY/",
+        "hash": "dab66fc4c3b74866"
+      }
+    ]
+  },
+  {
+    "id": "karma-krupnicza",
+    "name": "KARMA (Krupnicza)",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Krupnicza 12, 31-123 Kraków",
+    "lat": 50.06338,
+    "lng": 19.930597,
+    "desc": "Café of Karma Coffee Roasters with own-roast coffee, vegetarian breakfasts and vegan bakes.",
+    "links": {
+      "instagram": "https://www.instagram.com/karma.krupnicza/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0951ca2f65:0x9693b9a784afbed0"
+    },
+    "hours": "Mon–Wed 7:00–18:00 · Thu–Fri 7:00–21:00 · Sat 8:00–21:00 · Sun 8:00–20:00",
+    "rating": 4.5,
+    "reviewCount": 1355,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/karma.krupnicza/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0951ca2f65:0x9693b9a784afbed0"
+      }
+    ],
+    "items": [
+      {
+        "name": "Vegan drożdżówki",
+        "type": "pastry",
+        "desc": "Vegan yeast buns by baker Aśka Miczulska (Nov 2026).",
+        "link": "https://www.instagram.com/karma.krupnicza/reel/DgAcr_9K6e4/"
+      },
+      {
+        "name": "Chlebek bananowy",
+        "type": "pastry",
+        "desc": "Banana bread they have baked for over 15 years.",
+        "link": "https://www.instagram.com/karma.krupnicza/p/DMFKCUtoTXx/",
+        "photo": "photos/karma-krupnicza/03-2fb49545.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/karma-krupnicza/01-b5566a63.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Garden table among greenery",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/DLHjV_iIy6v/",
+        "hash": "b5566a6352a367e5"
+      },
+      {
+        "src": "photos/karma-krupnicza/02-758020b1.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Cozy interior with string lights",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/CnmdtoVo6ZU/",
+        "hash": "758020b1b54fea2c"
+      },
+      {
+        "src": "photos/karma-krupnicza/03-2fb49545.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Banana bread with orange juice",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/DMFKCUtoTXx/",
+        "hash": "2fb49545fd751143"
+      },
+      {
+        "src": "photos/karma-krupnicza/04-91295ac9.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Egg and greens on pink plate",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/DL9d2vgIIKr/",
+        "hash": "91295ac94e7ba163"
+      },
+      {
+        "src": "photos/karma-krupnicza/05-3f478b35.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Scrambled eggs breakfast plate",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/DLsPZAFoWzU/",
+        "hash": "3f478b351a139007"
+      },
+      {
+        "src": "photos/karma-krupnicza/06-8ffa5e8d.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Fruit and granola bowl",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/DLWgUuMoh7A/",
+        "hash": "8ffa5e8de3e1d7c5"
+      },
+      {
+        "src": "photos/karma-krupnicza/07-44b36b28.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Croissant sandwich with flowers",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/CfMQsjxok63/",
+        "hash": "44b36b28e22ed021"
+      },
+      {
+        "src": "photos/karma-krupnicza/08-6b5a6bcc.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Omelet with fresh greens",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/CeODcJMDXZK/",
+        "hash": "6b5a6bcce4777c88"
+      },
+      {
+        "src": "photos/karma-krupnicza/09-2f49fbf9.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Toasted sandwich with salad",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/CbuGB3TILkH/",
+        "hash": "2f49fbf9d8d54328"
+      },
+      {
+        "src": "photos/karma-krupnicza/10-6e574865.webp",
+        "credit": "@karma.krupnicza on Instagram, used with permission",
+        "caption": "Shared breakfast spread",
+        "sourceUrl": "https://www.instagram.com/karma.krupnicza/p/Cbjs4xWIb2G/",
+        "hash": "6e5748652d419705"
+      }
+    ]
+  },
+  {
+    "id": "body-espresso-bar",
+    "name": "Body Espresso Bar",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Dolnych Młynów 3/1, 31-124 Kraków",
+    "lat": 50.063908,
+    "lng": 19.927904,
+    "desc": "Small experimental espresso bar pulling light filter roasts as espresso, plus matcha and hojicha.",
+    "links": {
+      "instagram": "https://www.instagram.com/body.espressobar/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b35ad552877:0xe80ec041b165b4b6"
+    },
+    "hours": "Mon–Thu 8:00–18:00 · Fri–Sun 8:00–20:00",
+    "rating": 4.6,
+    "reviewCount": 653,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/body.espressobar/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b35ad552877:0xe80ec041b165b4b6"
+      }
+    ],
+    "items": [
+      {
+        "name": "Hojicha",
+        "type": "drink",
+        "desc": "Roasted green-tea drinks (Jan 2026 post). (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/body.espressobar/p/DTih1ERCIIl/"
+      },
+      {
+        "name": "Espresso on a light roast",
+        "type": "drink",
+        "desc": "Light filter roasts served as espresso (per research). (From research, not the venue's own post.)"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/body-espresso-bar/01-0de975b5.webp",
+        "credit": "@body.espressobar on Instagram, used with permission",
+        "caption": "Espresso machine and pastry counter",
+        "sourceUrl": "https://www.instagram.com/body.espressobar/p/DVgcQ69CHUc/",
+        "hash": "0de975b5806e4980"
+      },
+      {
+        "src": "photos/body-espresso-bar/02-8f8a6e60.webp",
+        "credit": "@body.espressobar on Instagram, used with permission",
+        "caption": "Street terrace outside the bar",
+        "sourceUrl": "https://www.instagram.com/body.espressobar/p/DQZkBIXiOrc/",
+        "hash": "8f8a6e60247495d5"
+      },
+      {
+        "src": "photos/body-espresso-bar/03-64687927.webp",
+        "credit": "@body.espressobar on Instagram, used with permission",
+        "caption": "Cinnamon-topped coffee in ceramic cup",
+        "sourceUrl": "https://www.instagram.com/body.espressobar/p/DP3tvlICAlo/",
+        "hash": "64687927e0af6b58"
+      },
+      {
+        "src": "photos/body-espresso-bar/04-1fcbdcce.webp",
+        "credit": "@body.espressobar on Instagram, used with permission",
+        "caption": "Pour-over brew with orange dripper",
+        "sourceUrl": "https://www.instagram.com/body.espressobar/p/DSALo7uiIeV/",
+        "hash": "1fcbdccebacd8858"
+      }
+    ]
+  },
+  {
+    "id": "coffeece",
+    "name": "Coffeece",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Przemysłowa 12, 30-701 Kraków",
+    "lat": 50.048746,
+    "lng": 19.959962,
+    "desc": "22.5 m² coffee-nerd bar in Zabłocie with guest roasters and public cuppings, near Schindler's Factory.",
+    "links": {
+      "instagram": "https://www.instagram.com/coffeece_krk/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b4624dc5139:0x8f98763d46726932"
+    },
+    "hours": "Mon–Fri 7:00–15:30 · Sat 9:00–15:00 · Sun closed",
+    "rating": 4.8,
+    "reviewCount": 237,
+    "price": "1–20 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/coffeece_krk/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b4624dc5139:0x8f98763d46726932"
+      }
+    ],
+    "items": [
+      {
+        "name": "Alternative brew",
+        "type": "drink",
+        "desc": "Hand-brewed guest single origin (price board, Apr 2026). (From research, not the venue's own post.)",
+        "price": 20,
+        "link": "https://www.instagram.com/coffeece_krk/p/DXd1y1kAMJL/"
+      },
+      {
+        "name": "Espresso",
+        "type": "drink",
+        "desc": "Price board, Apr 2026. (From research, not the venue's own post.)",
+        "price": 10,
+        "link": "https://www.instagram.com/coffeece_krk/p/DXd1y1kAMJL/"
+      },
+      {
+        "name": "Flat white",
+        "type": "drink",
+        "desc": "Price board, Apr 2026. (From research, not the venue's own post.)",
+        "price": 15,
+        "link": "https://www.instagram.com/coffeece_krk/p/DXd1y1kAMJL/"
+      },
+      {
+        "name": "Espresso tonic",
+        "type": "drink",
+        "desc": "Price board, Apr 2026. (From research, not the venue's own post.)",
+        "price": 20,
+        "link": "https://www.instagram.com/coffeece_krk/p/DXd1y1kAMJL/"
+      },
+      {
+        "name": "Breakfast sandwiches",
+        "type": "dish",
+        "desc": "Ham & cheese, twarożek & chives, or ajvar & feta; Mon–Fri (Nov 2026).",
+        "link": "https://www.instagram.com/coffeece_krk/p/DfjefLmA4VZ/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/coffeece/01-9562417f.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Counter with pastries and drinks",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DcoZ0n9A1iF/",
+        "hash": "9562417f88cbaada"
+      },
+      {
+        "src": "photos/coffeece/02-2c38eed8.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Wall shelves with coffee and plants",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DgR9F_ZgYpw/",
+        "hash": "2c38eed83355d4e4"
+      },
+      {
+        "src": "photos/coffeece/03-6d703ed8.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Cappuccino on steel tray",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/Df6hwlpAupg/",
+        "hash": "6d703ed8045dbe20"
+      },
+      {
+        "src": "photos/coffeece/04-6bbfb841.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Iced matcha drink",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DXbzoCkjdsx/",
+        "hash": "6bbfb841b17de172"
+      },
+      {
+        "src": "photos/coffeece/05-776e075f.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Cappuccinos with croissants",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DbXqDQvg8ya/",
+        "hash": "776e075febc11167"
+      },
+      {
+        "src": "photos/coffeece/06-befa4c7f.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Iced latte with cream",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DXLtPEtDSnX/",
+        "hash": "befa4c7f6779c99d"
+      },
+      {
+        "src": "photos/coffeece/07-9bf913ed.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Cappuccino with croissant",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DZvPU2cAIb3/",
+        "hash": "9bf913ed6707e9b4"
+      },
+      {
+        "src": "photos/coffeece/08-4ba0b686.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Latte art cappuccino",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DW3Y1PJAGWS/",
+        "hash": "4ba0b686ae2b6388"
+      },
+      {
+        "src": "photos/coffeece/09-a31f6017.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Fresh croissants in display",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DZ__qO4Ag0F/",
+        "hash": "a31f601783c56d4a"
+      },
+      {
+        "src": "photos/coffeece/10-364e07ac.webp",
+        "credit": "@coffeece_krk on Instagram, used with permission",
+        "caption": "Iced espresso tonic pour",
+        "sourceUrl": "https://www.instagram.com/coffeece_krk/p/DddfwQiA7F-/",
+        "hash": "364e07acb6866854"
+      }
+    ]
+  },
+  {
+    "id": "wesola-cafe",
+    "name": "Wesoła Coffee & Co.",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Rakowicka 17, 31-511 Kraków",
+    "lat": 50.066805,
+    "lng": 19.952134,
+    "desc": "Specialty-coffee pioneer since 2014 with breakfasts, a daily cake display and a deli next door.",
+    "links": {
+      "instagram": "https://www.instagram.com/wesolacafe/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199f96905b:0xae42f1f58b9e958b",
+      "website": "https://wesolacafe.pl/",
+      "menu": "https://wesolacafe.pl/menu"
+    },
+    "hours": "Daily 7:00–18:30 (Instagram bio, per research)",
+    "rating": 4.6,
+    "reviewCount": 5088,
+    "price": "40–60 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/wesolacafe/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199f96905b:0xae42f1f58b9e958b"
+      }
+    ],
+    "items": [
+      {
+        "name": "Cake display",
+        "type": "dessert",
+        "desc": "Cheesecakes, red velvet, brownies and sponge cakes daily.",
+        "link": "https://www.instagram.com/wesolacafe/p/DaVVPxxDIRE/",
+        "photo": "photos/wesola-cafe/03-ab7083ca.webp"
+      },
+      {
+        "name": "Weekly lunch menu",
+        "type": "dish",
+        "desc": "Comfort-food lunch, Mon–Fri (Nov 2026).",
+        "link": "https://www.instagram.com/wesolacafe/p/DgM9tT6EYsx/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/wesola-cafe/01-6415e218.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Latte art on wooden table",
+        "sourceUrl": "https://www.instagram.com/kawku.jemy/p/De4K7e7DhRY/",
+        "hash": "6415e21897d1a811"
+      },
+      {
+        "src": "photos/wesola-cafe/02-0f6aae46.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Plated dish with flowers",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/Dc3xGJUjNOt/",
+        "hash": "0f6aae461aceefc5"
+      },
+      {
+        "src": "photos/wesola-cafe/03-ab7083ca.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Cake slices on plates",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DaVVPxxDIRE/",
+        "hash": "ab7083ca929ba5f2"
+      },
+      {
+        "src": "photos/wesola-cafe/04-c43f69b1.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Table of shared dishes",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DW5kJTgDM47/",
+        "hash": "c43f69b15437dcca"
+      },
+      {
+        "src": "photos/wesola-cafe/05-4770ca5b.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Tarts and cakes spread",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DWPO9_LDA0k/",
+        "hash": "4770ca5b842457e8"
+      },
+      {
+        "src": "photos/wesola-cafe/06-ca66f17e.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Plates with potatoes and salad",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DU3bABDDHlF/",
+        "hash": "ca66f17e403d1191"
+      },
+      {
+        "src": "photos/wesola-cafe/07-a9efeae1.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Banh mi style sandwich",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DUaecSYDK0S/",
+        "hash": "a9efeae11634936c"
+      },
+      {
+        "src": "photos/wesola-cafe/08-358ba535.webp",
+        "credit": "@wesolacafe on Instagram, used with permission",
+        "caption": "Toast with seeds and sauce",
+        "sourceUrl": "https://www.instagram.com/wesolacafe/p/DXMfLrBDG72/",
+        "hash": "358ba53586b360d1"
+      }
+    ]
+  },
+  {
+    "id": "przelom",
+    "name": "PRZEŁOM – Listening Café Bar",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Mostowa 8, 31-061 Kraków",
+    "lat": 50.047939,
+    "lng": 19.946284,
+    "desc": "Vinyl listening café-bar with DJ evenings and bakes made on site by The Cakery.",
+    "links": {
+      "instagram": "https://www.instagram.com/przelom.krk/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b62006e8e23:0xb4b6ab5438c8fe14"
+    },
+    "hours": "Sun–Thu 9:00–23:00 · Fri–Sat 9:00–1:00",
+    "rating": 4.5,
+    "reviewCount": 243,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/przelom.krk/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b62006e8e23:0xb4b6ab5438c8fe14"
+      }
+    ],
+    "items": [
+      {
+        "name": "Makaronik piernikowy z powidłami śliwkowymi",
+        "type": "dessert",
+        "desc": "Gingerbread macaron with plum butter (Dec 2026).",
+        "link": "https://www.instagram.com/przelom.krk/p/DguIU2WuHTu/",
+        "photo": "photos/przelom/02-534dbb1f.webp"
+      },
+      {
+        "name": "Drożdżówka z flanem chai",
+        "type": "pastry",
+        "desc": "Yeast bun with chai flan, mascarpone chantilly and spiced pear (Oct 2026).",
+        "link": "https://www.instagram.com/przelom.krk/p/Dezz7fpNahr/",
+        "photo": "photos/przelom/05-4210639d.webp"
+      },
+      {
+        "name": "Cynamonka",
+        "type": "pastry",
+        "desc": "Ranked #1 in a local cinnamon-roll test; a creator paid 25 zł for a sweet bun. (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/reel/Ddb1blqNenW/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/przelom/01-31186c61.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Warm dining room with plants and wooden chairs",
+        "sourceUrl": "https://www.instagram.com/domiwnetrze.pl/p/DfjbYPBjecb/",
+        "hash": "31186c61990361f3"
+      },
+      {
+        "src": "photos/przelom/02-534dbb1f.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Chocolate macaron on steel dish",
+        "sourceUrl": "https://www.instagram.com/przelom.krk/p/DguIU2WuHTu/",
+        "hash": "534dbb1f9b4b846a"
+      },
+      {
+        "src": "photos/przelom/03-327ce9a2.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Cream bun with berries on bar",
+        "sourceUrl": "https://www.instagram.com/przelom.krk/p/Df5LmpmJElG/",
+        "hash": "327ce9a28a786419"
+      },
+      {
+        "src": "photos/przelom/04-c0b2b008.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Desserts on silver trays",
+        "sourceUrl": "https://www.instagram.com/przelom.krk/p/DfKRWG6tCKf/",
+        "hash": "c0b2b0081ead99d0"
+      },
+      {
+        "src": "photos/przelom/05-4210639d.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Latte and cake slice",
+        "sourceUrl": "https://www.instagram.com/przelom.krk/p/Dezz7fpNahr/",
+        "hash": "4210639d04b31d4a"
+      },
+      {
+        "src": "photos/przelom/06-b27d0b84.webp",
+        "credit": "@przelom.krk on Instagram, used with permission",
+        "caption": "Shared table spread of snacks",
+        "sourceUrl": "https://www.instagram.com/przelom.krk/p/De9vLdXDSEu/",
+        "hash": "b27d0b8438d0d97f"
+      }
+    ]
+  },
+  {
+    "id": "somnium-meiselsa",
+    "name": "Somnium Cafe Bar (Meiselsa)",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Beera Meiselsa 5, 31-062 Kraków",
+    "lat": 50.050748,
+    "lng": 19.942698,
+    "desc": "Specialty café with filter coffee and vegan-leaning breakfasts.",
+    "links": {
+      "instagram": "https://www.instagram.com/somniumcafebar/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bb099f9ad5d:0xfe1beeaed01aac93"
+    },
+    "hours": "Mon–Thu 8:00–18:00 · Fri–Sun 8:00–20:00",
+    "rating": 4.8,
+    "reviewCount": 1213,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/somniumcafebar/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bb099f9ad5d:0xfe1beeaed01aac93"
+      }
+    ],
+    "items": [
+      {
+        "name": "Christmas coffees",
+        "type": "product",
+        "desc": "Seasonal coffees from Java Coffee Roasters (Dec 2026).",
+        "link": "https://www.instagram.com/somniumcafebar/reel/DgnDwhaMMZk/"
+      },
+      {
+        "name": "Filter coffee",
+        "type": "drink",
+        "desc": "Per research. (From research, not the venue's own post.)"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/somnium-meiselsa/01-4571819b.webp",
+        "credit": "@somniumcafebar on Instagram, used with permission",
+        "caption": "Tiramisu-style desserts in jars",
+        "sourceUrl": "https://www.instagram.com/somniumcafebar/p/DbKz88iCAN3/",
+        "hash": "4571819b5cc0f797"
+      }
+    ]
+  },
+  {
+    "id": "somnium-przemyslowa",
+    "name": "Somnium Specialty Coffee (Przemysłowa)",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Przemysłowa 1, 30-701 Kraków",
+    "lat": 50.050018,
+    "lng": 19.958889,
+    "desc": "Specialty café with filter coffee and vegan-leaning breakfasts.",
+    "links": {
+      "instagram": "https://www.instagram.com/somniumcafebar/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b06ba09e819:0xa569fa1ffcaf7bd3"
+    },
+    "hours": "Mon–Thu 8:00–18:00 · Fri–Sun 8:00–20:00 (identical to Meiselsa on Google — verify)",
+    "rating": 4.8,
+    "reviewCount": 316,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/somniumcafebar/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b06ba09e819:0xa569fa1ffcaf7bd3"
+      }
+    ],
+    "items": [
+      {
+        "name": "Christmas coffees",
+        "type": "product",
+        "desc": "Seasonal coffees from Java Coffee Roasters (Dec 2026).",
+        "link": "https://www.instagram.com/somniumcafebar/reel/DgnDwhaMMZk/"
+      },
+      {
+        "name": "Filter coffee",
+        "type": "drink",
+        "desc": "Per research. (From research, not the venue's own post.)"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/somnium-przemyslowa/01-1c3921f1.webp",
+        "credit": "@somniumcafebar on Instagram, used with permission",
+        "caption": "Somnium corner building exterior",
+        "sourceUrl": "https://www.instagram.com/somniumcafebar/p/DeB6AVXCGCW/",
+        "hash": "1c3921f171aec744"
+      },
+      {
+        "src": "photos/somnium-przemyslowa/02-3d0635fd.webp",
+        "credit": "@somniumcafebar on Instagram, used with permission",
+        "caption": "Terrace outside Somnium storefront",
+        "sourceUrl": "https://www.instagram.com/somniumcafebar/p/DcqVQWYiEIR/",
+        "hash": "3d0635fdf2e3842a"
+      },
+      {
+        "src": "photos/somnium-przemyslowa/03-4571819b.webp",
+        "credit": "@somniumcafebar on Instagram, used with permission",
+        "caption": "Tiramisu-style desserts in jars",
+        "sourceUrl": "https://www.instagram.com/somniumcafebar/p/DbKz88iCAN3/",
+        "hash": "4571819b5cc0f797"
+      }
+    ]
+  },
+  {
+    "id": "swiezo-upieczona-cafe-brodzinskiego",
+    "name": "Świeżo Upieczona Café",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Kazimierza Brodzińskiego 7, 30-506 Kraków",
+    "lat": 50.045663,
+    "lng": 19.947936,
+    "desc": "The award-listed bakery's new café by the Bernatka footbridge, built around szarlotka and Roastains coffee.",
+    "links": {
+      "instagram": "https://www.instagram.com/swiezo.upieczona.cafe/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bde5dab6543:0xcd01d2f1e0bd6d00",
+      "website": "https://cafe.swiezo-upieczona.com.pl/"
+    },
+    "hours": "Daily 10:00–18:00",
+    "rating": 4.9,
+    "reviewCount": 28,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/swiezo.upieczona.cafe/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bde5dab6543:0xcd01d2f1e0bd6d00"
+      }
+    ],
+    "items": [
+      {
+        "name": "Szarlotka klasyczna",
+        "type": "dessert",
+        "desc": "Warm apple pie: caramelised apples, Ceylon cinnamon, almond sablé base, crumble.",
+        "link": "https://www.instagram.com/swiezo.upieczona.cafe/p/DgqE52DxneK/",
+        "photo": "photos/swiezo-upieczona-cafe-brodzinskiego/01-dec378ce.webp"
+      },
+      {
+        "name": "Szarlotka z lodami",
+        "type": "dessert",
+        "desc": "Apple pie with soft-serve (one commenter found the soft-serve watery).",
+        "link": "https://www.instagram.com/swiezo.upieczona.cafe/p/DfxY43RgnD4/",
+        "photo": "photos/swiezo-upieczona-cafe-brodzinskiego/04-4c6f5973.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/swiezo-upieczona-cafe-brodzinskiego/01-dec378ce.webp",
+        "credit": "@swiezo.upieczona.cafe on Instagram, used with permission",
+        "caption": "Szarlotka apple cake slice",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.cafe/p/DgqE52DxneK/",
+        "hash": "dec378ce6d395911"
+      },
+      {
+        "src": "photos/swiezo-upieczona-cafe-brodzinskiego/02-4b4ed190.webp",
+        "credit": "@swiezo.upieczona.cafe on Instagram, used with permission",
+        "caption": "Latte art held in hand",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.cafe/p/DgdPnLzx5Ve/",
+        "hash": "4b4ed19098124139"
+      },
+      {
+        "src": "photos/swiezo-upieczona-cafe-brodzinskiego/03-5ded328a.webp",
+        "credit": "@swiezo.upieczona.cafe on Instagram, used with permission",
+        "caption": "Poppy seed roll sandwich with coffee",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.cafe/p/DgX5xleAcHn/",
+        "hash": "5ded328abd8e8730"
+      },
+      {
+        "src": "photos/swiezo-upieczona-cafe-brodzinskiego/04-4c6f5973.webp",
+        "credit": "@swiezo.upieczona.cafe on Instagram, used with permission",
+        "caption": "Szarlotka with soft-serve",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.cafe/p/DfxY43RgnD4/",
+        "hash": "4c6f59737794515b"
+      }
+    ]
+  },
+  {
+    "id": "swiezo-upieczona-piekarnia-cystersow",
+    "name": "Świeżo Upieczona piekarnia",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Cystersów 26c/LU4, 31-553 Kraków",
+    "lat": 50.062563,
+    "lng": 19.970537,
+    "desc": "Sourdough bakery tagged by Kukbuk among The World's 100 Best Bakeries 2026.",
+    "links": {
+      "instagram": "https://www.instagram.com/swiezo.upieczona.piekarnia/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bdbd241853b:0x8a60346bc4e85139",
+      "website": "https://swiezo-upieczona.com.pl/"
+    },
+    "hours": "Mon–Fri 7:30–19:00 · Sat–Sun 8:30–18:00",
+    "rating": 4.7,
+    "reviewCount": 750,
+    "price": "20–40 zł per person",
+    "notes": "Christmas pre-orders close 17 Dec; pickups 22–23 Dec. During the trip buy by the slice in the shop.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/swiezo.upieczona.piekarnia/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bdbd241853b:0x8a60346bc4e85139"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pistacjowy sernik baskijski",
+        "type": "dessert",
+        "desc": "Pistachio Basque cheesecake with pistachio cream (Christmas 2026 line).",
+        "link": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/Dgf1eHgOAQD/",
+        "photo": "photos/swiezo-upieczona-piekarnia-cystersow/02-31d5c0a2.webp"
+      },
+      {
+        "name": "Babka cytrynowa z makiem",
+        "type": "pastry",
+        "desc": "Lemon-poppyseed babka (Dec 2026).",
+        "link": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DgqFgN-uhna/",
+        "photo": "photos/swiezo-upieczona-piekarnia-cystersow/01-b0b7ad95.webp"
+      },
+      {
+        "name": "Ciastko z domową nutellą",
+        "type": "pastry",
+        "desc": "Chocolate cookie with house nutella and hazelnuts (December case).",
+        "link": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DgdIMPGugwk/"
+      },
+      {
+        "name": "Buns z makiem i nutellą",
+        "type": "pastry",
+        "desc": "Poppy-seed and house-nutella buns (Nov 2026).",
+        "link": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/Df2lL5Uvu0S/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/01-b0b7ad95.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Festive poppyseed babka slice",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DgqFgN-uhna/",
+        "hash": "b0b7ad957a27a999"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/02-31d5c0a2.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Pistachio cream Basque cake",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/Dgf1eHgOAQD/",
+        "hash": "31d5c0a2fb150124"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/03-97617a02.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Brownie with cream and cocoa",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DeUppr4uF19/",
+        "hash": "97617a0237e319b5"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/04-97ae7ace.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Glazed nut croissants",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DfkoBrBuHME/",
+        "hash": "97ae7ace1723308d"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/06-44aca595.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Stacked blueberry buns",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/Daa7v5bOOvJ/",
+        "hash": "44aca595391f6070"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/07-17b2dd8b.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Strawberry crumble bun",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DZ-ljz2uIYw/",
+        "hash": "17b2dd8b3395ca17"
+      },
+      {
+        "src": "photos/swiezo-upieczona-piekarnia-cystersow/08-96608a8c.webp",
+        "credit": "@swiezo.upieczona.piekarnia on Instagram, used with permission",
+        "caption": "Basque cheesecake slice",
+        "sourceUrl": "https://www.instagram.com/swiezo.upieczona.piekarnia/p/DWrcJ72issv/",
+        "hash": "96608a8c575797be"
+      }
+    ]
+  },
+  {
+    "id": "zaczyn",
+    "name": "Zaczyn",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Tadeusza Kościuszki 27, 30-105 Kraków",
+    "lat": 50.054154,
+    "lng": 19.92387,
+    "desc": "Much-loved artisan bakery with inventive sweet breakfasts by chef Dominika Targosz.",
+    "links": {
+      "instagram": "https://www.instagram.com/zaczyn.piekarnia/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b718ec60973:0x5dd08327bf9edb43",
+      "website": "https://piekarnia-zaczyn.pl/"
+    },
+    "hours": "Mon–Fri 7:00–18:00 · Sat–Sun 9:00–17:00 (Instagram bio, per research)",
+    "rating": 4.6,
+    "reviewCount": 1616,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/zaczyn.piekarnia/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b718ec60973:0x5dd08327bf9edb43"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pudding ryżowy z wanilią",
+        "type": "dish",
+        "desc": "Vanilla rice pudding with almond cream, persimmon-mango-lime jam (breakfast, Nov 2026).",
+        "link": "https://www.instagram.com/zaczyn.piekarnia/p/DgQGvqHjlNa/",
+        "photo": "photos/zaczyn/04-4e8a62fe.webp"
+      },
+      {
+        "name": "Piernik świąteczny",
+        "type": "dessert",
+        "desc": "Christmas gingerbread cake; whole cakes sold out per comments, slices possible.",
+        "link": "https://www.instagram.com/zaczyn.piekarnia/p/Dgw8THFCAWY/",
+        "photo": "photos/zaczyn/03-6f582616.webp"
+      },
+      {
+        "name": "Cinnamon or cardamom bun",
+        "type": "pastry",
+        "desc": "Per research (local cinnamon-roll test). (From research, not the venue's own post.)"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/zaczyn/01-ad66dc24.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Bakery shelves of fresh bread",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DbvlNG5inWG/",
+        "hash": "ad66dc2460d8e8ba"
+      },
+      {
+        "src": "photos/zaczyn/02-3f0e1c95.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Inside the Zaczyn shop",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DaaiTKGCsj0/",
+        "hash": "3f0e1c957b58f638"
+      },
+      {
+        "src": "photos/zaczyn/03-6f582616.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Piernik layered gingerbread cake",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/Dgw8THFCAWY/",
+        "hash": "6f5826167ad48906"
+      },
+      {
+        "src": "photos/zaczyn/04-4e8a62fe.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Vanilla rice pudding with caramel",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DgQGvqHjlNa/",
+        "hash": "4e8a62fe11a748fe"
+      },
+      {
+        "src": "photos/zaczyn/05-e91e0c1f.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Latte art from above",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DfsEIpTDiVS/",
+        "hash": "e91e0c1f67b1bc57"
+      },
+      {
+        "src": "photos/zaczyn/06-f3fef91d.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Almond glazed rogale",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DfU9wSSuxxn/",
+        "hash": "f3fef91da63d8f16"
+      },
+      {
+        "src": "photos/zaczyn/07-acfd3269.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Crumble bun with apple filling",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DfAMYthDq5G/",
+        "hash": "acfd3269a5cda5eb"
+      },
+      {
+        "src": "photos/zaczyn/08-a4c7f001.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Toast with cream and berries",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DeR3tl0CvFv/",
+        "hash": "a4c7f00169834074"
+      },
+      {
+        "src": "photos/zaczyn/09-9e9fd7c0.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Yogurt with granola and plum",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DdtxmnoDoV8/",
+        "hash": "9e9fd7c034af2cf9"
+      },
+      {
+        "src": "photos/zaczyn/10-70c7f033.webp",
+        "credit": "@zaczyn.piekarnia on Instagram, used with permission",
+        "caption": "Granola bowl with berries",
+        "sourceUrl": "https://www.instagram.com/zaczyn.piekarnia/p/DaaHWaljlvF/",
+        "hash": "70c7f033770f106e"
+      }
+    ]
+  },
+  {
+    "id": "breaking-bread-kalwaryjska",
+    "name": "Breaking Bread (Kalwaryjska)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Kalwaryjska 83, 30-509 Kraków",
+    "lat": 50.037847,
+    "lng": 19.941292,
+    "desc": "Neighbourhood bakery-café known for cinnamon rolls and scones; croissants launched in Dec 2026.",
+    "links": {
+      "instagram": "https://www.instagram.com/breakingbreadkrakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bb8e8c591d9:0xb746016295c6ad25",
+      "website": "https://breakingbread.chlebaczek.pl/"
+    },
+    "hours": "Tue–Sun 8:00–18:00 · Mon closed",
+    "rating": 4.6,
+    "reviewCount": 504,
+    "price": "40–60 zł per person",
+    "notes": "Croissants are limited: go early. Closed 25–28 Dec.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/breakingbreadkrakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bb8e8c591d9:0xb746016295c6ad25"
+      }
+    ],
+    "items": [
+      {
+        "name": "Croissant & pain au chocolat",
+        "type": "pastry",
+        "desc": "By baker Jakub Klimpel, limited quantities at all locations (from 6 Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-kalwaryjska/02-c27e4db7.webp"
+      },
+      {
+        "name": "Kokardki zimowe",
+        "type": "pastry",
+        "desc": "Winter bows with gingerbread cream and plum jam (Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-kalwaryjska/02-c27e4db7.webp"
+      },
+      {
+        "name": "Pain suisse",
+        "type": "pastry",
+        "desc": "Savoury: béchamel, ham, cheddar (Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-kalwaryjska/02-c27e4db7.webp"
+      },
+      {
+        "name": "Bajgiel z sezamem (simit)",
+        "type": "product",
+        "desc": "125 g, online-shop price (Dec 2026).",
+        "price": 5,
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/DgZ8tLokeXL/"
+      },
+      {
+        "name": "Pszenny klasyczny",
+        "type": "product",
+        "desc": "Classic wheat loaf, 800 g (online shop, Dec 2026).",
+        "price": 14,
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/DgZ8tLokeXL/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/breaking-bread-kalwaryjska/01-23685d5e.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Christmas tree dessert cakes",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Dgp0_X8CGsJ/",
+        "hash": "23685d5e03ccbc5b"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/02-c27e4db7.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Laminated croissant loaves",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "hash": "c27e4db7892e8e3f"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/03-01d8db00.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Apple pie slice",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/De3gdyTEXze/",
+        "hash": "01d8db00300ddff7"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/04-18b0d615.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Cinnamon roll on plate",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Del1cHKEb-l/",
+        "hash": "18b0d61509ad8d9a"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/05-4b957d4e.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Plum-filled crumble pastry",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DcQMU8MCqj-/",
+        "hash": "4b957d4e28c5431f"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/06-aba6d04c.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Dumplings with blueberries",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DaH63jeikKb/",
+        "hash": "aba6d04c41ed189d"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/07-34f4402d.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Waffle with fruit and cream",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DaCt2oSCvyt/",
+        "hash": "34f4402d45d90b19"
+      },
+      {
+        "src": "photos/breaking-bread-kalwaryjska/08-05715315.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Mushroom-shaped pastries",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DY9Mz6WCiEN/",
+        "hash": "05715315bec09548"
+      }
+    ]
+  },
+  {
+    "id": "breaking-bread-stachowskiego",
+    "name": "Breaking Bread (Marka Stachowskiego)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Marka Stachowskiego 4, 31-559 Kraków",
+    "lat": 50.054358,
+    "lng": 19.964502,
+    "desc": "Neighbourhood bakery-café known for cinnamon rolls and scones; croissants launched in Dec 2026.",
+    "links": {
+      "instagram": "https://www.instagram.com/breakingbreadkrakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b2772deafd1:0x6719bcf3387cb90b",
+      "website": "https://breakingbread.chlebaczek.pl/"
+    },
+    "hours": "Tue–Fri 7:00–18:00 · Sat–Sun 8:00–15:30 · Mon closed",
+    "rating": 4.8,
+    "reviewCount": 426,
+    "price": "20–40 zł per person",
+    "notes": "Croissants are limited: go early. Closed 25–28 Dec.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/breakingbreadkrakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b2772deafd1:0x6719bcf3387cb90b"
+      }
+    ],
+    "items": [
+      {
+        "name": "Croissant & pain au chocolat",
+        "type": "pastry",
+        "desc": "By baker Jakub Klimpel, limited quantities at all locations (from 6 Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-stachowskiego/02-c27e4db7.webp"
+      },
+      {
+        "name": "Kokardki zimowe",
+        "type": "pastry",
+        "desc": "Winter bows with gingerbread cream and plum jam (Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-stachowskiego/02-c27e4db7.webp"
+      },
+      {
+        "name": "Pain suisse",
+        "type": "pastry",
+        "desc": "Savoury: béchamel, ham, cheddar (Dec 2026).",
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "photo": "photos/breaking-bread-stachowskiego/02-c27e4db7.webp"
+      },
+      {
+        "name": "Bajgiel z sezamem (simit)",
+        "type": "product",
+        "desc": "125 g, online-shop price (Dec 2026).",
+        "price": 5,
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/DgZ8tLokeXL/"
+      },
+      {
+        "name": "Pszenny klasyczny",
+        "type": "product",
+        "desc": "Classic wheat loaf, 800 g (online shop, Dec 2026).",
+        "price": 14,
+        "link": "https://www.instagram.com/breakingbreadkrakow/p/DgZ8tLokeXL/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/breaking-bread-stachowskiego/01-23685d5e.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Christmas tree dessert cakes",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Dgp0_X8CGsJ/",
+        "hash": "23685d5e03ccbc5b"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/02-c27e4db7.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Laminated croissant loaves",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Dgmbr7PEVvw/",
+        "hash": "c27e4db7892e8e3f"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/03-01d8db00.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Apple pie slice",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/De3gdyTEXze/",
+        "hash": "01d8db00300ddff7"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/04-18b0d615.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Cinnamon roll on plate",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/Del1cHKEb-l/",
+        "hash": "18b0d61509ad8d9a"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/05-4b957d4e.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Plum-filled crumble pastry",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DcQMU8MCqj-/",
+        "hash": "4b957d4e28c5431f"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/06-aba6d04c.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Dumplings with blueberries",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DaH63jeikKb/",
+        "hash": "aba6d04c41ed189d"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/07-34f4402d.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Waffle with fruit and cream",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DaCt2oSCvyt/",
+        "hash": "34f4402d45d90b19"
+      },
+      {
+        "src": "photos/breaking-bread-stachowskiego/08-05715315.webp",
+        "credit": "@breakingbreadkrakow on Instagram, used with permission",
+        "caption": "Mushroom-shaped pastries",
+        "sourceUrl": "https://www.instagram.com/breakingbreadkrakow/p/DY9Mz6WCiEN/",
+        "hash": "05715315bec09548"
+      }
+    ]
+  },
+  {
+    "id": "cukiernia-czarodziej-karmelicka",
+    "name": "Cukiernia Czarodziej (Karmelicka)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Karmelicka 15, 31-133 Kraków",
+    "lat": 50.064498,
+    "lng": 19.932137,
+    "desc": "Old-school Polish cukiernia, \"legendary kremówki since 1991\", at old-school prices.",
+    "links": {
+      "instagram": "https://www.instagram.com/cukierniaczarodziej/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0932ea20d9:0x1e0af092d5362405",
+      "website": "https://www.czarodziej.krakow.pl/"
+    },
+    "hours": "Mon 10:00–19:00 · Tue–Sun 9:00–19:00",
+    "rating": 4.6,
+    "reviewCount": 1341,
+    "price": "20–40 zł per person",
+    "notes": "Prices from the official menu post (Oct 2026); the post does not say whether prices differ by branch.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/cukierniaczarodziej/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0932ea20d9:0x1e0af092d5362405"
+      }
+    ],
+    "items": [
+      {
+        "name": "Kremówka",
+        "type": "pastry",
+        "desc": "Cream slice, the Kraków classic.",
+        "price": 15,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Karpatka",
+        "type": "pastry",
+        "desc": "Choux-pastry cream cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Szarlotka",
+        "type": "dessert",
+        "desc": "Polish apple cake.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Mandarynkowiec",
+        "type": "dessert",
+        "desc": "Mandarin cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "W-Z z kremem",
+        "type": "dessert",
+        "desc": "Chocolate W-Z cake with cream.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/01-75f20fb8.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Kremowka cream slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DgcPKONFAgG/",
+        "hash": "75f20fb8ebe0e2e4"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/02-c589a71a.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Meringue cream torte",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dfj1aL6oT8p/",
+        "hash": "c589a71a406c8667"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/03-ffa708b7.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Rogale swietomarcinskie",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DfkZ3L4CrX5/",
+        "hash": "ffa708b74fa450e2"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/04-6f342029.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Raspberry mousse cake slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DetqNhgFXkX/",
+        "hash": "6f3420291fd93283"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/05-0454405c.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Cream-filled wafer rolls",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DeRFAcgoOAb/",
+        "hash": "0454405c1b1c88e3"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/06-de3f8705.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Lemon cream cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dd6p17XCk5U/",
+        "hash": "de3f8705d32830e8"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/07-b83f1be2.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Chocolate layered cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DctPMVtHJqS/",
+        "hash": "b83f1be29183de4d"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-karmelicka/08-cbbc62b9.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Fig tart",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DcfmLFQDvkN/",
+        "hash": "cbbc62b9c83769bc"
+      }
+    ]
+  },
+  {
+    "id": "cukiernia-czarodziej-kronikarza-galla",
+    "name": "Cukiernia Czarodziej (Kronikarza Galla)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Kronikarza Galla 24a, 30-053 Kraków",
+    "lat": 50.071853,
+    "lng": 19.91378,
+    "desc": "Old-school Polish cukiernia, \"legendary kremówki since 1991\", at old-school prices.",
+    "links": {
+      "instagram": "https://www.instagram.com/cukierniaczarodziej/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165baffd7182bf:0x61233bce99935b23",
+      "website": "https://www.czarodziej.krakow.pl/"
+    },
+    "hours": "Daily 9:00–18:00",
+    "rating": 3.9,
+    "reviewCount": 70,
+    "price": "20–40 zł per person",
+    "notes": "Prices from the official menu post (Oct 2026); the post does not say whether prices differ by branch.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/cukierniaczarodziej/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165baffd7182bf:0x61233bce99935b23"
+      }
+    ],
+    "items": [
+      {
+        "name": "Kremówka",
+        "type": "pastry",
+        "desc": "Cream slice, the Kraków classic.",
+        "price": 15,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Karpatka",
+        "type": "pastry",
+        "desc": "Choux-pastry cream cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Szarlotka",
+        "type": "dessert",
+        "desc": "Polish apple cake.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Mandarynkowiec",
+        "type": "dessert",
+        "desc": "Mandarin cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "W-Z z kremem",
+        "type": "dessert",
+        "desc": "Chocolate W-Z cake with cream.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/01-75f20fb8.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Kremowka cream slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DgcPKONFAgG/",
+        "hash": "75f20fb8ebe0e2e4"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/02-c589a71a.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Meringue cream torte",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dfj1aL6oT8p/",
+        "hash": "c589a71a406c8667"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/03-ffa708b7.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Rogale swietomarcinskie",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DfkZ3L4CrX5/",
+        "hash": "ffa708b74fa450e2"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/04-6f342029.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Raspberry mousse cake slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DetqNhgFXkX/",
+        "hash": "6f3420291fd93283"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/05-0454405c.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Cream-filled wafer rolls",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DeRFAcgoOAb/",
+        "hash": "0454405c1b1c88e3"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/06-de3f8705.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Lemon cream cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dd6p17XCk5U/",
+        "hash": "de3f8705d32830e8"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/07-b83f1be2.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Chocolate layered cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DctPMVtHJqS/",
+        "hash": "b83f1be29183de4d"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-kronikarza-galla/08-cbbc62b9.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Fig tart",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DcfmLFQDvkN/",
+        "hash": "cbbc62b9c83769bc"
+      }
+    ]
+  },
+  {
+    "id": "cukiernia-czarodziej-wroclawska",
+    "name": "Cukiernia Czarodziej (Wrocławska)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Wrocławska 5a, 30-006 Kraków",
+    "lat": 50.075518,
+    "lng": 19.931892,
+    "desc": "Old-school Polish cukiernia, \"legendary kremówki since 1991\", at old-school prices.",
+    "links": {
+      "instagram": "https://www.instagram.com/cukierniaczarodziej/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165baa7841bca3:0x3798b1990a100eed",
+      "website": "https://www.czarodziej.krakow.pl/"
+    },
+    "hours": "Daily 9:00–18:00",
+    "rating": 4.5,
+    "reviewCount": 63,
+    "price": "1–20 zł per person",
+    "notes": "Prices from the official menu post (Oct 2026); the post does not say whether prices differ by branch.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/cukierniaczarodziej/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165baa7841bca3:0x3798b1990a100eed"
+      }
+    ],
+    "items": [
+      {
+        "name": "Kremówka",
+        "type": "pastry",
+        "desc": "Cream slice, the Kraków classic.",
+        "price": 15,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Karpatka",
+        "type": "pastry",
+        "desc": "Choux-pastry cream cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Szarlotka",
+        "type": "dessert",
+        "desc": "Polish apple cake.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "Mandarynkowiec",
+        "type": "dessert",
+        "desc": "Mandarin cake.",
+        "price": 14,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      },
+      {
+        "name": "W-Z z kremem",
+        "type": "dessert",
+        "desc": "Chocolate W-Z cake with cream.",
+        "price": 12,
+        "link": "https://www.instagram.com/cukierniaczarodziej/p/DfCbZqfiraZ/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/01-75f20fb8.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Kremowka cream slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DgcPKONFAgG/",
+        "hash": "75f20fb8ebe0e2e4"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/02-c589a71a.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Meringue cream torte",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dfj1aL6oT8p/",
+        "hash": "c589a71a406c8667"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/03-ffa708b7.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Rogale swietomarcinskie",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DfkZ3L4CrX5/",
+        "hash": "ffa708b74fa450e2"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/04-6f342029.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Raspberry mousse cake slice",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DetqNhgFXkX/",
+        "hash": "6f3420291fd93283"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/05-0454405c.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Cream-filled wafer rolls",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DeRFAcgoOAb/",
+        "hash": "0454405c1b1c88e3"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/06-de3f8705.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Lemon cream cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/Dd6p17XCk5U/",
+        "hash": "de3f8705d32830e8"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/07-b83f1be2.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Chocolate layered cake",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DctPMVtHJqS/",
+        "hash": "b83f1be29183de4d"
+      },
+      {
+        "src": "photos/cukiernia-czarodziej-wroclawska/08-cbbc62b9.webp",
+        "credit": "@cukierniaczarodziej on Instagram, used with permission",
+        "caption": "Fig tart",
+        "sourceUrl": "https://www.instagram.com/cukierniaczarodziej/p/DcfmLFQDvkN/",
+        "hash": "cbbc62b9c83769bc"
+      }
+    ]
+  },
+  {
+    "id": "megiddo-cafe-bakery",
+    "name": "Megiddo Cafe & Bakery",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Kupa 14, 31-057 Kraków",
+    "lat": 50.051721,
+    "lng": 19.946462,
+    "desc": "Minimalist Kazimierz café with an in-house bakery and creative seasonal buns.",
+    "links": {
+      "instagram": "https://www.instagram.com/megiddo.cafe.bakery/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b54684db38d:0xf3dd8e5098723bd1"
+    },
+    "hours": "Mon–Fri 8:00–15:00 · Sat–Sun 8:00–16:00 (Instagram bio, per research)",
+    "rating": 4.6,
+    "reviewCount": 543,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/megiddo.cafe.bakery/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b54684db38d:0xf3dd8e5098723bd1"
+      }
+    ],
+    "items": [
+      {
+        "name": "Seasonal yeast bun",
+        "type": "pastry",
+        "desc": "E.g. black sesame & cherry, chocolate & sea salt (baker's posts, per research). (From research, not the venue's own post.)"
+      },
+      {
+        "name": "Rogale Marciny",
+        "type": "pastry",
+        "desc": "With white poppy seed and dried fruit (Nov 2026, limited run). Past post: may not be available.",
+        "link": "https://www.instagram.com/megiddo.cafe.bakery/p/DfhhvOGoo8y/",
+        "photo": "photos/megiddo-cafe-bakery/03-1cd9f1e8.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/megiddo-cafe-bakery/01-19fa30c4.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Bar, arch and stone seating",
+        "sourceUrl": "https://www.instagram.com/europeancoffeetrip/p/DIECr4usP6h/",
+        "hash": "19fa30c486e49281"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/02-9509b25d.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Armchair by sunny window",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/C7UYaNzIBEI/",
+        "hash": "9509b25d520ca0fd"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/03-1cd9f1e8.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Almond croissant on steel plate",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/DfhhvOGoo8y/",
+        "hash": "1cd9f1e832051ed5"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/04-69d60db3.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Assorted cinnamon buns",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/DfXH_OFiFWX/",
+        "hash": "69d60db354ad565b"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/05-ccb10e70.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Glazed filled buns",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/DUTKcfMDJFK/",
+        "hash": "ccb10e7004c7b3f7"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/06-8d54b122.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Blueberry bun halves",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/DaksATxCFG1/",
+        "hash": "8d54b1221fa42361"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/07-91e68f38.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Iced matcha",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/DNSZY21suiq/",
+        "hash": "91e68f38269a8f7d"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/08-12a26caf.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Iced spiced latte",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/C60L3U_ousj/",
+        "hash": "12a26caf2926c7ad"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/09-5c1ce5e5.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Iced espresso tonic",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/C6BoVZ_IH0V/",
+        "hash": "5c1ce5e5b77c4644"
+      },
+      {
+        "src": "photos/megiddo-cafe-bakery/10-739f5736.webp",
+        "credit": "@megiddo.cafe.bakery on Instagram, used with permission",
+        "caption": "Latte art in sunlight",
+        "sourceUrl": "https://www.instagram.com/megiddo.cafe.bakery/p/C5VCf-RIaCK/",
+        "hash": "739f57366cbf661f"
+      }
+    ]
+  },
+  {
+    "id": "kawalek-serniczka-marii-jaremy",
+    "name": "Kawałek Serniczka (Azory)",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "Marii Jaremy 8, 31-318 Kraków",
+    "lat": 50.086609,
+    "lng": 19.907876,
+    "desc": "Small cheesecake workshop baking rotating cheesecakes daily; both shops are far from the centre.",
+    "links": {
+      "instagram": "https://www.instagram.com/kawalek.serniczka/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bbd9c0ab131:0xfcea5e1571038568",
+      "website": "https://www.kawalekserniczka.pl/"
+    },
+    "hours": "Tue–Sun 10:00–17:00 · Mon closed",
+    "rating": 5.0,
+    "reviewCount": 489,
+    "price": "1–20 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/kawalek.serniczka/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bbd9c0ab131:0xfcea5e1571038568"
+      }
+    ],
+    "items": [
+      {
+        "name": "Sernik baskijski",
+        "type": "dessert",
+        "desc": "Their #1 cheesecake of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      },
+      {
+        "name": "Sernik nowojorski",
+        "type": "dessert",
+        "desc": "#2 of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      },
+      {
+        "name": "Sernik pistacjowy",
+        "type": "dessert",
+        "desc": "#3 of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/01-cfcf93aa.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Lotus Biscoff cheesecake",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DfuNfvMIdPd/",
+        "hash": "cfcf93aa746ab353"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/02-8fc7e280.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Raspberry cream cake",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DeBvEx9I-rS/",
+        "hash": "8fc7e2807b7cee1e"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/03-a3fc16a0.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Chocolate cheesecake with banana",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DcDWfOjtsoD/",
+        "hash": "a3fc16a07f538422"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/04-104a8551.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Cheesecake with fresh figs",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/Dcyug5Moa_S/",
+        "hash": "104a855148d73d72"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/05-9ada61b8.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Salted caramel cheesecake with pretzels",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DcQkOU5o8n-/",
+        "hash": "9ada61b82e8a98c6"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/06-e70309fc.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Baked cheesecake with edible flowers",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DgBGHQpIrA8/",
+        "hash": "e70309fc97fc0669"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/07-8306f4a9.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Cheesecake slices on sunny table",
+        "sourceUrl": "https://www.instagram.com/foodie.krk/p/DZIQM55ip25/",
+        "hash": "8306f4a94215cc87"
+      },
+      {
+        "src": "photos/kawalek-serniczka-marii-jaremy/08-0b0cb41e.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Baked cheesecake in display",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/Db3B8mFIUqW/",
+        "hash": "0b0cb41e91a5a753"
+      }
+    ]
+  },
+  {
+    "id": "kawalek-serniczka-bohaterow-wrzesnia",
+    "name": "Kawałek Serniczka (Bohaterów Września)",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "os. Bohaterów Września 76, 31-621 Kraków",
+    "lat": 50.10151,
+    "lng": 20.012128,
+    "desc": "Small cheesecake workshop baking rotating cheesecakes daily; both shops are far from the centre.",
+    "links": {
+      "instagram": "https://www.instagram.com/kawalek.serniczka/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b4a71d84d23:0x230c155674625730",
+      "website": "https://www.kawalekserniczka.pl/"
+    },
+    "hours": "Daily 10:00–17:00",
+    "rating": 5.0,
+    "reviewCount": 60,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/kawalek.serniczka/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b4a71d84d23:0x230c155674625730"
+      }
+    ],
+    "items": [
+      {
+        "name": "Sernik baskijski",
+        "type": "dessert",
+        "desc": "Their #1 cheesecake of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      },
+      {
+        "name": "Sernik nowojorski",
+        "type": "dessert",
+        "desc": "#2 of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      },
+      {
+        "name": "Sernik pistacjowy",
+        "type": "dessert",
+        "desc": "#3 of 2026.",
+        "link": "https://www.instagram.com/kawalek.serniczka/p/DgdTxbkOFb2/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/01-cfcf93aa.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Lotus Biscoff cheesecake",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DfuNfvMIdPd/",
+        "hash": "cfcf93aa746ab353"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/02-8fc7e280.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Raspberry cream cake",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DeBvEx9I-rS/",
+        "hash": "8fc7e2807b7cee1e"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/03-a3fc16a0.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Chocolate cheesecake with banana",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DcDWfOjtsoD/",
+        "hash": "a3fc16a07f538422"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/04-104a8551.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Cheesecake with fresh figs",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/Dcyug5Moa_S/",
+        "hash": "104a855148d73d72"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/05-9ada61b8.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Salted caramel cheesecake with pretzels",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DcQkOU5o8n-/",
+        "hash": "9ada61b82e8a98c6"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/06-e70309fc.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Baked cheesecake with edible flowers",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/DgBGHQpIrA8/",
+        "hash": "e70309fc97fc0669"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/07-8306f4a9.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Cheesecake slices on sunny table",
+        "sourceUrl": "https://www.instagram.com/foodie.krk/p/DZIQM55ip25/",
+        "hash": "8306f4a94215cc87"
+      },
+      {
+        "src": "photos/kawalek-serniczka-bohaterow-wrzesnia/08-0b0cb41e.webp",
+        "credit": "@kawalek.serniczka on Instagram, used with permission",
+        "caption": "Baked cheesecake in display",
+        "sourceUrl": "https://www.instagram.com/kawalek.serniczka/p/Db3B8mFIUqW/",
+        "hash": "0b0cb41e91a5a753"
+      }
+    ]
+  },
+  {
+    "id": "apollca-cafe",
+    "name": "Apollca Café",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Skałeczna 7, 31-065 Kraków",
+    "lat": 50.049327,
+    "lng": 19.941935,
+    "desc": "Kazimierz café fully decorated for Christmas, with a winter menu and house pumpkin drinks.",
+    "links": {
+      "instagram": "https://www.instagram.com/apollca_cafe/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b9e8deaf45b:0x9f875538722d2d70"
+    },
+    "rating": 4.8,
+    "reviewCount": 265,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/apollca_cafe/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b9e8deaf45b:0x9f875538722d2d70"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pumpkin drinks",
+        "type": "drink",
+        "desc": "Pumpkin variations with house-made pumpkin syrup (autumn–winter 2026).",
+        "link": "https://www.instagram.com/apollca_cafe/p/DfSg09LRzpn/"
+      },
+      {
+        "name": "Krem dyniowy",
+        "type": "dish",
+        "desc": "Pumpkin cream soup with croutons and seeds (Dec 2026).",
+        "link": "https://www.instagram.com/apollca_cafe/p/Dgzqh-oF7KD/",
+        "photo": "photos/apollca-cafe/06-558a8f67.webp"
+      },
+      {
+        "name": "Gorąca czekolada",
+        "type": "drink",
+        "desc": "Hot chocolate (creator reels; some creators were invited). (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/reel/DgLBrTjhMDO/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/apollca-cafe/01-ab56666a.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Bar counter and red chairs",
+        "sourceUrl": "https://www.instagram.com/mademoisellebourovaa/p/DgCoGx_ALyE/",
+        "hash": "ab56666abe469f44"
+      },
+      {
+        "src": "photos/apollca-cafe/02-5585373c.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Dining room with mural wall",
+        "sourceUrl": "https://www.instagram.com/kontra.forma/p/DdtEZDFjAvf/",
+        "hash": "5585373c645c79f9"
+      },
+      {
+        "src": "photos/apollca-cafe/03-55b2a7bc.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Pistachio matcha latte",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DfuwrNFNHFq/",
+        "hash": "55b2a7bcacf7e067"
+      },
+      {
+        "src": "photos/apollca-cafe/04-547cf9a7.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Watermelon matcha layered drink",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DaAv5I1RuTG/",
+        "hash": "547cf9a765d38da4"
+      },
+      {
+        "src": "photos/apollca-cafe/05-9597fa2a.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Toast with pumpkin and cheese",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DfE2Y4dl4vw/",
+        "hash": "9597fa2a65054641"
+      },
+      {
+        "src": "photos/apollca-cafe/06-558a8f67.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Pumpkin cream soup",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/Dgzqh-oF7KD/",
+        "hash": "558a8f670836d313"
+      },
+      {
+        "src": "photos/apollca-cafe/07-2c6411cc.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Spiced tea in vintage cup",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DgiIWjKxIfu/",
+        "hash": "2c6411ccf9ff27ff"
+      },
+      {
+        "src": "photos/apollca-cafe/08-4c825ce4.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Orange spritz cocktails",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/Dd8_qyQtlEW/",
+        "hash": "4c825ce477dc500b"
+      },
+      {
+        "src": "photos/apollca-cafe/09-f59d8b36.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Citrus mint cooler",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DcF-q4YxRSq/",
+        "hash": "f59d8b3628c08c2b"
+      },
+      {
+        "src": "photos/apollca-cafe/10-9bc3dbae.webp",
+        "credit": "@apollca_cafe on Instagram, used with permission",
+        "caption": "Iced matcha lattes",
+        "sourceUrl": "https://www.instagram.com/apollca_cafe/p/DZKkrTjx37X/",
+        "hash": "9bc3dbae1b049b21"
+      }
+    ]
+  },
+  {
+    "id": "tartelette-cafe",
+    "name": "Tartelette Café",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "Stradomska 15, 31-058 Kraków",
+    "lat": 50.052857,
+    "lng": 19.939886,
+    "desc": "Pâtisserie café with polished cakes and a floor-to-ceiling Christmas tree.",
+    "links": {
+      "instagram": "https://www.instagram.com/tartelette_cafe/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b29b2c949bb:0xb9f4ca409d4716",
+      "website": "https://tartelette.pl/"
+    },
+    "hours": "Sun–Thu 9:00–19:00 · Fri–Sat 9:00–21:00",
+    "rating": 4.6,
+    "reviewCount": 1009,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/tartelette_cafe/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b29b2c949bb:0xb9f4ca409d4716"
+      }
+    ],
+    "items": [
+      {
+        "name": "Christmas bakes and keks",
+        "type": "dessert",
+        "desc": "Seasonal; orders until Tue 16 Dec.",
+        "link": "https://www.instagram.com/tartelette_cafe/p/DgunuPxI32j/"
+      },
+      {
+        "name": "Sernik z orzechami laskowymi",
+        "type": "dessert",
+        "desc": "Hazelnut cheesecake on their Basque base (Dec 2025 display). Past post: may not be available.",
+        "link": "https://www.instagram.com/tartelette_cafe/p/DR4A2UwjQeW/",
+        "photo": "photos/tartelette-cafe/10-187f3170.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/tartelette-cafe/01-86afbb92.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Storefront at night with Christmas tree",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DR-Mrl5CApL/",
+        "hash": "86afbb92530a4a20"
+      },
+      {
+        "src": "photos/tartelette-cafe/02-d318223e.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Cake by pink rattan chair",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DLWxk9Vov_4/",
+        "hash": "d318223ef23e7f73"
+      },
+      {
+        "src": "photos/tartelette-cafe/03-e7534695.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Fig caramel tart",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DQgziwtCFQt/",
+        "hash": "e75346952c864f14"
+      },
+      {
+        "src": "photos/tartelette-cafe/04-d751fabd.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Strawberry cream cheesecake",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DL4b4I2oYe1/",
+        "hash": "d751fabd1f919e75"
+      },
+      {
+        "src": "photos/tartelette-cafe/05-937fda22.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Cheesecake slice with crumble",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DQwEBf2DTJA/",
+        "hash": "937fda222a878a47"
+      },
+      {
+        "src": "photos/tartelette-cafe/06-adbd795b.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Raspberry cream cake",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DRUhNAAiDZ1/",
+        "hash": "adbd795bbdb47d69"
+      },
+      {
+        "src": "photos/tartelette-cafe/07-8dd06dc6.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Pavlova and iced caramel coffee",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DMH9B8kIEKP/",
+        "hash": "8dd06dc63f5c792c"
+      },
+      {
+        "src": "photos/tartelette-cafe/08-ab6a2e61.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Breakfast with smoked salmon",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DPtJEdZCIQB/",
+        "hash": "ab6a2e6146e1f425"
+      },
+      {
+        "src": "photos/tartelette-cafe/09-5dde2908.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Glazed croissant",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DQoSExsjf5B/",
+        "hash": "5dde2908642b1400"
+      },
+      {
+        "src": "photos/tartelette-cafe/10-187f3170.webp",
+        "credit": "@tartelette_cafe on Instagram, used with permission",
+        "caption": "Hazelnut Basque cheesecake",
+        "sourceUrl": "https://www.instagram.com/tartelette_cafe/p/DR4A2UwjQeW/",
+        "hash": "187f3170e1d1b099"
+      }
+    ]
+  },
+  {
+    "id": "kawiarnia-literacka",
+    "name": "Kawiarnia Literacka",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Krakowska 41, 31-066 Kraków",
+    "lat": 50.047617,
+    "lng": 19.943485,
+    "desc": "Colourful bookshop café with armchairs, board games and author evenings, open until 23:00.",
+    "links": {
+      "instagram": "https://www.instagram.com/kawiarnia.literacka.krakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b69d4046b57:0xa632449f2825fe54"
+    },
+    "hours": "Daily 11:00–23:00",
+    "rating": 4.7,
+    "reviewCount": 1856,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/kawiarnia.literacka.krakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b69d4046b57:0xa632449f2825fe54"
+      }
+    ],
+    "items": [
+      {
+        "name": "Winter coffees and teas",
+        "type": "drink",
+        "desc": "Winter card (Oct 2026); a guest recommends the cinnamon coffee.",
+        "link": "https://www.instagram.com/kawiarnia.literacka.krakow/p/Dev6L-9oDXK/",
+        "photo": "photos/kawiarnia-literacka/03-a60679b1.webp"
+      },
+      {
+        "name": "Korzenne ciasto pomidorowe",
+        "type": "dessert",
+        "desc": "Spiced tomato cake with cookie cream (Oct 2026).",
+        "link": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DebsEd9I1ra/",
+        "photo": "photos/kawiarnia-literacka/04-37aeeded.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kawiarnia-literacka/01-cb932e22.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Sofas and armchairs among bookshelves",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DfjeK8EIVbn/",
+        "hash": "cb932e226304ed49"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/02-76fb4052.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Colorful bookshop cafe interior",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/Dd8SOIBI-Zp/",
+        "hash": "76fb4052bf63d1d5"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/03-a60679b1.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Hot chocolate with whipped cream",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/Dev6L-9oDXK/",
+        "hash": "a60679b11dfb7fd7"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/04-37aeeded.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Crumble cake with cranberries",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DebsEd9I1ra/",
+        "hash": "37aeeded524711d3"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/05-da94db6a.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Berry lemonades in carafes",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/Dbx_wADoWUq/",
+        "hash": "da94db6a57bf1c83"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/06-4475b2f9.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Layered mint drink",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DZ2Qr9koOXJ/",
+        "hash": "4475b2f9f3166387"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/07-465e349b.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Red velvet dessert cup",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DZKwhC2IZ-S/",
+        "hash": "465e349bec101592"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/08-49f903a1.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Mango drink with mint",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DX1PrZGiGHg/",
+        "hash": "49f903a1d68d3528"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/09-7a732aaf.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Meringue cheesecake with berries",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DV6XQiwiC_X/",
+        "hash": "7a732aaff67c2566"
+      },
+      {
+        "src": "photos/kawiarnia-literacka/10-3d170d51.webp",
+        "credit": "@kawiarnia.literacka.krakow on Instagram, used with permission",
+        "caption": "Pistachio brioche bun",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.literacka.krakow/p/DUqHw8SiED2/",
+        "hash": "3d170d5181ae6c58"
+      }
+    ]
+  },
+  {
+    "id": "camelot-cafe",
+    "name": "Camelot Cafe",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Św. Tomasza 17, 31-022 Kraków",
+    "lat": 50.063035,
+    "lng": 19.939099,
+    "desc": "Candlelit, fairy-tale Old Town café steps from Rynek Główny.",
+    "links": {
+      "instagram": "https://www.instagram.com/camelotcafekrakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b11df44cb15:0x24c81acf0440cdeb",
+      "website": "https://camelotcafe.pl/"
+    },
+    "rating": 4.5,
+    "reviewCount": 5513,
+    "price": "20–60 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/camelotcafekrakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b11df44cb15:0x24c81acf0440cdeb"
+      }
+    ],
+    "items": [
+      {
+        "name": "Sernik",
+        "type": "dessert",
+        "desc": "Cheesecake they say TasteAtlas listed among Kraków's best.",
+        "link": "https://www.instagram.com/camelotcafekrakow/p/DcioNEODtaF/"
+      },
+      {
+        "name": "French toasts",
+        "type": "dish",
+        "desc": "With berries.",
+        "link": "https://www.instagram.com/camelotcafekrakow/p/DaM702PjBKy/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/camelot-cafe/01-78a7e3ac.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Candlelit room with spiral staircase",
+        "sourceUrl": "https://www.instagram.com/katya_salt_/p/Dc9huwyDPnL/",
+        "hash": "78a7e3ac3c2f4c46"
+      },
+      {
+        "src": "photos/camelot-cafe/02-4603acd3.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Corner building on św. Tomasza",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/Ddyd_fCETcD/",
+        "hash": "4603acd39140114f"
+      },
+      {
+        "src": "photos/camelot-cafe/03-7f9130d0.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "French toast with strawberries",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/Dfo4y0qka19/",
+        "hash": "7f9130d02e81aa9b"
+      },
+      {
+        "src": "photos/camelot-cafe/04-2f85c7dd.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Coffee with caramel cream by candle",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/DfHMvpbkSWZ/",
+        "hash": "2f85c7dde252d9b8"
+      },
+      {
+        "src": "photos/camelot-cafe/05-941de90c.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Cake slice with pomegranate",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/DW3AvCNDKd3/",
+        "hash": "941de90c1c15fee1"
+      },
+      {
+        "src": "photos/camelot-cafe/06-8f2b3f35.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Hot chocolate in glass mug",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/DTxNtBajK7M/",
+        "hash": "8f2b3f3519ac9298"
+      },
+      {
+        "src": "photos/camelot-cafe/07-ca38324d.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Spiced cocktail with dried orange",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/DfUkcZikTl2/",
+        "hash": "ca38324d23db2eb2"
+      },
+      {
+        "src": "photos/camelot-cafe/08-e04a467a.webp",
+        "credit": "@camelotcafekrakow on Instagram, used with permission",
+        "caption": "Cheese dip with fried snack",
+        "sourceUrl": "https://www.instagram.com/camelotcafekrakow/p/DgzPbWFkXn5/",
+        "hash": "e04a467a9c23503c"
+      }
+    ]
+  },
+  {
+    "id": "am-to-pm",
+    "name": "AM to PM Coffee & Breakfast",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Wielopole 9, 31-072 Kraków",
+    "lat": 50.058541,
+    "lng": 19.944213,
+    "desc": "Breakfast spot with a gingerbread-house entrance at Christmas; mornings only.",
+    "links": {
+      "instagram": "https://www.instagram.com/amtopm_breakfast/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bd9d31ed5d5:0xa3c6702474e3b27b"
+    },
+    "hours": "Daily 7:30–14:00",
+    "rating": 4.8,
+    "reviewCount": 48,
+    "price": "40–60 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/amtopm_breakfast/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bd9d31ed5d5:0xa3c6702474e3b27b"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pumpkin Spice Latte",
+        "type": "drink",
+        "desc": "Seasonal (Nov 2026).",
+        "link": "https://www.instagram.com/amtopm_breakfast/p/Df9kAFqwtZx/"
+      },
+      {
+        "name": "Grzanka Królewska",
+        "type": "dish",
+        "desc": "Winter toast; 35 zł per a creator reel. (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/reel/DgpTBoexeIn/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/am-to-pm/01-042e6d0a.webp",
+        "credit": "@amtopm_breakfast on Instagram, used with permission",
+        "caption": "Cozy table by heart-shaped mirror",
+        "sourceUrl": "https://www.instagram.com/amtopm_breakfast/p/DgcM8rys_rz/",
+        "hash": "042e6d0af9d729bf"
+      },
+      {
+        "src": "photos/am-to-pm/02-abb877c8.webp",
+        "credit": "@amtopm_breakfast on Instagram, used with permission",
+        "caption": "Waffle with fried chicken breakfast",
+        "sourceUrl": "https://www.instagram.com/amtopm_breakfast/p/Dft1ZGYHK-n/",
+        "hash": "abb877c844fad68a"
+      },
+      {
+        "src": "photos/am-to-pm/03-4ae4d93e.webp",
+        "credit": "@amtopm_breakfast on Instagram, used with permission",
+        "caption": "Breakfast plates and latte",
+        "sourceUrl": "https://www.instagram.com/amtopm_breakfast/p/DfUGlvnCv6d/",
+        "hash": "4ae4d93e3f0dea9c"
+      }
+    ]
+  },
+  {
+    "id": "bom-dia-krakowska",
+    "name": "Bom Dia Cafetaria Pastelaria (Krakowska)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Krakowska 25, 31-062 Kraków",
+    "lat": 50.049568,
+    "lng": 19.942716,
+    "desc": "Portuguese pastelaria baking pastéis de nata on site.",
+    "links": {
+      "instagram": "https://www.instagram.com/bomdia.pasteisdenata/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bd7fc7ebe5d:0xb9107834325ebe41",
+      "website": "https://bom-dia.pl/"
+    },
+    "hours": "Daily 9:00–21:00",
+    "rating": 4.7,
+    "reviewCount": 413,
+    "price": "1–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/bomdia.pasteisdenata/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bd7fc7ebe5d:0xb9107834325ebe41"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pastéis de nata",
+        "type": "pastry",
+        "desc": "The signature custard tart.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgmv2CvMG4-/"
+      },
+      {
+        "name": "Gorąca czekolada z marshmallow",
+        "type": "drink",
+        "desc": "Winter drink (Dec 2026); the only winter drink at Bonarka.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      },
+      {
+        "name": "Zimowa jabłkowa herbata",
+        "type": "drink",
+        "desc": "Winter apple tea (Dec 2026; not at Bonarka).",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bom-dia-krakowska/01-55d66c8c.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastéis de nata with Christmas berries",
+        "sourceUrl": "https://www.instagram.com/artandfoodbazar/p/DguXLE2ERdI/",
+        "hash": "55d66c8c35a3137e"
+      },
+      {
+        "src": "photos/bom-dia-krakowska/02-030d1d89.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastry spread with pastéis de nata",
+        "sourceUrl": "https://www.instagram.com/bomdia.pasteisdenata/p/DcDlnltAOKc/",
+        "hash": "030d1d89d8830959"
+      }
+    ]
+  },
+  {
+    "id": "bom-dia-slawkowska",
+    "name": "Bom Dia Fábrica de pastéis de nata (Sławkowska)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Sławkowska 21, 30-016 Kraków",
+    "lat": 50.064846,
+    "lng": 19.938479,
+    "desc": "Portuguese pastelaria baking pastéis de nata on site.",
+    "links": {
+      "instagram": "https://www.instagram.com/bomdia.pasteisdenata/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b83f41a2fed:0x37f42de208232713",
+      "website": "https://bom-dia.pl/"
+    },
+    "hours": "Daily 9:00–21:00",
+    "rating": 4.7,
+    "reviewCount": 726,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/bomdia.pasteisdenata/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b83f41a2fed:0x37f42de208232713"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pastéis de nata",
+        "type": "pastry",
+        "desc": "The signature custard tart.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgmv2CvMG4-/"
+      },
+      {
+        "name": "Gorąca czekolada z marshmallow",
+        "type": "drink",
+        "desc": "Winter drink (Dec 2026); the only winter drink at Bonarka.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      },
+      {
+        "name": "Zimowa jabłkowa herbata",
+        "type": "drink",
+        "desc": "Winter apple tea (Dec 2026; not at Bonarka).",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bom-dia-slawkowska/01-55d66c8c.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastéis de nata with Christmas berries",
+        "sourceUrl": "https://www.instagram.com/artandfoodbazar/p/DguXLE2ERdI/",
+        "hash": "55d66c8c35a3137e"
+      },
+      {
+        "src": "photos/bom-dia-slawkowska/02-030d1d89.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastry spread with pastéis de nata",
+        "sourceUrl": "https://www.instagram.com/bomdia.pasteisdenata/p/DcDlnltAOKc/",
+        "hash": "030d1d89d8830959"
+      }
+    ]
+  },
+  {
+    "id": "bom-dia-stary-kleparz",
+    "name": "Bom Dia Café natas & petiscos (Stary Kleparz)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Rynek Kleparski 20/Kiosk 17, 31-150 Kraków",
+    "lat": 50.067691,
+    "lng": 19.941124,
+    "desc": "Portuguese pastelaria baking pastéis de nata on site.",
+    "links": {
+      "instagram": "https://www.instagram.com/bomdia.pasteisdenata/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bc8f490f6b5:0x649e15f9fd1c94ac",
+      "website": "https://bom-dia.pl/"
+    },
+    "hours": "Mon–Fri 8:00–16:00 · Sat 7:00–15:00 · Sun closed",
+    "rating": 4.7,
+    "reviewCount": 124,
+    "price": "1–20 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/bomdia.pasteisdenata/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165bc8f490f6b5:0x649e15f9fd1c94ac"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pastéis de nata",
+        "type": "pastry",
+        "desc": "The signature custard tart.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgmv2CvMG4-/"
+      },
+      {
+        "name": "Gorąca czekolada z marshmallow",
+        "type": "drink",
+        "desc": "Winter drink (Dec 2026); the only winter drink at Bonarka.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      },
+      {
+        "name": "Zimowa jabłkowa herbata",
+        "type": "drink",
+        "desc": "Winter apple tea (Dec 2026; not at Bonarka).",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bom-dia-stary-kleparz/01-55d66c8c.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastéis de nata with Christmas berries",
+        "sourceUrl": "https://www.instagram.com/artandfoodbazar/p/DguXLE2ERdI/",
+        "hash": "55d66c8c35a3137e"
+      },
+      {
+        "src": "photos/bom-dia-stary-kleparz/02-030d1d89.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastry spread with pastéis de nata",
+        "sourceUrl": "https://www.instagram.com/bomdia.pasteisdenata/p/DcDlnltAOKc/",
+        "hash": "030d1d89d8830959"
+      }
+    ]
+  },
+  {
+    "id": "bom-dia-bonarka",
+    "name": "Bom Dia Doçaria de Nata (Bonarka)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Henryka Kamieńskiego 11, 30-644 Kraków",
+    "lat": 50.028206,
+    "lng": 19.950167,
+    "desc": "Portuguese pastelaria baking pastéis de nata on site. Inside CH Bonarka City Center.",
+    "links": {
+      "instagram": "https://www.instagram.com/bomdia.pasteisdenata/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165da297ea23af:0x49bccd00efbc5dec",
+      "website": "https://bom-dia.pl/"
+    },
+    "hours": "Mon–Sat 10:00–21:00 · Sun closed (Google)",
+    "rating": 4.8,
+    "reviewCount": 20,
+    "price": "1–20 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/bomdia.pasteisdenata/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165da297ea23af:0x49bccd00efbc5dec"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pastéis de nata",
+        "type": "pastry",
+        "desc": "The signature custard tart.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgmv2CvMG4-/"
+      },
+      {
+        "name": "Gorąca czekolada z marshmallow",
+        "type": "drink",
+        "desc": "Winter drink (Dec 2026); the only winter drink at Bonarka.",
+        "link": "https://www.instagram.com/bomdia.pasteisdenata/reel/Dgp2IRQM5_q/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bom-dia-bonarka/01-55d66c8c.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastéis de nata with Christmas berries",
+        "sourceUrl": "https://www.instagram.com/artandfoodbazar/p/DguXLE2ERdI/",
+        "hash": "55d66c8c35a3137e"
+      },
+      {
+        "src": "photos/bom-dia-bonarka/02-030d1d89.webp",
+        "credit": "@bomdia.pasteisdenata on Instagram, used with permission",
+        "caption": "Pastry spread with pastéis de nata",
+        "sourceUrl": "https://www.instagram.com/bomdia.pasteisdenata/p/DcDlnltAOKc/",
+        "hash": "030d1d89d8830959"
+      }
+    ]
+  },
+  {
+    "id": "tiramisu-merisu-wolnica",
+    "name": "Tiramisù Merisù",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "plac Wolnica 13, 31-060 Kraków",
+    "lat": 50.048298,
+    "lng": 19.944097,
+    "desc": "Italian tiramisu bar (small Polish chain) serving tiramisu in cups.",
+    "links": {
+      "instagram": "https://www.instagram.com/tiramisu_merisu_polska/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b30b7bb02cd:0xd6549ce75fa7e2fc",
+      "website": "https://merisutiramisu.com/en"
+    },
+    "hours": "Sun–Thu 11:00–21:00 · Fri–Sat 11:00–22:00",
+    "rating": 4.6,
+    "reviewCount": 394,
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/tiramisu_merisu_polska/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b30b7bb02cd:0xd6549ce75fa7e2fc"
+      }
+    ],
+    "items": [
+      {
+        "name": "Delimisù \"Meri Christmas\"",
+        "type": "dessert",
+        "desc": "Coffee-soaked chocolate panettone, mascarpone, gingerbread crumble (Dec 2026).",
+        "link": "https://www.instagram.com/tiramisu_merisu_polska/p/DgcXDDlgMhS/",
+        "photo": "photos/tiramisu-merisu-wolnica/04-0f0f77d8.webp"
+      },
+      {
+        "name": "Tiramisu (classic, pistachio, salted caramel)",
+        "type": "dessert",
+        "desc": "From about 19 zł per a creator reel. (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/reel/Dew58F0BVBa/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/tiramisu-merisu-wolnica/01-07d6b7e9.webp",
+        "credit": "@tiramisu_merisu_polska on Instagram, used with permission",
+        "caption": "Pistachio tiramisu cup",
+        "sourceUrl": "https://www.instagram.com/pysznykrakow/p/DdMFbu8DuDR/",
+        "hash": "07d6b7e959e960e4"
+      },
+      {
+        "src": "photos/tiramisu-merisu-wolnica/02-59bd769c.webp",
+        "credit": "@tiramisu_merisu_polska on Instagram, used with permission",
+        "caption": "Tiramisu cups with cocoa and pistachio",
+        "sourceUrl": "https://www.instagram.com/tiramisu_merisu_polska/p/DclNC8CANJg/",
+        "hash": "59bd769c06661d40"
+      },
+      {
+        "src": "photos/tiramisu-merisu-wolnica/03-12e2f62b.webp",
+        "credit": "@tiramisu_merisu_polska on Instagram, used with permission",
+        "caption": "Pistachio tiramisu in hand",
+        "sourceUrl": "https://www.instagram.com/patricia_photographyfood/p/DdMr6znDH7o/",
+        "hash": "12e2f62b509689c3"
+      },
+      {
+        "src": "photos/tiramisu-merisu-wolnica/04-0f0f77d8.webp",
+        "credit": "@tiramisu_merisu_polska on Instagram, used with permission",
+        "caption": "Christmas tiramisu with panettone",
+        "sourceUrl": "https://www.instagram.com/tiramisu_merisu_polska/p/DgcXDDlgMhS/",
+        "hash": "0f0f77d8518497a6"
+      }
+    ]
+  },
+  {
+    "id": "absynt-cafe-bar",
+    "name": "Absynt Cafe Bar",
+    "category": "cafe",
+    "subcategory": "hot-chocolate",
+    "address": "Miodowa 28, 31-055 Kraków",
+    "lat": 50.053117,
+    "lng": 19.945524,
+    "desc": "Kazimierz cocktail café-bar with live music that serves thick winter hot chocolate.",
+    "links": {
+      "instagram": "https://www.instagram.com/absynt_cafe_bar/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b6aee885c97:0xe5c751f622bbde40"
+    },
+    "hours": "Mon–Wed 12:00–0:30 · Thu 12:00–1:00 · Fri 12:00–2:00 · Sat 11:00–2:30 · Sun 11:00–0:30",
+    "rating": 4.6,
+    "reviewCount": 1250,
+    "price": "20–100 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/absynt_cafe_bar/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b6aee885c97:0xe5c751f622bbde40"
+      }
+    ],
+    "items": [
+      {
+        "name": "Gorąca czekolada",
+        "type": "drink",
+        "desc": "Thick, creamy, generous whipped cream (Nov 2026).",
+        "link": "https://www.instagram.com/absynt_cafe_bar/p/DgIsYVBA3IX/",
+        "photo": "photos/absynt-cafe-bar/03-b1682c2e.webp"
+      },
+      {
+        "name": "Irish coffee",
+        "type": "drink",
+        "desc": "Winter classic.",
+        "link": "https://www.instagram.com/absynt_cafe_bar/p/Dfxe65Lgpul/",
+        "photo": "photos/absynt-cafe-bar/07-78cad083.webp"
+      },
+      {
+        "name": "Grzane wino",
+        "type": "drink",
+        "desc": "Spiced mulled wine.",
+        "link": "https://www.instagram.com/absynt_cafe_bar/p/DgIsYVBA3IX/",
+        "photo": "photos/absynt-cafe-bar/03-b1682c2e.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/absynt-cafe-bar/01-6a3d53e2.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Warm candlelit bar room in the evening",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/Df7lzwNKONR/",
+        "hash": "6a3d53e2addf0ad6"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/02-2ee80d05.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Bartender pouring at the lamplit bar",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DgiOVTEu0zN/",
+        "hash": "2ee80d05e4647643"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/03-b1682c2e.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Hot chocolate and Irish coffee",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DgIsYVBA3IX/",
+        "hash": "b1682c2ed3b38602"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/04-40453b4d.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Cocktail with dried orange slice",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/Df-b0pnhdzo/",
+        "hash": "40453b4d7e77ba4c"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/05-cfdc4306.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Absinthe in a crystal glass",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DeSRqAAKezs/",
+        "hash": "cfdc4306d8b7da4c"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/06-6d7f7d7b.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Red foam cocktail in coupe",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DfKKP55iMbU/",
+        "hash": "6d7f7d7bb8eab54c"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/07-78cad083.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Irish coffee with whipped cream",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/Dfxe65Lgpul/",
+        "hash": "78cad0835d72fa88"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/08-b8836ded.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Layered ube matcha latte",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DejnG_Co59x/",
+        "hash": "b8836ded7faf100c"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/09-df5d6bc5.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Apple pie cream drink",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/DeEzgYuikMp/",
+        "hash": "df5d6bc54cf2880a"
+      },
+      {
+        "src": "photos/absynt-cafe-bar/10-b15a3707.webp",
+        "credit": "@absynt_cafe_bar on Instagram, used with permission",
+        "caption": "Coconut cloud coffee dessert",
+        "sourceUrl": "https://www.instagram.com/absynt_cafe_bar/p/Ddy_bF_qqAO/",
+        "hash": "b15a370783e92d73"
+      }
+    ]
+  },
+  {
+    "id": "cafe-hafuch",
+    "name": "Café Hafuch",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Józefa 25, 31-056 Kraków",
+    "lat": 50.051294,
+    "lng": 19.947936,
+    "desc": "Café of the JCC Kraków with a bakery, breakfasts and coffee; closed on Saturdays.",
+    "links": {
+      "instagram": "https://www.instagram.com/cafe_hafuch.krakow/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b001173c777:0xa8f7403398855068"
+    },
+    "hours": "Sun–Thu 9:30–18:00 · Fri 9:30–15:30 · Sat closed",
+    "rating": 4.8,
+    "reviewCount": 213,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/cafe_hafuch.krakow/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b001173c777:0xa8f7403398855068"
+      }
+    ],
+    "items": [
+      {
+        "name": "Sufganiyot",
+        "type": "pastry",
+        "desc": "Filled Hanukkah doughnuts, 1–30 Dec 2026.",
+        "link": "https://www.instagram.com/cafe_hafuch.krakow/p/DgXD56-Ajac/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cafe-hafuch/01-864981bb.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Guests at tables under arched wall",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DXO2iOZjOIN/",
+        "hash": "864981bb52a2825c"
+      },
+      {
+        "src": "photos/cafe-hafuch/02-5588fed0.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Doughnuts in the pastry display",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DRMT8ODDGjI/",
+        "hash": "5588fed06105af89"
+      },
+      {
+        "src": "photos/cafe-hafuch/03-642dbbb8.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Shared breakfast plates on wooden table",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/Dc-qsnnAC9U/",
+        "hash": "642dbbb8b8b39fb5"
+      },
+      {
+        "src": "photos/cafe-hafuch/04-20afd0f8.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Almond cookie in sunlight",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DcvgFxpgGRT/",
+        "hash": "20afd0f88900742e"
+      },
+      {
+        "src": "photos/cafe-hafuch/05-903d3191.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Hamantaschen on a plate",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DVN5carjPjZ/",
+        "hash": "903d3191ec7bb8cd"
+      },
+      {
+        "src": "photos/cafe-hafuch/06-a6030c06.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Braided chocolate babka",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DXol3dVjCvx/",
+        "hash": "a6030c067433e7fe"
+      },
+      {
+        "src": "photos/cafe-hafuch/07-6d27eab2.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Blueberry tart in the display",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DMpFGzhoI7Z/",
+        "hash": "6d27eab2add9c0fd"
+      },
+      {
+        "src": "photos/cafe-hafuch/08-27a4029d.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Matcha dessert with raspberry topping",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DJlWYLeIuM1/",
+        "hash": "27a4029d094ec5ae"
+      },
+      {
+        "src": "photos/cafe-hafuch/09-bc38bbc9.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Iced citrus drink with dried lime",
+        "sourceUrl": "https://www.instagram.com/matcha.mems/p/DKkBCy0R47N/",
+        "hash": "bc38bbc9ca426632"
+      },
+      {
+        "src": "photos/cafe-hafuch/10-5446917f.webp",
+        "credit": "@cafe_hafuch.krakow on Instagram, used with permission",
+        "caption": "Layered honey cake slice",
+        "sourceUrl": "https://www.instagram.com/cafe_hafuch.krakow/p/DJY1TvtICWB/",
+        "hash": "5446917f66729666"
+      }
+    ]
+  },
+  {
+    "id": "cukiernia-cichowscy",
+    "name": "Cukiernia Cichowscy",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Starowiślna 21, 31-038 Kraków",
+    "lat": 50.057342,
+    "lng": 19.944278,
+    "desc": "Long-running family cukiernia and café between the Old Town and Kazimierz.",
+    "links": {
+      "instagram": "https://www.instagram.com/cukierniacichowscy/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b148e8e3691:0x54c780cf1fec7ad7",
+      "website": "https://www.cichowscy.pl/"
+    },
+    "hours": "Mon–Fri 8:30–18:00 · Sat 8:30–14:00 · Sun closed",
+    "rating": 4.7,
+    "reviewCount": 1261,
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/cukierniacichowscy/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b148e8e3691:0x54c780cf1fec7ad7"
+      }
+    ],
+    "items": [
+      {
+        "name": "Christmas cakes",
+        "type": "dessert",
+        "desc": "Santa-themed cakes from 5 Dec 2026.",
+        "link": "https://www.instagram.com/cukierniacichowscy/p/Dgj3n-3iKSp/",
+        "photo": "photos/cukiernia-cichowscy/01-87ac4a3b.webp"
+      },
+      {
+        "name": "Owocowa Pistacja",
+        "type": "dessert",
+        "desc": "Pistachio-raspberry ice-cream dessert (summer menu, Jun 2026; may not be served in Dec). Past post: may not be available.",
+        "price": 35,
+        "link": "https://www.instagram.com/cukierniacichowscy/p/DZMiuJqqK8b/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cukiernia-cichowscy/01-87ac4a3b.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Festive cake by the window",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/Dgj3n-3iKSp/",
+        "hash": "87ac4a3bcb2d68c4"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/02-f05f1243.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Pumpkin desserts in the display case",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/Ded1CGUCtnj/",
+        "hash": "f05f1243c9c7c19c"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/03-dfc91485.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Iced gingerbread cookies",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DgKGRDbikzj/",
+        "hash": "dfc9148572c062f2"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/04-dba44711.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Butter croissant on glass plate",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DX82NYQKN4_/",
+        "hash": "dba44711153d780a"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/05-675e5f7f.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Glazed raspberry tarts",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DUu3UgXCors/",
+        "hash": "675e5f7f038bbaf6"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/06-9b33a042.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Christmas mirror-glaze cake",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DSjqpc4jLsc/",
+        "hash": "9b33a0423dc49013"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/07-96071f08.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Chocolate cakes with decorations",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DWOLrv3Co8H/",
+        "hash": "96071f082fea697f"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/08-d10a15bc.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Rhubarb cream cake slice",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DJYlesVIppj/",
+        "hash": "d10a15bc801c0aab"
+      },
+      {
+        "src": "photos/cukiernia-cichowscy/09-4fa2f959.webp",
+        "credit": "@cukierniacichowscy on Instagram, used with permission",
+        "caption": "Tray of golden croissants",
+        "sourceUrl": "https://www.instagram.com/cukierniacichowscy/p/DfjhZI-inrh/",
+        "hash": "4fa2f959cd3ee807"
+      }
+    ]
+  },
+  {
+    "id": "noel-wyki",
+    "name": "NOEL ciacho i kawa (Wyki)",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "Kazimierza Wyki 10/14, 31-228 Kraków",
+    "lat": 50.09262,
+    "lng": 19.92246,
+    "desc": "Café that changes theme every season; in December it is all Christmas, with themed desserts.",
+    "links": {
+      "instagram": "https://www.instagram.com/noel_ciacho_i_kawa/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b5db477362b:0xc6dcd4694cd5facf",
+      "website": "https://www.noel.ciachoikawa.pl/"
+    },
+    "hours": "Tue–Fri 10:00–18:00 · Sat–Sun 10:00–17:30 · Mon closed",
+    "rating": 4.6,
+    "reviewCount": 364,
+    "price": "20–40 zł per person",
+    "notes": "About 2–3 km from the Rynek: take a tram.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/noel_ciacho_i_kawa/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b5db477362b:0xc6dcd4694cd5facf"
+      }
+    ],
+    "items": [
+      {
+        "name": "Świąteczne bento",
+        "type": "dessert",
+        "desc": "Chocolate cake, chocolate cream, house orange jam (Christmas 2026 offer).",
+        "link": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgfsJ0qDR3_/",
+        "photo": "photos/noel-wyki/04-b3c814e5.webp"
+      },
+      {
+        "name": "Christmas desserts",
+        "type": "dessert",
+        "desc": "Snowman and other \"magic\" desserts (Dec 2026).",
+        "link": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgyBnYWjdH1/",
+        "photo": "photos/noel-wyki/03-65d1c341.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/noel-wyki/01-a96af1ed.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Garden entrance with Santa and NOEL sign",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgmV8D3MRlQ/",
+        "hash": "a96af1ed8b9a3796"
+      },
+      {
+        "src": "photos/noel-wyki/02-7bd5ca4c.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Autumn-decorated cafe exterior",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DdgYZJEtmyG/",
+        "hash": "7bd5ca4ca6466e25"
+      },
+      {
+        "src": "photos/noel-wyki/03-65d1c341.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Snowman dessert with top hat",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgyBnYWjdH1/",
+        "hash": "65d1c3418390153d"
+      },
+      {
+        "src": "photos/noel-wyki/04-b3c814e5.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Santa bento cake",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgfsJ0qDR3_/",
+        "hash": "b3c814e5f0757f89"
+      },
+      {
+        "src": "photos/noel-wyki/05-92b066b5.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Fresh croissants and almond pastry",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DfU8V4UDRZb/",
+        "hash": "92b066b5028818aa"
+      },
+      {
+        "src": "photos/noel-wyki/06-c3830de4.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Crumble buns with raspberries in case",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DdTxtM-jSz1/",
+        "hash": "c3830de460446765"
+      },
+      {
+        "src": "photos/noel-wyki/07-be36d3db.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Blueberry crumble buns on board",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/Dax_J3oNrK6/",
+        "hash": "be36d3db78aa8c5b"
+      },
+      {
+        "src": "photos/noel-wyki/08-7e6c52fb.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Raspberry cream crumble pastries",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DaNMC6-DfJJ/",
+        "hash": "7e6c52fb627e880c"
+      },
+      {
+        "src": "photos/noel-wyki/09-f833d5a4.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Pumpkin latte art with autumn decor",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DeTf4o7CAzQ/",
+        "hash": "f833d5a4f29358a3"
+      },
+      {
+        "src": "photos/noel-wyki/10-bd79c1f6.webp",
+        "credit": "@noel_ciacho_i_kawa on Instagram, used with permission",
+        "caption": "Two cappuccinos with latte art",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa/p/DYj1_m0NPYL/",
+        "hash": "bd79c1f6f39d6a29"
+      }
+    ]
+  },
+  {
+    "id": "noel-29-listopada",
+    "name": "NOEL ciacho i kawa 2.0",
+    "category": "cafe",
+    "subcategory": "desserts",
+    "address": "al. 29 Listopada 69, 31-426 Kraków",
+    "lat": 50.083601,
+    "lng": 19.953201,
+    "desc": "Second NOEL café with its own Christmas décor and winter desserts.",
+    "links": {
+      "instagram": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b5da641bc0d:0xf4136f8bcc8334f6",
+      "website": "https://www.noel.ciachoikawa.pl/"
+    },
+    "hours": "Tue–Fri 10:00–18:00 · Sat–Sun 10:00–17:30 · Mon closed",
+    "rating": 4.7,
+    "reviewCount": 452,
+    "notes": "About 2.5 km from the Rynek: take a tram.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b5da641bc0d:0xf4136f8bcc8334f6"
+      }
+    ],
+    "items": [
+      {
+        "name": "Gorąca czekolada",
+        "type": "drink",
+        "desc": "Hot chocolate with winter desserts (Dec 2026).",
+        "link": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DgsLFDbCOXb/",
+        "photo": "photos/noel-29-listopada/01-8e4dccb1.webp"
+      },
+      {
+        "name": "Ptyś Lotus",
+        "type": "pastry",
+        "desc": "Lotus cream puff (Dec 2026).",
+        "link": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DgdDDMZCMOY/",
+        "photo": "photos/noel-29-listopada/03-90d44ed9.webp"
+      },
+      {
+        "name": "Świąteczne bento",
+        "type": "dessert",
+        "desc": "Christmas bento cake (pickup also here).",
+        "link": "https://www.instagram.com/noel_ciacho_i_kawa/p/DgfsJ0qDR3_/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/noel-29-listopada/01-8e4dccb1.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Pink booth seating with hot chocolate",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DgsLFDbCOXb/",
+        "hash": "8e4dccb1de367714"
+      },
+      {
+        "src": "photos/noel-29-listopada/02-ab17db66.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "NOEL storefront with autumn decor",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DeTdnXnCIQ6/",
+        "hash": "ab17db66bab5dd3e"
+      },
+      {
+        "src": "photos/noel-29-listopada/03-90d44ed9.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Lotus cream puff with teddy mug",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DgdDDMZCMOY/",
+        "hash": "90d44ed99f18bbc1"
+      },
+      {
+        "src": "photos/noel-29-listopada/04-dd39cd89.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Hot chocolate and Lotus cake slice",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DeLzPXWCKkY/",
+        "hash": "dd39cd8946646a88"
+      },
+      {
+        "src": "photos/noel-29-listopada/05-214a09de.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Caramel mousse cake",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DdL-vvQiBdG/",
+        "hash": "214a09de06953387"
+      },
+      {
+        "src": "photos/noel-29-listopada/06-cb344a3d.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Strawberry cheesecake slice",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DaUq48NiMjU/",
+        "hash": "cb344a3da3d65a11"
+      },
+      {
+        "src": "photos/noel-29-listopada/07-4b2686ea.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Pomegranate tart with edible flowers",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DaSUDKDohWp/",
+        "hash": "4b2686ea629beed9"
+      },
+      {
+        "src": "photos/noel-29-listopada/08-afb14501.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Tray of fruit crumble buns",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DZcS5fAiKzE/",
+        "hash": "afb145013056bba1"
+      },
+      {
+        "src": "photos/noel-29-listopada/09-26d6f972.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Mushroom-shaped autumn dessert",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DeoRnn8iOHR/",
+        "hash": "26d6f972fd327f07"
+      },
+      {
+        "src": "photos/noel-29-listopada/10-cddd3526.webp",
+        "credit": "@noel_ciacho_i_kawa_2.0 on Instagram, used with permission",
+        "caption": "Cinnamon rolls with caramel cream",
+        "sourceUrl": "https://www.instagram.com/noel_ciacho_i_kawa_2.0/p/DdYaDZ1iPEs/",
+        "hash": "cddd3526fe9f66f2"
+      }
+    ]
+  },
+  {
+    "id": "nowa-prowincja",
+    "name": "Nowa Prowincja",
+    "category": "cafe",
+    "subcategory": "hot-chocolate",
+    "address": "Bracka 3-5, 31-005 Kraków",
+    "lat": 50.060471,
+    "lng": 19.936055,
+    "desc": "Old-school student café off the Rynek, legendary for its very thick hot chocolate.",
+    "links": {
+      "instagram": "https://www.instagram.com/nowaprowincja/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0ded2d550d:0xc555308cb3064d40"
+    },
+    "hours": "Mon–Thu 8:00–23:00 · Fri–Sat 8:00–0:00 · Sun 9:00–23:00",
+    "rating": 4.6,
+    "reviewCount": 3831,
+    "price": "20–40 zł per person",
+    "notes": "Take the small hot chocolate: it is very filling.",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/nowaprowincja/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0ded2d550d:0xc555308cb3064d40"
+      }
+    ],
+    "items": [
+      {
+        "name": "Gorąca czekolada",
+        "type": "drink",
+        "desc": "Very thick drinking chocolate; small from 9 zł, whipped cream +4 zł (creator reel, Dec 2025). (From research, not the venue's own post.)",
+        "link": "https://www.instagram.com/p/DS5Om2ngQjR/"
+      },
+      {
+        "name": "Tort Dacquoise",
+        "type": "dessert",
+        "desc": "Meringue, coffee, nuts and dates; weekends only (Feb 2025 post). Past post: may not be available.",
+        "link": "https://www.instagram.com/nowaprowincja/p/DFkPjcCuxMY/",
+        "photo": "photos/nowa-prowincja/03-fcf04dd4.webp"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/nowa-prowincja/01-316426f1.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Vaulted room with plants and wooden tables",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CZUL8hxItQ6/",
+        "hash": "316426f19a14eef7"
+      },
+      {
+        "src": "photos/nowa-prowincja/02-12ccd15a.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Rustic dining room with wooden chairs",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CZzeanNosKv/",
+        "hash": "12ccd15a5f2904eb"
+      },
+      {
+        "src": "photos/nowa-prowincja/03-fcf04dd4.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Pavlova with mint and cocoa",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/DFkPjcCuxMY/",
+        "hash": "fcf04dd42105afe0"
+      },
+      {
+        "src": "photos/nowa-prowincja/04-137e9278.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Cappuccino and powdered pączek",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/C3FcHnAIOq3/",
+        "hash": "137e9278a9b79dd1"
+      },
+      {
+        "src": "photos/nowa-prowincja/05-75d5e35c.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Black coffee in green cup",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/Cq8fPM5IYOd/",
+        "hash": "75d5e35cf712633f"
+      },
+      {
+        "src": "photos/nowa-prowincja/06-65a2dc10.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Lemon meringue tart",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CbCrtULIiAo/",
+        "hash": "65a2dc107b70946a"
+      },
+      {
+        "src": "photos/nowa-prowincja/07-60d15d0a.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Sernik with fresh mint",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CZ1q-3MoaGX/",
+        "hash": "60d15d0aebada682"
+      },
+      {
+        "src": "photos/nowa-prowincja/08-0afc235e.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Goat cheese salad in Polish bowl",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CZrYCKWosdb/",
+        "hash": "0afc235e3feee92a"
+      },
+      {
+        "src": "photos/nowa-prowincja/09-1c418ae0.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Tomato soup in blue-patterned bowl",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CYo3dRCoHJs/",
+        "hash": "1c418ae07a51cef2"
+      },
+      {
+        "src": "photos/nowa-prowincja/10-bf38fc07.webp",
+        "credit": "@nowaprowincja on Instagram, used with permission",
+        "caption": "Chocolate cake with cream",
+        "sourceUrl": "https://www.instagram.com/nowaprowincja/p/CXV24COIy0M/",
+        "hash": "bf38fc07a089038e"
+      }
+    ]
+  },
+  {
+    "id": "slodko-i-czule-lea",
+    "name": "Słodko i Czule (Juliusza Lea)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Juliusza Lea 5A, 30-046 Kraków",
+    "lat": 50.069556,
+    "lng": 19.923586,
+    "desc": "Bakery café with its own pastry workshop, specialty coffee and vegan options.",
+    "links": {
+      "instagram": "https://www.instagram.com/slodko_i_czule/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b47dd5ea629:0x38b937b464d13f9b"
+    },
+    "hours": "Mon–Fri 9:00–21:00 · Sat 10:00–21:00 · Sun 10:00–19:00",
+    "rating": 4.6,
+    "reviewCount": 693,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/slodko_i_czule/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b47dd5ea629:0x38b937b464d13f9b"
+      }
+    ],
+    "items": [
+      {
+        "name": "Ciasteczko dyniowe ze słodkim serkiem",
+        "type": "pastry",
+        "desc": "Pumpkin cookie with sweet cream cheese (Oct 2026).",
+        "link": "https://www.instagram.com/slodko_i_czule/reel/DfKIEwrswam/"
+      },
+      {
+        "name": "Bun + coffee set",
+        "type": "product",
+        "desc": "Morning deal on any bun with coffee (Nov 2026; price not stated).",
+        "link": "https://www.instagram.com/slodko_i_czule/reel/Df9aTGlMdct/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/slodko-i-czule-lea/01-833b76e0.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Berry crumble buns on tray",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DZw34GaMLso/",
+        "hash": "833b76e0f63192d8"
+      },
+      {
+        "src": "photos/slodko-i-czule-lea/02-c86b9591.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Jagodzianka blueberry bun",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DL7lnINIKEI/",
+        "hash": "c86b9591cdf27438"
+      },
+      {
+        "src": "photos/slodko-i-czule-lea/03-e8f9b50f.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Pastries, olives and cheese board",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DgApL2oMOtA/",
+        "hash": "e8f9b50ff0493490"
+      },
+      {
+        "src": "photos/slodko-i-czule-lea/04-f9a4d991.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Almond glazed pastries",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DB6crLsI2-2/",
+        "hash": "f9a4d991a99542a2"
+      },
+      {
+        "src": "photos/slodko-i-czule-lea/05-9b0b5537.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Tray of almond cinnamon rolls",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/CzJFmHNIpd1/",
+        "hash": "9b0b5537af249461"
+      },
+      {
+        "src": "photos/slodko-i-czule-lea/07-6cab4ab7.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Cream buns with strawberries",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/CtOM4ewo1nn/",
+        "hash": "6cab4ab77df4090f"
+      }
+    ]
+  },
+  {
+    "id": "slodko-i-czule-rajska",
+    "name": "Słodko i Czule (Rajska)",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Rajska 4, 31-124 Kraków",
+    "lat": 50.064824,
+    "lng": 19.930947,
+    "desc": "Bakery café with its own pastry workshop, specialty coffee and vegan options.",
+    "links": {
+      "instagram": "https://www.instagram.com/slodko_i_czule/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b7e8172d649:0x83f1db2c40559d14"
+    },
+    "hours": "Mon–Fri 9:00–21:00 · Sat 10:00–21:00 · Sun 10:00–19:00",
+    "rating": 4.9,
+    "reviewCount": 33,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/slodko_i_czule/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b7e8172d649:0x83f1db2c40559d14"
+      }
+    ],
+    "items": [
+      {
+        "name": "Ciasteczko dyniowe ze słodkim serkiem",
+        "type": "pastry",
+        "desc": "Pumpkin cookie with sweet cream cheese (Oct 2026).",
+        "link": "https://www.instagram.com/slodko_i_czule/reel/DfKIEwrswam/"
+      },
+      {
+        "name": "Bun + coffee set",
+        "type": "product",
+        "desc": "Morning deal on any bun with coffee (Nov 2026; price not stated).",
+        "link": "https://www.instagram.com/slodko_i_czule/reel/Df9aTGlMdct/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/slodko-i-czule-rajska/01-833b76e0.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Berry crumble buns on tray",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DZw34GaMLso/",
+        "hash": "833b76e0f63192d8"
+      },
+      {
+        "src": "photos/slodko-i-czule-rajska/02-c86b9591.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Jagodzianka blueberry bun",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DL7lnINIKEI/",
+        "hash": "c86b9591cdf27438"
+      },
+      {
+        "src": "photos/slodko-i-czule-rajska/03-e8f9b50f.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Pastries, olives and cheese board",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DgApL2oMOtA/",
+        "hash": "e8f9b50ff0493490"
+      },
+      {
+        "src": "photos/slodko-i-czule-rajska/04-f9a4d991.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Almond glazed pastries",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/DB6crLsI2-2/",
+        "hash": "f9a4d991a99542a2"
+      },
+      {
+        "src": "photos/slodko-i-czule-rajska/05-9b0b5537.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Tray of almond cinnamon rolls",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/CzJFmHNIpd1/",
+        "hash": "9b0b5537af249461"
+      },
+      {
+        "src": "photos/slodko-i-czule-rajska/07-6cab4ab7.webp",
+        "credit": "@slodko_i_czule on Instagram, used with permission",
+        "caption": "Cream buns with strawberries",
+        "sourceUrl": "https://www.instagram.com/slodko_i_czule/p/CtOM4ewo1nn/",
+        "hash": "6cab4ab77df4090f"
+      }
+    ]
+  },
+  {
+    "id": "ministerstwo-tajemnic",
+    "name": "Ministerstwo Tajemnic",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Kanonicza 11/1, 31-002 Kraków",
+    "lat": 50.056687,
+    "lng": 19.937342,
+    "desc": "Wizard-themed café in atmospheric cellars on Kanonicza, decorated for Christmas.",
+    "links": {
+      "instagram": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b3d2f9906d3:0xe9991a67b3f0b3a",
+      "website": "https://ministerstwotajemnic.pl/"
+    },
+    "hours": "Daily 9:00–22:00",
+    "rating": 4.5,
+    "reviewCount": 3105,
+    "price": "40–60 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b3d2f9906d3:0xe9991a67b3f0b3a"
+      }
+    ],
+    "items": [
+      {
+        "name": "Cynamonka z Kinder Bueno",
+        "type": "pastry",
+        "desc": "Cinnamon roll with cream glaze, chocolate and Kinder Bueno (Dec 2026).",
+        "link": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DguGZTus4Lr/",
+        "photo": "photos/ministerstwo-tajemnic/04-d3b0e4ef.webp"
+      },
+      {
+        "name": "Winter drinks",
+        "type": "drink",
+        "desc": "Spiced warming drinks (Nov 2026; names not given).",
+        "link": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/Dfo5heBFGq9/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ministerstwo-tajemnic/01-1a90fc9a.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Arched window with plants and armchairs",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DcbNENNoBk0/",
+        "hash": "1a90fc9a04d1f277"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/02-6d2b15f5.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Christmas-lit entrance on Kanonicza",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DguRnRxKfUt/",
+        "hash": "6d2b15f55180b758"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/03-a5f4c745.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Cranberry cocktail with rosemary",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/Df4fL2WhqEC/",
+        "hash": "a5f4c745409e885e"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/04-d3b0e4ef.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Kinder Bueno cinnamon roll",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DguGZTus4Lr/",
+        "hash": "d3b0e4ef9ab9ca73"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/05-18a8549d.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Fresh tagliatelle with basil",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/Dgz5LYllHtT/",
+        "hash": "18a8549d069259fa"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/06-fecad085.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Burger with fries and guacamole",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/Dgczu2ZphiR/",
+        "hash": "fecad085089b0c12"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/07-60cecc45.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Rosemary spritz in wine glass",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DgnO7k5F9Fc/",
+        "hash": "60cecc45550429a8"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/08-8624e57c.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Berry meringue dessert in glass",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DZCLwtpCG11/",
+        "hash": "8624e57c818e9d06"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/09-8d04f9b7.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Fruit drinks with strawberries",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DY4p0nYlQtt/",
+        "hash": "8d04f9b784161c8e"
+      },
+      {
+        "src": "photos/ministerstwo-tajemnic/10-6977039d.webp",
+        "credit": "@kawiarnia.ministerstwotajemnic on Instagram, used with permission",
+        "caption": "Sesame bagel sandwich",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.ministerstwotajemnic/p/DXWxNw5gBUC/",
+        "hash": "6977039d033827ca"
+      }
+    ]
+  },
+  {
+    "id": "kawiarnia-teatralna",
+    "name": "Kawiarnia Teatralna",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "plac Świętego Ducha 1, 31-021 Kraków",
+    "lat": 50.063915,
+    "lng": 19.94262,
+    "desc": "Café inside the Słowacki Theatre with cheap breakfasts, right by the Old Town.",
+    "links": {
+      "instagram": "https://www.instagram.com/kawiarnia_teatralna/",
+      "googleMaps": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b91f4f335cb:0x31a16e6bd76b2368",
+      "website": "https://kawiarniateatralna.pl/"
+    },
+    "hours": "Sun–Thu 9:00–21:15 · Fri–Sat 9:00–22:15",
+    "rating": 4.6,
+    "reviewCount": 323,
+    "price": "20–40 zł per person",
+    "sources": [
+      {
+        "label": "Instagram (official)",
+        "url": "https://www.instagram.com/kawiarnia_teatralna/"
+      },
+      {
+        "label": "Google Maps",
+        "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b91f4f335cb:0x31a16e6bd76b2368"
+      }
+    ],
+    "items": [
+      {
+        "name": "Śniadanie + kawa/herbata",
+        "type": "dish",
+        "desc": "Breakfast with coffee or tea, daily (Nov 2026).",
+        "price": 25,
+        "link": "https://www.instagram.com/kawiarnia_teatralna/p/Dfrf1uGCMzw/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kawiarnia-teatralna/01-25f16851.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Warm dining hall with wooden tables",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DZ5eNYSCME3/",
+        "hash": "25f168518a2d52ef"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/02-110d2a27.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Terrace under umbrellas by the theatre",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/Ddq7Bs5I-mU/",
+        "hash": "110d2a27beb4a929"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/03-262be687.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Breakfast spread with croissant and latte",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DgZ7lLwIRNF/",
+        "hash": "262be6878c0e578e"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/04-353cc2e2.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Breakfast plates with green smoothie",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DeMY7LJIKSD/",
+        "hash": "353cc2e2126d2406"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/05-14fd2f2f.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Pizza, salad and wine on terrace",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DaNzx7qI9j1/",
+        "hash": "14fd2f2f6193a41b"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/06-1a53731b.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Fresh tagliatelle with wine",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DZmynxiiIns/",
+        "hash": "1a53731b36ba30ac"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/07-70a63d13.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Orange and grapefruit spritzes",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DcLqtGhI-N3/",
+        "hash": "70a63d13d5df0fb1"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/08-df68be86.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Citrus drink in champagne glass",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/Dd6uNeQCD3v/",
+        "hash": "df68be868ea18b3a"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/09-e092287e.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Grapefruit cocktail in cut glass",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DX_-SuhiOiS/",
+        "hash": "e092287ec8f26899"
+      },
+      {
+        "src": "photos/kawiarnia-teatralna/10-c61af571.webp",
+        "credit": "@kawiarnia_teatralna on Instagram, used with permission",
+        "caption": "Cappuccino and breakfast plate",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_teatralna/p/DXOtTdKCNTz/",
+        "hash": "c61af57197dfd01a"
+      }
+    ]
+  }
+]

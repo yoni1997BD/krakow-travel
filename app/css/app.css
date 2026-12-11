@@ -326,6 +326,7 @@ html[data-screen="map"] .walkbar { display: none; }
 .lb__caption p { font-size: 15.5px; line-height: 1.4; }
 .lb__caption small { color: rgb(255 255 255 / 0.65); font-size: 12.5px; }
 .lb__caption a { color: inherit; text-decoration: underline; }
+.lb__error { color: rgb(255 255 255 / 0.65); font-size: 14px; }
 .ps__desc { color: var(--ink-2); font-size: 15.5px; line-height: 1.5; }
 .check-row { width: 100%; min-height: 60px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; border: var(--b-soft); border-radius: 16px; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
 .check-row:active { transform: scale(0.98); }
