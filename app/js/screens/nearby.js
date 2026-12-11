@@ -1,95 +1,66 @@
-// Nearby screen: places sorted by straight-line distance from the current GPS position.
-// Real walking distance is only calculated when a route is requested (see routing.js).
+// Nearby: every place, nearest first, with one category filter.
+// Distances are straight-line; the real walking route is only requested when a walk starts (routing.js).
 
-import { on, gps, getPref, setPref } from '../store.js';
-import { getPlaces } from '../data.js';
+import { on, gps } from '../store.js';
+import { getPlaces, getCategory } from '../data.js';
 import { distance } from '../geo.js';
-import { el, categoryChips, matchesFilter, placeCard, emptyState } from '../components.js';
-import { startLocate } from '../map.js';
+import { el, categoryChips, activeCategory, matchesFilter, setCategory, sortPlaces, placeItem, leadCard, emptyState } from '../components.js';
+import { startGps } from '../gps.js';
 
-const RADII = [{ value: 500, label: '500 m' }, { value: 1000, label: '1 km' }, { value: 0, label: 'Any distance' }];
 const RERENDER_AFTER_M = 15;
 
 let root;
-let radiusRow;
+let title;
+let sub;
 let list;
 let lastKey = '';
 let lastPosition = null;
 
+const stateKey = () => `${gps.active}|${gps.error}|${Boolean(gps.position)}`;
+
 function mount(node) {
   root = node;
-  radiusRow = el('div', { class: 'segment', role: 'group', 'aria-label': 'Search radius' },
-    RADII.map((r) => el('button', { type: 'button', 'data-radius': r.value, onclick: () => setPref('radius', r.value) }, r.label)));
+  title = el('h1', { class: 'title' });
+  sub = el('span', { class: 'hint num' });
   list = el('div', { class: 'list' });
-  root.append(
-    el('h1', { class: 'hero hero--small' }, 'Nearby'),
-    radiusRow,
-    categoryChips(),
-    list);
+  root.append(el('div', { class: 'title-row' }, title, sub), categoryChips(), list);
 
   on('gps', () => {
     if (root.hidden) return;
-    const key = `${gps.active}|${gps.error}|${Boolean(gps.position)}`;
     const moved = gps.position && lastPosition ? distance(gps.position, lastPosition) : Infinity;
-    if (key !== lastKey || moved > RERENDER_AFTER_M) render();
+    if (stateKey() !== lastKey || moved > RERENDER_AFTER_M) render();
   });
 }
 
-function content() {
-  const places = getPlaces();
+function content(places) {
+  if (!getPlaces().length) {
+    return [emptyState({ kind: 'pin', title: 'No places yet', text: 'Once places are added, they are listed here, closest first.' })];
+  }
   if (!places.length) {
-    return emptyState({ emoji: '🧭', title: 'No places yet', text: 'Once places are added, the closest ones show up here.' });
+    return [emptyState({ kind: 'pin', title: 'Nothing in this category', text: 'Try another category, or see everything.', action: { label: 'Show all', onclick: () => setCategory('') } })];
   }
   if (!gps.position) {
-    if (gps.error === 'denied') {
-      return emptyState({
-        emoji: '🚫',
-        title: 'Location is blocked',
-        text: 'Allow location for this site in your browser settings, then try again.',
-        action: { label: 'Try again', onclick: startLocate },
-      });
-    }
-    if (gps.error) {
-      return emptyState({
-        emoji: '📡',
-        title: 'No GPS signal',
-        text: 'Still looking for your position. It usually works better outdoors.',
-        action: gps.active ? null : { label: 'Try again', onclick: startLocate },
-      });
-    }
-    if (gps.active) return emptyState({ emoji: '📡', title: 'Finding you…', text: 'Waiting for a GPS position.' });
-    return emptyState({
-      emoji: '📍',
-      title: 'Where are you?',
-      text: 'Turn on location to see what is closest to you.',
-      action: { label: 'Use my location', onclick: startLocate },
-    });
+    const blocked = gps.error === 'denied';
+    const banner = el('div', { class: 'banner' },
+      blocked ? 'Location is blocked. Allow it in your browser settings.' : gps.active ? 'Finding your location…' : 'Turn on location to sort by distance.',
+      !gps.active && el('button', { class: 'btn btn--small', type: 'button', onclick: startGps }, blocked ? 'Try again' : 'Turn on'));
+    return [banner, ...places.map((place) => placeItem(place))];
   }
-
-  const radius = getPref('radius', 0);
-  const filtered = places.filter(matchesFilter).map((place) => ({ place, metres: distance(gps.position, place) }));
-  const inRange = filtered.filter((p) => !radius || p.metres <= radius).sort((a, b) => a.metres - b.metres);
-  if (!inRange.length) {
-    return emptyState({
-      emoji: '🔍',
-      title: radius ? `Nothing within ${RADII.find((r) => r.value === radius)?.label}` : 'Nothing matches',
-      text: filtered.length ? 'Try a wider radius.' : 'Try another category.',
-      action: filtered.length ? { label: 'Any distance', onclick: () => setPref('radius', 0) } : null,
-    });
-  }
+  const [first, ...rest] = places;
   return [
     gps.position.accuracy > 100 && el('p', { class: 'hint' }, `Low GPS accuracy (±${Math.round(gps.position.accuracy)} m): distances are rough.`),
-    el('p', { class: 'hint' }, 'Straight-line distance. Open a place for the walking route.'),
-    ...inRange.map(({ place }) => placeCard(place)),
+    leadCard(first),
+    ...rest.map((place) => placeItem(place)),
   ];
 }
 
 function render() {
-  lastKey = `${gps.active}|${gps.error}|${Boolean(gps.position)}`;
+  lastKey = stateKey();
   lastPosition = gps.position;
-  const radius = getPref('radius', 0);
-  for (const button of radiusRow.children) button.setAttribute('aria-pressed', String(Number(button.dataset.radius) === radius));
-  list.replaceChildren(...[content()].flat().filter(Boolean));
+  const places = sortPlaces(getPlaces().filter(matchesFilter));
+  title.textContent = activeCategory() ? getCategory(activeCategory()).label : 'Nearby';
+  sub.textContent = places.length ? `${places.length} ${places.length === 1 ? 'place' : 'places'} · ${gps.position ? 'nearest first' : 'A–Z'}` : '';
+  list.replaceChildren(...content(places).filter(Boolean));
 }
 
-export default { id: 'nearby', label: 'Nearby', icon: 'near', mount, render };
+export default { id: 'nearby', label: 'Nearby', icon: 'near', tab: true, mount, render };

@@ -1,0 +1,139 @@
+// Map style for MapLibre GL JS: a flat 2D walking map in the Design V4 palette.
+// Vector tiles and label fonts come from OpenFreeMap (OpenMapTiles schema, OpenStreetMap data),
+// which needs no API key. No POI icons, no 3D buildings, no terrain: only what helps on foot.
+
+const C = {
+  land: '#ECE8E0',
+  plaza: '#F3F0E9',
+  building: '#DBD4C6',
+  buildingEdge: '#C9C1B1',
+  park: '#CADBB6',
+  wood: '#BCD2A7',
+  water: '#BED0D8',
+  road: '#FFFFFF',
+  roadEdge: '#D8D1C4',
+  path: '#D3CBBC',
+  rail: '#CDC6B9',
+  label: '#6F6961',
+  labelStrong: '#46423E',
+  labelWater: '#5F7F8E',
+  labelPark: '#557246',
+  halo: '#F7F6F2',
+  cobalt: '#2F45D8',
+  ink: '#1F1D1B',
+};
+
+const REGULAR = ['Noto Sans Regular'];
+const BOLD = ['Noto Sans Bold'];
+const ITALIC = ['Noto Sans Italic'];
+const NAME = ['coalesce', ['get', 'name:latin'], ['get', 'name']]; // local (Polish) names
+
+const MAJOR = ['motorway', 'trunk', 'primary'];
+const MEDIUM = ['secondary', 'tertiary'];
+const isLine = ['==', ['geometry-type'], 'LineString'];
+const notTunnel = ['!=', ['get', 'brunnel'], 'tunnel'];
+const roadClass = (...classes) => ['all', isLine, notTunnel, ['in', ['get', 'class'], ['literal', classes]]];
+
+/** Line width that grows with zoom the way streets do: [zoom, px] pairs. */
+const width = (...stops) => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops.flat()];
+
+const road = (id, filter, color, lineWidth, extra = {}) => ({
+  id,
+  type: 'line',
+  source: 'openmaptiles',
+  'source-layer': 'transportation',
+  filter,
+  layout: { 'line-cap': 'round', 'line-join': 'round' },
+  paint: { 'line-color': color, 'line-width': lineWidth },
+  ...extra,
+});
+
+const label = (id, sourceLayer, extra) => ({ id, type: 'symbol', source: 'openmaptiles', 'source-layer': sourceLayer, ...extra });
+const text = (color, haloWidth = 1.5) => ({ 'text-color': color, 'text-halo-color': C.halo, 'text-halo-width': haloWidth });
+
+const EMPTY = { type: 'FeatureCollection', features: [] };
+
+export function mapStyle() {
+  return {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+      // Filled in by map.js: GPS accuracy circle and the active walking route.
+      accuracy: { type: 'geojson', data: EMPTY },
+      route: { type: 'geojson', data: EMPTY },
+    },
+    layers: [
+      { id: 'land', type: 'background', paint: { 'background-color': C.land } },
+
+      // Green and blue
+      { id: 'wood', type: 'fill', source: 'openmaptiles', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'wood'], paint: { 'fill-color': C.wood, 'fill-opacity': 0.7 } },
+      { id: 'park', type: 'fill', source: 'openmaptiles', 'source-layer': 'landcover', filter: ['==', ['get', 'class'], 'grass'], paint: { 'fill-color': C.park } },
+      { id: 'cemetery', type: 'fill', source: 'openmaptiles', 'source-layer': 'landuse', filter: ['==', ['get', 'class'], 'cemetery'], paint: { 'fill-color': C.park, 'fill-opacity': 0.6 } },
+      { id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': C.water } },
+      { id: 'waterway', type: 'line', source: 'openmaptiles', 'source-layer': 'waterway', filter: notTunnel, paint: { 'line-color': C.water, 'line-width': width([12, 1], [16, 4], [19, 10]) } },
+
+      // Squares and pedestrian zones, then buildings
+      { id: 'plaza', type: 'fill', source: 'openmaptiles', 'source-layer': 'transportation', filter: ['all', ['==', ['geometry-type'], 'Polygon'], ['!=', ['get', 'class'], 'pier']], paint: { 'fill-color': C.plaza } },
+      { id: 'building', type: 'fill', source: 'openmaptiles', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': C.building, 'fill-outline-color': C.buildingEdge, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, 1] } },
+
+      // Streets: edges first, then fills, so junctions merge cleanly
+      road('rail', ['all', isLine, notTunnel, ['==', ['get', 'class'], 'rail']], C.rail, width([12, 0.8], [16, 2], [19, 4]), { minzoom: 12 }),
+      road('tram', ['all', isLine, notTunnel, ['==', ['get', 'class'], 'transit']], C.rail, width([14, 0.6], [17, 1.4], [19, 2.5]), { minzoom: 14 }),
+      road('minor-edge', roadClass('minor', 'service'), C.roadEdge, width([14, 2.6], [16, 7], [18, 17], [20, 40]), { minzoom: 14 }),
+      road('medium-edge', roadClass(...MEDIUM), C.roadEdge, width([12, 2], [14, 4.6], [16, 10], [18, 23], [20, 52]), { minzoom: 12 }),
+      road('major-edge', roadClass(...MAJOR), C.roadEdge, width([11, 2.4], [14, 5.8], [16, 12.5], [18, 29], [20, 64]), { minzoom: 11 }),
+      road('path', roadClass('path', 'track'), C.path, width([14, 0.7], [16, 1.6], [18, 3.2], [20, 6]), { minzoom: 14 }),
+      road('service', roadClass('service'), C.road, width([14, 0.8], [16, 2.4], [18, 7], [20, 16]), { minzoom: 14 }),
+      road('minor', roadClass('minor'), C.road, width([13, 0.8], [14, 1.6], [16, 5.2], [18, 14.5], [20, 36])),
+      road('medium', roadClass(...MEDIUM), C.road, width([11, 0.8], [14, 3.2], [16, 8], [18, 20], [20, 48])),
+      road('major', roadClass(...MAJOR), C.road, width([9, 0.8], [11, 1.4], [14, 4.4], [16, 10.5], [18, 26], [20, 60])),
+
+      // Your position and route sit under the labels so street names stay readable
+      { id: 'accuracy', type: 'fill', source: 'accuracy', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.12 } },
+      { id: 'accuracy-edge', type: 'line', source: 'accuracy', paint: { 'line-color': C.cobalt, 'line-opacity': 0.35, 'line-width': 1 } },
+      { id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': width([12, 6], [16, 10], [19, 14]) } },
+      { id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.cobalt, 'line-width': width([12, 3], [16, 6], [19, 9]) } },
+
+      // Labels
+      label('water-label', 'water_name', { filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-field': NAME, 'text-font': ITALIC, 'text-size': 12.5, 'text-max-width': 6 }, paint: text(C.labelWater, 1) }),
+      label('river-label', 'waterway', { minzoom: 12, layout: { 'text-field': NAME, 'text-font': ITALIC, 'text-size': 12.5, 'symbol-placement': 'line', 'symbol-spacing': 400, 'text-letter-spacing': 0.08 }, paint: text(C.labelWater, 1) }),
+      label('street-label', 'transportation_name', {
+        minzoom: 14,
+        filter: ['in', ['get', 'class'], ['literal', [...MAJOR, ...MEDIUM, 'minor', 'path']]],
+        layout: { 'text-field': NAME, 'text-font': REGULAR, 'text-size': ['interpolate', ['linear'], ['zoom'], 14, 10.5, 17, 13], 'symbol-placement': 'line', 'symbol-spacing': 300, 'text-max-angle': 30 },
+        paint: text(C.label),
+      }),
+      label('housenumber', 'housenumber', { minzoom: 17.5, layout: { 'text-field': ['get', 'housenumber'], 'text-font': REGULAR, 'text-size': 10.5 }, paint: { 'text-color': '#8A8378', 'text-halo-color': C.building, 'text-halo-width': 1 } }),
+      label('landmark-label', 'poi', {
+        minzoom: 14.5,
+        // Only the few landmarks people navigate by, plus railway stations. No shops, stops or icons.
+        filter: ['any',
+          ['all', ['<=', ['get', 'rank'], 2], ['in', ['get', 'class'], ['literal', ['castle', 'museum', 'monument', 'town_hall', 'park', 'place_of_worship']]]],
+          ['all', ['==', ['get', 'class'], 'railway'], ['==', ['get', 'subclass'], 'station']]],
+        layout: { 'text-field': NAME, 'text-font': REGULAR, 'text-size': 11.5, 'text-max-width': 8, 'text-padding': 8 },
+        paint: text(['match', ['get', 'class'], 'park', C.labelPark, C.label]),
+      }),
+      label('quarter-label', 'place', {
+        minzoom: 11,
+        maxzoom: 16.5,
+        filter: ['in', ['get', 'class'], ['literal', ['suburb', 'quarter', 'neighbourhood']]],
+        layout: { 'text-field': NAME, 'text-font': BOLD, 'text-size': ['interpolate', ['linear'], ['zoom'], 11, 10.5, 15, 12.5], 'text-transform': 'uppercase', 'text-letter-spacing': 0.1, 'text-max-width': 7 },
+        paint: text(C.label, 1.8),
+      }),
+      label('town-label', 'place', {
+        maxzoom: 13,
+        filter: ['in', ['get', 'class'], ['literal', ['city', 'town', 'village']]],
+        layout: { 'text-field': NAME, 'text-font': BOLD, 'text-size': ['match', ['get', 'class'], 'city', 16, 13], 'text-max-width': 8 },
+        paint: text(C.labelStrong, 2),
+      }),
+    ],
+  };
+}
+
+/** Required attribution for the tiles (shown on the map by map.js). */
+export const MAP_ATTRIBUTION = [
+  ['OpenFreeMap', 'https://openfreemap.org'],
+  ['© OpenMapTiles', 'https://www.openmaptiles.org/'],
+  ['© OpenStreetMap', 'https://www.openstreetmap.org/copyright'],
+];

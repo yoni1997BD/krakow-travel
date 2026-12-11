@@ -1,16 +1,16 @@
 // Service worker: makes the app shell and local data available offline.
 // - App files: served from cache straight away, refreshed in the background (next launch gets the update).
-// - OSM tiles: only tiles the user has already viewed are kept, capped, and refreshed after 7 days.
-//   No area is ever downloaded in advance (OSM tile usage policy).
+// - Map tiles and label fonts (OpenFreeMap): only what the user has already viewed is kept,
+//   capped, and refreshed after 7 days. No area is ever downloaded in advance.
 // - Routing requests and dev/ fixtures are never cached.
 
 // The deploy workflow replaces this value with the commit id, so every deploy installs a new
 // worker with a fresh cache. Locally it stays 'v1' (bump by hand to force a refresh).
 const VERSION = 'v1';
 const SHELL = `shell-${VERSION}`;
-const TILES = 'tiles-v1';
-const TILE_HOST = 'tile.openstreetmap.org';
-const TILE_LIMIT = 400;
+const TILES = 'tiles-v2';
+const TILE_HOST = 'tiles.openfreemap.org';
+const TILE_LIMIT = 600;
 const TILE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 // Everything needed for a first offline launch. Files missing from this list are still
@@ -26,22 +26,23 @@ const PRECACHE = [
   'js/data.js',
   'js/geo.js',
   'js/components.js',
+  'js/gps.js',
   'js/map.js',
+  'js/map-style.js',
+  'js/sheet.js',
   'js/routing.js',
   'js/screens/home.js',
   'js/screens/nearby.js',
-  'js/screens/favorites.js',
+  'js/screens/saved.js',
   'data/places.json',
   'data/categories.json',
   'data/trip.json',
-  'vendor/leaflet/leaflet.js',
-  'vendor/leaflet/leaflet.css',
-  'vendor/locatecontrol/L.Control.Locate.min.js',
-  'vendor/locatecontrol/L.Control.Locate.min.css',
-  'vendor/markercluster/leaflet.markercluster-global.js',
-  'vendor/bottom-sheet/browser.min.js',
+  'vendor/maplibre/maplibre-gl.js',
+  'vendor/maplibre/maplibre-gl.css',
   'vendor/fonts/baloo2-latin.woff2',
   'vendor/fonts/baloo2-latin-ext.woff2',
+  'vendor/fonts/figtree-latin.woff2',
+  'vendor/fonts/figtree-latin-ext.woff2',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
 ];
@@ -78,7 +79,7 @@ async function trimTiles(cache) {
   await Promise.all(keys.slice(0, Math.max(0, keys.length - TILE_LIMIT)).map((k) => cache.delete(k)));
 }
 
-/** Viewed tiles: cached copy while it is under 7 days old, otherwise network; stale copy if offline. */
+/** Viewed tiles, fonts and the tile index: cached copy while under 7 days old, otherwise network; stale copy if offline. */
 async function fromTiles(event) {
   const cache = await caches.open(TILES);
   const cached = await cache.match(event.request.url);
@@ -87,7 +88,7 @@ async function fromTiles(event) {
     const res = await fetch(event.request);
     if (res.ok) { // opaque (non-CORS) responses are not ok, so they are never stored
       const stamped = new Response(await res.clone().blob(), {
-        headers: { 'content-type': res.headers.get('content-type') || 'image/png', 'x-cached-at': String(Date.now()) },
+        headers: { 'content-type': res.headers.get('content-type') || 'application/octet-stream', 'x-cached-at': String(Date.now()) },
       });
       event.waitUntil(cache.put(event.request.url, stamped).then(() => trimTiles(cache)));
     }

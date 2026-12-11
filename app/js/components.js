@@ -1,9 +1,9 @@
-// Reusable UI pieces shared by every screen: element helper, icons, place card,
-// category chips, empty state, place sheet and toast. No screen-specific logic here.
+// Reusable UI pieces shared by every screen (Design V4): element helper, icons, category badge,
+// category filter chips, place rows, empty state and the toast. No screen-specific logic here.
 
 import { on, emit, gps, isFav, isVisited, toggleFav, toggleVisited, getPref, setPref } from './store.js';
-import { getPlace, getCategory, getCategories } from './data.js';
-import { distance, fmtDistance, appleMapsUrl } from './geo.js';
+import { getCategory, getCategories } from './data.js';
+import { distance, fmtDistance, walkMinutes } from './geo.js';
 
 /** el('button', { class, onclick, ... }, ...children). Strings become text nodes, never HTML. */
 export function el(tag, props = {}, ...children) {
@@ -19,170 +19,187 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
+// 24 x 24 line icons. Category icons are referenced by name from data/categories.json ("icon").
 const ICONS = {
-  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
-  near: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/>',
-  heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>',
-  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-  walk: '<path d="M12 3l7 17-7-4-7 4z"/>',
-  close: '<path d="M6 6l12 12M18 6L6 18"/>',
-  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
-  external: '<path d="M14 5h5v5M19 5l-8 8M11 7H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-5"/>',
-  pin: '<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
+  near: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/>',
+  heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+  check: '<path d="M5 12.5 9.5 17 19 7.5"/>',
+  walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6 3 3v3M8.5 11.5 11 8.5l3 1 1.5 3.5 2.5 1M11 8.5l-1 5 2 1.5"/>',
+  close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  chev: '<path d="m9.5 6 6 6-6 6"/>',
+  ext: '<path d="M14 5h5v5M19 5l-8 8M11 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V13"/>',
+  pin: '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  locate: '<path d="M20 4 4 10.5l7 2.5 2.5 7z"/>',
+  flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+  clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  star: '<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.5-4.8-2.7L7.2 19l1-5.5-4-3.8 5.4-.7z"/>',
+  // Categories
+  food: '<path d="M7 3.5v7a2 2 0 0 0 2 2v8M11 3.5v7a2 2 0 0 1-2 2M9 3.5v6M16.5 20.5V3.5c-2 1-3 3.5-3 7h3"/>',
+  cafe: '<path d="M4.5 9h12v5a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-2M8.5 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/>',
+  sight: '<path d="M4 20.5h16M5.5 20.5v-9h4v9M14.5 20.5v-9h4v9M9.5 14h5M5.5 11.5 7.5 7l2 4.5M14.5 11.5 16.5 4l2 7.5"/>',
+  shop: '<path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+  bar: '<path d="M5 4h14l-7 8zM12 12v8M8 20h8"/>',
+  museum: '<path d="M4 9.5 12 4l8 5.5M5 20h14M6.5 9.5V17M10 9.5V17M14 9.5V17M17.5 9.5V17"/>',
+  park: '<path d="M12 21v-6M12 15a5 5 0 0 1-4.5-7.2A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 4.5 4.8A5 5 0 0 1 12 15z"/>',
+  bed: '<path d="M3.5 18.5V6M3.5 15h17v3.5M20.5 15v-2.5a3 3 0 0 0-3-3H10V15M6.8 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/>',
 };
 
-export const icon = (name) =>
-  `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+export const icon = (name, cls = 'i') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] ?? ICONS.pin}</svg>`;
 
-/** Round emoji badge in the category colour. Used by cards, tiles, the sheet and map pins. */
+/** Rounded-square badge in the category colour with the category icon. Used by rows, tiles, the sheet and the map pin. */
 export const categoryBadge = (category, extraClass = '') =>
-  el('span', { class: `badge ${extraClass}`, style: `--c:${category.color}`, 'aria-hidden': 'true' }, category.icon);
+  el('span', { class: `badge ${extraClass}`, style: `--c:${category.color}`, html: icon(category.icon), 'aria-hidden': 'true' });
 
-// ---------- Category filter (shared by Map and Nearby) ----------
+/** "Café · ul. Floriańska" */
+export const placeMeta = (place) => {
+  const category = getCategory(place.category);
+  return [category.one ?? category.label, place.address].filter(Boolean).join(' · ');
+};
 
-/** Active category ids; an empty list means "all". Ids no longer in the config are ignored. */
-export function activeCategories() {
-  const known = new Set(getCategories().map((c) => c.id));
-  return getPref('cats', []).filter((id) => known.has(id));
+/** Straight-line metres from the current GPS position, or null without a position. */
+export const metresTo = (place) => (gps.position ? distance(gps.position, place) : null);
+
+/** Places sorted nearest first, or A–Z without a GPS position. */
+export function sortPlaces(places) {
+  return gps.position
+    ? [...places].sort((a, b) => distance(gps.position, a) - distance(gps.position, b))
+    : [...places].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function matchesFilter(place) {
-  const active = activeCategories();
-  return !active.length || active.includes(place.category);
+// ---------- Category filter: single-select, shared by Home tiles and Nearby ----------
+
+/** Active category id, or '' for all. An id no longer in the config counts as all. */
+export function activeCategory() {
+  const id = getPref('cat', '');
+  return getCategories().some((c) => c.id === id) ? id : '';
 }
 
-export function setCategoryFilter(ids) {
-  setPref('cats', ids);
-}
+export const setCategory = (id) => setPref('cat', id);
+export const matchesFilter = (place) => !activeCategory() || place.category === activeCategory();
 
 export function categoryChips() {
-  const chip = (id, label, emoji) =>
-    el('button', { class: 'chip', type: 'button', 'data-cat': id, onclick: () => toggleCategory(id) },
-      emoji && el('span', { 'aria-hidden': 'true' }, emoji), label);
-  const row = el('div', { class: 'chips', role: 'group', 'aria-label': 'Filter by category' },
-    chip('', 'All'), getCategories().map((c) => chip(c.id, c.label, c.icon)));
+  // Tapping the active category again returns to All.
+  const pick = (id) => setCategory(id && id === activeCategory() ? '' : id);
+  const chip = (id, label, color) =>
+    el('button', { class: 'chip', type: 'button', 'data-cat': id, onclick: () => pick(id) },
+      color && el('span', { class: 'dot', style: `--c:${color}` }), label);
+  const row = el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Filter by category' },
+    chip('', 'All'), getCategories().map((c) => chip(c.id, c.label, c.color)));
   const sync = () => {
-    const active = activeCategories();
-    for (const button of row.children) {
-      const id = button.dataset.cat;
-      button.setAttribute('aria-pressed', id ? active.includes(id) : !active.length);
-    }
+    for (const button of row.children) button.setAttribute('aria-pressed', String(button.dataset.cat === activeCategory()));
   };
   on('change', sync);
   sync();
   return row;
 }
 
-function toggleCategory(id) {
-  const active = activeCategories();
-  setCategoryFilter(!id ? [] : active.includes(id) ? active.filter((c) => c !== id) : [...active, id]);
+// ---------- Place rows ----------
+
+function flags(place, { fav = true } = {}) {
+  return [
+    fav && isFav(place.id) && el('span', { class: 'flag-fav', role: 'img', 'aria-label': 'Favorite', html: icon('heart') }),
+    isVisited(place.id) && el('span', { class: 'flag-vis', role: 'img', 'aria-label': 'Visited', html: icon('check') }),
+  ];
 }
 
-// ---------- Place card ----------
-
-export function placeCard(place) {
-  const category = getCategory(place.category);
-  const metres = gps.position ? distance(gps.position, place) : null;
-  return el('button', { class: 'card place-card', type: 'button', onclick: () => openPlace(place.id) },
-    categoryBadge(category),
-    el('span', { class: 'place-card__body' },
-      el('span', { class: 'place-card__name' }, place.name),
-      el('span', { class: 'place-card__meta' }, [category.label, place.address].filter(Boolean).join(' · '))),
-    el('span', { class: 'place-card__side' },
-      metres != null && el('span', { class: 'place-card__dist' }, `≈ ${fmtDistance(metres)}`),
-      isVisited(place.id) && el('span', { class: 'tag tag--ok' }, 'visited'),
-      isFav(place.id) && el('span', { class: 'place-card__fav', html: icon('heart'), role: 'img', 'aria-label': 'Favorite' })));
+/** One place row. Tapping it opens the place on the map; `walk` adds a one-tap Walk button. */
+export function placeItem(place, { walk = false, showFav = true } = {}) {
+  const metres = metresTo(place);
+  const meta = walk && metres != null
+    ? `${getCategory(place.category).one ?? getCategory(place.category).label} · ${fmtDistance(metres)} · ${walkMinutes(metres)} min`
+    : placeMeta(place);
+  return el('div', { class: 'item' },
+    el('button', { class: 'item__main', type: 'button', onclick: () => emit('open-place', place) },
+      categoryBadge(getCategory(place.category)),
+      el('span', { class: 'item__body' },
+        el('span', { class: 'item__name' }, el('span', {}, place.name), flags(place, { fav: showFav })),
+        el('span', { class: 'item__meta num' }, meta)),
+      !walk && metres != null && el('span', { class: 'item__side' },
+        el('span', { class: 'dist num' }, fmtDistance(metres)),
+        el('span', { class: 'mins num' }, `${walkMinutes(metres)} min`))),
+    walk && el('button', { class: 'item__walk', type: 'button', 'aria-label': `Walk to ${place.name}`, onclick: () => emit('walk', place), html: icon('walk') }));
 }
 
-// ---------- Empty state ----------
+/** The closest result: larger card with its own Walk button. */
+export function leadCard(place) {
+  const metres = metresTo(place);
+  return el('article', { class: 'lead' },
+    el('span', { class: 'sticker' }, 'closest'),
+    el('button', { class: 'lead__top', type: 'button', onclick: () => emit('open-place', place) },
+      categoryBadge(getCategory(place.category)),
+      el('span', { class: 'item__body' },
+        el('span', { class: 'lead__name' }, place.name),
+        el('span', { class: 'item__meta' }, placeMeta(place)))),
+    el('div', { class: 'lead__foot' },
+      el('span', { class: 'dist num' }, fmtDistance(metres)),
+      el('span', { class: 'mins num' }, `${walkMinutes(metres)} min walk`),
+      el('button', { class: 'btn btn--primary btn--small', type: 'button', onclick: () => emit('walk', place) },
+        el('span', { html: icon('walk', 'i i--sm') }), 'Walk')));
+}
 
-export function emptyState({ emoji, title, text, sticker, action }) {
-  return el('div', { class: 'card empty' },
-    sticker && el('span', { class: 'sticker empty__sticker' }, sticker),
-    el('div', { class: 'empty__emoji', 'aria-hidden': 'true' }, emoji),
-    el('h2', { class: 'empty__title' }, title),
-    text && el('p', { class: 'empty__text' }, text),
+// ---------- Empty state with the passport stamp ----------
+
+const STAMP_CENTRES = {
+  heart: '<path d="M60 76s-14-8.6-14-18.6A7.8 7.8 0 0 1 60 52.6a7.8 7.8 0 0 1 14 4.8C74 67.4 60 76 60 76z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>',
+  check: '<path d="M48 60l8 8 16-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  pin: '<path d="M60 78s-11-10.4-11-18.6a11 11 0 0 1 22 0C71 67.6 60 78 60 78z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="60" cy="59" r="3.6" fill="currentColor"/>',
+};
+
+function stamp(kind, label) {
+  return `<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+    <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <path id="arc-${kind}" d="M24 60a36 36 0 0 1 72 0" fill="none"/>
+    <text font-family="Baloo 2, sans-serif" font-weight="800" font-size="15" fill="currentColor" letter-spacing="3"><textPath href="#arc-${kind}" startOffset="50%" text-anchor="middle">KRAKÓW</textPath></text>
+    <text x="60" y="94" font-family="Figtree, sans-serif" font-weight="700" font-size="11" fill="currentColor" text-anchor="middle" letter-spacing="1">${label}</text>
+    ${STAMP_CENTRES[kind]}
+  </svg>`;
+}
+
+export function emptyState({ kind = 'pin', stampLabel = 'DEC 2026', title, text, action }) {
+  return el('div', { class: 'empty' },
+    el('span', { html: stamp(kind, stampLabel) }),
+    el('h2', {}, title),
+    text && el('p', {}, text),
     action && el('button', { class: 'btn btn--primary', type: 'button', onclick: action.onclick }, action.label));
 }
 
-// ---------- Toast ----------
+// ---------- Toast (optionally with Undo) ----------
 
 let toastTimer;
-export function toast(message) {
+let undoAction = null;
+
+export function toast(message, { undo } = {}) {
   const node = document.getElementById('toast');
-  node.textContent = message;
-  node.classList.add('is-visible');
+  const button = document.getElementById('toast-undo');
+  document.getElementById('toast-text').textContent = message;
+  undoAction = undo ?? null;
+  button.hidden = !undo;
+  node.classList.add('is-on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => node.classList.remove('is-visible'), 4500);
+  toastTimer = setTimeout(hideToast, undo ? 5000 : 4500);
 }
 
-// ---------- Place sheet ----------
-
-const dialog = () => document.getElementById('sheet-dialog');
-let openId = null;
-let distanceLine = null;
-
-const safeUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null);
-const instagramUrl = (value) =>
-  !value ? null : safeUrl(value) ?? `https://www.instagram.com/${encodeURIComponent(String(value).replace(/^@/, ''))}/`;
-
-const distanceText = (place) =>
-  gps.position ? `≈ ${fmtDistance(distance(gps.position, place))} straight-line` : '';
-
-const linkButton = (href, label, iconName) =>
-  el('a', { class: 'btn', href, target: '_blank', rel: 'noopener' }, el('span', { html: icon(iconName) }), label);
-
-function toggleButton(label, iconName, pressed, onclick) {
-  return el('button', { class: 'btn btn--toggle', type: 'button', 'aria-pressed': String(pressed), onclick },
-    el('span', { html: icon(iconName) }), label);
+function hideToast() {
+  document.getElementById('toast').classList.remove('is-on');
+  undoAction = null;
 }
 
-function renderSheet() {
-  const place = getPlace(openId);
-  if (!place) return closeSheet();
-  const category = getCategory(place.category);
-  const website = safeUrl(place.url);
-  const instagram = instagramUrl(place.instagram);
-  distanceLine = el('p', { class: 'sheet__distance' }, distanceText(place));
-
-  document.getElementById('sheet-body').replaceChildren(
-    el('div', { class: 'sheet__head' },
-      categoryBadge(category, 'badge--lg'),
-      el('div', { class: 'sheet__titles' },
-        el('h2', { class: 'sheet__name' }, place.name),
-        el('p', { class: 'sheet__meta' }, [category.label, place.address].filter(Boolean).join(' · '))),
-      el('button', { class: 'icon-btn', type: 'button', 'aria-label': 'Close', onclick: closeSheet, html: icon('close') })),
-    place.desc && el('p', { class: 'sheet__desc' }, place.desc),
-    distanceLine,
-    el('div', { class: 'sheet__row' },
-      toggleButton('Favorite', 'heart', isFav(place.id), () => toggleFav(place.id)),
-      toggleButton('Visited', 'check', isVisited(place.id), () => toggleVisited(place.id))),
-    el('button', { class: 'btn btn--primary btn--block', type: 'button', onclick: () => { closeSheet(); emit('walk', place); } },
-      el('span', { html: icon('walk') }), 'Walk there'),
-    el('div', { class: 'sheet__row sheet__row--wrap' },
-      linkButton(appleMapsUrl(place), 'Apple Maps', 'external'),
-      el('button', { class: 'btn', type: 'button', onclick: () => { closeSheet(); emit('show-on-map', place); } },
-        el('span', { html: icon('map') }), 'Show on map'),
-      website && linkButton(website, 'Website', 'external'),
-      instagram && linkButton(instagram, 'Instagram', 'external')));
-}
-
-export function openPlace(id) {
-  if (!getPlace(id)) return;
-  openId = id;
-  renderSheet();
-  if (!dialog().open) dialog().show(); // non-modal: the map behind stays usable
-}
-
-export function closeSheet() {
-  if (dialog().open) dialog().close();
-  openId = null;
-}
-
-dialog().addEventListener('close', () => { openId = null; }); // also fires on swipe-to-dismiss
-on('change', () => openId && renderSheet());
-on('gps', () => {
-  const place = openId && getPlace(openId);
-  if (place && distanceLine) distanceLine.textContent = distanceText(place);
+document.getElementById('toast-undo').addEventListener('click', () => {
+  undoAction?.();
+  hideToast();
 });
+
+// ---------- Favorite / visited actions with confirmation and Undo ----------
+
+export function toggleFavorite(place) {
+  toggleFav(place.id);
+  toast(isFav(place.id) ? 'Saved to favorites' : 'Removed from favorites', { undo: () => toggleFav(place.id) });
+}
+
+export function toggleVisit(place) {
+  toggleVisited(place.id);
+  toast(isVisited(place.id) ? 'Marked as visited' : 'Removed from visited', { undo: () => toggleVisited(place.id) });
+}

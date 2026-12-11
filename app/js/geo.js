@@ -1,4 +1,4 @@
-// Pure geometry and formatting helpers (no DOM, no Leaflet). Checked by dev/selftest.html.
+// Pure geometry and formatting helpers (no DOM, no map library). Checked by dev/selftest.html.
 
 const rad = (deg) => (deg * Math.PI) / 180;
 
@@ -19,6 +19,12 @@ export function fmtDuration(seconds) {
   const min = Math.max(1, Math.round(seconds / 60));
   return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
 }
+
+/** Rough walking time for a straight-line distance: streets add about 25%, pace is about 80 m a minute. */
+export const walkMinutes = (metres) => Math.max(1, Math.round((metres * 1.25) / 80));
+
+/** 24-hour clock time, e.g. "15:40". */
+export const fmtClock = (date) => `${date.getHours()}:${String(date.getMinutes()).padStart(2, '0')}`;
 
 /** Valhalla encodes route shapes as polylines with 6 decimal places. Returns [[lat, lng], ...]. */
 export function decodePolyline6(str) {

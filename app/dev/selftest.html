@@ -8,7 +8,7 @@
 <pre id="out">running…</pre>
 <script type="module">
   // Checks for the pure logic in js/geo.js. Open this page through the local server.
-  import { distance, fmtDistance, fmtDuration, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
+  import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
 
   const results = [];
   const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
@@ -25,6 +25,10 @@
   check('fmtDuration minutes', fmtDuration(8 * 60 + 10) === '8 min');
   check('fmtDuration never shows 0', fmtDuration(5) === '1 min');
   check('fmtDuration hours', fmtDuration(3900) === '1 h 5 min');
+
+  check('walkMinutes: 980 m straight-line ≈ 15 min on foot', walkMinutes(980) === 15);
+  check('walkMinutes never shows 0', walkMinutes(10) === 1);
+  check('fmtClock pads minutes', fmtClock(new Date(2026, 11, 15, 9, 5)) === '9:05' && fmtClock(new Date(2026, 11, 15, 15, 40)) === '15:40');
 
   // Reference string from the polyline format docs, here read with 6 decimals.
   const decoded = decodePolyline6('_p~iF~ps|U_ulLnnqC_mqNvxq`@');

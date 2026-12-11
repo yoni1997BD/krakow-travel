@@ -4,7 +4,7 @@
 /** `?dev` in the URL swaps the (empty) production dataset for labelled test fixtures. */
 export const isDev = new URLSearchParams(location.search).has('dev');
 
-const FALLBACK_CATEGORY = { id: 'other', label: 'Other', icon: '📍', color: '#D9DEE2' };
+const FALLBACK_CATEGORY = { id: 'other', label: 'Other', one: 'Place', icon: 'pin', color: '#D9D4CA' };
 const FALLBACK_TRIP = { name: 'Kraków', center: [50.0617, 19.9373], zoom: 14 };
 
 let places = [];

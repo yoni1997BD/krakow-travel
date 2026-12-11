@@ -1,8 +1,10 @@
 // Application state.
-// Persisted in localStorage: favorites, visited, preferences (ids only, so the places dataset can change freely).
+// Persisted in localStorage: favorites, visited, recently viewed, preferences
+// (ids only, so the places dataset can change freely).
 // Runtime only: GPS state. A tiny event bus tells the UI when either changes.
 
 const KEY = 'krakow-travel:v1';
+const RECENT_MAX = 5;
 const bus = new EventTarget();
 
 export const on = (type, fn) => bus.addEventListener(type, (e) => fn(e.detail));
@@ -16,7 +18,7 @@ function load() {
     // unreadable or blocked storage: start clean
   }
   const list = (v) => (Array.isArray(v) ? v.filter((id) => typeof id === 'string') : []);
-  return { favs: list(saved.favs), visited: list(saved.visited), prefs: { ...saved.prefs } };
+  return { favs: list(saved.favs), visited: list(saved.visited), recent: list(saved.recent), prefs: { ...saved.prefs } };
 }
 
 const state = load();
@@ -42,14 +44,23 @@ export const isVisited = (id) => state.visited.includes(id);
 export const toggleFav = (id) => toggle(state.favs, id);
 export const toggleVisited = (id) => toggle(state.visited, id);
 
+/** Ids of the places opened most recently, newest first. */
+export const getRecent = () => state.recent;
+export function addRecent(id) {
+  if (state.recent[0] === id) return;
+  state.recent = [id, ...state.recent.filter((r) => r !== id)].slice(0, RECENT_MAX);
+  save();
+}
+
 export const getPref = (key, fallback) => state.prefs[key] ?? fallback;
 export function setPref(key, value) {
   state.prefs[key] = value;
   save();
 }
 
-// GPS: position is { lat, lng, accuracy } or null; error is null | 'denied' | 'unavailable' | 'timeout'.
-export const gps = { position: null, error: null, active: false };
+// GPS: position is { lat, lng, accuracy } or null; heading is degrees from north or null;
+// error is null | 'denied' | 'searching' (still watching, but the last attempt failed).
+export const gps = { position: null, heading: null, error: null, active: false };
 export function setGps(patch) {
   Object.assign(gps, patch);
   emit('gps');

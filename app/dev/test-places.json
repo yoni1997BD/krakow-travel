@@ -1,8 +1,8 @@
 [
-  { "id": "test-wawel", "name": "TEST · Wawel", "category": "attraction", "lat": 50.0540, "lng": 19.9354, "address": "Wawel 5", "desc": "Temporary test destination. Not travel content.", "url": "https://example.com" },
+  { "id": "test-wawel", "name": "TEST · Wawel", "category": "attraction", "lat": 50.0540, "lng": 19.9354, "address": "Wawel 5", "desc": "Temporary test destination. Not travel content. This longer text checks how the sheet behaves when it is dragged open.", "url": "https://example.com", "photo": "dev/test-photo.svg", "rating": 4.7, "hours": "Test hours · daily 9:00–17:00" },
   { "id": "test-sukiennice", "name": "TEST · Sukiennice", "category": "shopping", "lat": 50.0617, "lng": 19.9373, "address": "Rynek Główny 1-3", "desc": "Temporary test destination. Not travel content." },
-  { "id": "test-cafe", "name": "TEST · Café on Floriańska", "category": "cafe", "lat": 50.0640, "lng": 19.9405, "address": "ul. Floriańska", "desc": "Temporary test destination. Not travel content.", "instagram": "example" },
-  { "id": "test-restaurant", "name": "TEST · Restaurant in Kazimierz", "category": "restaurant", "lat": 50.0515, "lng": 19.9450, "address": "ul. Szeroka", "desc": "Temporary test destination. Not travel content." },
-  { "id": "test-cafe-2", "name": "TEST · Café next door", "category": "cafe", "lat": 50.0619, "lng": 19.9380, "address": "Rynek Główny", "desc": "Temporary test destination. Not travel content." },
+  { "id": "test-cafe", "name": "TEST · Café on Floriańska", "category": "cafe", "lat": 50.0640, "lng": 19.9405, "address": "ul. Floriańska", "desc": "Temporary test destination. Not travel content.", "instagram": "example", "rating": 4.2 },
+  { "id": "test-restaurant", "name": "TEST · Restaurant in Kazimierz", "category": "restaurant", "lat": 50.0515, "lng": 19.9450, "address": "ul. Szeroka", "desc": "Temporary test destination. Not travel content.", "hours": "Test hours · 12:00–23:00" },
+  { "id": "test-cafe-2", "name": "TEST · Café next door", "category": "cafe", "lat": 50.0619, "lng": 19.9380, "address": "Rynek Główny" },
   { "id": "test-unknown-category", "name": "TEST · Unknown category", "category": "not-configured", "lat": 50.0665, "lng": 19.9330, "desc": "Checks the fallback style for a category missing from categories.json." }
 ]
