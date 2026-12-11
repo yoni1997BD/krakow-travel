@@ -61,7 +61,7 @@ function createMap() {
     style: mapStyle(),
     center: [trip.center[1], trip.center[0]],
     zoom: trip.zoom,
-    minZoom: 9,
+    minZoom: 2,
     maxZoom: 19,
     // Strictly 2D: no tilt, no rotation.
     maxPitch: 0,
@@ -130,6 +130,7 @@ function updateNotice() {
   const accuracy = gps.position?.accuracy;
   const text = !navigator.onLine ? 'Offline · some map areas may be missing'
     : gps.error === 'searching' ? 'Searching for GPS…'
+    : gps.error === 'denied' ? 'Location is off'
     : accuracy > LOW_ACCURACY_M ? `Low GPS accuracy · ±${Math.round(accuracy)} m`
     : '';
   notice.textContent = text;
@@ -154,6 +155,15 @@ function recenter() {
   frameOnFirstFix = null;
   setFollowing(true);
   map.easeTo({ center: lngLat(gps.position), zoom: Math.max(map.getZoom(), 16), duration: 600, padding: cameraPadding() });
+}
+
+/** The Map tab: start GPS and centre on the user now, or on the first fix if none yet. */
+export function centerOnMe() {
+  startGps();
+  ready.then(() => {
+    if (gps.position) recenter();
+    else frameOnFirstFix = recenter;
+  });
 }
 
 /** Fits the given { lat, lng } points into the part of the map that no panel covers. */
@@ -210,6 +220,8 @@ export const getMapRoot = () => root;
 export const screen = {
   id: 'map',
   label: 'Map',
+  icon: 'map',
+  tab: true,
   mount,
   render() {
     if (!map) createMap();

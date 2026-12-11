@@ -10,20 +10,20 @@ Personal travel map for the Kraków trip (Dec 15–19, 2026): places, GPS and wa
 
 ## How the app is organised
 
-Three tabs, plus a map that opens when it is needed:
+Four tabs:
 
 | Screen | What it does |
 |---|---|
 | **Home** | The closest place with a one-tap walk, category shortcuts, recently viewed places. |
 | **Nearby** | Every place, nearest first, with one category filter. |
 | **Saved** | Favorites and Visited, nearest first, each row with its own Walk button. |
-| **Map** (no tab) | Opens when a place is selected or a walk starts. It has exactly two states, below. |
+| **Map** | A live map centred on your GPS position, wherever you are. Pan and zoom freely; the location button recentres and follows you. Selecting a place or starting a walk also opens it, in one of the two states below. |
 
 **Map state 1, selected place.** The destination pin, your GPS position, and a draggable sheet: name, category, distance, estimated walking time, and (when the data has them) rating, hours and a photo. Save and **Walk there** stay pinned at the bottom edge. The close button returns to the tab you came from.
 
 **Map state 2, walking navigation.** The route, your position, and one panel: minutes left, distance left, arrival time, a progress bar, **End** and an Apple Maps link. Other tabs show a "Walking to …" bar that leads back. On arrival the panel offers **Mark as visited**.
 
-There is no explore mode: the map never shows places you did not select.
+There is no explore mode: the map never shows places you did not select. Without location permission the Map tab opens on Kraków and says so.
 
 ## Launch locally
 

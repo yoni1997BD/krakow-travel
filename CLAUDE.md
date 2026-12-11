@@ -4,8 +4,8 @@
 
 - **Design V4** (`design/design v4/DESIGN-SPEC.md`) is the visual source of truth. Its tokens live in `app/css/tokens.css`. Keep earlier design versions in `design/` untouched.
 - **Map:** flat 2D MapLibre GL JS with OpenFreeMap vector tiles, styled in `app/js/map-style.js`. No 3D, tilt, rotation or terrain.
-- **The map has two states only:** a selected place (`app/js/sheet.js`) and walking navigation (`app/js/routing.js`). There is no map tab and no explore mode; do not add map-based discovery unless asked.
-- Tabs are Home, Nearby, Saved. `README.md` explains how to add places, categories and screens.
+- **The map has two states only:** a selected place (`app/js/sheet.js`) and walking navigation (`app/js/routing.js`). The Map tab opens the same map with neither (a plain live GPS map). There is no explore mode; do not add map-based discovery unless asked.
+- Tabs are Home, Nearby, Saved, Map. `README.md` explains how to add places, categories and screens.
 - `app/data/places.json` stays empty until the user adds places. Test places live in `app/dev/test-places.json` (`?dev`).
 - Pushing to `main` deploys `app/` to GitHub Pages. Ask before pushing.
 

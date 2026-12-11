@@ -3,7 +3,7 @@
 import { on } from './store.js';
 import { loadData } from './data.js';
 import { el, icon, toast } from './components.js';
-import { screen as mapScreen, setDestination } from './map.js';
+import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe } from './map.js';
 import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from './sheet.js';
 import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
 import home from './screens/home.js';
@@ -12,18 +12,21 @@ import saved from './screens/saved.js';
 
 // Screen registry. To add a screen: create js/screens/<name>.js exporting
 // { id, label, icon, tab: true, mount?(root), render?() } and list it here. Nothing else changes.
-// The map has no tab: it opens when a place is selected or a walk starts.
+// The Map tab opens a plain live map centred on you; selecting a place or starting a walk also opens it.
 const screens = [home, nearby, saved, mapScreen];
 
 let current = null;
 let lastTab = home; // where closing the map returns to
+let browsing = false; // the map was opened from its tab, so it stays open when a place or walk ends
 
 function show(id) {
   const next = screens.find((s) => s.id === id) ?? home;
-  if (next === mapScreen && !selectedPlace() && !getRoute()) return show(lastTab.id); // nothing to show on the map
+  const entering = next === mapScreen && current !== mapScreen;
   current = next;
+  if (next === mapScreen && !selectedPlace() && !getRoute()) browsing = true;
   if (next !== mapScreen) {
     lastTab = next;
+    browsing = false;
     if (selectedPlace()) closePlace(); // left the map with the back gesture
   }
   if (location.hash.slice(1) !== next.id) history.replaceState(null, '', `#${next.id}`);
@@ -33,6 +36,10 @@ function show(id) {
     s.tab?.toggleAttribute('aria-current', s === next);
   }
   next.render?.();
+  if (entering && browsing) {
+    syncMap();
+    centerOnMe();
+  }
 }
 
 /**
@@ -47,7 +54,11 @@ function syncMap() {
   setPanelAllowed(!showSheet);
   setSheetVisible(showSheet);
   setDestination(showSheet ? place : route?.place ?? null);
-  if (current === mapScreen && !place && !route) show(lastTab.id);
+  if (!place && !route) {
+    if (current === mapScreen && !browsing) return show(lastTab.id);
+    const nav = document.getElementById('nav');
+    setBottomInset(getMapRoot().clientHeight - nav.offsetTop); // the nav owns the bottom edge
+  }
 }
 
 async function boot() {
