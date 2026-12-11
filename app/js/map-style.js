@@ -59,9 +59,11 @@ export function mapStyle() {
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources: {
       openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
-      // Filled in by map.js: GPS accuracy circle and the active walking route.
+      // Filled in by map.js: GPS accuracy circle, the active walking route and the imported places.
       accuracy: { type: 'geojson', data: EMPTY },
       route: { type: 'geojson', data: EMPTY },
+      // Places closer than ~44 px merge into a numbered cluster until street level, so markers never pile up.
+      places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16 },
     },
     layers: [
       { id: 'land', type: 'background', paint: { 'background-color': C.land } },
@@ -127,6 +129,11 @@ export function mapStyle() {
         layout: { 'text-field': NAME, 'text-font': BOLD, 'text-size': ['match', ['get', 'class'], 'city', 16, 13], 'text-max-width': 8 },
         paint: text(C.labelStrong, 2),
       }),
+
+      // Imported places, above everything else. Badge images are added by map.js (one per category).
+      { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': C.ink, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 21], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
+      { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
+      { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
     ],
   };
 }

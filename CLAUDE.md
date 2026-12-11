@@ -3,11 +3,23 @@
 ## Design and architecture
 
 - **Design V4** (`design/design v4/DESIGN-SPEC.md`) is the visual source of truth. Its tokens live in `app/css/tokens.css`. Keep earlier design versions in `design/` untouched.
-- **Map:** flat 2D MapLibre GL JS with OpenFreeMap vector tiles, styled in `app/js/map-style.js`. No 3D, tilt, rotation or terrain.
-- **The map has two states only:** a selected place (`app/js/sheet.js`) and walking navigation (`app/js/routing.js`). The Map tab opens the same map with neither (a plain live GPS map). There is no explore mode; do not add map-based discovery unless asked.
-- Tabs are Home, Nearby, Saved, Map. `README.md` explains how to add places, categories and screens.
+- **Map:** flat 2D MapLibre GL JS with OpenFreeMap vector tiles, styled in `app/js/map-style.js`. Two-finger rotation with a compass that resets to north; no 3D, tilt, pitch or terrain. Camera moves keep the user's bearing; centre-only moves use `offset`, never persistent `padding` (see `cameraOffset` in `app/js/map.js`).
+- **The map has two states only:** a selected place (`app/js/sheet.js`) and walking navigation (`app/js/routing.js`). The Map tab opens the same map with neither (a plain live GPS map). Every imported place is a clustered category marker; tapping one opens its sheet. Only imported places are shown: no explore mode or external discovery unless asked.
+- Tabs are Home, Nearby, Saved, Map. `README.md` explains how to add categories and screens.
 - `app/data/places.json` stays empty until the user adds places. Test places live in `app/dev/test-places.json` (`?dev`).
 - Pushing to `main` deploys `app/` to GitHub Pages. Ask before pushing.
+
+## Place content (adding or updating places)
+
+When the user sends places (names, addresses, Instagram links, photos, recommended dishes), follow **`content/README.md`** step by step. Don't hand-edit `places.json` or photo files.
+
+- **Data:** `app/data/places.json` (production, public), `app/dev/test-places.json` (test, `--dev`). Fields and rules: `content/SCHEMA.md`. The format the user sends: `content/INPUT-FORMAT.md` and `content/templates/`.
+- **Tool:** `python content/tools/places.py upsert | photos | remove-photo | validate | verify` (Python + Pillow). Self-check: `python content/tools/test_places.py`.
+- **Ids are permanent:** favorites and visited history are stored on the phone by `id`. Updates keep the id; never rename or delete a place unless asked.
+- **No duplicates:** `upsert` refuses a similar name within 40 m or at the same address. Branches sharing an Instagram account are separate places with their own address and coordinates.
+- **Never invent details;** leave unknown fields out. An exact address is required except for outdoor attractions. Verify coordinates (`verify <id>`).
+- **Photos:** only images the user supplied and may publish; `--credit` is required. The tool writes WebP `NN-<hash>.webp` (1600 px) + `-sm` (720 px) into `app/photos/<id>/` and strips EXIF/GPS. A replaced photo gets a new name (`remove-photo` + `photos`), so caches never keep the old one. Never use Instagram CDN URLs. Raw files stay in `inbox/` (git-ignored).
+- **Publish:** `validate` must show 0 errors; check the place in the app; ask before pushing; commit only `app/` data and photos.
 
 ## Mobile testing
 

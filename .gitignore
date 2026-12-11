@@ -5,5 +5,7 @@
 !/.gitignore
 !/.github/
 !/app/
+!/content/
 !/README.md
 !/CLAUDE.md
+__pycache__/

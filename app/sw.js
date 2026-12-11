@@ -2,6 +2,8 @@
 // - App files: served from cache straight away, refreshed in the background (next launch gets the update).
 // - Map tiles and label fonts (OpenFreeMap): only what the user has already viewed is kept,
 //   capped, and refreshed after 7 days. No area is ever downloaded in advance.
+// - Place photos (photos/): kept once viewed, capped, refreshed in the background. Never precached.
+//   Photo files are immutable: a replaced photo gets a new file name, so an old copy is never pinned.
 // - Routing requests and dev/ fixtures are never cached.
 
 // The deploy workflow replaces this value with the commit id, so every deploy installs a new
@@ -12,6 +14,8 @@ const TILES = 'tiles-v2';
 const TILE_HOST = 'tiles.openfreemap.org';
 const TILE_LIMIT = 600;
 const TILE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const PHOTOS = 'photos-v1';
+const PHOTO_LIMIT = 300;
 
 // Everything needed for a first offline launch. Files missing from this list are still
 // cached the first time they are used, so forgetting one only affects the very first offline run.
@@ -30,6 +34,7 @@ const PRECACHE = [
   'js/map.js',
   'js/map-style.js',
   'js/sheet.js',
+  'js/gallery.js',
   'js/routing.js',
   'js/screens/home.js',
   'js/screens/nearby.js',
@@ -56,17 +61,17 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== SHELL && k !== TILES).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ![SHELL, TILES, PHOTOS].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()));
 });
 
 /** Cache first, refresh in the background. Query strings (?dev) share one cache entry. */
-async function fromShell(event) {
-  const cache = await caches.open(SHELL);
+async function staleWhileRevalidate(event, cacheName, limit = 0) {
+  const cache = await caches.open(cacheName);
   const key = event.request.url.split(/[?#]/)[0];
   const cached = await cache.match(key);
   const refresh = fetch(event.request).then((res) => {
-    if (res.ok) cache.put(key, res.clone());
+    if (res.ok) cache.put(key, res.clone()).then(() => limit && trim(cache, limit));
     return res;
   });
   if (!cached) return refresh;
@@ -74,9 +79,9 @@ async function fromShell(event) {
   return cached;
 }
 
-async function trimTiles(cache) {
+async function trim(cache, limit) {
   const keys = await cache.keys(); // oldest first
-  await Promise.all(keys.slice(0, Math.max(0, keys.length - TILE_LIMIT)).map((k) => cache.delete(k)));
+  await Promise.all(keys.slice(0, Math.max(0, keys.length - limit)).map((k) => cache.delete(k)));
 }
 
 /** Viewed tiles, fonts and the tile index: cached copy while under 7 days old, otherwise network; stale copy if offline. */
@@ -90,7 +95,7 @@ async function fromTiles(event) {
       const stamped = new Response(await res.clone().blob(), {
         headers: { 'content-type': res.headers.get('content-type') || 'application/octet-stream', 'x-cached-at': String(Date.now()) },
       });
-      event.waitUntil(cache.put(event.request.url, stamped).then(() => trimTiles(cache)));
+      event.waitUntil(cache.put(event.request.url, stamped).then(() => trim(cache, TILE_LIMIT)));
     }
     return res;
   } catch (err) {
@@ -106,5 +111,6 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === TILE_HOST) return event.respondWith(fromTiles(event));
   if (url.origin !== self.location.origin) return; // routing services etc. go straight to the network
   if (url.pathname.includes('/dev/')) return; // test fixtures are never cached
-  event.respondWith(fromShell(event));
+  if (url.pathname.includes('/photos/')) return event.respondWith(staleWhileRevalidate(event, PHOTOS, PHOTO_LIMIT));
+  event.respondWith(staleWhileRevalidate(event, SHELL));
 });

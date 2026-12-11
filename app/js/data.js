@@ -33,6 +33,17 @@ function validPlaces(records) {
   });
 }
 
+const objects = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : []);
+
+/** Gives every record the same shape (see content/SCHEMA.md), so the UI never trips over a malformed field. */
+const normalize = (p) => ({
+  ...p,
+  links: p.links && typeof p.links === 'object' ? p.links : {},
+  photos: objects(p.photos).filter((ph) => typeof ph.src === 'string' && ph.src),
+  items: objects(p.items).filter((item) => typeof item.name === 'string' && item.name),
+  sources: objects(p.sources).filter((src) => typeof src.url === 'string'),
+});
+
 /** Returns false if something could not be loaded (the app still starts, with what it has). */
 export async function loadData() {
   const results = await Promise.allSettled([
@@ -42,7 +53,7 @@ export async function loadData() {
   ]);
   const [cats, recs, tripInfo] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
   categories = Array.isArray(cats) ? cats.filter((c) => c && c.id && c.label) : [];
-  places = Array.isArray(recs) ? validPlaces(recs) : [];
+  places = Array.isArray(recs) ? validPlaces(recs).map(normalize) : [];
   trip = { ...FALLBACK_TRIP, ...tripInfo };
   placeById = new Map(places.map((p) => [p.id, p]));
   categoryById = new Map(categories.map((c) => [c.id, c]));

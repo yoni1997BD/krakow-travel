@@ -1,10 +1,12 @@
 // Map state 1, "Selected place": a compact, draggable sheet over the map with the place's
-// details, plus a footer that keeps Save and Walk there in thumb reach.
+// details, plus a footer that keeps Save, Instagram and Walk there in thumb reach.
+// Everything comes from the place record (content/SCHEMA.md); fields that are missing are simply not shown.
 
 import { on, emit, isFav, isVisited, addRecent } from './store.js';
 import { getCategory } from './data.js';
-import { fmtDistance, walkMinutes, appleMapsUrl } from './geo.js';
-import { el, icon, categoryBadge, placeMeta, metresTo, toggleFavorite, toggleVisit } from './components.js';
+import { fmtDistance, walkMinutes, appleMapsUrl, googleMapsUrl } from './geo.js';
+import { el, icon, categoryBadge, metresTo, toggleFavorite, toggleVisit } from './components.js';
+import { galleryStrip, openLightbox, photoUrl, thumbUrl } from './gallery.js';
 import { getMapRoot, setBottomInset, framePlace } from './map.js';
 
 let place = null;
@@ -20,12 +22,32 @@ let foot;
 let live = {}; // nodes updated in place on every GPS tick
 
 const safeUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url) ? url : null);
-const instagramUrl = (value) =>
-  !value ? null : safeUrl(value) ?? `https://www.instagram.com/${encodeURIComponent(String(value).replace(/^@/, ''))}/`;
-const photoUrl = (value) => (typeof value === 'string' && value && !/^\s*(javascript|data):/i.test(value) ? value : null);
 
-const link = (href, label) =>
-  el('a', { class: 'text-link', href, target: '_blank', rel: 'noopener' }, el('span', { html: icon('ext', 'i i--sm') }), label);
+const link = (href, label, iconName = 'ext') =>
+  href && el('a', { class: 'text-link', href, target: '_blank', rel: 'noopener' }, el('span', { html: icon(iconName, 'i i--sm') }), label);
+
+/** 12 → "12 zł"; "20–40 zł per person" stays as written. */
+const fmtPrice = (value) => (typeof value === 'number' ? `${value} zł` : /zł|pln/i.test(value) ? value : `${value} zł`);
+const fmtCount = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}k` : String(n));
+
+/** Recommended dishes, drinks or highlights. A photo opens the viewer (at its place in the gallery when it is part of it). */
+function itemList(items, photos) {
+  return el('ul', { class: 'recs' }, items.map((item) => {
+    const src = photoUrl(item.photo);
+    const inGallery = photos.findIndex((p) => p.src === src);
+    const viewer = inGallery >= 0 ? () => openLightbox(photos, inGallery) : () => openLightbox([{ src, caption: item.name }]);
+    const href = safeUrl(item.link);
+    const hasPrice = typeof item.price === 'number' || (typeof item.price === 'string' && item.price);
+    return el('li', { class: 'rec' },
+      src && el('button', { class: 'rec__photo', type: 'button', 'aria-label': `Photo of ${item.name}`, onclick: viewer },
+        el('img', { src: thumbUrl(src), alt: '', width: 112, height: 112, loading: 'lazy', decoding: 'async', onerror: (e) => e.target.closest('button').remove() })),
+      el('div', { class: 'rec__body' },
+        el('b', {}, item.name),
+        item.desc && el('span', {}, item.desc),
+        href && el('a', { class: 'rec__link', href, target: '_blank', rel: 'noopener' }, /instagram\.com/i.test(href) ? 'View on Instagram' : 'More')),
+      hasPrice && el('span', { class: 'rec__price num' }, fmtPrice(item.price)));
+  }));
+}
 
 function fact(value, caption, valueClass = '') {
   const b = el('b', { class: `num ${valueClass}` }, value);
@@ -37,10 +59,10 @@ function render() {
   const metres = metresTo(place);
   const fav = isFav(place.id);
   const visited = isVisited(place.id);
-  const website = safeUrl(place.url);
-  const instagram = instagramUrl(place.instagram);
-  const photo = photoUrl(place.photo);
+  const { links, photos, items, sources } = place;
+  const instagram = safeUrl(links.instagram);
   const rating = Number.isFinite(place.rating) ? place.rating.toFixed(1) : null;
+  const reviews = Number.isFinite(place.reviewCount) ? `${fmtCount(place.reviewCount)} reviews` : 'rating';
 
   const [distCell, dist] = fact(metres != null ? fmtDistance(metres) : '—', metres != null ? 'away' : 'location off', 'cobalt');
   const [minsCell, mins] = fact(metres != null ? `≈ ${walkMinutes(metres)} min` : '—', 'on foot');
@@ -53,29 +75,40 @@ function render() {
       categoryBadge(category, 'badge--lg'),
       el('div', { class: 'ps__titles' },
         el('h2', { class: 'ps__name' }, place.name),
-        el('p', { class: 'ps__meta' }, placeMeta(place))),
+        el('p', { class: 'ps__meta' }, [category.one ?? category.label, place.subcategory].filter(Boolean).join(' · ')),
+        place.address && el('p', { class: 'ps__addr' }, place.address)),
       el('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: closePlace, html: icon('close', 'i i--sm') })),
     el('div', { class: 'facts' },
       distCell, minsCell,
-      rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), 'rating'))));
+      rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))));
 
   more.replaceChildren(...[
+    galleryStrip(photos),
     place.hours && el('p', { class: 'ps__hours' }, el('span', { html: icon('clock', 'i i--sm') }), place.hours),
-    photo && el('img', { class: 'ps__photo', src: photo, alt: '', loading: 'lazy', onerror: (e) => e.target.remove(), onload: measure }),
+    place.price && el('p', { class: 'ps__hours' }, el('span', { html: icon('price', 'i i--sm') }), fmtPrice(place.price)),
     place.desc && el('p', { class: 'ps__desc' }, place.desc),
+    items.length && el('section', { class: 'ps__section' }, el('h3', {}, category.itemsTitle ?? 'Recommended'), itemList(items, photos)),
+    place.notes && el('section', { class: 'ps__notes' }, el('h3', {}, 'My notes'), el('p', {}, place.notes)),
     el('button', { class: 'check-row', type: 'button', 'aria-pressed': String(visited), onclick: () => toggleVisit(place) },
       el('span', { class: 'box', html: icon('check') }),
       el('span', {}, el('b', {}, visited ? 'Visited' : 'Mark as visited'), el('small', {}, visited ? 'Tap to undo' : 'Adds it to your Visited list'))),
     el('div', { class: 'links' },
-      link(appleMapsUrl(place), 'Apple Maps'),
-      website && link(website, 'Website'),
-      instagram && link(instagram, 'Instagram')),
+      link(instagram, 'Instagram', 'instagram'),
+      link(safeUrl(links.website), 'Website'),
+      link(safeUrl(links.menu), 'Menu'),
+      link(safeUrl(links.reservation), 'Reserve'),
+      link(safeUrl(links.googleMaps) ?? googleMapsUrl(place), 'Google Maps'),
+      link(appleMapsUrl(place), 'Apple Maps')),
+    sources.length && el('p', { class: 'ps__sources' }, 'Sources: ',
+      sources.flatMap((src, i) => [i ? ' · ' : null, safeUrl(src.url) ? el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.label || 'link') : src.label])),
   ].filter(Boolean));
 
-  foot.replaceChildren(
+  foot.replaceChildren(...[
     el('button', { class: 'save', type: 'button', 'aria-pressed': String(fav), 'aria-label': fav ? 'Remove from favorites' : 'Save to favorites', onclick: () => toggleFavorite(place), html: icon('heart') }),
+    instagram && el('a', { class: 'save save--ig', href: instagram, target: '_blank', rel: 'noopener', 'aria-label': 'Instagram', html: icon('instagram') }),
     el('button', { class: 'btn btn--primary', type: 'button', onclick: () => emit('walk', place) },
-      el('span', { html: icon('walk') }), 'Walk there', walkSub));
+      el('span', { html: icon('walk') }), 'Walk there', walkSub),
+  ].filter(Boolean));
 }
 
 // ---------- Detents and drag ----------

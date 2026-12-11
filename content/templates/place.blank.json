@@ -1,0 +1,19 @@
+{
+  "name": "",
+  "category": "",
+  "subcategory": "",
+  "address": "",
+  "lat": null,
+  "lng": null,
+  "desc": "",
+  "links": { "instagram": "", "website": "", "googleMaps": "", "menu": "", "reservation": "" },
+  "hours": "",
+  "rating": null,
+  "reviewCount": null,
+  "price": "",
+  "notes": "",
+  "sources": [],
+  "items": [
+    { "name": "", "type": "", "desc": "", "price": null, "link": "" }
+  ]
+}

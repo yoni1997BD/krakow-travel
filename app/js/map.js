@@ -1,12 +1,12 @@
-// The map view: a flat 2D MapLibre map with the user's position, one destination pin and
-// one walking route. It has no place list of its own; sheet.js and routing.js put their
-// panels on top of it and tell it what to show.
+// The map view: a flat 2D MapLibre map (it rotates, it never tilts) with the user's position,
+// the imported places (clustered when close together), one destination pin and one walking route.
+// sheet.js and routing.js put their panels on top of it and tell it what to show.
 
 /* global maplibregl */
-import { on, gps, isFav } from './store.js';
-import { getTrip, getCategory } from './data.js';
+import { on, emit, gps, isFav } from './store.js';
+import { getTrip, getCategory, getCategories, getPlaces, getPlace } from './data.js';
 import { distance } from './geo.js';
-import { el, icon, categoryBadge } from './components.js';
+import { el, icon, categoryBadge, ICONS } from './components.js';
 import { mapStyle, MAP_ATTRIBUTION } from './map-style.js';
 import { startGps } from './gps.js';
 
@@ -18,6 +18,7 @@ let root;
 let mapEl;
 let floatEl;
 let recenterButton;
+let compassButton;
 let notice;
 let probe;
 let map = null;
@@ -41,8 +42,10 @@ function mount(node) {
   mapEl = el('div', { id: 'map' });
   notice = el('div', { class: 'map-notice', role: 'status', hidden: true });
   recenterButton = el('button', { class: 'round', type: 'button', 'aria-label': 'Center on my location', 'aria-pressed': 'false', onclick: recenter, html: icon('locate') });
+  compassButton = el('button', { class: 'round round--compass', type: 'button', 'aria-label': 'Reset map to north', hidden: true, onclick: () => map.easeTo({ bearing: 0, duration: 400 }), html: icon('compass') });
   floatEl = el('div', { class: 'map-float' },
     el('span', { class: 'attrib' }, MAP_ATTRIBUTION.flatMap(([text, href], i) => [i ? ' ' : null, el('a', { href, target: '_blank', rel: 'noopener' }, text)])),
+    compassButton,
     recenterButton);
   probe = el('div', { class: 'top-probe' });
   root.append(mapEl, el('div', { class: 'map-fade' }), notice, floatEl, probe);
@@ -63,26 +66,96 @@ function createMap() {
     zoom: trip.zoom,
     minZoom: 2,
     maxZoom: 19,
-    // Strictly 2D: no tilt, no rotation.
+    // Strictly 2D: two fingers rotate, but the map never tilts.
     maxPitch: 0,
-    dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
     attributionControl: false, // shown by our own element, which stays clear of the bottom panel
   });
-  map.touchZoomRotate.disableRotation();
-  map.keyboard.disableRotation();
+  map.on('rotate', updateCompass);
+  map.on('click', onMapTap);
   map.on('dragstart', (e) => {
     if (!e.originalEvent) return; // only a real finger, not our own camera moves
     setFollowing(false);
     frameOnFirstFix = null;
   });
   map.on('error', (e) => console.warn('Map:', e.error?.message ?? e));
-  map.once('load', () => {
+  map.once('load', async () => {
     loaded = true;
+    await addPlaces();
     resolveReady();
     onGps();
   });
+}
+
+// ---------- Compass ----------
+
+/** Shown only while the map is turned away from north; the needle keeps pointing north. */
+function updateCompass() {
+  const bearing = map.getBearing();
+  compassButton.hidden = Math.abs(bearing) < 1;
+  compassButton.firstChild.style.transform = `rotate(${-bearing}deg)`;
+}
+
+// ---------- Imported places ----------
+
+const BADGE_PX = 30; // on-screen size of a place marker
+
+/** A small category badge (Design V4: colour, ink border, line icon) drawn once per category for the map. */
+function badgeImage(category) {
+  const ratio = 2;
+  const size = BADGE_PX * ratio;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1F1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[category.icon] ?? ICONS.pin}</svg>`;
+  const img = new Image();
+  img.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  return img.decode().then(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = category.color;
+    ctx.strokeStyle = '#1F1D1B';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(1.5, 1.5, size - 3, size - 3, 9 * ratio);
+    ctx.fill();
+    ctx.stroke();
+    const inner = size * 0.56;
+    ctx.drawImage(img, (size - inner) / 2, (size - inner) / 2, inner, inner);
+    map.addImage(`badge-${category.id}`, ctx.getImageData(0, 0, size, size), { pixelRatio: ratio });
+  });
+}
+
+async function addPlaces() {
+  await Promise.all([...getCategories(), getCategory(null)].map((c) => badgeImage(c).catch((err) => console.warn('Marker icon:', err))));
+  showPlaces();
+}
+
+/** All imported places except the current destination, whose big pin replaces its marker (and its cluster count). */
+function showPlaces() {
+  map.getSource('places').setData({
+    type: 'FeatureCollection',
+    features: getPlaces().filter((p) => p.id !== destination?.id).map((p) => ({
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: lngLat(p) },
+      properties: { id: p.id, badge: `badge-${getCategory(p.category).id}` },
+    })),
+  });
+}
+
+/** A tap within 22 px of a marker counts (44 px target). A cluster zooms in; a place opens its sheet. */
+function onMapTap(e) {
+  const { x, y } = e.point;
+  const hits = map.queryRenderedFeatures([[x - 22, y - 22], [x + 22, y + 22]], { layers: ['place-cluster', 'place-badge'] });
+  if (!hits.length) return;
+  const at = (f) => map.project(f.geometry.coordinates);
+  const hit = hits.reduce((best, f) => (at(f).dist(e.point) < at(best).dist(e.point) ? f : best));
+  if (hit.properties.cluster) {
+    map.getSource('places').getClusterExpansionZoom(hit.properties.cluster_id)
+      .then((zoom) => map.easeTo({ center: hit.geometry.coordinates, zoom: zoom + 0.5, offset: cameraOffset() }));
+  } else {
+    const place = getPlace(hit.properties.id);
+    if (place) emit('open-place', place);
+  }
 }
 
 // ---------- Position marker ----------
@@ -109,14 +182,14 @@ function onGps() {
   }
   if (!meMarker) {
     const dot = el('div', { class: 'me', role: 'img', 'aria-label': 'Your location' }, el('span', { class: 'me__cone', hidden: true }), el('span', { class: 'me__dot' }));
-    meMarker = new maplibregl.Marker({ element: dot }).setLngLat(lngLat(pos)).addTo(map);
+    meMarker = new maplibregl.Marker({ element: dot, rotationAlignment: 'map' }).setLngLat(lngLat(pos)).addTo(map);
     updateHeading();
   } else meMarker.setLngLat(lngLat(pos));
 
   if (frameOnFirstFix) {
     frameOnFirstFix();
     frameOnFirstFix = null;
-  } else if (following) map.easeTo({ center: lngLat(pos), duration: 700, padding: cameraPadding() });
+  } else if (following) map.easeTo({ center: lngLat(pos), duration: 700, offset: cameraOffset() });
 }
 
 function updateHeading() {
@@ -143,6 +216,13 @@ function cameraPadding() {
   return { top: probe.offsetHeight + 56, bottom: bottomInset + 36, left: 48, right: 48 };
 }
 
+/** Centre-only moves use an offset, never `padding`: MapLibre keeps easeTo padding on the map and
+ *  fitBounds would then count it twice (the route came out tiny, or "cannot fit"). */
+function cameraOffset() {
+  const p = cameraPadding();
+  return [(p.left - p.right) / 2, (p.top - p.bottom) / 2];
+}
+
 function setFollowing(value) {
   following = value;
   recenterButton.setAttribute('aria-pressed', String(value));
@@ -154,7 +234,7 @@ function recenter() {
   if (!gps.position || !map) return;
   frameOnFirstFix = null;
   setFollowing(true);
-  map.easeTo({ center: lngLat(gps.position), zoom: Math.max(map.getZoom(), 16), duration: 600, padding: cameraPadding() });
+  map.easeTo({ center: lngLat(gps.position), zoom: Math.max(map.getZoom(), 16), duration: 600, offset: cameraOffset() });
 }
 
 /** The Map tab: start GPS and centre on the user now, or on the first fix if none yet. */
@@ -170,10 +250,11 @@ export function centerOnMe() {
 export function frame(points, { animate = true } = {}) {
   ready.then(() => {
     setFollowing(false);
-    const options = { padding: cameraPadding(), duration: animate ? 700 : 0 };
-    if (points.length === 1) return map.easeTo({ ...options, center: lngLat(points[0]), zoom: Math.max(map.getZoom(), 16) });
+    const duration = animate ? 700 : 0;
+    if (points.length === 1) return map.easeTo({ center: lngLat(points[0]), zoom: Math.max(map.getZoom(), 16), duration, offset: cameraOffset() });
     const bounds = points.reduce((b, p) => b.extend(lngLat(p)), new maplibregl.LngLatBounds());
-    map.fitBounds(bounds, { ...options, maxZoom: 17 });
+    // bearing: keep the user's rotation (fitBounds would otherwise turn the map back to north).
+    map.fitBounds(bounds, { padding: cameraPadding(), duration, bearing: map.getBearing(), maxZoom: 17 });
   });
 }
 
@@ -199,6 +280,7 @@ export function setDestination(place) {
   ready.then(() => {
     destMarker?.remove();
     destMarker = null;
+    showPlaces();
     if (!destination) return;
     const pin = el('div', { class: 'pin-anchor' },
       el('div', { class: `pin${isFav(destination.id) ? ' is-fav' : ''}` },

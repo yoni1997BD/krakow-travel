@@ -83,3 +83,7 @@ export function pathProgress(pos, coords) {
 /** Walking directions in Apple Maps (opens the Maps app on iPhone, the website elsewhere). */
 export const appleMapsUrl = (place) =>
   `https://maps.apple.com/directions?destination=${place.lat},${place.lng}&mode=walking`;
+
+/** The place in Google Maps: searching name + address finds the business listing, not just a pin. */
+export const googleMapsUrl = (place) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address ? `${place.name}, ${place.address}` : `${place.lat},${place.lng}`)}`;

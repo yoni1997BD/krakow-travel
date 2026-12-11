@@ -28,11 +28,12 @@ jobs:
       - name: Assemble the site
         run: |
           cp -r app _site
-          # From dev/ only the labelled test places and their placeholder photo are published
+          # From dev/ only the labelled test places and their placeholder photos are published
           # (used by the ?dev testing URL).
           rm -rf _site/dev
           mkdir _site/dev
-          cp app/dev/test-places.json app/dev/test-photo.svg _site/dev/
+          cp app/dev/test-places.json _site/dev/
+          cp -r app/dev/photos _site/dev/
           # Stamp the service worker with this commit so every deploy refreshes the cached app.
           sed -i "s/^const VERSION = '[^']*';/const VERSION = '${GITHUB_SHA::7}';/" _site/sw.js
           grep -q "^const VERSION = '${GITHUB_SHA::7}';" _site/sw.js

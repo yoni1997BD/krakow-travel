@@ -20,7 +20,7 @@ export function el(tag, props = {}, ...children) {
 }
 
 // 24 x 24 line icons. Category icons are referenced by name from data/categories.json ("icon").
-const ICONS = {
+export const ICONS = {
   home: '<path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
   near: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/>',
   map: '<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
@@ -34,6 +34,9 @@ const ICONS = {
   locate: '<path d="M20 4 4 10.5l7 2.5 2.5 7z"/>',
   flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
+  compass: '<path d="M12 3.5 15 12H9z"/><path d="M9 12h6l-3 8.5z"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r="0.5"/>',
+  price: '<path d="M4 12.5V5a1 1 0 0 1 1-1h7.5l7.5 7.5-8 8z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
   star: '<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.5-4.8-2.7L7.2 19l1-5.5-4-3.8 5.4-.7z"/>',
   // Categories
   food: '<path d="M7 3.5v7a2 2 0 0 0 2 2v8M11 3.5v7a2 2 0 0 1-2 2M9 3.5v6M16.5 20.5V3.5c-2 1-3 3.5-3 7h3"/>',
@@ -43,6 +46,7 @@ const ICONS = {
   bar: '<path d="M5 4h14l-7 8zM12 12v8M8 20h8"/>',
   museum: '<path d="M4 9.5 12 4l8 5.5M5 20h14M6.5 9.5V17M10 9.5V17M14 9.5V17M17.5 9.5V17"/>',
   park: '<path d="M12 21v-6M12 15a5 5 0 0 1-4.5-7.2A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 4.5 4.8A5 5 0 0 1 12 15z"/>',
+  bakery: '<path d="M5 11.5a7 4.5 0 0 1 14 0V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="m9 9.5-1 3M12.5 9l-1 3.5M16 9.5l-1 3"/>',
   bed: '<path d="M3.5 18.5V6M3.5 15h17v3.5M20.5 15v-2.5a3 3 0 0 0-3-3H10V15M6.8 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/>',
 };
 
