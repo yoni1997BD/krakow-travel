@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>App icon source</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>
+  /* Source of icons/*.png. Open with ?size=512 and screenshot #icon at 1 CSS px = 1 image px.
+     The artwork stays inside the central 60%, so it is also safe as a maskable icon. */
+  body { margin: 0; background: #fff; }
+  #icon {
+    width: var(--s);
+    height: var(--s);
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+  }
+  #icon div {
+    width: calc(var(--s) * 0.5);
+    height: calc(var(--s) * 0.5);
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    border: calc(var(--s) * 0.035) solid var(--ink);
+    border-radius: calc(var(--s) * 0.13);
+    box-shadow: calc(var(--s) * 0.035) calc(var(--s) * 0.035) 0 var(--ink);
+    transform: rotate(-6deg);
+    font: 800 calc(var(--s) * 0.42) / 1 var(--font);
+    color: var(--ink);
+    padding-top: calc(var(--s) * 0.035);
+    box-sizing: border-box;
+  }
+</style>
+<body>
+  <div id="icon"><div>K</div></div>
+  <script>
+    document.documentElement.style.setProperty('--s', `${Number(new URLSearchParams(location.search).get('size')) || 512}px`);
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  { "id": "restaurant", "label": "Restaurants", "icon": "🍽️", "color": "#FF8A5B" },
+  { "id": "cafe", "label": "Cafés", "icon": "☕", "color": "#FFC94D" },
+  { "id": "attraction", "label": "Attractions", "icon": "🏰", "color": "#8FB4FF" },
+  { "id": "shopping", "label": "Shopping", "icon": "🛍️", "color": "#F5A3D0" }
+]

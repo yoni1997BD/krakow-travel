@@ -1,0 +1,57 @@
+// Loads destination data (data/*.json) and exposes it to the rest of the app.
+// Nothing here knows about specific places or categories: add records to the JSON files instead.
+
+/** `?dev` in the URL swaps the (empty) production dataset for labelled test fixtures. */
+export const isDev = new URLSearchParams(location.search).has('dev');
+
+const FALLBACK_CATEGORY = { id: 'other', label: 'Other', icon: '📍', color: '#D9DEE2' };
+const FALLBACK_TRIP = { name: 'Kraków', center: [50.0617, 19.9373], zoom: 14 };
+
+let places = [];
+let categories = [];
+let trip = FALLBACK_TRIP;
+let placeById = new Map();
+let categoryById = new Map();
+
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+/** Keeps only usable records and warns about the rest, so one bad line never breaks the app. */
+function validPlaces(records) {
+  const seen = new Set();
+  return records.filter((p) => {
+    const ok =
+      p && typeof p.id === 'string' && p.id && !seen.has(p.id) &&
+      typeof p.name === 'string' && p.name &&
+      Number.isFinite(p.lat) && Number.isFinite(p.lng);
+    if (ok) seen.add(p.id);
+    else console.warn('Skipped invalid place record (needs unique id, name, lat, lng):', p);
+    return ok;
+  });
+}
+
+/** Returns false if something could not be loaded (the app still starts, with what it has). */
+export async function loadData() {
+  const results = await Promise.allSettled([
+    getJson('data/categories.json'),
+    getJson(isDev ? 'dev/test-places.json' : 'data/places.json'),
+    getJson('data/trip.json'),
+  ]);
+  const [cats, recs, tripInfo] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
+  categories = Array.isArray(cats) ? cats.filter((c) => c && c.id && c.label) : [];
+  places = Array.isArray(recs) ? validPlaces(recs) : [];
+  trip = { ...FALLBACK_TRIP, ...tripInfo };
+  placeById = new Map(places.map((p) => [p.id, p]));
+  categoryById = new Map(categories.map((c) => [c.id, c]));
+  results.forEach((r) => r.status === 'rejected' && console.warn('Data failed to load:', r.reason));
+  return results.every((r) => r.status === 'fulfilled');
+}
+
+export const getPlaces = () => places;
+export const getPlace = (id) => placeById.get(id);
+export const getCategories = () => categories;
+export const getCategory = (id) => categoryById.get(id) ?? FALLBACK_CATEGORY;
+export const getTrip = () => trip;

@@ -1,0 +1,9 @@
+# Allow-list: this repository holds only the app, its docs and its deploy workflow.
+# Everything else in the folder (research, design references, cloned repos, test output)
+# is ignored unless it is explicitly listed below.
+/*
+!/.gitignore
+!/.github/
+!/app/
+!/README.md
+!/CLAUDE.md

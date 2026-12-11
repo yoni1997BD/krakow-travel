@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-test</title>
+<body style="font: 16px/1.5 system-ui; padding: 20px">
+<h1>Self-test</h1>
+<pre id="out">running…</pre>
+<script type="module">
+  // Checks for the pure logic in js/geo.js. Open this page through the local server.
+  import { distance, fmtDistance, fmtDuration, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
+
+  const results = [];
+  const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
+  const near = (a, b, tolerance) => Math.abs(a - b) <= tolerance;
+
+  const rynek = { lat: 50.0617, lng: 19.9373 };
+  const wawel = { lat: 50.054, lng: 19.9354 };
+
+  check('distance Rynek → Wawel ≈ 867 m', near(distance(rynek, wawel), 867, 10));
+  check('distance to self is 0', distance(rynek, rynek) === 0);
+
+  check('fmtDistance rounds to 10 m', fmtDistance(447) === '450 m');
+  check('fmtDistance switches to km', fmtDistance(996) === '1.0 km' && fmtDistance(1540) === '1.5 km');
+  check('fmtDuration minutes', fmtDuration(8 * 60 + 10) === '8 min');
+  check('fmtDuration never shows 0', fmtDuration(5) === '1 min');
+  check('fmtDuration hours', fmtDuration(3900) === '1 h 5 min');
+
+  // Reference string from the polyline format docs, here read with 6 decimals.
+  const decoded = decodePolyline6('_p~iF~ps|U_ulLnnqC_mqNvxq`@');
+  check('decodePolyline6 point count', decoded.length === 3);
+  check('decodePolyline6 values', near(decoded[0][0], 3.85, 1e-6) && near(decoded[0][1], -12.02, 1e-6) && near(decoded[2][0], 4.3252, 1e-6));
+
+  // A straight ~1 km path heading north from Rynek.
+  const path = [[50.0617, 19.9373], [50.0662, 19.9373], [50.0707, 19.9373]];
+  const total = pathProgress(rynek, path).remaining;
+  check('path length ≈ 1000 m', near(total, 1000, 10));
+  const halfway = pathProgress({ lat: 50.0662, lng: 19.9373 }, path);
+  check('on route: off ≈ 0, half remaining', halfway.off < 1 && near(halfway.remaining, total / 2, 5));
+  const strayed = pathProgress({ lat: 50.0662, lng: 19.9387 }, path); // ~100 m east of the line
+  check('off route ≈ 100 m (triggers re-route above 40 m)', near(strayed.off, 100, 5) && strayed.off > 40);
+  const drift = pathProgress({ lat: 50.0662, lng: 19.93744 }, path); // ~10 m of GPS drift
+  check('GPS drift stays under the 40 m threshold', drift.off < 40);
+  check('past the end: nothing remaining', pathProgress({ lat: 50.072, lng: 19.9373 }, path).remaining === 0);
+  check('single-point path', near(pathProgress(rynek, [[wawel.lat, wawel.lng]]).off, 867, 10));
+
+  check('Apple Maps link', appleMapsUrl(wawel) === 'https://maps.apple.com/directions?destination=50.054,19.9354&mode=walking');
+
+  const failed = results.filter((r) => r.startsWith('FAIL')).length;
+  document.getElementById('out').textContent = `${results.join('\n')}\n\n${failed ? `${failed} FAILED` : 'ALL PASSED'}`;
+  console[failed ? 'error' : 'log'](`selftest: ${failed ? `${failed} failed` : 'all passed'}`);
+</script>
+</body>
+</html>
