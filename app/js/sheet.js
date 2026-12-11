@@ -5,7 +5,7 @@
 import { on, emit, isFav, isVisited, addRecent } from './store.js';
 import { getCategory } from './data.js';
 import { fmtDistance, walkMinutes, appleMapsUrl, googleMapsUrl } from './geo.js';
-import { el, icon, categoryBadge, metresTo, toggleFavorite, toggleVisit } from './components.js';
+import { el, icon, categoryBadge, kindLabel, metresTo, toggleFavorite, toggleVisit } from './components.js';
 import { galleryStrip, openLightbox, photoUrl, thumbUrl } from './gallery.js';
 import { getMapRoot, setBottomInset, framePlace } from './map.js';
 
@@ -75,7 +75,7 @@ function render() {
       categoryBadge(category, 'badge--lg'),
       el('div', { class: 'ps__titles' },
         el('h2', { class: 'ps__name' }, place.name),
-        el('p', { class: 'ps__meta' }, [category.one ?? category.label, place.subcategory].filter(Boolean).join(' · ')),
+        el('p', { class: 'ps__meta' }, kindLabel(place)),
         place.address && el('p', { class: 'ps__addr' }, place.address)),
       el('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: closePlace, html: icon('close', 'i i--sm') })),
     el('div', { class: 'facts' },

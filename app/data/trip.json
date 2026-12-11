@@ -2,7 +2,32 @@
   "name": "Kraków",
   "start": "2026-12-15",
   "end": "2026-12-19",
-  "center": [50.0617, 19.9373],
+  "center": [
+    50.0617,
+    19.9373
+  ],
   "zoom": 14,
-  "contact": "yoni1997gym@gmail.com"
+  "contact": "yoni1997gym@gmail.com",
+  "welcome": [
+    {
+      "src": "welcome/01-97e35161.webp",
+      "credit": "Jar.ciurus · CC BY-SA 3.0 PL",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_-_Kosciol_Mariacki.jpg"
+    },
+    {
+      "src": "welcome/02-2a91bf6d.webp",
+      "credit": "Zala · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Krak%C3%B3w_jarmark_bo%C5%BConarodzeniowy_11.jpg"
+    },
+    {
+      "src": "welcome/03-22b017d7.webp",
+      "credit": "Zala · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Krak%C3%B3w_jarmark_bo%C5%BConarodzeniowy_06.jpg"
+    },
+    {
+      "src": "welcome/04-96dd9381.webp",
+      "credit": "TimiKowalski · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawel_Royal_Castle_in_Krakow_-_Zamek_na_Wawelu_noc%C4%85.jpg"
+    }
+  ]
 }

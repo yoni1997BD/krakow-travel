@@ -1,7 +1,7 @@
 {
   "name": "Kawiarnia Przykładowa",
   "category": "cafe",
-  "subcategory": "Specialty coffee",
+  "subcategory": "coffee",
   "address": "ul. Floriańska 99, 31-019 Kraków",
   "lat": 50.06437,
   "lng": 19.94098,

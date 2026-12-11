@@ -31,10 +31,17 @@ assert [i['name'].lower() for i in m['items']] == ['latte', 'cake'] and m['items
 assert m['photos'] == [{'src': 'photos/x/01.webp', 'credit': 'Own photo', 'caption': 'Bar'}]
 assert P.merge(m, P.normalize(new)) == m  # re-running the same import changes nothing
 
-# welcome crop: 0.6 portrait around the subject, clamped inside the photo; tall photos lose top and bottom equally
-assert P.portrait_box(3000, 2000, 0.5) == (900, 0, 2100, 2000)
-assert P.portrait_box(3000, 2000, 0.95) == (1800, 0, 3000, 2000)
-assert P.portrait_box(1200, 2400, 0.5) == (0, 200, 1200, 2200)
+# welcome crop: 1:2 portrait around the subject, clamped inside the photo; tall photos lose top and bottom equally
+assert P.portrait_box(3000, 2000, 0.5) == (1000, 0, 2000, 2000)
+assert P.portrait_box(3000, 2000, 0.95) == (2000, 0, 3000, 2000)
+assert P.portrait_box(1000, 2400, 0.5) == (0, 200, 1000, 2200)
+
+# subcategory: one of its category's configured ids, nothing else
+cats = {'cafe': {'id': 'cafe', 'subcategories': [{'id': 'coffee'}]}, 'shopping': {'id': 'shopping'}}
+rec = {'id': 'x', 'name': 'X', 'category': 'cafe', 'lat': 50.06, 'lng': 19.94, 'address': 'ul. Floriańska 1'}
+sub_errors = lambda r: [e for e in P.check_record(r, cats, True)[0] if 'subcategor' in e]
+assert not sub_errors(rec) and not sub_errors({**rec, 'subcategory': 'coffee'})
+assert sub_errors({**rec, 'subcategory': 'tea'}) and sub_errors({**rec, 'category': 'shopping', 'subcategory': 'coffee'})
 
 assert P.instagram_url('https://instagram.com/some_cafe?igsh=abc') == 'https://www.instagram.com/some_cafe/'
 print('OK')

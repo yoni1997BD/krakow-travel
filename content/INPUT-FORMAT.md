@@ -16,7 +16,13 @@ Copy [`templates/place-template.md`](templates/place-template.md) once per place
 
 ### Categories
 
-`restaurant`, `café`, `bakery`, `attraction`, `shopping`. To add another (bars, museums…), just ask.
+- **Cafés & Desserts:** Coffee Shops, Bakeries & Pastries, Desserts, Hot Chocolate
+- **Breakfast & Brunch:** Breakfast, Brunch
+- **Restaurants:** Italian, Asian, Steaks & Meat
+- **Attractions**
+- **Shopping**
+
+Name the category and, if one fits, the subcategory. To add another (bars, museums, Polish food…), just ask.
 
 ### Recommended items
 

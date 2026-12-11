@@ -2,7 +2,7 @@
 // category filter chips, place rows, empty state and the toast. No screen-specific logic here.
 
 import { on, emit, gps, isFav, isVisited, toggleFav, toggleVisited, getPref, setPref } from './store.js';
-import { getCategory, getCategories } from './data.js';
+import { getCategory, getCategories, getSubcategory } from './data.js';
 import { distance, fmtDistance, walkMinutes } from './geo.js';
 
 /** el('button', { class, onclick, ... }, ...children). Strings become text nodes, never HTML. */
@@ -47,6 +47,8 @@ export const ICONS = {
   museum: '<path d="M4 9.5 12 4l8 5.5M5 20h14M6.5 9.5V17M10 9.5V17M14 9.5V17M17.5 9.5V17"/>',
   park: '<path d="M12 21v-6M12 15a5 5 0 0 1-4.5-7.2A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 4.5 4.8A5 5 0 0 1 12 15z"/>',
   bakery: '<path d="M5 11.5a7 4.5 0 0 1 14 0V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="m9 9.5-1 3M12.5 9l-1 3.5M16 9.5l-1 3"/>',
+  breakfast: '<path d="M8.5 5.5c2.5-2 6-1.5 8 .5 2.3 2.3 1.5 4.6 2.6 6.7 1.3 2.6-.3 6.3-4.1 6.8-2.6.4-3.6-1.5-6.4-1-3.2.6-5.4-2.6-4.4-5.6.9-2.8 1.8-5.5 4.3-7.4z"/><circle cx="12" cy="11.5" r="2.8"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   bed: '<path d="M3.5 18.5V6M3.5 15h17v3.5M20.5 15v-2.5a3 3 0 0 0-3-3H10V15M6.8 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/>',
 };
 
@@ -57,11 +59,14 @@ export const icon = (name, cls = 'i') =>
 export const categoryBadge = (category, extraClass = '') =>
   el('span', { class: `badge ${extraClass}`, style: `--c:${category.color}`, html: icon(category.icon), 'aria-hidden': 'true' });
 
-/** "Café · ul. Floriańska" */
-export const placeMeta = (place) => {
-  const category = getCategory(place.category);
-  return [category.one ?? category.label, place.address].filter(Boolean).join(' · ');
+/** "Coffee shop": the subcategory if the place has one, else the category ("Café"). */
+export const kindLabel = (place) => {
+  const kind = getSubcategory(place) ?? getCategory(place.category);
+  return kind.one ?? kind.label;
 };
+
+/** "Coffee shop · ul. Floriańska" */
+export const placeMeta = (place) => [kindLabel(place), place.address].filter(Boolean).join(' · ');
 
 /** Straight-line metres from the current GPS position, or null without a position. */
 export const metresTo = (place) => (gps.position ? distance(gps.position, place) : null);

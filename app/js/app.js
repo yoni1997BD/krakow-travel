@@ -10,11 +10,13 @@ import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
 import home from './screens/home.js';
 import nearby from './screens/nearby.js';
 import saved from './screens/saved.js';
+import search from './screens/search.js';
 
 // Screen registry. To add a screen: create js/screens/<name>.js exporting
 // { id, label, icon, tab: true, mount?(root), render?() } and list it here. Nothing else changes.
+// Without `tab` a screen has no nav tab; `under: '<tab id>'` keeps that tab highlighted (Search sits under Home).
 // The Map tab opens a plain live map centred on you; selecting a place or starting a walk also opens it.
-const screens = [home, nearby, saved, mapScreen];
+const screens = [home, nearby, saved, mapScreen, search];
 
 let current = null;
 let lastTab = home; // where closing the map returns to
@@ -34,7 +36,7 @@ function show(id) {
   document.documentElement.dataset.screen = next.id;
   for (const s of screens) {
     s.root.hidden = s !== next;
-    s.tab?.toggleAttribute('aria-current', s === next);
+    s.tab?.toggleAttribute('aria-current', s === next || s.id === next.under);
   }
   next.render?.();
   if (entering && browsing) {

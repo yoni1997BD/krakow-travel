@@ -1,7 +1,22 @@
 [
-  {"id": "restaurant", "label": "Restaurants", "one": "Restaurant", "icon": "food", "color": "#F28B6D", "itemsTitle": "What to order"},
-  {"id": "cafe", "label": "Cafés", "one": "Café", "icon": "cafe", "color": "#F5B841", "itemsTitle": "What to order"},
-  {"id": "bakery", "label": "Bakeries", "one": "Bakery", "icon": "bakery", "color": "#E3B48A", "itemsTitle": "What to try"},
+  {"id": "cafe", "label": "Cafés & Desserts", "one": "Café", "icon": "cafe", "color": "#F5B841", "itemsTitle": "What to order",
+   "subcategories": [
+     {"id": "coffee", "label": "Coffee Shops", "one": "Coffee shop"},
+     {"id": "bakery", "label": "Bakeries & Pastries", "one": "Bakery"},
+     {"id": "desserts", "label": "Desserts", "one": "Dessert place"},
+     {"id": "hot-chocolate", "label": "Hot Chocolate"}
+   ]},
+  {"id": "breakfast", "label": "Breakfast & Brunch", "one": "Breakfast spot", "icon": "breakfast", "color": "#E3B48A", "itemsTitle": "What to order",
+   "subcategories": [
+     {"id": "breakfast", "label": "Breakfast", "one": "Breakfast spot"},
+     {"id": "brunch", "label": "Brunch", "one": "Brunch spot"}
+   ]},
+  {"id": "restaurant", "label": "Restaurants", "one": "Restaurant", "icon": "food", "color": "#F28B6D", "itemsTitle": "What to order",
+   "subcategories": [
+     {"id": "italian", "label": "Italian", "one": "Italian restaurant"},
+     {"id": "asian", "label": "Asian", "one": "Asian restaurant"},
+     {"id": "steak", "label": "Steaks & Meat", "one": "Steakhouse"}
+   ]},
   {"id": "attraction", "label": "Attractions", "one": "Attraction", "icon": "sight", "color": "#8FA3FA", "itemsTitle": "Highlights", "addressOptional": true},
   {"id": "shopping", "label": "Shopping", "one": "Shop", "icon": "shop", "color": "#F09DC0", "itemsTitle": "What to look for"}
 ]

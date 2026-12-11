@@ -39,6 +39,7 @@ const PRECACHE = [
   'js/screens/home.js',
   'js/screens/nearby.js',
   'js/screens/saved.js',
+  'js/screens/search.js',
   'js/welcome.js',
   'data/places.json',
   'data/categories.json',

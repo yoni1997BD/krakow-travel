@@ -51,13 +51,16 @@ export function showWelcome(trip) {
   const dots = photos.map(() => el('i'));
   const enter = el('button', { class: 'btn btn--primary welcome__enter', type: 'button' }, 'Enter');
   const dates = dateRange(trip);
+  // The licenses (CC BY-SA) ask for author, license, a link and a note of changes: shown for the photo on screen.
+  const credit = el('a', { class: 'welcome__credit', target: '_blank', rel: 'noopener' });
   const root = el('div', { class: 'welcome', role: 'dialog', 'aria-modal': 'true', 'aria-label': `Welcome to ${trip.name}` },
     el('div', { class: 'welcome__stage', 'aria-hidden': 'true' }, layers),
     el('div', { class: 'welcome__body' },
       photos.length > 1 && el('div', { class: 'welcome__dots', 'aria-hidden': 'true' }, dots),
       el('h1', { class: 'welcome__title' }, trip.name),
       dates && el('p', { class: 'sticker welcome__dates num' }, dates),
-      enter));
+      enter,
+      credit));
 
   const behind = ['screens', 'nav', 'walkbar'].map((id) => document.getElementById(id));
   const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -109,6 +112,10 @@ export function showWelcome(trip) {
     shown = next;
     next = -1;
     dots.forEach((d, i) => d.classList.toggle('is-on', i === shown));
+    const { credit: who, sourceUrl } = photos[shown];
+    credit.textContent = who ? `Photo: ${who} · cropped` : '';
+    if (sourceUrl) credit.href = sourceUrl;
+    else credit.removeAttribute('href');
     schedule();
   }
 

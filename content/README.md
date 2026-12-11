@@ -78,17 +78,20 @@ Put all places in one input JSON list and run `upsert` once: it is all-or-nothin
 
 ## Welcome screen photos
 
-The welcome screen (`app/js/welcome.js`) crossfades the photos listed in `app/data/trip.json` under `"welcome"`. With no list there is no welcome screen. It appears on the first launch of each day; add `?welcome` to the URL to see it again.
+The welcome screen (`app/js/welcome.js`) crossfades the photos listed in `app/data/trip.json` under `"welcome"`, with each photo's credit as a link to its source. With no list there is no welcome screen. It appears on the first launch of each day; add `?welcome` to the URL to see it again.
 
 ```
-python content/tools/places.py welcome inbox/welcome/1.jpg inbox/welcome/2.jpg ... --credit "Name / Adobe Stock, licensed" --focus 0.57 0.40 0.43 0.36
+python content/tools/places.py welcome inbox/welcome/1.jpg inbox/welcome/2.jpg ...   --focus 0.6 0.6 0.5 0.4   --credit "Author · CC BY-SA 4.0" "Author 2 · CC BY 4.0" ...   --source-url https://commons.wikimedia.org/wiki/File:... ...
 ```
 
-- **Licensed originals only.** Stock preview files (Adobe Stock `240_F_…jpg` and similar) are comps for mock-ups and must not be published. They are also far too small.
+- **Only photos whose license allows a public website**: Wikimedia Commons (CC0, CC BY, CC BY-SA), Unsplash (not Unsplash+), Pexels, or your own. Check the license on the photo's page and copy the author and license into `--credit`. Never stock previews (Adobe Stock `240_F_…jpg` and similar).
 - The order on the command line is the slideshow order. The command replaces the whole set; old files are deleted.
-- `--focus` gives one value per photo: where the main subject sits, from 0 (left edge) to 1 (right edge). Each photo is cropped to a 3:5 portrait around it, wider than a phone screen so the slow drift has room.
-- Output: `app/welcome/NN-<hash>.webp`, at most 2400 px tall, WebP q86 (quality first; ~300–700 KB each). Metadata is stripped. Nothing is ever enlarged: a crop under 1600 px tall is refused, and `validate` fails if one is listed.
+- `--focus` gives one value per photo: where the main subject sits, from 0 (left edge) to 1 (right edge). Each photo is cropped to a 1:2 portrait around it.
+- Output: `app/welcome/NN-<hash>.webp`, 1200 × 2400 at most, WebP q84 stepping down to stay ≤ 500 KB. Metadata is stripped. Nothing is enlarged: a crop under 1600 px tall is refused, and `validate` fails if one is listed.
+- The screen shows "Photo: <credit> · cropped", linked to `--source-url`, which covers CC BY / BY-SA attribution.
 - Offline: each photo is cached the first time it shows. A photo that isn't cached yet is skipped while offline.
+
+Current photos (all Wikimedia Commons, originals in `inbox/welcome/`): St Mary's Basilica through the Sukiennice arches (Jar.ciurus, CC BY-SA 3.0 PL), the Rynek Christmas tree and the Town Hall Tower at the Christmas market (Zala, CC BY-SA 4.0), Wawel at dusk (TimiKowalski, CC BY-SA 4.0).
 
 ## Favorites and visited history
 

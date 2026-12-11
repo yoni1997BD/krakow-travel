@@ -146,6 +146,17 @@ html[data-screen="map"] .walkbar { display: none; }
 .now > .now__meta { margin-top: -10px; }
 .now__actions { display: flex; gap: 8px; margin-top: 2px; }
 
+/* Home's search bar opens Search; Search's field looks the same, so the tap lands where it seems to. */
+.searchbar, .search { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 0 16px; background: var(--surface); border: var(--b-strong); border-radius: var(--r-btn); box-shadow: var(--shadow-sm); color: var(--muted); font: 500 16px/1 var(--text); }
+.searchbar { transition: transform 160ms var(--ease-out); }
+.searchbar:active { transform: scale(0.98); }
+.search:focus-within { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.search input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; outline: none; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: var(--muted); }
+.chip-row--sub { margin-top: -12px; }
+.chip-row--sub .chip { background: var(--paper); }
+.chip-row--sub .chip[aria-pressed="true"] { background: var(--ink); }
+
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .tile { min-height: 66px; padding: 10px 12px; display: flex; align-items: center; gap: 11px; background: var(--surface); border: var(--b-soft); border-radius: var(--r-item); transition: transform 160ms var(--ease-out); }
 .tile:active { transform: scale(0.97); }
@@ -379,6 +390,7 @@ html[data-screen="map"] .toast.is-on { transform: none; }
 .welcome__title { font: 800 76px/0.9 var(--display); letter-spacing: -0.025em; text-shadow: 0 2px 24px rgb(0 0 0 / 0.35); }
 .welcome .sticker { position: relative; margin: 14px 0 0 2px; font-size: 17px; }
 .welcome__enter { align-self: stretch; margin-top: 32px; min-height: 58px; font-size: 20px; }
+.welcome__credit { align-self: center; display: inline-flex; align-items: center; min-height: 36px; margin-top: 6px; margin-bottom: -10px; font-size: 12px; color: rgb(255 255 255 / 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }

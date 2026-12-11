@@ -3,8 +3,8 @@
 <!-- EXAMPLE ONLY: a fictional café that shows a completely filled-in template. Not real travel content. -->
 
 Name:                Kawiarnia Przykładowa
-Category:            café
-Subcategory:         Specialty coffee
+Category:            Cafés & Desserts
+Subcategory:         Coffee Shops
 Address:             ul. Floriańska 99, 31-019 Kraków
 Google Maps link:    https://maps.app.goo.gl/EXAMPLE
 Instagram:           @kawiarnia.przykladowa

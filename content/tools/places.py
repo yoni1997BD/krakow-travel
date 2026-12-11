@@ -8,7 +8,7 @@ Field reference: content/SCHEMA.md. Workflow: content/README.md.
   python content/tools/places.py photos PLACE_ID IMAGE_OR_FOLDER... --credit TEXT [--caption TEXT] [--source-url URL] [--dev]
   python content/tools/places.py remove-photo PLACE_ID NN [--dev]   (NN = the number at the start of the file name)
   python content/tools/places.py verify PLACE_ID|--all [--links] [--dev]
-  python content/tools/places.py welcome IMAGE... --credit TEXT [--focus X...]   (welcome screen photos, in order)
+  python content/tools/places.py welcome IMAGE... --credit TEXT... [--source-url URL...] [--focus X...]   (welcome screen photos, in order)
 
 --dev works on the test dataset (app/dev/test-places.json, photos in app/dev/photos/).
 Every write is all-or-nothing: the dataset is validated in memory first and replaced atomically.
@@ -58,10 +58,10 @@ SMALL = (720, (70, 60, 52), 80_000)
 HARD_CAP = {'large': 450_000, 'small': 120_000}  # validate fails above these
 MIN_SOURCE_EDGE = 1000
 
-# Welcome screen photos: a portrait crop (width/height) around a focal point, wider than a phone (~0.46)
-# so the slow drift has room. Below WELCOME_MIN_H px tall they would be upscaled on an iPhone, so they are refused.
-WELCOME = (2400, (86, 82, 78), 700_000)
-WELCOME_ASPECT = 0.6
+# Welcome screen photos: a 1:2 portrait crop around a focal point (a phone is ~0.46; the drift zooms past the edges),
+# 1200x2400 at most. Below WELCOME_MIN_H px tall they would look soft on an iPhone, so they are refused.
+WELCOME = (2400, (84, 80, 76, 72), 500_000)
+WELCOME_ASPECT = 0.5
 WELCOME_MIN_H = 1600
 TRIP = APP / 'data' / 'trip.json'
 
@@ -249,6 +249,10 @@ def check_record(rec, cats, dev):
     cat = cats.get(rec.get('category'))
     if not cat:
         err(f'category must be one of: {", ".join(cats)}')
+    elif 'subcategory' in rec:
+        subs = [s['id'] for s in cat.get('subcategories', [])]
+        if rec['subcategory'] not in subs:
+            err(f'subcategory must be one of: {", ".join(subs)}' if subs else f'category "{cat["id"]}" has no subcategories')
     lat, lng = rec.get('lat'), rec.get('lng')
     if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float)) and -90 <= lat <= 90 and -180 <= lng <= 180):
         err('lat and lng are required numbers')
@@ -574,8 +578,12 @@ def portrait_box(w, h, focus, aspect=WELCOME_ASPECT):
 
 def cmd_welcome(args):
     """Replaces the welcome slideshow with these photos, in this order."""
-    if not args.credit:
-        print('--credit is required (for example "Jan Kowalski / Adobe Stock, licensed").')
+    n = len(args.images)
+    credits = args.credit if args.credit and len(args.credit) > 1 else (args.credit or []) * n
+    urls = args.source_url or [None] * n
+    if len(credits) != n or len(urls) != n:
+        print('--credit is required: one for all photos or one per photo (author and license, e.g. "Jan Kowalski · CC BY-SA 4.0"). '
+              '--source-url, if given, needs one per photo.')
         return 1
     focus = args.focus or [0.5] * len(args.images)
     if len(focus) != len(args.images) or not all(0 <= f <= 1 for f in focus):
@@ -602,7 +610,8 @@ def cmd_welcome(args):
         (folder / name).write_bytes(data)
         print(f'{source} -> app/welcome/{name} (crop {box[2] - box[0]}x{box[3] - box[1]}, {len(data) // 1000} KB)')
     trip = load_json(TRIP)
-    trip['welcome'] = [{'src': f'welcome/{name}', 'credit': args.credit} for name, *_ in out]
+    trip['welcome'] = [{'src': f'welcome/{name}', 'credit': c, **({'sourceUrl': u} if u else {})}
+                       for (name, *_), c, u in zip(out, credits, urls)]
     write_json_atomic(TRIP, trip)
     keep = {name for name, *_ in out}
     for old in folder.glob('*.webp'):
@@ -704,7 +713,8 @@ def main(argv=None):
         p.add_argument('--dev', action='store_true', help='work on the test dataset (app/dev/)')
     w = sub.add_parser('welcome')
     w.add_argument('images', nargs='+')
-    w.add_argument('--credit')
+    w.add_argument('--credit', nargs='+', help='author and license: one for all photos, or one per photo')
+    w.add_argument('--source-url', nargs='+', help='per photo: the page with its license (shown as the credit link)')
     w.add_argument('--focus', nargs='+', type=float, help='per photo: where the subject is, 0 = left edge, 1 = right edge')
     w.add_argument('--allow-small', action='store_true', help='local preview with undersized images; never publish')
     args = ap.parse_args(argv)

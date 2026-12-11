@@ -11,7 +11,7 @@ Everything in `app/` is published on a **public** website (GitHub Pages). Only p
 | `id` | **yes** | slug `a-z0-9-` | Stable key for favorites, visited and recently viewed. **Never change it** after it is published. |
 | `name` | **yes** | text | Title. Keep the original Polish name (`Charlotte Chleb i Wino`). |
 | `category` | **yes** | category id | One of the ids in `app/data/categories.json` (see below). Sets the badge, colour, map marker and filters. |
-| `subcategory` | no | text | After the category: "Bakery · French bakery & wine bar". |
+| `subcategory` | no | subcategory id | One of the category's `subcategories` ids (see below), e.g. `"coffee"`. Shown instead of the category ("Coffee shop") and used by the Search filters. Leave it out if none fits. |
 | `address` | **yes**, except attractions | text | Exact street address, e.g. `plac Szczepański 2, 31-011 Kraków`. Optional only for categories marked `addressOptional` (attraction: parks, viewpoints). |
 | `lat`, `lng` | **yes** | numbers | The entrance of this exact branch, at least 5 decimals. |
 | `desc` | no | text | 1–2 sentences. |
@@ -73,17 +73,19 @@ The section title comes from the category's `itemsTitle` ("What to order", "What
 
 `app/data/categories.json`:
 
-| id | Label | Items title | Address |
-|---|---|---|---|
-| `restaurant` | Restaurants | What to order | required |
-| `cafe` | Cafés | What to order | required |
-| `bakery` | Bakeries | What to try | required |
-| `attraction` | Attractions | Highlights | optional |
-| `shopping` | Shopping | What to look for | required |
+| id | Label | Subcategory ids | Items title | Address |
+|---|---|---|---|---|
+| `cafe` | Cafés & Desserts | `coffee`, `bakery`, `desserts`, `hot-chocolate` | What to order | required |
+| `breakfast` | Breakfast & Brunch | `breakfast`, `brunch` | What to order | required |
+| `restaurant` | Restaurants | `italian`, `asian`, `steak` | What to order | required |
+| `attraction` | Attractions | none | Highlights | optional |
+| `shopping` | Shopping | none | What to look for | required |
 
 To add a category (for example bars), add one line there:
 `{ "id": "bar", "label": "Bars", "one": "Bar", "icon": "bar", "color": "#B9A7FF", "itemsTitle": "What to order" }`.
-`icon` must be a name in `ICONS` in `app/js/components.js`. Filters, Home tiles and map markers pick the new category up automatically.
+`icon` must be a name in `ICONS` in `app/js/components.js`. Filters, Home tiles, Search and map markers pick the new category up automatically.
+
+To add a subcategory, add it to its category's `subcategories` list: `{ "id": "wine", "label": "Wine Bars", "one": "Wine bar" }` (`one` is the singular shown on a place; it defaults to `label`). Search shows it as a filter chip straight away. Never rename or remove a subcategory id that places use: `validate` reports them.
 
 ## Ids
 

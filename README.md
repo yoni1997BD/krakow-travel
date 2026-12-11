@@ -39,7 +39,7 @@ python -m http.server 8123
 
 Open <http://localhost:8123>. Any static server works. It must be `http://localhost` or HTTPS, not `file://`.
 
-- `http://localhost:8123/?dev` loads eight labelled test places (café, two bakery branches, restaurant, attractions, shop, minimal records) from `app/dev/test-places.json`, with placeholder photos in `app/dev/photos/`.
+- `http://localhost:8123/?dev` loads eight labelled test places (cafés, two bakery branches, restaurant, attractions, shop, minimal records) from `app/dev/test-places.json`, with placeholder photos in `app/dev/photos/`.
 - `http://localhost:8123/dev/selftest.html` runs the checks for distance, time, formatting and route geometry.
 - After editing a file, reload **twice**: the service worker serves the cached copy first and updates it in the background.
 
@@ -64,7 +64,7 @@ Travel Application/
     js/sheet.js            map state 1: the place sheet
     js/gallery.js          photo strip and full-screen photo viewer
     js/routing.js          map state 2: route requests, progress, re-routing, arrival
-    js/screens/            home.js, nearby.js, saved.js
+    js/screens/            home.js, nearby.js, saved.js, search.js (no tab; opened from Home)
     js/welcome.js          welcome screen: trip photos crossfading behind the title, first launch each day
     welcome/               welcome photos (created by the import tool's welcome command)
     data/places.json       the places          ← empty for now; filled with content/tools/places.py
@@ -99,12 +99,13 @@ Add one line to `app/data/categories.json`:
 ```
 
 - `label` is the plural used on chips and tiles; `one` is the singular used in "Bar · ul. Szeroka".
-- `icon` is one of the names in the `ICONS` map in `js/components.js`: `food`, `cafe`, `bakery`, `sight`, `shop`, `bar`, `museum`, `park`, `bed`, `star`, `pin`. To add another icon, add its SVG path there.
+- `subcategories` (optional): `[{ "id": "wine", "label": "Wine Bars", "one": "Wine bar" }]`. Search shows them as a second row of chips once the category is picked; a place's `"subcategory"` is one of these ids.
+- `icon` is one of the names in the `ICONS` map in `js/components.js`: `food`, `cafe`, `bakery`, `breakfast`, `sight`, `shop`, `bar`, `museum`, `park`, `bed`, `star`, `pin`. To add another icon, add its SVG path there.
 - `itemsTitle` is the heading of the recommended-items section ("What to order"); `addressOptional: true` lets places in this category skip the street address (outdoor attractions).
 
 ## Add a screen
 
-1. Create `app/js/screens/<name>.js` exporting `{ id, label, icon, tab: true, mount?(root), render?() }`. `mount` runs once; `render` runs each time the screen is shown and whenever favorites, visited or preferences change. Copy `saved.js` as a starting point.
+1. Create `app/js/screens/<name>.js` exporting `{ id, label, icon, tab: true, mount?(root), render?() }` (leave out `tab` for a screen opened from another one, like Search; `under: 'home'` keeps that tab highlighted). `mount` runs once; `render` runs each time the screen is shown and whenever favorites, visited or preferences change. Copy `saved.js` as a starting point.
 2. Import it in `app/js/app.js` and add it to the `screens` array. The tab and the `#id` route are created from that entry.
 3. Add the file to `PRECACHE` in `app/sw.js` so it is available on the first offline launch.
 

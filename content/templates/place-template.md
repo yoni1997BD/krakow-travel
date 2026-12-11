@@ -3,8 +3,8 @@
 <!-- Copy this block once per place. Leave out any line you don't know; never guess. -->
 
 Name:
-Category:            (restaurant / café / bakery / attraction / shopping)
-Subcategory:         (optional, e.g. "Specialty coffee", "Pierogi", "Castle")
+Category:            (Cafés & Desserts / Breakfast & Brunch / Restaurants / Attractions / Shopping)
+Subcategory:         (optional: Coffee Shops, Bakeries & Pastries, Desserts, Hot Chocolate / Breakfast, Brunch / Italian, Asian, Steaks & Meat)
 Address:             (exact street address of THIS branch; optional only for parks and outdoor sights)
 Google Maps link:    (best source for the exact location)
 Instagram:           (profile link or @handle)

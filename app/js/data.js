@@ -66,3 +66,6 @@ export const getPlace = (id) => placeById.get(id);
 export const getCategories = () => categories;
 export const getCategory = (id) => categoryById.get(id) ?? FALLBACK_CATEGORY;
 export const getTrip = () => trip;
+/** The place's subcategory from its category's "subcategories" list, or null. */
+export const getSubcategory = (place) =>
+  getCategory(place.category).subcategories?.find((s) => s.id === place.subcategory) ?? null;

@@ -1,10 +1,11 @@
-// Home: what is closest right now, category shortcuts and recently viewed places.
+// Home: what is closest right now, the way into Search (search bar and category tiles) and recently viewed places.
 
 import { on, emit, gps, getRecent } from '../store.js';
 import { getPlaces, getPlace, getCategories, getTrip, isDev } from '../data.js';
 import { distance, walkMinutes } from '../geo.js';
 import { el, icon, categoryBadge, placeItem, placeMeta, sortPlaces, setCategory } from '../components.js';
 import { startGps } from '../gps.js';
+import { openSearch } from './search.js';
 
 const DAY_MS = 86400000;
 const go = (screenId) => emit('go', screenId);
@@ -79,10 +80,11 @@ function render() {
 
     nowCard(places),
 
-    el('div', { class: 'section-head' }, el('h2', {}, 'Browse')),
+    el('button', { class: 'searchbar', type: 'button', onclick: () => openSearch({ focus: true }) },
+      el('span', { html: icon('search') }), 'Search places, dishes, streets'),
     el('div', { class: 'tiles' }, getCategories().map((category) => {
       const count = places.filter((p) => p.category === category.id).length;
-      return el('button', { class: 'tile', type: 'button', onclick: () => { setCategory(category.id); go('nearby'); } },
+      return el('button', { class: 'tile', type: 'button', onclick: () => openSearch({ category: category.id }) },
         categoryBadge(category),
         el('span', {}, el('b', {}, category.label), el('span', { class: 'tile__count num' }, count === 1 ? '1 place' : `${count} places`)));
     })),
