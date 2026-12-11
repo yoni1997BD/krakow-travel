@@ -2,7 +2,7 @@
 // - App files: served from cache straight away, refreshed in the background (next launch gets the update).
 // - Map tiles and label fonts (OpenFreeMap): only what the user has already viewed is kept,
 //   capped, and refreshed after 7 days. No area is ever downloaded in advance.
-// - Place photos (photos/): kept once viewed, capped, refreshed in the background. Never precached.
+// - Place photos (photos/) and welcome photos (welcome/): kept once viewed, capped, refreshed in the background. Never precached.
 //   Photo files are immutable: a replaced photo gets a new file name, so an old copy is never pinned.
 // - Routing requests and dev/ fixtures are never cached.
 
@@ -39,6 +39,7 @@ const PRECACHE = [
   'js/screens/home.js',
   'js/screens/nearby.js',
   'js/screens/saved.js',
+  'js/welcome.js',
   'data/places.json',
   'data/categories.json',
   'data/trip.json',
@@ -111,6 +112,7 @@ self.addEventListener('fetch', (event) => {
   if (url.hostname === TILE_HOST) return event.respondWith(fromTiles(event));
   if (url.origin !== self.location.origin) return; // routing services etc. go straight to the network
   if (url.pathname.includes('/dev/')) return; // test fixtures are never cached
-  if (url.pathname.includes('/photos/')) return event.respondWith(staleWhileRevalidate(event, PHOTOS, PHOTO_LIMIT));
+  // Welcome photos are immutable too (content-hashed names), so they share the photo cache and survive deploys.
+  if (url.pathname.includes('/photos/') || url.pathname.includes('/welcome/')) return event.respondWith(staleWhileRevalidate(event, PHOTOS, PHOTO_LIMIT));
   event.respondWith(staleWhileRevalidate(event, SHELL));
 });

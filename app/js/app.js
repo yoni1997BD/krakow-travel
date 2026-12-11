@@ -1,7 +1,8 @@
 // Boot, navigation and wiring between modules.
 
 import { on } from './store.js';
-import { loadData } from './data.js';
+import { loadData, getTrip } from './data.js';
+import { showWelcome } from './welcome.js';
 import { el, icon, toast } from './components.js';
 import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe } from './map.js';
 import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from './sheet.js';
@@ -103,6 +104,7 @@ async function boot() {
 
   show(location.hash.slice(1));
   syncMap();
+  showWelcome(getTrip()); // over the first screen, once a day; walks never survive a relaunch, so none is interrupted
   if (!loaded) toast("Some data couldn't be loaded. Check your connection and reopen the app.");
 
   navigator.storage?.persist?.(); // ask the browser not to evict favorites when storage runs low

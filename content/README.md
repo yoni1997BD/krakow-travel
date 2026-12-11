@@ -76,6 +76,20 @@ Run commands from `Travel Application/`.
 
 Put all places in one input JSON list and run `upsert` once: it is all-or-nothing and prints added / updated / unchanged / rejected. Then run `photos` per place, `validate` once at the end, one commit.
 
+## Welcome screen photos
+
+The welcome screen (`app/js/welcome.js`) crossfades the photos listed in `app/data/trip.json` under `"welcome"`. With no list there is no welcome screen. It appears on the first launch of each day; add `?welcome` to the URL to see it again.
+
+```
+python content/tools/places.py welcome inbox/welcome/1.jpg inbox/welcome/2.jpg ... --credit "Name / Adobe Stock, licensed" --focus 0.57 0.40 0.43 0.36
+```
+
+- **Licensed originals only.** Stock preview files (Adobe Stock `240_F_…jpg` and similar) are comps for mock-ups and must not be published. They are also far too small.
+- The order on the command line is the slideshow order. The command replaces the whole set; old files are deleted.
+- `--focus` gives one value per photo: where the main subject sits, from 0 (left edge) to 1 (right edge). Each photo is cropped to a 3:5 portrait around it, wider than a phone screen so the slow drift has room.
+- Output: `app/welcome/NN-<hash>.webp`, at most 2400 px tall, WebP q86 (quality first; ~300–700 KB each). Metadata is stripped. Nothing is ever enlarged: a crop under 1600 px tall is refused, and `validate` fails if one is listed.
+- Offline: each photo is cached the first time it shows. A photo that isn't cached yet is skipped while offline.
+
 ## Favorites and visited history
 
 They are stored on the phone by place `id`. Keeping ids stable (the tool never changes them) keeps the user's history. Deleting a place from `places.json` silently drops it from their lists, so only delete on request.

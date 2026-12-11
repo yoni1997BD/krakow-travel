@@ -65,10 +65,12 @@ Travel Application/
     js/gallery.js          photo strip and full-screen photo viewer
     js/routing.js          map state 2: route requests, progress, re-routing, arrival
     js/screens/            home.js, nearby.js, saved.js
+    js/welcome.js          welcome screen: trip photos crossfading behind the title, first launch each day
+    welcome/               welcome photos (created by the import tool's welcome command)
     data/places.json       the places          ← empty for now; filled with content/tools/places.py
     photos/<id>/           optimized place photos (created by the import tool)
     data/categories.json   category config
-    data/trip.json         trip name, dates, map centre, contact
+    data/trip.json         trip name, dates, map centre, contact, welcome photos
     dev/                   test fixtures, self-test, icon source (not part of the app)
     icons/                 app icons
     vendor/                MapLibre GL JS and the two fonts, each with its license

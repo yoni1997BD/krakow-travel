@@ -8,6 +8,7 @@ Field reference: content/SCHEMA.md. Workflow: content/README.md.
   python content/tools/places.py photos PLACE_ID IMAGE_OR_FOLDER... --credit TEXT [--caption TEXT] [--source-url URL] [--dev]
   python content/tools/places.py remove-photo PLACE_ID NN [--dev]   (NN = the number at the start of the file name)
   python content/tools/places.py verify PLACE_ID|--all [--links] [--dev]
+  python content/tools/places.py welcome IMAGE... --credit TEXT [--focus X...]   (welcome screen photos, in order)
 
 --dev works on the test dataset (app/dev/test-places.json, photos in app/dev/photos/).
 Every write is all-or-nothing: the dataset is validated in memory first and replaced atomically.
@@ -56,6 +57,13 @@ LARGE = (1600, (78, 70, 62), 300_000)
 SMALL = (720, (70, 60, 52), 80_000)
 HARD_CAP = {'large': 450_000, 'small': 120_000}  # validate fails above these
 MIN_SOURCE_EDGE = 1000
+
+# Welcome screen photos: a portrait crop (width/height) around a focal point, wider than a phone (~0.46)
+# so the slow drift has room. Below WELCOME_MIN_H px tall they would be upscaled on an iPhone, so they are refused.
+WELCOME = (2400, (86, 82, 78), 700_000)
+WELCOME_ASPECT = 0.6
+WELCOME_MIN_H = 1600
+TRIP = APP / 'data' / 'trip.json'
 
 
 # ---------- Paths ----------
@@ -357,10 +365,27 @@ def report(errors, warnings):
 
 # ---------- Commands ----------
 
+def check_welcome():
+    """Welcome photos listed in trip.json exist, follow the naming rule and are sharp enough for a phone."""
+    from PIL import Image
+    errors = []
+    for ph in load_json(TRIP).get('welcome', []):
+        src = ph.get('src', '')
+        if not re.match(r'^welcome/\d{2}-[0-9a-f]{8}\.webp$', src) or not ph.get('credit'):
+            errors.append(f'welcome photo "{src}" needs src welcome/NN-xxxxxxxx.webp and a credit (use the welcome command)')
+        elif not (APP / src).is_file():
+            errors.append(f'welcome photo app/{src} is missing')
+        elif Image.open(APP / src).height < WELCOME_MIN_H:
+            errors.append(f'welcome photo app/{src} is under {WELCOME_MIN_H} px tall (a preview, not a licensed original?)')
+    return errors
+
+
 def cmd_validate(args):
     cats = load_categories()
     places = load_json(dataset_path(args.dev))
     errors, warnings = check_dataset(places, cats, args.dev)
+    if not args.dev:
+        errors += check_welcome()
     report(errors, warnings)
     print(f'{dataset_path(args.dev).relative_to(ROOT).as_posix()}: {len(places)} places, '
           f'{len(errors)} errors, {len(warnings)} warnings')
@@ -536,6 +561,58 @@ def cmd_photos(args):
     return 0
 
 
+def portrait_box(w, h, focus, aspect=WELCOME_ASPECT):
+    """Crop box (left, top, right, bottom) of the given width/height ratio, centred on focus (0-1 across) where it fits."""
+    if w / h > aspect:
+        cw = round(h * aspect)
+        left = min(max(round(focus * w - cw / 2), 0), w - cw)
+        return left, 0, left + cw, h
+    ch = round(w / aspect)
+    top = (h - ch) // 2
+    return 0, top, w, top + ch
+
+
+def cmd_welcome(args):
+    """Replaces the welcome slideshow with these photos, in this order."""
+    if not args.credit:
+        print('--credit is required (for example "Jan Kowalski / Adobe Stock, licensed").')
+        return 1
+    focus = args.focus or [0.5] * len(args.images)
+    if len(focus) != len(args.images) or not all(0 <= f <= 1 for f in focus):
+        print('--focus needs one value from 0 (left edge) to 1 (right edge) per photo.')
+        return 1
+    folder = APP / 'welcome'
+    out = []
+    for i, (f, fx) in enumerate(zip(map(Path, args.images), focus), 1):
+        try:
+            im = prepare(f)
+        except Exception as e:
+            print(f'ERROR {f.name}: not a readable image ({e}). Nothing was written.')
+            return 1
+        box = portrait_box(*im.size, fx)
+        crop_h = box[3] - box[1]
+        if crop_h < WELCOME_MIN_H and not args.allow_small:
+            print(f'ERROR {f.name}: {im.size[0]}x{im.size[1]} px is too small for a full-screen phone photo '
+                  f'(needs {WELCOME_MIN_H} px tall; it would be upscaled). Use the full-size licensed download. Nothing was written.')
+            return 1
+        data = encode(im.crop(box), WELCOME)  # never enlarged: thumbnail() only shrinks
+        out.append((f'{i:02d}-{hashlib.sha256(data).hexdigest()[:8]}.webp', data, f.name, box))
+    folder.mkdir(exist_ok=True)
+    for name, data, source, box in out:
+        (folder / name).write_bytes(data)
+        print(f'{source} -> app/welcome/{name} (crop {box[2] - box[0]}x{box[3] - box[1]}, {len(data) // 1000} KB)')
+    trip = load_json(TRIP)
+    trip['welcome'] = [{'src': f'welcome/{name}', 'credit': args.credit} for name, *_ in out]
+    write_json_atomic(TRIP, trip)
+    keep = {name for name, *_ in out}
+    for old in folder.glob('*.webp'):
+        if old.name not in keep:
+            old.unlink()
+    if args.allow_small:
+        print('PREVIEW ONLY: undersized photos were allowed. validate will fail until they are replaced; do not publish.')
+    return 0
+
+
 def cmd_remove_photo(args):
     path = dataset_path(args.dev)
     places = load_json(path)
@@ -625,9 +702,14 @@ def main(argv=None):
     ve.add_argument('--links', action='store_true')
     for p in (v, u, ph, rm, ve):
         p.add_argument('--dev', action='store_true', help='work on the test dataset (app/dev/)')
+    w = sub.add_parser('welcome')
+    w.add_argument('images', nargs='+')
+    w.add_argument('--credit')
+    w.add_argument('--focus', nargs='+', type=float, help='per photo: where the subject is, 0 = left edge, 1 = right edge')
+    w.add_argument('--allow-small', action='store_true', help='local preview with undersized images; never publish')
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding='utf-8')
-    return {'validate': cmd_validate, 'upsert': cmd_upsert, 'photos': cmd_photos,
+    return {'validate': cmd_validate, 'upsert': cmd_upsert, 'photos': cmd_photos, 'welcome': cmd_welcome,
             'remove-photo': cmd_remove_photo, 'verify': cmd_verify}[args.cmd](args)
 
 
