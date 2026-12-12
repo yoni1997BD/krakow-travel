@@ -62,6 +62,7 @@ python -m http.server 8123
 Open <http://localhost:8123>. Any static server works. It must be `http://localhost` or HTTPS, not `file://`.
 
 - `http://localhost:8123/?dev` loads eight labelled test places (cafés, two bakery branches, restaurant, attractions, shop, minimal records) from `app/dev/test-places.json`, with placeholder photos in `app/dev/photos/`.
+- `http://localhost:8123/?private` adds the reference-only research photos (no permission to publish) from the git-ignored `app/private/` folder to the production places, so their galleries can be checked locally. Build it with `python content/tools/withheld.py` (see `content/README.md` → Research packages). It never reaches GitHub or the live site.
 - `http://localhost:8123/dev/selftest.html` runs the checks for distance, time, formatting, route geometry and opening hours.
 - After editing a file, reload **twice**: the service worker serves the cached copy first and updates it in the background.
 

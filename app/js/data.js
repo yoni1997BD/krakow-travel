@@ -3,6 +3,8 @@
 
 /** `?dev` in the URL swaps the (empty) production dataset for labelled test fixtures. */
 export const isDev = new URLSearchParams(location.search).has('dev');
+/** `?private` (local only) adds the reference-only research photos from the git-ignored private/ folder (content/tools/withheld.py). */
+const isPrivate = new URLSearchParams(location.search).has('private');
 
 const FALLBACK_CATEGORY = { id: 'other', label: 'Other', one: 'Place', icon: 'pin', color: '#D9D4CA' };
 // Categories that exist for the UI but never appear in chips, tiles or filters (no places have them).
@@ -48,6 +50,14 @@ const normalize = (p) => ({
   also: Array.isArray(p.also) ? p.also.filter((c) => typeof c === 'string') : [],
 });
 
+/** Appends a place's preview photos after its own and links its items to them ({ id: { photos, items: { name: src } } }). */
+const withPreviewPhotos = (list, extra) => list.map((p) => {
+  const x = extra[p.id];
+  if (!x) return p;
+  const photos = [...p.photos, ...objects(x.photos).filter((ph) => typeof ph.src === 'string')];
+  return { ...p, photos, items: p.items.map((item) => (!item.photo && x.items?.[item.name] ? { ...item, photo: x.items[item.name] } : item)) };
+});
+
 /** Returns false if something could not be loaded (the app still starts, with what it has). */
 export async function loadData() {
   const results = await Promise.allSettled([
@@ -59,7 +69,8 @@ export async function loadData() {
   const [cats, recs, tripInfo, evs] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
   categories = Array.isArray(cats) ? cats.filter((c) => c && c.id && c.label) : [];
   places = Array.isArray(recs) ? validPlaces(recs).map(normalize) : [];
-  trip = { ...FALLBACK_TRIP, ...tripInfo };
+  if (isPrivate) places = withPreviewPhotos(places, await getJson('private/photos.json').catch(() => ({})));
+  trip ={ ...FALLBACK_TRIP, ...tripInfo };
   placeById = new Map(places.map((p) => [p.id, p]));
   categoryById = new Map(categories.map((c) => [c.id, c]));
   // Events (content/SCHEMA.md → Events) belong to a place; one whose place is missing is dropped.

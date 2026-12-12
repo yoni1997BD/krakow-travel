@@ -9,3 +9,5 @@
 !/README.md
 !/CLAUDE.md
 __pycache__/
+# Local-only preview of reference-only research photos (content/tools/withheld.py): never published.
+/app/private/

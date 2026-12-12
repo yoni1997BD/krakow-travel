@@ -736,7 +736,7 @@ def cmd_upsert(args):
 
 def encode(img, spec):
     """Resized WebP bytes under the size cap (quality steps down as needed). No metadata is written.
-    A very grainy photo still over the hard cap (1.5 x cap) at the lowest quality is made 15 % smaller until it fits."""
+    A very grainy photo still over the cap at the lowest quality is made 15 % smaller until it fits (never under half the edge)."""
     from PIL import Image
     edge, qualities, cap = spec
     im = img.copy()
@@ -746,7 +746,7 @@ def encode(img, spec):
         im.save(buf, 'WEBP', quality=q, method=6)
         if buf.tell() <= cap:
             break
-    while buf.tell() > cap * 1.5 and max(im.size) > edge // 2:
+    while buf.tell() > cap and max(im.size) > edge // 2:
         im.thumbnail((int(max(im.size) * 0.85),) * 2, Image.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, 'WEBP', quality=qualities[-1], method=6)

@@ -12,8 +12,8 @@
 - Tabs are Home, Nearby, Plan, Saved, Map. `README.md` explains how to add categories and screens.
 - **Categories** (`app/data/categories.json`): Cafés & Desserts, Breakfast & Brunch, Restaurants (steak, sushi, italian), Attractions & Sightseeing, Christmas, Nightlife, Shopping, each with subcategories. A place has one primary `category`/`subcategory` (badge, marker colour) plus optional `also` classifications; `inCategory()` in `app/js/data.js` is the single test used by Home counts, Search, Nearby, filters and the Plan picker. One record = one map pin.
 - **Lazy extras:** structured menus (`app/data/menus/<key>.json`, `app/js/menu.js`, opened by **View menu**) and visitor info (`app/data/visit.json`, `app/js/visit.js`) load only when needed and sit in the service worker's capped `extras` cache, never precached. Events (`app/data/events.json`, `app/js/events.js`, Kraków time in `app/js/hours.js`) load with the places; Search shows them by day under "What's on" and in each place sheet, and **Add to plan** adds the venue at the event's time.
-- Photos are published only with permission or an open licence; Instagram photos marked reference-only in the research packages stay local.
-- Production data: 150 places, 56 menus, 32 events (Dec 2026). Test places live in `app/dev/test-places.json` (`?dev`, with `test-events.json` and `test-visit.json`).
+- Photos are published only with permission or an open licence; Instagram photos marked reference-only in the research packages stay local. `content/tools/withheld.py` prepares them in the git-ignored `app/private/` (local `?private` preview, never cached by the service worker) and writes the coverage audit; never commit or deploy `app/private/`.
+- Production data: 150 places, 447 photos, 56 menus, 32 events (Dec 2026). Test places live in `app/dev/test-places.json` (`?dev`, with `test-events.json` and `test-visit.json`).
 - Pushing to `main` deploys `app/` to GitHub Pages. Ask before pushing.
 
 ## Place content (adding or updating places)

@@ -70,4 +70,9 @@ sushi = {'placeId': 'x', 'name': 'X', 'status': 'partial', 'source': {'url': 'ht
 m = P.normalize_menu(sushi)
 assert m['status'] == 'partial' and m['dateNote'] == 'PDF from 2022' and m['sections'][0]['items'][0] == {'name': 'Sake', 'priceText': '27 / 30', 'pieces': 2}
 assert not P.check_menu('x', m, {'x'})[0]
+
+# photos: a grainy image still ends up under the documented size caps (300 KB full size, 80 KB thumbnail)
+from PIL import Image
+grainy = Image.merge('RGB', [Image.effect_noise((1600, 1200), s) for s in (40, 50, 60)])
+assert len(P.encode(grainy, P.LARGE)) <= P.LARGE[2] and len(P.encode(grainy, P.SMALL)) <= P.SMALL[2]
 print('OK')
