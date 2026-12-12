@@ -92,7 +92,7 @@ The research folder (`מחקרים/Krakow_*_Import_Package/`) holds packages wit
 6. **Hours and serving times.** Write date-specific changes as exceptions (`Dec 18 10:00–14:00`). Put breakfast or brunch times in `serving`, not in `hours`.
 7. **Photos.** Import only photos whose `usage.publishable` is `true` in `photo-sources.json`, such as Wikimedia Commons files under CC BY, CC BY-SA or public domain. Pass the given `--credit`, `--caption` and `--source-url`.
    - The `usage.publishable` flag can be wrong: a Wikimedia Commons file under CC0, CC BY or CC BY-SA may be published even when the package says reference-only. Check the licence on its Commons page.
-   - Instagram and official-website photos marked reference-only stay in the research folder until the business allows publication. Permission for one collection never covers another.
+   - Instagram and official-website photos marked reference-only stay in the research folder until the user confirms permission. Permission for one collection never covers another. (The user confirmed it for every Dec 2026 collection on 2026-12-12; those photos are published with the credit "…, used with permission".)
    - `python content/tools/withheld.py --reports ../reports` prepares those reference-only photos with the same encoder into the git-ignored `app/private/` folder, viewable at `http://localhost:8123/?private`. It also writes `photo-coverage-audit.md` (every place: research photos, in the app, excluded and why) and `withheld-photos.md` (each withheld photo with its original file and post link, ready for `places.py photos` once the business agrees). Its contact-sheet exclusions and merged ids are listed at the top of the script.
    - Look at a contact sheet first. Drop near-duplicates, photos of another branch or event, and promotional graphics.
    - Keep 8 photos or fewer per place.
@@ -121,7 +121,7 @@ They are stored on the phone by place `id`. Keeping ids stable (the tool never c
 
 ## Performance budget
 
-Measured with the 150 places of Dec 2026 (447 photos, 56 menus, 32 events): Home is ready in about 0.3 s on localhost. Startup loads `places.json` (480 KB, about 1/4 of that gzipped), `events.json` (14 KB) and the app files. It loads no photo, menu or visitor info. A menu (4–36 KB) loads only when opened.
+Measured with the 150 places of Dec 2026 (955 photos, 56 menus, 32 events): Home is ready in about 0.3 s on localhost. Startup loads `places.json` (480 KB, about 1/4 of that gzipped), `events.json` (14 KB) and the app files. It loads no photo, menu or visitor info. A menu (4–36 KB) loads only when opened.
 
 Earlier test with 300 places × 5 photos:
 - 565 KB JSON

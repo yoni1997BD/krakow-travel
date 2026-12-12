@@ -2,7 +2,7 @@
 // distance is straight-line from the GPS position (never a routing request per place), opening status comes from
 // hours.js in Kraków time. Filters touch only the place markers: never the route, the destination, the stay or the plan.
 
-import { on, emit, gps, getPref, setPref, isFav, isVisited } from './store.js';
+import { on, emit, gps, isFav, isVisited } from './store.js';
 import { getPlaces, getCategories, getCategory, inCategory } from './data.js';
 import { distance } from './geo.js';
 import { hoursStatus } from './hours.js';
@@ -24,7 +24,9 @@ const clean = (f) => ({
   hideVisited: Boolean(f?.hideVisited),
 });
 
-let filters = clean(getPref('filters'));
+// Every launch starts with all places on the map; a filter you pick lasts until the app is closed. Restoring it on the
+// next launch made the map look empty of everything but, say, cafés with no obvious reason.
+let filters = clean(DEFAULTS);
 
 export const getFilters = () => filters;
 export const filtersActive = (f = filters) => Boolean(f.cats.length || f.subs.length || f.radius || f.hours !== 'any' || f.savedOnly || f.hideVisited);
@@ -52,7 +54,6 @@ export const matchCount = (f = filters) => getPlaces().filter((p) => placeVisibl
 
 function apply(next) {
   filters = clean(next);
-  setPref('filters', filters);
   emit('filters');
 }
 

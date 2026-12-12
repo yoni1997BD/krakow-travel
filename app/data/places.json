@@ -4445,7 +4445,65 @@
         "link": "https://globaltips.menu/Muhabbet"
       }
     ],
-    "menu": "muhabbet"
+    "menu": "muhabbet",
+    "photos": [
+      {
+        "src": "photos/muhabbet/01-0a175e28.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "French toast with strawberries and pomegranate",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DfF5MhkjCwk/",
+        "hash": "0a175e288cbaeb27"
+      },
+      {
+        "src": "photos/muhabbet/02-1f508546.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Poached egg toast with beet microgreens",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DduJlx9DBUH/",
+        "hash": "1f5085463eb7c4f2"
+      },
+      {
+        "src": "photos/muhabbet/03-cc1e5a06.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Copper pan with figs and pişmaniye floss",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DdKN86MjNj1/",
+        "hash": "cc1e5a061418e76f"
+      },
+      {
+        "src": "photos/muhabbet/04-99e152cb.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Poached egg on toast with beetroot",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DgYf2mFDDww/",
+        "hash": "99e152cb66d5a0bb"
+      },
+      {
+        "src": "photos/muhabbet/05-5a11f6bf.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Toast topped with chanterelles and sauce",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/Dcl595YDDfk/",
+        "hash": "5a11f6bff228ab22"
+      },
+      {
+        "src": "photos/muhabbet/06-1ea41d6f.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Pancakes with strawberries and blueberries",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/Da1G7FIjApL/",
+        "hash": "1ea41d6fea505bbf"
+      },
+      {
+        "src": "photos/muhabbet/07-9780f22d.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Pink hummus bowl with greens and flowers",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DaENxqiDCxN/",
+        "hash": "9780f22d089a1a19"
+      },
+      {
+        "src": "photos/muhabbet/08-b3bee127.webp",
+        "credit": "@muhabbet_krakow on Instagram, used with permission",
+        "caption": "Layered green and orange iced drink",
+        "sourceUrl": "https://www.instagram.com/muhabbet_krakow/p/DYYEFOQjBZy/",
+        "hash": "b3bee12796b5ee8a"
+      }
+    ]
   },
   {
     "id": "szalej-cafe",
@@ -4522,7 +4580,65 @@
         "link": "https://www.instagram.com/stories/highlights/18150143794483372/"
       }
     ],
-    "menu": "szalej-cafe"
+    "menu": "szalej-cafe",
+    "photos": [
+      {
+        "src": "photos/szalej-cafe/01-7140cd42.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Flower-framed entrance with outdoor tables",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DeWsmKYsVl2/",
+        "hash": "7140cd424fccb555"
+      },
+      {
+        "src": "photos/szalej-cafe/02-b90aea61.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Poached eggs with roe and dill",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DeMr0GEsrtI/",
+        "hash": "b90aea61f837d771"
+      },
+      {
+        "src": "photos/szalej-cafe/03-c6cad8a9.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Breakfast spread with chałka and bacon",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DbvpCY-lxNH/",
+        "hash": "c6cad8a9fbdc2301"
+      },
+      {
+        "src": "photos/szalej-cafe/04-f423e717.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Baked chałka toast with melted cheese",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DfmD1ekBEAD/",
+        "hash": "f423e717894bc223"
+      },
+      {
+        "src": "photos/szalej-cafe/05-9893c993.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Yogurt bowl with raspberries and pistachios",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DaDlf03hLhr/",
+        "hash": "9893c993620bf9a2"
+      },
+      {
+        "src": "photos/szalej-cafe/06-26885469.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Fresh berry tart",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/Db-0cKrh5MN/",
+        "hash": "26885469a2fe407f"
+      },
+      {
+        "src": "photos/szalej-cafe/07-824140d5.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Chocolate cupcakes with redcurrants",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DcYUDC2lyk5/",
+        "hash": "824140d5ec9db01e"
+      },
+      {
+        "src": "photos/szalej-cafe/08-ffb8ed0f.webp",
+        "credit": "@szalejcafe on Instagram, used with permission",
+        "caption": "Creamy coffee topped with whipped cream",
+        "sourceUrl": "https://www.instagram.com/szalejcafe/p/DfUr0FnBrj7/",
+        "hash": "ffb8ed0f0e0330a0"
+      }
+    ]
   },
   {
     "id": "poranki-plac-bawol",
@@ -4599,7 +4715,65 @@
         "link": "https://globaltips.menu/poranki"
       }
     ],
-    "menu": "poranki-plac-bawol"
+    "menu": "poranki-plac-bawol",
+    "photos": [
+      {
+        "src": "photos/poranki-plac-bawol/01-fdd1cbcf.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Poached eggs with hollandaise on waffle",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DE2zrDEIjia/",
+        "hash": "fdd1cbcf5f9b9d94"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/02-10a85294.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "French toast with fresh berries",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DHF-gQOo6wH/",
+        "hash": "10a852949925b5a6"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/03-036aefa3.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Scrambled eggs on toast with chives",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DFFh5R_IlOe/",
+        "hash": "036aefa3fb5d0d64"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/04-d51c6005.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Pancake with beetroot and nuts",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DFNN2UrIV9D/",
+        "hash": "d51c600530a45456"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/05-68678951.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Waffles with yogurt and blueberry compote",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DDg-jBbovsT/",
+        "hash": "68678951067ea366"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/06-7564cd2f.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Green salad bowl with poached eggs",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/C7EOV7wIf6Z/",
+        "hash": "7564cd2f4776b750"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/07-a228a375.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Pink hummus with asparagus and toast",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DXZs6YEjLGJ/",
+        "hash": "a228a3751a764bec"
+      },
+      {
+        "src": "photos/poranki-plac-bawol/08-ddd70214.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Toasted brioche club sandwich",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DY5DHj-ChaR/",
+        "hash": "ddd70214fd1daa25"
+      }
+    ]
   },
   {
     "id": "poranki-legionow-jozefa-pilsudskiego",
@@ -4669,7 +4843,65 @@
         "link": "https://globaltips.menu/poranki"
       }
     ],
-    "menu": "poranki-plac-bawol"
+    "menu": "poranki-plac-bawol",
+    "photos": [
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/01-19e6e7db.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Warm interior with round wooden table",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DaPky7jiuHW/",
+        "hash": "19e6e7dbfcf815d6"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/02-1cd9478e.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Minimalist dining room with wall lamps",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DYIQ-X8CiIS/",
+        "hash": "1cd9478e08fa126f"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/03-fdd1cbcf.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Poached eggs with hollandaise on waffle",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DE2zrDEIjia/",
+        "hash": "fdd1cbcf5f9b9d94"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/04-10a85294.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "French toast with fresh berries",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DHF-gQOo6wH/",
+        "hash": "10a852949925b5a6"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/05-036aefa3.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Scrambled eggs on toast with chives",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DFFh5R_IlOe/",
+        "hash": "036aefa3fb5d0d64"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/06-d51c6005.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Pancake with beetroot and nuts",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DFNN2UrIV9D/",
+        "hash": "d51c600530a45456"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/07-68678951.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Waffles with yogurt and blueberry compote",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/DDg-jBbovsT/",
+        "hash": "68678951067ea366"
+      },
+      {
+        "src": "photos/poranki-legionow-jozefa-pilsudskiego/08-7564cd2f.webp",
+        "credit": "@poranki_krk on Instagram, used with permission",
+        "caption": "Green salad bowl with poached eggs",
+        "sourceUrl": "https://www.instagram.com/poranki_krk/p/C7EOV7wIf6Z/",
+        "hash": "7564cd2f4776b750"
+      }
+    ]
   },
   {
     "id": "ranny-ptaszek",
@@ -4738,7 +4970,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b6bd815ee6d:0x443b97ca1cf3c475"
       }
     ],
-    "menu": "ranny-ptaszek"
+    "menu": "ranny-ptaszek",
+    "photos": [
+      {
+        "src": "photos/ranny-ptaszek/01-924f0bf6.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Cosy pink interior with table lamps",
+        "sourceUrl": "https://www.instagram.com/mael_antschel/p/DGIELndu9HO/",
+        "hash": "924f0bf6cdb93292"
+      },
+      {
+        "src": "photos/ranny-ptaszek/02-8e120783.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Counter with shelves of teacups",
+        "sourceUrl": "https://www.instagram.com/sophie_pilitowska/p/DMXwo0fIKEL/",
+        "hash": "8e12078398895945"
+      },
+      {
+        "src": "photos/ranny-ptaszek/03-69d0fcc6.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Festive smoked salmon toast with lights",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DgX42kMoZ__/",
+        "hash": "69d0fcc6832b98c0"
+      },
+      {
+        "src": "photos/ranny-ptaszek/04-7eac3af7.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Freshly baked cinnamon buns",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DeyvGtFIVN3/",
+        "hash": "7eac3af7daa92f15"
+      },
+      {
+        "src": "photos/ranny-ptaszek/05-07f25788.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Toast with apricots and crumble",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DNiKkuSRjh1/",
+        "hash": "07f257888268b2d0"
+      },
+      {
+        "src": "photos/ranny-ptaszek/06-ce3a34f9.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Pancakes with berry compote",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DXO3wLOiA-a/",
+        "hash": "ce3a34f9aefed3ef"
+      },
+      {
+        "src": "photos/ranny-ptaszek/07-93b67479.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "French toast with blueberries and mint",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DL1i80KKJcD/",
+        "hash": "93b6747998b42c02"
+      },
+      {
+        "src": "photos/ranny-ptaszek/08-cf43de12.webp",
+        "credit": "@rannyptaszek_krakow on Instagram, used with permission",
+        "caption": "Plum, beetroot and hazelnut plate",
+        "sourceUrl": "https://www.instagram.com/rannyptaszek_krakow/p/DcVuJJqCHAN/",
+        "hash": "cf43de124dad1f9a"
+      }
+    ]
   },
   {
     "id": "przesada",
@@ -4815,7 +5105,65 @@
         "link": "https://przesadakrakow.pl/menu-napojow/"
       }
     ],
-    "menu": "przesada"
+    "menu": "przesada",
+    "photos": [
+      {
+        "src": "photos/przesada/01-2290d3de.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Window drinks with Przesada awning outside",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/C-uf6o0o3LS/",
+        "hash": "2290d3de559b511c"
+      },
+      {
+        "src": "photos/przesada/02-f9b54a6f.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Festive table with amaryllis and buffet",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DYh4bMbiHQQ/",
+        "hash": "f9b54a6f510bb033"
+      },
+      {
+        "src": "photos/przesada/03-4d57e098.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "French toast with edible flowers",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DZqH3P6ItSf/",
+        "hash": "4d57e0985e5cccac"
+      },
+      {
+        "src": "photos/przesada/04-e9fcf7b7.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Brioche toast with mango and flowers",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DEmRsDXIWtc/",
+        "hash": "e9fcf7b7ae3f5ec1"
+      },
+      {
+        "src": "photos/przesada/05-a3c67581.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Fried eggs over greens with sourdough",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DX99303I6Ev/",
+        "hash": "a3c67581f42a17ef"
+      },
+      {
+        "src": "photos/przesada/06-42f6649d.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Breakfast plate with eggs and cucumber salad",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DL9tbWtINIH/",
+        "hash": "42f6649d61de3a73"
+      },
+      {
+        "src": "photos/przesada/07-88573887.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Toast with tomatoes and herbs",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DXEltrvjOcJ/",
+        "hash": "885738870f681183"
+      },
+      {
+        "src": "photos/przesada/08-c5be9d0a.webp",
+        "credit": "@przesada_krk on Instagram, used with permission",
+        "caption": "Glazed buns with raspberries and pistachio",
+        "sourceUrl": "https://www.instagram.com/przesada_krk/p/DGurh7tolbC/",
+        "hash": "c5be9d0a16ebfda1"
+      }
+    ]
   },
   {
     "id": "weka",
@@ -4895,7 +5243,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b21aa216be5:0xd3275b27e17717f9"
       }
     ],
-    "menu": "weka"
+    "menu": "weka",
+    "photos": [
+      {
+        "src": "photos/weka/01-f2ce18a4.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Christmas floral installation over WEKA sign",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DgX6nlaDJV2/",
+        "hash": "f2ce18a4cb026a3d"
+      },
+      {
+        "src": "photos/weka/02-c603372f.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Sourdough toast with figs and walnuts",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DctIWR2DBG5/",
+        "hash": "c603372f902ebf91"
+      },
+      {
+        "src": "photos/weka/03-0be6d411.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Open sandwich with asparagus and flowers",
+        "sourceUrl": "https://www.instagram.com/foodie.krk/p/DYopen0ijsM/",
+        "hash": "0be6d4111531f688"
+      },
+      {
+        "src": "photos/weka/04-89267822.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Tray of fruit-topped pastries",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DcYL_jeDElU/",
+        "hash": "89267822b1bca735"
+      },
+      {
+        "src": "photos/weka/05-ee346eca.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Chocolate croissants with blueberries",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/Da-bGldDGnL/",
+        "hash": "ee346eca22db58d8"
+      },
+      {
+        "src": "photos/weka/06-734d5d1d.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Flower-shaped cream danish",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DZnBd9jjBvQ/",
+        "hash": "734d5d1de580d890"
+      },
+      {
+        "src": "photos/weka/07-50fb5dbf.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Pistachio layer cake slice",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DZMwFNwM_7T/",
+        "hash": "50fb5dbf53c53348"
+      },
+      {
+        "src": "photos/weka/08-a3dbddd6.webp",
+        "credit": "@weka.breakfast_bread on Instagram, used with permission",
+        "caption": "Crumble tart and cream-filled pastry",
+        "sourceUrl": "https://www.instagram.com/weka.breakfast_bread/p/DexAL2HDMcI/",
+        "hash": "a3dbddd60fa60666"
+      }
+    ]
   },
   {
     "id": "urban-coffee-plac-wolnica",
@@ -4975,7 +5381,44 @@
         "link": "https://globaltips.io/t/179204?menu"
       }
     ],
-    "menu": "urban-coffee-plac-wolnica"
+    "menu": "urban-coffee-plac-wolnica",
+    "photos": [
+      {
+        "src": "photos/urban-coffee-plac-wolnica/01-99ae5928.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with berry sauce and latte",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DgxFJEoDZ3v/",
+        "hash": "99ae592817ec65d3"
+      },
+      {
+        "src": "photos/urban-coffee-plac-wolnica/02-5c21d13c.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Dumplings in creamy sauce with herbs",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DetlzUpjXME/",
+        "hash": "5c21d13c6723469f"
+      },
+      {
+        "src": "photos/urban-coffee-plac-wolnica/03-33950cc6.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with poached egg and salad",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DePXeAujcUD/",
+        "hash": "33950cc60da493f3"
+      },
+      {
+        "src": "photos/urban-coffee-plac-wolnica/04-e66002e0.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Overhead spread of new breakfasts",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DdCPGnjjVLR/",
+        "hash": "e66002e0d855715f"
+      },
+      {
+        "src": "photos/urban-coffee-plac-wolnica/05-6426b0bc.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Breakfast plates served at the bar",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/Df7Tzm9DTzM/",
+        "hash": "6426b0bc2cddd017"
+      }
+    ]
   },
   {
     "id": "urban-coffee-lobzowska",
@@ -5055,7 +5498,51 @@
         "link": "https://globaltips.io/t/286310?menu"
       }
     ],
-    "menu": "urban-coffee-plac-wolnica"
+    "menu": "urban-coffee-plac-wolnica",
+    "photos": [
+      {
+        "src": "photos/urban-coffee-lobzowska/01-27f5a738.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Window seating and coffee bar",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DdqVcvCjSaF/",
+        "hash": "27f5a738ad8ac269"
+      },
+      {
+        "src": "photos/urban-coffee-lobzowska/02-99ae5928.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with berry sauce and latte",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DgxFJEoDZ3v/",
+        "hash": "99ae592817ec65d3"
+      },
+      {
+        "src": "photos/urban-coffee-lobzowska/03-5c21d13c.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Dumplings in creamy sauce with herbs",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DetlzUpjXME/",
+        "hash": "5c21d13c6723469f"
+      },
+      {
+        "src": "photos/urban-coffee-lobzowska/04-33950cc6.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with poached egg and salad",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DePXeAujcUD/",
+        "hash": "33950cc60da493f3"
+      },
+      {
+        "src": "photos/urban-coffee-lobzowska/05-e66002e0.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Overhead spread of new breakfasts",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DdCPGnjjVLR/",
+        "hash": "e66002e0d855715f"
+      },
+      {
+        "src": "photos/urban-coffee-lobzowska/06-6426b0bc.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Breakfast plates served at the bar",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/Df7Tzm9DTzM/",
+        "hash": "6426b0bc2cddd017"
+      }
+    ]
   },
   {
     "id": "urban-coffee-kalwaryjska",
@@ -5104,7 +5591,8 @@
         "type": "dish",
         "desc": "Courgette fritters on whipped feta with a poached egg, leaves, cherry tomatoes, olive oil and parmesan.",
         "price": 35,
-        "link": "https://globaltips.io/t/082784?menu"
+        "link": "https://globaltips.io/t/082784?menu",
+        "photo": "photos/urban-coffee-kalwaryjska/04-33950cc6.webp"
       },
       {
         "name": "Szakszuka",
@@ -5135,7 +5623,51 @@
         "link": "https://globaltips.io/t/082784?menu"
       }
     ],
-    "menu": "urban-coffee-plac-wolnica"
+    "menu": "urban-coffee-plac-wolnica",
+    "photos": [
+      {
+        "src": "photos/urban-coffee-kalwaryjska/01-6e8bbb11.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Barista bar and pink velvet booth",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/Dc3TqnKjVuv/",
+        "hash": "6e8bbb11f0396a0e"
+      },
+      {
+        "src": "photos/urban-coffee-kalwaryjska/02-99ae5928.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with berry sauce and latte",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DgxFJEoDZ3v/",
+        "hash": "99ae592817ec65d3"
+      },
+      {
+        "src": "photos/urban-coffee-kalwaryjska/03-5c21d13c.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Dumplings in creamy sauce with herbs",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DetlzUpjXME/",
+        "hash": "5c21d13c6723469f"
+      },
+      {
+        "src": "photos/urban-coffee-kalwaryjska/04-33950cc6.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Pancakes with poached egg and salad",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DePXeAujcUD/",
+        "hash": "33950cc60da493f3"
+      },
+      {
+        "src": "photos/urban-coffee-kalwaryjska/05-e66002e0.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Overhead spread of new breakfasts",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/DdCPGnjjVLR/",
+        "hash": "e66002e0d855715f"
+      },
+      {
+        "src": "photos/urban-coffee-kalwaryjska/06-6426b0bc.webp",
+        "credit": "@urbancoffee.pl on Instagram, used with permission",
+        "caption": "Breakfast plates served at the bar",
+        "sourceUrl": "https://www.instagram.com/urbancoffee.pl/p/Df7Tzm9DTzM/",
+        "hash": "6426b0bc2cddd017"
+      }
+    ]
   },
   {
     "id": "mo-ja-cafe-bistro",
@@ -5174,7 +5706,8 @@
         "type": "dish",
         "desc": "Their 'legendary' pancakes (3) folded like tacos around a 3-egg scramble, cheddar, bacon, chive oil, fried onion and sriracha mayo.",
         "price": 45,
-        "link": "https://cafemoja.pl/uploads/pliki-do-pobrania/menu-cafe-moja-pazdziernik-2026.pdf"
+        "link": "https://cafemoja.pl/uploads/pliki-do-pobrania/menu-cafe-moja-pazdziernik-2026.pdf",
+        "photo": "photos/mo-ja-cafe-bistro/02-7f0212bd.webp"
       },
       {
         "name": "Tost francuski na Hokkaido",
@@ -5212,7 +5745,44 @@
         "link": "https://cafemoja.pl/uploads/pliki-do-pobrania/menu-cafe-moja-pazdziernik-2026.pdf"
       }
     ],
-    "menu": "mo-ja-cafe-bistro"
+    "menu": "mo-ja-cafe-bistro",
+    "photos": [
+      {
+        "src": "photos/mo-ja-cafe-bistro/01-fe4f54f1.webp",
+        "credit": "@mojacafekrakow on Instagram, used with permission",
+        "caption": "Fried egg on toast with mustard dip",
+        "sourceUrl": "https://www.instagram.com/mojacafekrakow/p/DSxXSBvjAHQ/",
+        "hash": "fe4f54f1040b4031"
+      },
+      {
+        "src": "photos/mo-ja-cafe-bistro/02-7f0212bd.webp",
+        "credit": "@mojacafekrakow on Instagram, used with permission",
+        "caption": "Potato pancakes with eggs and hollandaise",
+        "sourceUrl": "https://www.instagram.com/ms_peppy_/p/DXeb97LjIYW/",
+        "hash": "7f0212bdfa950761"
+      },
+      {
+        "src": "photos/mo-ja-cafe-bistro/03-15be4ed1.webp",
+        "credit": "@mojacafekrakow on Instagram, used with permission",
+        "caption": "Bao buns with pickled vegetables",
+        "sourceUrl": "https://www.instagram.com/mojacafekrakow/p/DXYl0ElDC-K/",
+        "hash": "15be4ed1fb8bc9f4"
+      },
+      {
+        "src": "photos/mo-ja-cafe-bistro/04-f79a8fc7.webp",
+        "credit": "@mojacafekrakow on Instagram, used with permission",
+        "caption": "Focaccia sandwich with salad and drinks",
+        "sourceUrl": "https://www.instagram.com/mojacafekrakow/p/DUdWWHSCVju/",
+        "hash": "f79a8fc7569ccc46"
+      },
+      {
+        "src": "photos/mo-ja-cafe-bistro/05-32c14d05.webp",
+        "credit": "@mojacafekrakow on Instagram, used with permission",
+        "caption": "Toast with pastrami, egg and microgreens",
+        "sourceUrl": "https://www.instagram.com/pysznykrakow/p/DeuGfiVjspb/",
+        "hash": "32c14d0531164b59"
+      }
+    ]
   },
   {
     "id": "smakolyki",
@@ -5290,7 +5860,23 @@
         "link": "https://smakolyki.eu/sniadania"
       }
     ],
-    "menu": "smakolyki"
+    "menu": "smakolyki",
+    "photos": [
+      {
+        "src": "photos/smakolyki/01-2f533017.webp",
+        "credit": "@smakolykikrakow on Instagram, used with permission",
+        "caption": "Chałka sandwiches with egg and ham",
+        "sourceUrl": "https://www.instagram.com/smakolykikrakow/p/DgugPQCIezl/",
+        "hash": "2f53301705452577"
+      },
+      {
+        "src": "photos/smakolyki/02-71cd75a1.webp",
+        "credit": "@smakolykikrakow on Instagram, used with permission",
+        "caption": "Hearty stew with fresh bread",
+        "sourceUrl": "https://www.instagram.com/smakolykikrakow/p/DakDJvjlcbP/",
+        "hash": "71cd75a189e4a042"
+      }
+    ]
   },
   {
     "id": "osma-rano",
@@ -5366,7 +5952,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b000a2b2a71:0x23f66dc40bc81fef"
       }
     ],
-    "menu": "osma-rano"
+    "menu": "osma-rano",
+    "photos": [
+      {
+        "src": "photos/osma-rano/01-a33d7858.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Bright hall with tall arched windows",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/Df6uRRdkauD/",
+        "hash": "a33d7858da293191"
+      },
+      {
+        "src": "photos/osma-rano/02-18c940ce.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Christmas tree inside the café",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DgwrJSZEcIs/",
+        "hash": "18c940ce1d532531"
+      },
+      {
+        "src": "photos/osma-rano/03-eda7e3c1.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Porridge with raspberries and edible flowers",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/Dawt0fUjA4z/",
+        "hash": "eda7e3c1e970954b"
+      },
+      {
+        "src": "photos/osma-rano/04-43018d01.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Waffle with fresh fruit and cream",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DOn3FgVjOY1/",
+        "hash": "43018d01f4b902cc"
+      },
+      {
+        "src": "photos/osma-rano/05-8a038e25.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Roasted carrots with sourdough bread",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DV_oeNfDE6S/",
+        "hash": "8a038e252934ffe1"
+      },
+      {
+        "src": "photos/osma-rano/06-29ccece2.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Sausages with salad and crisps",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DQGrf3TDKPQ/",
+        "hash": "29ccece294c6d24f"
+      },
+      {
+        "src": "photos/osma-rano/07-0e4c2d5f.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Hot winter drink with cinnamon",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DRjo78rDIKd/",
+        "hash": "0e4c2d5f0c581264"
+      },
+      {
+        "src": "photos/osma-rano/08-157b2ddb.webp",
+        "credit": "@osma_rano on Instagram, used with permission",
+        "caption": "Glazed doughnuts and filled buns",
+        "sourceUrl": "https://www.instagram.com/osma_rano/p/DUBYsJgDDlC/",
+        "hash": "157b2ddb1a38d82a"
+      }
+    ]
   },
   {
     "id": "las-breakfast-prosecco",
@@ -5443,7 +6087,65 @@
         "link": "https://laskrakow.com/menu"
       }
     ],
-    "menu": "las-breakfast-prosecco"
+    "menu": "las-breakfast-prosecco",
+    "photos": [
+      {
+        "src": "photos/las-breakfast-prosecco/01-c52cda38.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Brick-vaulted interior with hanging greenery",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/Dc6LOJ6DYoW/",
+        "hash": "c52cda38a9f045eb"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/02-272bd43f.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Holly Jolly hot chocolate with whipped cream",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DgA33zXxQW0/",
+        "hash": "272bd43ff6475fc3"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/03-4ae4ce03.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Hearty highlander breakfast with sausage",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DRzUuhWDAHU/",
+        "hash": "4ae4ce03e6af3962"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/04-6a343f07.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Fried egg and bacon on toast",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DQE0se6jLE2/",
+        "hash": "6a343f0712116e03"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/05-73e2c345.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "French toast with caramel and walnuts",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DWOP88ODa4a/",
+        "hash": "73e2c3452a25dda9"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/06-5ee26a40.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Pink-glazed pancakes with berries",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DXJs_juDRiH/",
+        "hash": "5ee26a40bdda48eb"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/07-265d4fda.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Scrambled eggs on a waffle",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DO_AQ1QDGlY/",
+        "hash": "265d4fda347d9416"
+      },
+      {
+        "src": "photos/las-breakfast-prosecco/08-a65a5345.webp",
+        "credit": "@las_krakow on Instagram, used with permission",
+        "caption": "Pancake with caramelised apples",
+        "sourceUrl": "https://www.instagram.com/las_krakow/p/DP3iBmxjVEe/",
+        "hash": "a65a5345223ac559"
+      }
+    ]
   },
   {
     "id": "melt",
@@ -5519,7 +6221,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b00055f0543:0xe36778de322760df"
       }
     ],
-    "menu": "melt"
+    "menu": "melt",
+    "photos": [
+      {
+        "src": "photos/melt/01-7a545006.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Bright dining room full of guests",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/DciGtpyjNBX/",
+        "hash": "7a545006437318e3"
+      },
+      {
+        "src": "photos/melt/02-03162eaf.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Sunny window counter seating",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/DdGL38NjDfe/",
+        "hash": "03162eafe65f5c5c"
+      },
+      {
+        "src": "photos/melt/03-43bf3f86.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "French toast with nuts and sauce",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/Dfolp7wDAjI/",
+        "hash": "43bf3f8651e43006"
+      },
+      {
+        "src": "photos/melt/04-8029d0e6.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Brunch spread with pancakes and toasts",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/DcQQuF7jM9J/",
+        "hash": "8029d0e631f9fac4"
+      },
+      {
+        "src": "photos/melt/05-baaf2344.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Fried egg toast with asparagus",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/DZozFp5jOyo/",
+        "hash": "baaf23443ced45a5"
+      },
+      {
+        "src": "photos/melt/06-1750baac.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Croissant sandwich with cured ham",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/Dget77ekQj2/",
+        "hash": "1750baac8a29ac6d"
+      },
+      {
+        "src": "photos/melt/07-246214b2.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Toasted sandwich with creamy sauce",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/Db-RkNNjJAQ/",
+        "hash": "246214b22ca55135"
+      },
+      {
+        "src": "photos/melt/08-8cc5f11b.webp",
+        "credit": "@melt.breakfast.brunch on Instagram, used with permission",
+        "caption": "Toast with figs and fresh greens",
+        "sourceUrl": "https://www.instagram.com/melt.breakfast.brunch/p/DdgEJSLDE29/",
+        "hash": "8cc5f11be096767b"
+      }
+    ]
   },
   {
     "id": "bliskosc",
@@ -5585,10 +6345,69 @@
         "type": "dish",
         "desc": "Rösti with pickled cucumbers, cheddar, fried egg, bacon and avocado mayo.",
         "price": 39,
-        "link": "https://www.instagram.com/stories/highlights/18398202976163597/"
+        "link": "https://www.instagram.com/stories/highlights/18398202976163597/",
+        "photo": "photos/bliskosc/03-c05da2b7.webp"
       }
     ],
-    "menu": "bliskosc"
+    "menu": "bliskosc",
+    "photos": [
+      {
+        "src": "photos/bliskosc/01-d8db37f9.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Bright interior with flowers and wood panel",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DKZAYSuouCT/",
+        "hash": "d8db37f9dd5a8d54"
+      },
+      {
+        "src": "photos/bliskosc/02-ee906395.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Busy sidewalk seating outside the café",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DLcX_OiItbL/",
+        "hash": "ee906395662291ca"
+      },
+      {
+        "src": "photos/bliskosc/03-c05da2b7.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Eggs with crispy bacon on a plate",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DZKYzlfDkHf/",
+        "hash": "c05da2b74716bb51"
+      },
+      {
+        "src": "photos/bliskosc/04-c37af004.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Brioche topped with whipped cream",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DWYiIb0CDpn/",
+        "hash": "c37af0045a7970cd"
+      },
+      {
+        "src": "photos/bliskosc/05-01db9cd2.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Open sandwich with greens and sesame",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DY4GMwSDiVn/",
+        "hash": "01db9cd2f2ff2709"
+      },
+      {
+        "src": "photos/bliskosc/06-70cf5d2a.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Savoury waffle with greens",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DWgmbxpiLs3/",
+        "hash": "70cf5d2ac37865c5"
+      },
+      {
+        "src": "photos/bliskosc/07-14d3d7be.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Savoury toast with nutty topping",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DXTnPlBCKld/",
+        "hash": "14d3d7be820c7f7c"
+      },
+      {
+        "src": "photos/bliskosc/08-a01b47cb.webp",
+        "credit": "@bliskosc_krk on Instagram, used with permission",
+        "caption": "Plated open sandwich with fresh herbs",
+        "sourceUrl": "https://www.instagram.com/bliskosc_krk/p/DDSbmNQR0k8/",
+        "hash": "a01b47cb40cc9c63"
+      }
+    ]
   },
   {
     "id": "heritage-hip",
@@ -5666,7 +6485,65 @@
         "link": "https://heritageandhip.pl/wp-content/uploads/2026/10/hh_BAR-menu-sniadaniowe-jesien-zima-2026-2027-V.5.pdf"
       }
     ],
-    "menu": "heritage-hip"
+    "menu": "heritage-hip",
+    "photos": [
+      {
+        "src": "photos/heritage-hip/01-26abd61a.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Grand vaulted glass-roofed dining hall",
+        "sourceUrl": "https://www.instagram.com/apartamenty_krakow__kazimierz/p/DddTPeAjCqw/",
+        "hash": "26abd61a82ffe24f"
+      },
+      {
+        "src": "photos/heritage-hip/02-5821936f.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Table by a lit Christmas tree",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/De1xB3hjPWt/",
+        "hash": "5821936fe4b9c2b9"
+      },
+      {
+        "src": "photos/heritage-hip/03-65b87759.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Steak with sides and red wine",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/DgIDw1bCKns/",
+        "hash": "65b8775948420189"
+      },
+      {
+        "src": "photos/heritage-hip/04-8daad413.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Tartare with mushrooms and greens",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/DfXPxqjijP5/",
+        "hash": "8daad41309034742"
+      },
+      {
+        "src": "photos/heritage-hip/05-08f0e950.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Plated dessert with ice cream and tuile",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/DfpT1ZTlGEl/",
+        "hash": "08f0e950d46f4057"
+      },
+      {
+        "src": "photos/heritage-hip/06-a3996806.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Lemon meringue tart slice",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/Db-y-qtCOmZ/",
+        "hash": "a399680687334e30"
+      },
+      {
+        "src": "photos/heritage-hip/07-1ff0e907.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Summer dessert with mango and meringue",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/Db5fCNFiut_/",
+        "hash": "1ff0e907d6ac1a01"
+      },
+      {
+        "src": "photos/heritage-hip/08-aeced10d.webp",
+        "credit": "@heritageandhip on Instagram, used with permission",
+        "caption": "Fish with pickled vegetables",
+        "sourceUrl": "https://www.instagram.com/heritageandhip/p/Dbc3g-9DKpU/",
+        "hash": "aeced10d0cca99d1"
+      }
+    ]
   },
   {
     "id": "charlotte-szczepanski",
@@ -5744,7 +6621,58 @@
         "link": "https://bistrocharlotte.com/wp-content/uploads/menu/charlotte-plac-szczepanski-krakow/menu-pl.pdf"
       }
     ],
-    "menu": "charlotte-szczepanski"
+    "menu": "charlotte-szczepanski",
+    "photos": [
+      {
+        "src": "photos/charlotte-szczepanski/01-1e1428dc.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Outdoor breakfast with bread basket and juice",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/De8-qe3iCW9/",
+        "hash": "1e1428dcbafb04d0"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/02-ed4ba38e.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Breakfast spread on marble bistro table",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dd3LG9ejOxT/",
+        "hash": "ed4ba38e85e619e3"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/03-0f216017.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Coffee and éclairs at a bistro table",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DeEMCTTjJqT/",
+        "hash": "0f2160174bdc94c5"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/04-89ce0af6.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Crêpe with cream and dried petals",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DeWNLt7DCbG/",
+        "hash": "89ce0af660b1a23b"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/05-ec0bd1f6.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Bakery display of fresh croissants",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DgHp_p7CD1J/",
+        "hash": "ec0bd1f6b6852d93"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/06-8c93a6a1.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Cup of rich hot chocolate",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dfy8dSkjPaL/",
+        "hash": "8c93a6a1fa67dad5"
+      },
+      {
+        "src": "photos/charlotte-szczepanski/07-d0e3308f.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Iced cake topped with red berries",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dgw9ILaGgJ5/",
+        "hash": "d0e3308fbed5d2d2"
+      }
+    ]
   },
   {
     "id": "kiosk-krk",
@@ -5824,7 +6752,65 @@
         "link": "https://www.google.com/maps/place/Piekarnia+Kiosk+KRK/@50.0713396,19.982071,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDrsdItKCrJQUVsc_Y7ow-x!2e10!3e12!4m7!3m6!1s0x47165b031d4a7bcf:0x862aea3503b5781e!8m2!3d50.0713396!4d19.982071!10e9"
       }
     ],
-    "menu": "kiosk-krk"
+    "menu": "kiosk-krk",
+    "photos": [
+      {
+        "src": "photos/kiosk-krk/01-84e0b198.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Shelves stacked with fresh sourdough loaves",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DebJPMAjZa-/",
+        "hash": "84e0b1985f42065c"
+      },
+      {
+        "src": "photos/kiosk-krk/02-324da765.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Omelette with sausages and condiments",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DeZk0gINPhh/",
+        "hash": "324da765fc234183"
+      },
+      {
+        "src": "photos/kiosk-krk/03-c8afc96b.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Glazed laminated pastry",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DfkroN7jaY1/",
+        "hash": "c8afc96b719c8fe1"
+      },
+      {
+        "src": "photos/kiosk-krk/04-63062aaa.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Tray of golden pain au chocolat",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DfCFykAjUVd/",
+        "hash": "63062aaa2df0c9c1"
+      },
+      {
+        "src": "photos/kiosk-krk/05-31228cb6.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Sliced sourdough with open crumb",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/Deg_bMdDW6y/",
+        "hash": "31228cb6c8d8372f"
+      },
+      {
+        "src": "photos/kiosk-krk/06-d7240e0c.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Crumble-topped pastry on blue table",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DelrR4UjaXB/",
+        "hash": "d7240e0ca9f4dc5b"
+      },
+      {
+        "src": "photos/kiosk-krk/07-5116cab0.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Glossy braided challah bun",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DeXFbmwDaLq/",
+        "hash": "5116cab046f86647"
+      },
+      {
+        "src": "photos/kiosk-krk/08-50edf4e9.webp",
+        "credit": "@kiosk.piekarnia on Instagram, used with permission",
+        "caption": "Seeded buns fresh from the oven",
+        "sourceUrl": "https://www.instagram.com/kiosk.piekarnia/p/DfXKWjxDYPe/",
+        "hash": "50edf4e9a60d93ca"
+      }
+    ]
   },
   {
     "id": "sady",
@@ -5902,7 +6888,65 @@
         "link": "https://sadykrk.com/menu"
       }
     ],
-    "menu": "sady"
+    "menu": "sady",
+    "photos": [
+      {
+        "src": "photos/sady/01-184c948c.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Bar stools and floral wallpaper",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DafvN4iI-lS/",
+        "hash": "184c948c65478737"
+      },
+      {
+        "src": "photos/sady/02-cc08f50f.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Dining room with orchard mural",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DbSiy8FiIWX/",
+        "hash": "cc08f50f81f61653"
+      },
+      {
+        "src": "photos/sady/03-630de001.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Baked eggs in tomato with bread",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DfkaPJTo9nz/",
+        "hash": "630de001ba7fbcfc"
+      },
+      {
+        "src": "photos/sady/04-6f1515a6.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Loaded toast held over red backdrop",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DfkZD2BIEpq/",
+        "hash": "6f1515a6fdee71be"
+      },
+      {
+        "src": "photos/sady/05-06cce481.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Granola bowl with fruit and mint",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DfkbCfGIUo6/",
+        "hash": "06cce481f7868a16"
+      },
+      {
+        "src": "photos/sady/06-b9860950.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Winter tea with spices",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DefbqXbIBel/",
+        "hash": "b9860950de5c9b64"
+      },
+      {
+        "src": "photos/sady/07-ec55bc2f.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Pierogi with blueberries",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DeNV1CAMZA6/",
+        "hash": "ec55bc2fc8e2bfb6"
+      },
+      {
+        "src": "photos/sady/08-9ae6f0fb.webp",
+        "credit": "@sadykrk on Instagram, used with permission",
+        "caption": "Pierogi with greens and berries",
+        "sourceUrl": "https://www.instagram.com/sadykrk/p/DbTrEroCEZ9/",
+        "hash": "9ae6f0fb7fa16891"
+      }
+    ]
   },
   {
     "id": "eggzystencja",
@@ -5956,7 +7000,8 @@
         "type": "dish",
         "desc": "Shokupan stuffed with wine-braised pulled beef in demi-glace, cheddar, chorizo, white sausage and a fried egg",
         "price": 59,
-        "link": "https://cdn.website.dish.co/media/c5/fc/9930914/Menu-PL.pdf"
+        "link": "https://cdn.website.dish.co/media/c5/fc/9930914/Menu-PL.pdf",
+        "photo": "photos/eggzystencja/06-ee6a3974.webp"
       },
       {
         "name": "Po Benedyktyńsku",
@@ -5980,7 +7025,65 @@
         "link": "https://cdn.website.dish.co/media/c5/fc/9930914/Menu-PL.pdf"
       }
     ],
-    "menu": "eggzystencja"
+    "menu": "eggzystencja",
+    "photos": [
+      {
+        "src": "photos/eggzystencja/01-547253aa.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Elegant booth seating with sculpture",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DcX9caiqany/",
+        "hash": "547253aad1016e20"
+      },
+      {
+        "src": "photos/eggzystencja/02-652c9a81.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Busy dining room with brunch plates",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DgAnVflEbBj/",
+        "hash": "652c9a81cad70f6a"
+      },
+      {
+        "src": "photos/eggzystencja/03-01bf3679.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Brioche toast with mushrooms",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DfrfRWmIOPr/",
+        "hash": "01bf3679b16b18b7"
+      },
+      {
+        "src": "photos/eggzystencja/04-86fdf441.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Full English-style breakfast plate",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DYzTXbxqMtV/",
+        "hash": "86fdf441d6fd3de9"
+      },
+      {
+        "src": "photos/eggzystencja/05-de6f1329.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Avocado toast with poached egg and salad",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DU_lP-YEh7b/",
+        "hash": "de6f1329749b55d9"
+      },
+      {
+        "src": "photos/eggzystencja/06-ee6a3974.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Toasted sandwich topped with fried egg",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DSzensminDY/",
+        "hash": "ee6a3974ce6f2929"
+      },
+      {
+        "src": "photos/eggzystencja/07-8eee8cdf.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Soft-boiled eggs with toast",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DeBvGvXqlUB/",
+        "hash": "8eee8cdf690c9b09"
+      },
+      {
+        "src": "photos/eggzystencja/08-a111e23c.webp",
+        "credit": "@egg.zystencja on Instagram, used with permission",
+        "caption": "Cappuccino with latte art",
+        "sourceUrl": "https://www.instagram.com/egg.zystencja/p/DSOAaV5isv0/",
+        "hash": "a111e23c15c60618"
+      }
+    ]
   },
   {
     "id": "massolit-bakery",
@@ -6022,7 +7125,8 @@
         "type": "dish",
         "desc": "Bagel with cream cheese, lox, capers and arugula",
         "price": 35,
-        "link": "https://www.google.com/maps/place/Massolit+Bakery+%26+Caf%C3%A9/@50.0590985,19.9303672,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBUyrEUoRQMf8d1cHuSj7AF!2e10!3e12!4m7!3m6!1s0x47165b0ceb182301:0x6929b97a084347e4!10e9"
+        "link": "https://www.google.com/maps/place/Massolit+Bakery+%26+Caf%C3%A9/@50.0590985,19.9303672,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBUyrEUoRQMf8d1cHuSj7AF!2e10!3e12!4m7!3m6!1s0x47165b0ceb182301:0x6929b97a084347e4!10e9",
+        "photo": "photos/massolit-bakery/03-327492d8.webp"
       },
       {
         "name": "Shakshuka",
@@ -6060,7 +7164,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0ceb182301:0x6929b97a084347e4"
       }
     ],
-    "menu": "massolit-bakery"
+    "menu": "massolit-bakery",
+    "photos": [
+      {
+        "src": "photos/massolit-bakery/01-42e9eb22.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Bright counter seating with checkered floor",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DBLpo9Bons2/",
+        "hash": "42e9eb2264e9871c"
+      },
+      {
+        "src": "photos/massolit-bakery/02-3034fc40.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Storefront windows with guests inside",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DGk59G9ogMz/",
+        "hash": "3034fc408e239c84"
+      },
+      {
+        "src": "photos/massolit-bakery/03-327492d8.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Bagel with salmon, cream cheese, capers",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DZXLT8PjT6T/",
+        "hash": "327492d8a34f140e"
+      },
+      {
+        "src": "photos/massolit-bakery/04-6b61e0dc.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Bagel sandwich with feta and greens",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DBamSobI9yy/",
+        "hash": "6b61e0dcff2e1504"
+      },
+      {
+        "src": "photos/massolit-bakery/05-c416a190.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Croissants and seasonal fruit pastries",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DYHY6D6jWko/",
+        "hash": "c416a1906f41b240"
+      },
+      {
+        "src": "photos/massolit-bakery/06-6f4e1520.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Jagodzianka with crumble topping",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DLpOinIIjcN/",
+        "hash": "6f4e152026817361"
+      },
+      {
+        "src": "photos/massolit-bakery/07-96e2ee9c.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Tray of glazed pączki",
+        "sourceUrl": "https://www.instagram.com/massolitbakery/p/DUilA8gDaMz/",
+        "hash": "96e2ee9c07646b23"
+      },
+      {
+        "src": "photos/massolit-bakery/08-79ceacaf.webp",
+        "credit": "@massolitbakery on Instagram, used with permission",
+        "caption": "Chocolate and cream filled pastries",
+        "sourceUrl": "https://www.instagram.com/foodonhoof/p/DABn2e3oR4J/",
+        "hash": "79ceacaf705bfe6a"
+      }
+    ]
   },
   {
     "id": "piekarnia-miejska",
@@ -6141,7 +7303,65 @@
         "link": "https://miejska.orderus.pl/piekarnia-miejska"
       }
     ],
-    "menu": "piekarnia-miejska"
+    "menu": "piekarnia-miejska",
+    "photos": [
+      {
+        "src": "photos/piekarnia-miejska/01-3ac7fabb.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Minimalist wooden window bar with stools",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/Df9SKHMMsAc/",
+        "hash": "3ac7fabb05feb711"
+      },
+      {
+        "src": "photos/piekarnia-miejska/02-98a1ee44.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Cosy armchair corner with coffee",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/DdQ0EQ9M-Ow/",
+        "hash": "98a1ee44a842f25b"
+      },
+      {
+        "src": "photos/piekarnia-miejska/03-f3c749bb.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Full breakfast with eggs, beans, sausages",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/DfCIkoDM9vd/",
+        "hash": "f3c749bb4430577f"
+      },
+      {
+        "src": "photos/piekarnia-miejska/04-3135e769.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Breakfast spread of shared plates",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/DZXsSO2DBvJ/",
+        "hash": "3135e769e6a03da8"
+      },
+      {
+        "src": "photos/piekarnia-miejska/05-a49b4a16.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Toasted club sandwich with dip",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/Df67UJPsKuG/",
+        "hash": "a49b4a160eb7fc52"
+      },
+      {
+        "src": "photos/piekarnia-miejska/06-4dafd5a5.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Asparagus, soft eggs and sourdough",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/DYCdCcKDETM/",
+        "hash": "4dafd5a5070a0ba5"
+      },
+      {
+        "src": "photos/piekarnia-miejska/07-c89da11b.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Festive gingerbread loaf cake",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/Dgx3jFwDKaq/",
+        "hash": "c89da11b1ec80050"
+      },
+      {
+        "src": "photos/piekarnia-miejska/08-160a663c.webp",
+        "credit": "@piekarnia.miejska on Instagram, used with permission",
+        "caption": "Almond-topped croissant",
+        "sourceUrl": "https://www.instagram.com/piekarnia.miejska/p/DfZ2YKoMMVl/",
+        "hash": "160a663c8a5a869a"
+      }
+    ]
   },
   {
     "id": "los-gorditos-breakfast",
@@ -6180,14 +7400,16 @@
         "type": "dish",
         "desc": "Flour-tortilla burrito with eggs, cheese, tomato salsa, guacamole, veg and smoked bacon and sausage from Białka Tatrzańska, with nachos",
         "price": 38,
-        "link": "https://www.losgorditos.pl/breakfast/"
+        "link": "https://www.losgorditos.pl/breakfast/",
+        "photo": "photos/los-gorditos-breakfast/05-6f0148df.webp"
       },
       {
         "name": "Breakfast Tacos 3x (wołowina barbacoa)",
         "type": "dish",
         "desc": "Three corn tortillas with scrambled eggs, guacamole, feta, pickled onion and slow-roasted barbacoa beef",
         "price": 46,
-        "link": "https://www.losgorditos.pl/breakfast/"
+        "link": "https://www.losgorditos.pl/breakfast/",
+        "photo": "photos/los-gorditos-breakfast/07-4494066b.webp"
       },
       {
         "name": "Breakfast Bowl (tofu-boczek)",
@@ -6211,7 +7433,65 @@
         "link": "https://www.losgorditos.pl/breakfast/"
       }
     ],
-    "menu": "los-gorditos-breakfast"
+    "menu": "los-gorditos-breakfast",
+    "photos": [
+      {
+        "src": "photos/los-gorditos-breakfast/01-4ef18a40.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Los Gorditos Breakfast entrance sign",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/Dc_VZh6DcNn/",
+        "hash": "4ef18a4053dc03e5"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/02-bc68bf8e.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Quesadilla breakfast with iced coffee",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/DewSJDODDfM/",
+        "hash": "bc68bf8e72b1ea67"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/03-afa2a995.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Iced latte poured at the table",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/Dd3NiR-Dl4D/",
+        "hash": "afa2a9954878646d"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/04-76435a8b.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Burritos with chips and juice",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/Da2PS-vjnhS/",
+        "hash": "76435a8bd3f56716"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/05-6f0148df.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Burrito cut open in hand",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/DQJWr1hDaHy/",
+        "hash": "6f0148dfa353ae22"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/06-7ee9ba1f.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Tacos with lime and salsa",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/DOqjN5ICAfp/",
+        "hash": "7ee9ba1f39791b8c"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/07-4494066b.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Colourful tacos with pickled onion",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/DK7dLjstap6/",
+        "hash": "4494066bb6e8f4f9"
+      },
+      {
+        "src": "photos/los-gorditos-breakfast/08-71fc4e62.webp",
+        "credit": "@losgorditos.krk.pl on Instagram, used with permission",
+        "caption": "Tortilla chips with salsa selection",
+        "sourceUrl": "https://www.instagram.com/losgorditos.krk.pl/p/DPOiVLYCJRq/",
+        "hash": "71fc4e62c2616717"
+      }
+    ]
   },
   {
     "id": "the-place-cafe",
@@ -6281,7 +7561,30 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165ba01f9d8e17:0xff41bd9f9b49dffd"
       }
     ],
-    "menu": "the-place-cafe"
+    "menu": "the-place-cafe",
+    "photos": [
+      {
+        "src": "photos/the-place-cafe/01-5426a41a.webp",
+        "credit": "@the.place.cafe on Instagram, used with permission",
+        "caption": "Crepes with cherries and sweet sauces",
+        "sourceUrl": "https://www.instagram.com/the.place.cafe/p/DgUc3vSILEl/",
+        "hash": "5426a41a4ab97b4e"
+      },
+      {
+        "src": "photos/the-place-cafe/02-85e3371c.webp",
+        "credit": "@the.place.cafe on Instagram, used with permission",
+        "caption": "Full breakfast with beans and bacon",
+        "sourceUrl": "https://www.instagram.com/the.place.cafe/p/DfmLVjijtBb/",
+        "hash": "85e3371cb0678c76"
+      },
+      {
+        "src": "photos/the-place-cafe/03-7908f051.webp",
+        "credit": "@the.place.cafe on Instagram, used with permission",
+        "caption": "Cakes and coffee on the terrace",
+        "sourceUrl": "https://www.instagram.com/the.place.cafe/p/DfZU4nNDl47/",
+        "hash": "7908f05151c23da7"
+      }
+    ]
   },
   {
     "id": "fluffy-fluffy",
@@ -6346,7 +7649,8 @@
         "type": "dish",
         "desc": "Savoury soufflé pancakes with hollandaise, bacon, egg, cheese, fig jam and salad",
         "price": 38,
-        "link": "https://postimg.cc/gallery/htsJBNk"
+        "link": "https://postimg.cc/gallery/htsJBNk",
+        "photo": "photos/fluffy-fluffy/05-f36252e1.webp"
       },
       {
         "name": "Strawberry Iced Houjicha",
@@ -6356,7 +7660,65 @@
         "link": "https://postimg.cc/gallery/htsJBNk"
       }
     ],
-    "menu": "fluffy-fluffy"
+    "menu": "fluffy-fluffy",
+    "photos": [
+      {
+        "src": "photos/fluffy-fluffy/01-96289fd8.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Soufflé pancake with fresh strawberries",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/DgPQQfHCAyI/",
+        "hash": "96289fd841b5c683"
+      },
+      {
+        "src": "photos/fluffy-fluffy/02-f38874d4.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Table of soufflé pancakes and drinks",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/Dd3J4hpEaqX/",
+        "hash": "f38874d4125e5300"
+      },
+      {
+        "src": "photos/fluffy-fluffy/03-541bb5a6.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Pouring sauce over soufflé pancake",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/DcdMCoHllb4/",
+        "hash": "541bb5a664da61be"
+      },
+      {
+        "src": "photos/fluffy-fluffy/04-4911f1c6.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Syrup poured over fluffy pancakes",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/Dbul5bMEdAm/",
+        "hash": "4911f1c65124ba1a"
+      },
+      {
+        "src": "photos/fluffy-fluffy/05-f36252e1.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Savoury pancake with bacon and salad",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/Db5a3Kdjxd0/",
+        "hash": "f36252e1d7bf2bcf"
+      },
+      {
+        "src": "photos/fluffy-fluffy/06-50be833a.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Soufflé pancake set with sauce",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/DetNyvHDDWQ/",
+        "hash": "50be833a32265bad"
+      },
+      {
+        "src": "photos/fluffy-fluffy/07-078a26a4.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Japanese-style cheesecake with fruit",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/Dbm1TsMgBN8/",
+        "hash": "078a26a458ae1769"
+      },
+      {
+        "src": "photos/fluffy-fluffy/08-ec4d3bb3.webp",
+        "credit": "@fluffy_fluffy_krk on Instagram, used with permission",
+        "caption": "Layered fruit drink with straw",
+        "sourceUrl": "https://www.instagram.com/fluffy_fluffy_krk/p/DbgYB0vFgvN/",
+        "hash": "ec4d3bb33192cb88"
+      }
+    ]
   },
   {
     "id": "bazaar-bistro",
@@ -6433,7 +7795,65 @@
         "link": "https://bazaarbistro.pl/wp-content/uploads/2026/11/BAZAAR-sniadania-112026.pdf"
       }
     ],
-    "menu": "bazaar-bistro"
+    "menu": "bazaar-bistro",
+    "photos": [
+      {
+        "src": "photos/bazaar-bistro/01-e97e04ff.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Bistro interior with long bar",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/Df-Ts8Skcvg/",
+        "hash": "e97e04ffd188f7b3"
+      },
+      {
+        "src": "photos/bazaar-bistro/02-0d7ff8fc.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Illuminated wine wall by the window",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DgPhvfVEfLL/",
+        "hash": "0d7ff8fc1814c654"
+      },
+      {
+        "src": "photos/bazaar-bistro/03-3d9719a0.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Polish breakfast with eggs and twarożek",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DZqHIY2DTxy/",
+        "hash": "3d9719a0938393d9"
+      },
+      {
+        "src": "photos/bazaar-bistro/04-09c04526.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Baked eggs with tomatoes and basil",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DcTvbBqjYEo/",
+        "hash": "09c04526be66a71c"
+      },
+      {
+        "src": "photos/bazaar-bistro/05-f0462b48.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Poached egg on toast with chives",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DdWW049AnQj/",
+        "hash": "f0462b48fdeca54a"
+      },
+      {
+        "src": "photos/bazaar-bistro/06-c087e075.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Poached egg over green beans",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DasIqjbDdwT/",
+        "hash": "c087e0750acb5e9b"
+      },
+      {
+        "src": "photos/bazaar-bistro/07-6f508ef5.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Asparagus with egg and crumbs",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DZS5B2qDWXY/",
+        "hash": "6f508ef56ee81396"
+      },
+      {
+        "src": "photos/bazaar-bistro/08-81018037.webp",
+        "credit": "@bazaarbistro on Instagram, used with permission",
+        "caption": "Jagodzianka torn open",
+        "sourceUrl": "https://www.instagram.com/bazaarbistro/p/DbELedBjY-6/",
+        "hash": "8101803788dae95b"
+      }
+    ]
   },
   {
     "id": "360-krakow",
@@ -6502,7 +7922,51 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b56f318f321:0x39691fcdea8150ba"
       }
     ],
-    "menu": "360-krakow"
+    "menu": "360-krakow",
+    "photos": [
+      {
+        "src": "photos/360-krakow/01-626cf42e.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Croissants with butter, jam and berries",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DapQwmhAP5V/",
+        "hash": "626cf42e8bb7078e"
+      },
+      {
+        "src": "photos/360-krakow/02-53845bab.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Toast with cream and blueberry compote",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DbK739IjG6j/",
+        "hash": "53845bab064cc465"
+      },
+      {
+        "src": "photos/360-krakow/03-89ac9b1d.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Brunch spread with soups and eggs",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DgpOSmWuoph/",
+        "hash": "89ac9b1dfb89a127"
+      },
+      {
+        "src": "photos/360-krakow/04-d99bff63.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Plates of savoury dishes and cake",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DdBkR3SAMIQ/",
+        "hash": "d99bff635ebecfca"
+      },
+      {
+        "src": "photos/360-krakow/05-dfd56632.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Table spread with burger and soup",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DeHD_7OgGrn/",
+        "hash": "dfd56632c504ccd4"
+      },
+      {
+        "src": "photos/360-krakow/06-afd2ae91.webp",
+        "credit": "@360.krakow on Instagram, used with permission",
+        "caption": "Iced coffees and drinks outdoors",
+        "sourceUrl": "https://www.instagram.com/360.krakow/p/DeqqJqIAPqJ/",
+        "hash": "afd2ae91ed2bb5df"
+      }
+    ]
   },
   {
     "id": "kroma",
@@ -6571,7 +8035,65 @@
         "price": 25
       }
     ],
-    "menu": "kroma"
+    "menu": "kroma",
+    "photos": [
+      {
+        "src": "photos/kroma/01-9f97be31.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Scrambled eggs on sourdough with sprouts",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/DejQh_rDr9x/",
+        "hash": "9f97be316322b778"
+      },
+      {
+        "src": "photos/kroma/02-33ad4f00.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Sunny brunch spread with drinks",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/DeRREbSOqoP/",
+        "hash": "33ad4f00a33bec32"
+      },
+      {
+        "src": "photos/kroma/03-7de16f7e.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Toast with ricotta, berries and cappuccino",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/Dd_Obj-uThv/",
+        "hash": "7de16f7e175f29ca"
+      },
+      {
+        "src": "photos/kroma/04-2a3513e9.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Caramelised fruit on cottage cheese",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/DfHbv4KjlqL/",
+        "hash": "2a3513e9fd413080"
+      },
+      {
+        "src": "photos/kroma/05-0463051f.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Halloumi plate with toasted bread",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/De1XJ88DpLh/",
+        "hash": "0463051fdda753b9"
+      },
+      {
+        "src": "photos/kroma/06-51e037f2.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Sweet toast with latte",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/Dda_bX6u5e9/",
+        "hash": "51e037f288eb9149"
+      },
+      {
+        "src": "photos/kroma/07-e5c0adf8.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Hot chocolate with cream and orange",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/Dfra9AdEaiI/",
+        "hash": "e5c0adf8e52231a1"
+      },
+      {
+        "src": "photos/kroma/08-473b8247.webp",
+        "credit": "@kroma__krk on Instagram, used with permission",
+        "caption": "Chicken salad on toast",
+        "sourceUrl": "https://www.instagram.com/kroma__krk/p/DgPM4RShXcP/",
+        "hash": "473b8247fe4291b4"
+      }
+    ]
   },
   {
     "id": "zorza",
@@ -6610,7 +8132,8 @@
         "type": "dish",
         "desc": "Poached eggs on labneh with avocado, sun-dried tomatoes, tomato oil and dill",
         "price": 40,
-        "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199505b983:0x3d5a07c941ae189b"
+        "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199505b983:0x3d5a07c941ae189b",
+        "photo": "photos/zorza/04-0ff9856c.webp"
       },
       {
         "name": "Zorzańska Sourdough Sandwich",
@@ -6631,7 +8154,8 @@
         "type": "dish",
         "desc": "Fried eggs, frankfurters, bacon, beans, mushrooms and black pudding with bread",
         "price": 47,
-        "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199505b983:0x3d5a07c941ae189b"
+        "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199505b983:0x3d5a07c941ae189b",
+        "photo": "photos/zorza/03-a8196ad4.webp"
       },
       {
         "name": "Blueberry Velvet",
@@ -6641,7 +8165,65 @@
         "link": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b199505b983:0x3d5a07c941ae189b"
       }
     ],
-    "menu": "zorza"
+    "menu": "zorza",
+    "photos": [
+      {
+        "src": "photos/zorza/01-95b60c47.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Cosy window seat with cushions",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DaBVIaEx-ec/",
+        "hash": "95b60c47615717f1"
+      },
+      {
+        "src": "photos/zorza/02-5d88253a.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Sunlit window table with breakfast",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DaOWKjIRvmb/",
+        "hash": "5d88253a4c81e96b"
+      },
+      {
+        "src": "photos/zorza/03-a8196ad4.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Fried eggs, beans and bread basket",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DZ64utNuqVA/",
+        "hash": "a8196ad46f77c2bc"
+      },
+      {
+        "src": "photos/zorza/04-0ff9856c.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Poached eggs on yogurt with dill",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/Daa1d6Vu5IR/",
+        "hash": "0ff9856c3ee57e7e"
+      },
+      {
+        "src": "photos/zorza/05-3d8ef0cf.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Rösti stack with poached egg",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DeeBldMxy1K/",
+        "hash": "3d8ef0cf498da971"
+      },
+      {
+        "src": "photos/zorza/06-59fd7274.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "French toast with berries and flowers",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DXZrf5WiNiw/",
+        "hash": "59fd7274998d694a"
+      },
+      {
+        "src": "photos/zorza/07-cfd0825f.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Berry-topped sweet breakfast plate",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DXrPk1ICNMg/",
+        "hash": "cfd0825f563db488"
+      },
+      {
+        "src": "photos/zorza/08-b8331991.webp",
+        "credit": "@zorzabreakfast on Instagram, used with permission",
+        "caption": "Loaded bagel sandwich",
+        "sourceUrl": "https://www.instagram.com/zorzabreakfast/p/DV50RuQCNzT/",
+        "hash": "b83319914adaf30b"
+      }
+    ]
   },
   {
     "id": "charlotte-mostowa",
@@ -6719,7 +8301,58 @@
         "link": "https://bistrocharlotte.com/pl/lokale/charlotte-menora-mostowa-krakow"
       }
     ],
-    "menu": "charlotte-mostowa"
+    "menu": "charlotte-mostowa",
+    "photos": [
+      {
+        "src": "photos/charlotte-mostowa/01-1e1428dc.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Outdoor breakfast with bread basket and juice",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/De8-qe3iCW9/",
+        "hash": "1e1428dcbafb04d0"
+      },
+      {
+        "src": "photos/charlotte-mostowa/02-ed4ba38e.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Breakfast spread on marble bistro table",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dd3LG9ejOxT/",
+        "hash": "ed4ba38e85e619e3"
+      },
+      {
+        "src": "photos/charlotte-mostowa/03-0f216017.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Coffee and éclairs at a bistro table",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DeEMCTTjJqT/",
+        "hash": "0f2160174bdc94c5"
+      },
+      {
+        "src": "photos/charlotte-mostowa/04-89ce0af6.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Crêpe with cream and dried petals",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DeWNLt7DCbG/",
+        "hash": "89ce0af660b1a23b"
+      },
+      {
+        "src": "photos/charlotte-mostowa/05-ec0bd1f6.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Bakery display of fresh croissants",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/DgHp_p7CD1J/",
+        "hash": "ec0bd1f6b6852d93"
+      },
+      {
+        "src": "photos/charlotte-mostowa/06-8c93a6a1.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Cup of rich hot chocolate",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dfy8dSkjPaL/",
+        "hash": "8c93a6a1fa67dad5"
+      },
+      {
+        "src": "photos/charlotte-mostowa/07-d0e3308f.webp",
+        "credit": "@charlotte_bistro on Instagram, used with permission",
+        "caption": "Iced cake topped with red berries",
+        "sourceUrl": "https://www.instagram.com/charlotte_bistro/p/Dgw9ILaGgJ5/",
+        "hash": "d0e3308fbed5d2d2"
+      }
+    ]
   },
   {
     "id": "ed-red",
@@ -6779,7 +8412,65 @@
         "link": "https://restauracja.edred.pl/menu"
       }
     ],
-    "menu": "ed-red"
+    "menu": "ed-red",
+    "photos": [
+      {
+        "src": "photos/ed-red/01-00a667ba.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Vaulted dining hall with a crystal chandelier and set tables",
+        "sourceUrl": "https://restauracja.edred.pl/galeria",
+        "hash": "00a667ba378d4b29"
+      },
+      {
+        "src": "photos/ed-red/02-b7e3a95a.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Bar with a green quilted-leather counter under a vaulted arch",
+        "sourceUrl": "https://restauracja.edred.pl/galeria",
+        "hash": "b7e3a95a61706721"
+      },
+      {
+        "src": "photos/ed-red/03-1dd09888.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Sliced bone-in steak on a board with herb butter",
+        "sourceUrl": "https://restauracja.edred.pl/",
+        "hash": "1dd09888626823b1"
+      },
+      {
+        "src": "photos/ed-red/04-9236e2b8.webp",
+        "credit": "@ed_red_restauracja on Instagram, used with permission",
+        "caption": "Sharing platter with sliced pink beef and roast chicken over vegetables",
+        "sourceUrl": "https://www.instagram.com/ed_red_restauracja/p/DeZqEdKjBHI/",
+        "hash": "9236e2b8ac0ba825"
+      },
+      {
+        "src": "photos/ed-red/05-1a0b8844.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Table spread with sliced steaks, a burger, tartare and sides with red wine",
+        "sourceUrl": "https://restauracja.edred.pl/",
+        "hash": "1a0b8844994f3f3b"
+      },
+      {
+        "src": "photos/ed-red/06-ff2f5a41.webp",
+        "credit": "@ed_red_restauracja on Instagram, used with permission",
+        "caption": "Marbled steaks searing on a flat-top grill",
+        "sourceUrl": "https://www.instagram.com/ed_red_restauracja/p/DeZqEdKjBHI/",
+        "hash": "ff2f5a411e9e3528"
+      },
+      {
+        "src": "photos/ed-red/07-0421b9b2.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Burger with a thick patty, cheese and pickles",
+        "sourceUrl": "https://restauracja.edred.pl/galeria",
+        "hash": "0421b9b22a01eb5a"
+      },
+      {
+        "src": "photos/ed-red/08-3124dc90.webp",
+        "credit": "Official website (restauracja.edred.pl), used with permission",
+        "caption": "Plated braised meat dish with herb oil and red sauce (dish not named on the site)",
+        "sourceUrl": "https://restauracja.edred.pl/galeria",
+        "hash": "3124dc90390bb757"
+      }
+    ]
   },
   {
     "id": "salta-resto",
@@ -6841,7 +8532,65 @@
         "link": "https://www.saltaresto.pl/menu/"
       }
     ],
-    "menu": "salta-resto"
+    "menu": "salta-resto",
+    "photos": [
+      {
+        "src": "photos/salta-resto/01-18f119d1.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Dining room with grey booths and fabric pendant lamps",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgmiLQAmblR/",
+        "hash": "18f119d125d2600f"
+      },
+      {
+        "src": "photos/salta-resto/02-d57d22b4.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Lamp-lit table with a plated starter and red wine",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgDR7-XlPma/",
+        "hash": "d57d22b42e61f71b"
+      },
+      {
+        "src": "photos/salta-resto/03-5164c41d.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Sliced bone-in steak with fries, two sauces and red wine",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgiO729lK3v/",
+        "hash": "5164c41d683d2e40"
+      },
+      {
+        "src": "photos/salta-resto/04-48d24cde.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Sliced T-bone steak on a wooden board, top view",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/Dfr4UgJChna/",
+        "hash": "48d24cde6fcc74ad"
+      },
+      {
+        "src": "photos/salta-resto/05-8bd289e3.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Sliced steaks on a board being served, with red wine",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgAgD4bFGsm/",
+        "hash": "8bd289e3d9652174"
+      },
+      {
+        "src": "photos/salta-resto/06-28907e73.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Dry-ageing cabinet with bone-in beef cuts",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgQT0irlB8M/",
+        "hash": "28907e73d1777777"
+      },
+      {
+        "src": "photos/salta-resto/07-54f8f584.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Beef tataki (campo tenderloin, truffle, ponzu, coriander, Padrón pepper)",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DfaAr1YlOnb/",
+        "hash": "54f8f5842bfc68bb"
+      },
+      {
+        "src": "photos/salta-resto/08-9d14ecd1.webp",
+        "credit": "@saltaresto on Instagram, used with permission",
+        "caption": "Dry-aged bone-in rib (tomahawk) with a chalkboard label in the ageing cabinet",
+        "sourceUrl": "https://www.instagram.com/saltaresto/p/DgQT0irlB8M/",
+        "hash": "9d14ecd17ca4965d"
+      }
+    ]
   },
   {
     "id": "fiorentina",
@@ -6904,7 +8653,58 @@
         "link": "https://fiorentina.com.pl/menu/"
       }
     ],
-    "menu": "fiorentina"
+    "menu": "fiorentina",
+    "photos": [
+      {
+        "src": "photos/fiorentina/01-24d1bd80.webp",
+        "credit": "@fiorentina_krakow on Instagram, used with permission",
+        "caption": "Christmas-decorated dining room with guests",
+        "sourceUrl": "https://www.instagram.com/fiorentina_krakow/p/DgsQRkMNM-C/",
+        "hash": "24d1bd80a23c48d9"
+      },
+      {
+        "src": "photos/fiorentina/02-9761e759.webp",
+        "credit": "@fiorentina_krakow on Instagram, used with permission",
+        "caption": "Seared pink-centred sliced meat with jus and mushrooms being cut (cut not named in post)",
+        "sourceUrl": "https://www.instagram.com/fiorentina_krakow/p/DVgRObJEami/",
+        "hash": "9761e75993917024"
+      },
+      {
+        "src": "photos/fiorentina/03-bef1c1a9.webp",
+        "credit": "Official website (fiorentina.com.pl), used with permission",
+        "caption": "Raw T-bone steaks presented on a board by a chef",
+        "sourceUrl": "https://fiorentina.com.pl/",
+        "hash": "bef1c1a9234f61d6"
+      },
+      {
+        "src": "photos/fiorentina/04-e844cbdf.webp",
+        "credit": "Official website (fiorentina.com.pl), used with permission",
+        "caption": "Dry-ageing cabinet with labelled beef cuts",
+        "sourceUrl": "https://fiorentina.com.pl/",
+        "hash": "e844cbdf5872dc35"
+      },
+      {
+        "src": "photos/fiorentina/05-d62aa8af.webp",
+        "credit": "@fiorentina_krakow on Instagram, used with permission",
+        "caption": "Same seared meat dish plated with jus, mushrooms and greens",
+        "sourceUrl": "https://www.instagram.com/fiorentina_krakow/p/DVgRObJEami/",
+        "hash": "d62aa8afcc1bb0e8"
+      },
+      {
+        "src": "photos/fiorentina/06-9acff58d.webp",
+        "credit": "@fiorentina_krakow on Instagram, used with permission",
+        "caption": "Smoked trout with pickled radish, horseradish and dill (non-beef)",
+        "sourceUrl": "https://www.instagram.com/fiorentina_krakow/p/DbNVi1wD8T6/",
+        "hash": "9acff58db2ce9578"
+      },
+      {
+        "src": "photos/fiorentina/07-66beef99.webp",
+        "credit": "Official website (fiorentina.com.pl), used with permission",
+        "caption": "Beetroot dish with dark crisps (non-beef, fine-dining plating)",
+        "sourceUrl": "https://fiorentina.com.pl/",
+        "hash": "66beef99a7e39aa7"
+      }
+    ]
   },
   {
     "id": "moo-moo-steak-wine-sienna",
@@ -6971,7 +8771,65 @@
         "link": "https://www.moomoo.com.pl/2026_07_07_moomoo_menu_sienna.pdf"
       }
     ],
-    "menu": "moo-moo-steak-wine-sienna"
+    "menu": "moo-moo-steak-wine-sienna",
+    "photos": [
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/01-0f68d555.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Sliced medium-rare tomahawk on the bone",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DgArJHRFW3r/",
+        "hash": "0f68d555496567fa"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/02-6a9e7481.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Tomahawk steak with rosemary, sauce and a side salad",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/Df2GGZllGDQ/",
+        "hash": "6a9e7481a82ef227"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/03-c74da8f8.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Sliced medium-rare steak with herbs and chilli on a dark plate",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DeMdmjoADo4/",
+        "hash": "c74da8f8804b4240"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/04-52b8c42f.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Grilled T-bone steak with herb butter",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DgP6naLGXXS/",
+        "hash": "52b8c42f8ad5d9de"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/05-a38707fd.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Raw marbled steak cuts on a board",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DfASl6-Cl9Q/",
+        "hash": "a38707fd411d5070"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/06-fbdf1082.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Grilled steak with sauce, bread and red wine",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DgsTC5WFX_e/",
+        "hash": "fbdf1082e219bf74"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/07-56689635.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Beef Wellington slices with sauce and salad (post names the Św. Krzyża 15 branch)",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DfIPyt0CTIj/",
+        "hash": "5668963590ca8a59"
+      },
+      {
+        "src": "photos/moo-moo-steak-wine-sienna/08-0f719142.webp",
+        "credit": "@moomoo_krakow on Instagram, used with permission",
+        "caption": "Medium-rare steak piece on a fork above the steak",
+        "sourceUrl": "https://www.instagram.com/moomoo_krakow/p/DeWt2k9DaPn/",
+        "hash": "0f719142fa6f67b8"
+      }
+    ]
   },
   {
     "id": "salta-house",
@@ -7028,7 +8886,65 @@
         "link": "https://saltahouse.pl/menu/"
       }
     ],
-    "menu": "salta-house"
+    "menu": "salta-house",
+    "photos": [
+      {
+        "src": "photos/salta-house/01-99195a2a.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Dining room with red banquettes, wooden ceiling and wine racks",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DgDZ04flFJR/",
+        "hash": "99195a2a34b2da46"
+      },
+      {
+        "src": "photos/salta-house/02-bf362fde.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Dining room with green leather banquettes and plants",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DepPZDBtNP1/",
+        "hash": "bf362fdea287e5c1"
+      },
+      {
+        "src": "photos/salta-house/03-7625ed89.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Grilled steak on a board with asparagus and a steak knife",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DfeuklHAGjx/",
+        "hash": "7625ed89f0c17e1c"
+      },
+      {
+        "src": "photos/salta-house/04-1ba0bf92.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Meat selection board (tenderloin, sirloin, entrecôte) with chilli and sauce",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/De2JkMAD95m/",
+        "hash": "1ba0bf923fea3b37"
+      },
+      {
+        "src": "photos/salta-house/05-d10c40a0.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Sharing table with the meat selection, sides and red wine",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DeCNUuWG1jO/",
+        "hash": "d10c40a0d90be955"
+      },
+      {
+        "src": "photos/salta-house/06-b2981fc3.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Steaks on a board with sides and a bottle of Malbec, top view",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DeWc3s7gZSf/",
+        "hash": "b2981fc363377d65"
+      },
+      {
+        "src": "photos/salta-house/07-a007f005.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Wagyu sliders (two mini burgers)",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/Dej-u9SihcC/",
+        "hash": "a007f00588b65dfc"
+      },
+      {
+        "src": "photos/salta-house/08-cd4ff8e3.webp",
+        "credit": "@salta_house_krakow on Instagram, used with permission",
+        "caption": "Antonius caviar tins on ice (non-beef)",
+        "sourceUrl": "https://www.instagram.com/salta_house_krakow/p/DgLJ6u4lC8l/",
+        "hash": "cd4ff8e3360fada1"
+      }
+    ]
   },
   {
     "id": "mr-jerry-restauracja-steakhouse",
@@ -7092,7 +9008,65 @@
         "link": "https://www.mrjerry.pl/menu-krakow-dania/"
       }
     ],
-    "menu": "mr-jerry-restauracja-steakhouse"
+    "menu": "mr-jerry-restauracja-steakhouse",
+    "photos": [
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/01-79d38baa.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Busy evening dining room with guests at wooden tables",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/Dfr77bix9JV/",
+        "hash": "79d38baa44a763e0"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/02-dcb70c38.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Dining room with brick wall, pendant lights and diners",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/Df9kDO1xY-D/",
+        "hash": "dcb70c382158cf1d"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/03-76b46675.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Sliced porterhouse steak with rosemary and flaky salt on a wooden board",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/Dguz8WztnRW/",
+        "hash": "76b46675e94fac88"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/04-2273c176.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Sliced medium-rare steak on a board with salt and pepper",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/DfUk47Ax1N3/",
+        "hash": "2273c1766e451fc8"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/05-d92822fa.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Large bone-in steak with baked potatoes and grilled peppers on a board",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/Ddq-sTZitx2/",
+        "hash": "d92822fa78884d06"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/06-a3fdfe22.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Steak with roast potatoes, side salad and red wine, top view",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/Det1xKBN5XT/",
+        "hash": "a3fdfe22bbd9c6ce"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/07-ac86230a.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Hanger steak with pepper sauce, corn purée and pak choi salad",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/DgSqbgKRvtf/",
+        "hash": "ac86230aa9f6dc64"
+      },
+      {
+        "src": "photos/mr-jerry-restauracja-steakhouse/08-3727ab00.webp",
+        "credit": "@mrjerry_krakow on Instagram, used with permission",
+        "caption": "Beef cheeks in Guinness sauce on mashed potatoes with pumpkin seeds",
+        "sourceUrl": "https://www.instagram.com/mrjerry_krakow/p/DejN1WYxKea/",
+        "hash": "3727ab004980a797"
+      }
+    ]
   },
   {
     "id": "butcher-grill",
@@ -7154,7 +9128,51 @@
         "link": "https://globaltips.menu/butchergrill"
       }
     ],
-    "menu": "butcher-grill"
+    "menu": "butcher-grill",
+    "photos": [
+      {
+        "src": "photos/butcher-grill/01-923aec27.webp",
+        "credit": "Official website (butchergrill.pl), used with permission",
+        "caption": "Argentine grill with branded hood over open fire",
+        "sourceUrl": "https://butchergrill.pl/",
+        "hash": "923aec27f07849c8"
+      },
+      {
+        "src": "photos/butcher-grill/02-0ca3ec28.webp",
+        "credit": "@butcher_grill_krk on Instagram, used with permission",
+        "caption": "Grilled steaks with roast potatoes, peppers and dips on a board",
+        "sourceUrl": "https://www.instagram.com/butcher_grill_krk/p/DgNBYDNxktJ/",
+        "hash": "0ca3ec28de3e7025"
+      },
+      {
+        "src": "photos/butcher-grill/03-1040ae0d.webp",
+        "credit": "Official website (butchergrill.pl), used with permission",
+        "caption": "Burger with cheese, bacon, onion and tomato on a board",
+        "sourceUrl": "https://butchergrill.pl/",
+        "hash": "1040ae0dbdf68a5d"
+      },
+      {
+        "src": "photos/butcher-grill/04-0521f4c4.webp",
+        "credit": "Official website (butchergrill.pl), used with permission",
+        "caption": "Cheeseburger with bacon and fries",
+        "sourceUrl": "https://butchergrill.pl/",
+        "hash": "0521f4c4394c0a59"
+      },
+      {
+        "src": "photos/butcher-grill/05-5d3dfac7.webp",
+        "credit": "Official website (butchergrill.pl), used with permission",
+        "caption": "Tall stacked sandwich with sliced pink meat, skewered with a knife",
+        "sourceUrl": "https://butchergrill.pl/",
+        "hash": "5d3dfac74e096f28"
+      },
+      {
+        "src": "photos/butcher-grill/06-a907deb8.webp",
+        "credit": "Official website (butchergrill.pl), used with permission",
+        "caption": "Sandwiches with sliced meat and greens with sides",
+        "sourceUrl": "https://butchergrill.pl/",
+        "hash": "a907deb89b1b4042"
+      }
+    ]
   },
   {
     "id": "pimiento-shop-bistro",
@@ -7211,7 +9229,23 @@
         "link": "https://pimiento.pl/wp-content/uploads/2025/10/pimiento-shop-and-bistro-menu-calosc.pdf"
       }
     ],
-    "menu": "pimiento-shop-bistro"
+    "menu": "pimiento-shop-bistro",
+    "photos": [
+      {
+        "src": "photos/pimiento-shop-bistro/01-177ecea0.webp",
+        "credit": "@pimientoshopandbistro on Instagram, used with permission",
+        "caption": "Sliced seared beef on a board at a catered event",
+        "sourceUrl": "https://www.instagram.com/pimientoshopandbistro/p/Df21cwCgURU/",
+        "hash": "177ecea05dcc33bf"
+      },
+      {
+        "src": "photos/pimiento-shop-bistro/02-7ba83c98.webp",
+        "credit": "Official website (pimiento.pl), used with permission",
+        "caption": "Roast chicken with sauce being poured and pickles (non-beef)",
+        "sourceUrl": "https://pimiento.pl/stary-kleparz/",
+        "hash": "7ba83c98df363126"
+      }
+    ]
   },
   {
     "id": "mucca-steakhouse",
@@ -7269,7 +9303,65 @@
         "link": "https://muccakrakow.pl/mucca-menu/"
       }
     ],
-    "menu": "mucca-steakhouse"
+    "menu": "mucca-steakhouse",
+    "photos": [
+      {
+        "src": "photos/mucca-steakhouse/01-2fe44384.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Arched entrance with a lit Christmas garland at night",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DgZlXLIjQ4A/",
+        "hash": "2fe443848d600548"
+      },
+      {
+        "src": "photos/mucca-steakhouse/02-60f1b642.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Set table with shared dishes and drinks in the dining room",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DfjZ5qqDWE2/",
+        "hash": "60f1b642a579a1c6"
+      },
+      {
+        "src": "photos/mucca-steakhouse/03-17362caf.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Close-up of a sliced medium-rare grilled steak",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/Ddsxn7ADSZx/",
+        "hash": "17362cafbc94f0c5"
+      },
+      {
+        "src": "photos/mucca-steakhouse/04-57714b71.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Steak being cut at the table with potatoes, sauce and a cocktail",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DfSDwgSjUt_/",
+        "hash": "57714b71f8730df1"
+      },
+      {
+        "src": "photos/mucca-steakhouse/05-f9af15f1.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Thick steak on the Josper charcoal grill with flames",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DetDILZjenx/",
+        "hash": "f9af15f124baa27e"
+      },
+      {
+        "src": "photos/mucca-steakhouse/06-77c69ef1.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Several steaks on a charcoal grill over glowing coals",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DgZlXLIjQ4A/",
+        "hash": "77c69ef14c1e94e0"
+      },
+      {
+        "src": "photos/mucca-steakhouse/07-91c045e6.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Steaks on the grill with tongs and flames",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/DgrdLVgjd37/",
+        "hash": "91c045e60b43f886"
+      },
+      {
+        "src": "photos/mucca-steakhouse/08-1ca1e50f.webp",
+        "credit": "@mucca.krakow on Instagram, used with permission",
+        "caption": "Seared steak on a plain white plate, top view",
+        "sourceUrl": "https://www.instagram.com/mucca.krakow/p/De_lOnWjTOw/",
+        "hash": "1ca1e50fe9c3e1ca"
+      }
+    ]
   },
   {
     "id": "daigo-sushi",
@@ -7350,7 +9442,65 @@
         "link": "https://daigosushi.pl/menu/menu_pdf/daigo-menu-09-11-2026_EN.pdf"
       }
     ],
-    "menu": "daigo-sushi"
+    "menu": "daigo-sushi",
+    "photos": [
+      {
+        "src": "photos/daigo-sushi/01-2675c1ef.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Chef at the counter in the minimalist dining room",
+        "sourceUrl": "https://www.instagram.com/p/DW3K4t9iHSJ/",
+        "hash": "2675c1ef7ab32018"
+      },
+      {
+        "src": "photos/daigo-sushi/02-c7602c7b.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Shrimp nigiri",
+        "sourceUrl": "https://www.instagram.com/p/DfZJKFwoodR/",
+        "hash": "c7602c7b11325761"
+      },
+      {
+        "src": "photos/daigo-sushi/03-89b50a15.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Seared topping uramaki",
+        "sourceUrl": "https://www.instagram.com/p/DeyrkZtoSmj/",
+        "hash": "89b50a150b09e71b"
+      },
+      {
+        "src": "photos/daigo-sushi/04-154d2379.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "White-fish nigiri in a ceramic bowl",
+        "sourceUrl": "https://www.instagram.com/p/DX3lOTiCE0z/",
+        "hash": "154d2379078af456"
+      },
+      {
+        "src": "photos/daigo-sushi/05-3ccc0ecf.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Salmon sashimi",
+        "sourceUrl": "https://www.instagram.com/p/DWlKz6rCJeb/",
+        "hash": "3ccc0ecfc0c5357a"
+      },
+      {
+        "src": "photos/daigo-sushi/06-1bcf6856.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Bento box with nigiri, rolls and miso",
+        "sourceUrl": "https://www.instagram.com/p/DWijyHUiAqb/",
+        "hash": "1bcf685667793c9f"
+      },
+      {
+        "src": "photos/daigo-sushi/07-5f1d7e83.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Akami tuna nigiri",
+        "sourceUrl": "https://www.instagram.com/p/DUAlXqVCLoB/",
+        "hash": "5f1d7e83a03b3d3a"
+      },
+      {
+        "src": "photos/daigo-sushi/08-ddc2e914.webp",
+        "credit": "@daigo.sushi on Instagram, used with permission",
+        "caption": "Seared roll on a dark platter",
+        "sourceUrl": "https://www.instagram.com/p/Dfb01JyoKZp/",
+        "hash": "ddc2e91458edc397"
+      }
+    ]
   },
   {
     "id": "sumi-sushi",
@@ -7431,7 +9581,37 @@
         "link": "https://sumisushi.goorder.pl/"
       }
     ],
-    "menu": "sumi-sushi"
+    "menu": "sumi-sushi",
+    "photos": [
+      {
+        "src": "photos/sumi-sushi/01-5f52875c.webp",
+        "credit": "@sumi_sushi on Instagram, used with permission",
+        "caption": "Dining room with round window",
+        "sourceUrl": "https://www.instagram.com/p/CouAaqbI0N_/",
+        "hash": "5f52875c5b890557"
+      },
+      {
+        "src": "photos/sumi-sushi/02-85f7b357.webp",
+        "credit": "@sumi_sushi on Instagram, used with permission",
+        "caption": "Sushi counter and bar stools",
+        "sourceUrl": "https://www.instagram.com/p/CkQr-cVIlQs/",
+        "hash": "85f7b3577507ea76"
+      },
+      {
+        "src": "photos/sumi-sushi/03-a5d24ec8.webp",
+        "credit": "@sumi_sushi on Instagram, used with permission",
+        "caption": "Shared table: nigiri, rolls, tempura, edamame",
+        "sourceUrl": "https://www.instagram.com/p/Cp9uQxEtGQ0/",
+        "hash": "a5d24ec8c24f7f83"
+      },
+      {
+        "src": "photos/sumi-sushi/04-82c3f566.webp",
+        "credit": "@sumi_sushi on Instagram, used with permission",
+        "caption": "Tempura shrimp futomaki",
+        "sourceUrl": "https://www.instagram.com/p/CpKz9LftLBR/",
+        "hash": "82c3f566ed86fa9b"
+      }
+    ]
   },
   {
     "id": "hana-sushi",
@@ -7513,7 +9693,65 @@
         "link": "https://hanasushikrakow.pl/menu.html"
       }
     ],
-    "menu": "hana-sushi"
+    "menu": "hana-sushi",
+    "photos": [
+      {
+        "src": "photos/hana-sushi/01-9e786da9.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Dining room with wooden screens and wall lights",
+        "sourceUrl": "https://www.instagram.com/p/DeygOBOlRqE/",
+        "hash": "9e786da924049eb2"
+      },
+      {
+        "src": "photos/hana-sushi/02-1f7af532.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Glass-roofed garden room",
+        "sourceUrl": "https://www.instagram.com/p/DbsppONFc2S/",
+        "hash": "1f7af532fda2ba4d"
+      },
+      {
+        "src": "photos/hana-sushi/03-59b98305.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Nigiri selection: scallop, tuna, salmon",
+        "sourceUrl": "https://www.instagram.com/p/DfEopmmiKad/",
+        "hash": "59b9830573b8b149"
+      },
+      {
+        "src": "photos/hana-sushi/04-24ab0745.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Nigiri being plated",
+        "sourceUrl": "https://www.instagram.com/p/DdWShJoGYKd/",
+        "hash": "24ab074515789cb0"
+      },
+      {
+        "src": "photos/hana-sushi/05-83fbb06d.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Signature uramaki with spicy topping",
+        "sourceUrl": "https://www.instagram.com/p/DgMu7piGdYo/",
+        "hash": "83fbb06d93c3c656"
+      },
+      {
+        "src": "photos/hana-sushi/06-6dcac0a2.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Chopped tuna on crispy rice",
+        "sourceUrl": "https://www.instagram.com/p/DcBeHg6DkZ-/",
+        "hash": "6dcac0a2338adaa9"
+      },
+      {
+        "src": "photos/hana-sushi/07-efcfe19b.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Seared tuna tataki salad",
+        "sourceUrl": "https://www.instagram.com/p/DaXpnV7iDch/",
+        "hash": "efcfe19bce043103"
+      },
+      {
+        "src": "photos/hana-sushi/08-3d769a75.webp",
+        "credit": "@hanasushikrakow on Instagram, used with permission",
+        "caption": "Salmon-topped roll",
+        "sourceUrl": "https://www.instagram.com/p/DbQFtinjiqh/",
+        "hash": "3d769a75738e415a"
+      }
+    ]
   },
   {
     "id": "youmiko-sushi",
@@ -7595,7 +9833,65 @@
         "link": "https://www.youmikosushi.pl/en/menu"
       }
     ],
-    "menu": "youmiko-sushi"
+    "menu": "youmiko-sushi",
+    "photos": [
+      {
+        "src": "photos/youmiko-sushi/01-46c25ce2.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Open kitchen bar with sake shelf",
+        "sourceUrl": "https://www.instagram.com/izakaya_youmiczko/p/Dd6PTrOjRPd/",
+        "hash": "46c25ce21cf2d01a"
+      },
+      {
+        "src": "photos/youmiko-sushi/02-bf643b75.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "White-fish nigiri on painted porcelain",
+        "sourceUrl": "https://www.instagram.com/p/DfFTOawDTNT/",
+        "hash": "bf643b75cc7fa531"
+      },
+      {
+        "src": "photos/youmiko-sushi/03-3f2ea92a.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Two nigiri served by hand",
+        "sourceUrl": "https://www.instagram.com/p/DbKysfkDWTG/",
+        "hash": "3f2ea92aa1e1f1ba"
+      },
+      {
+        "src": "photos/youmiko-sushi/04-4c5070eb.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Sashimi with lime in a painted bowl",
+        "sourceUrl": "https://www.instagram.com/p/DeHBQObDdBl/",
+        "hash": "4c5070ebcd3e75fb"
+      },
+      {
+        "src": "photos/youmiko-sushi/05-6fd4315a.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Gunkan topped with avocado",
+        "sourceUrl": "https://www.instagram.com/p/DeRLyyuREps/",
+        "hash": "6fd4315aaa436d0f"
+      },
+      {
+        "src": "photos/youmiko-sushi/06-3d0099d7.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Salmon in ponzu",
+        "sourceUrl": "https://www.instagram.com/p/Dcf9XQNjdLE/",
+        "hash": "3d0099d7128d0884"
+      },
+      {
+        "src": "photos/youmiko-sushi/07-d571abda.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Seared salmon roll with pickled onion",
+        "sourceUrl": "https://www.instagram.com/p/DfmbJErkZc5/",
+        "hash": "d571abda5099ecf6"
+      },
+      {
+        "src": "photos/youmiko-sushi/08-26a8df52.webp",
+        "credit": "@sushi_youmiko on Instagram, used with permission",
+        "caption": "Gunkan with corn-yuzu topping",
+        "sourceUrl": "https://www.instagram.com/p/DbkjYH5jTOa/",
+        "hash": "26a8df524a54ca6d"
+      }
+    ]
   },
   {
     "id": "ocean",
@@ -7651,6 +9947,64 @@
         "type": "dish",
         "desc": "“Uramaki sake kimizu”. Salmon uramaki with egg-yolk (kimizu) sauce. (From research; not on the current menu.)",
         "link": "https://www.instagram.com/imvictoriaveronica/reel/DeJyCVfq1_s/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ocean/01-dcbb118e.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Dim bar counter under paper lanterns",
+        "sourceUrl": "https://www.instagram.com/p/DfuHGTSiEnK/",
+        "hash": "dcbb118edd06b048"
+      },
+      {
+        "src": "photos/ocean/02-d8a07e9d.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Nigiri on the stone counter",
+        "sourceUrl": "https://www.instagram.com/p/DfnF-gaCFpH/",
+        "hash": "d8a07e9dd003e0a1"
+      },
+      {
+        "src": "photos/ocean/03-249bf675.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Seared roll being served",
+        "sourceUrl": "https://www.instagram.com/p/Df5KZ4iiEvD/",
+        "hash": "249bf6755e0cf6bb"
+      },
+      {
+        "src": "photos/ocean/04-79793679.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Crispy tuna roll",
+        "sourceUrl": "https://www.instagram.com/p/DfDC3huiDky/",
+        "hash": "79793679469badef"
+      },
+      {
+        "src": "photos/ocean/05-d5df190a.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Tuna hosomaki",
+        "sourceUrl": "https://www.instagram.com/p/De3w9itiI0B/",
+        "hash": "d5df190a6ce42219"
+      },
+      {
+        "src": "photos/ocean/06-a5fed846.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Avocado-topped uramaki",
+        "sourceUrl": "https://www.instagram.com/p/DePZnu0iFnr/",
+        "hash": "a5fed846527262f5"
+      },
+      {
+        "src": "photos/ocean/07-14353b5d.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Kaisendon bowl with ikura",
+        "sourceUrl": "https://www.instagram.com/p/Dd6yVioCPWs/",
+        "hash": "14353b5dcadf9c30"
+      },
+      {
+        "src": "photos/ocean/08-058d23ea.webp",
+        "credit": "@ocean.krk on Instagram, used with permission",
+        "caption": "Seared fish slices in sauce",
+        "sourceUrl": "https://www.instagram.com/p/DdrU6BhCNfV/",
+        "hash": "058d23ea92150e6d"
       }
     ]
   },
@@ -7715,6 +10069,50 @@
         "type": "dessert",
         "desc": "House tiramisu. (Seen on Instagram; not on the online menu, may be a special.)",
         "link": "https://www.instagram.com/maro_kafaro/reel/DNXYWMIoi5D/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ristorantino/01-4bcd2ca4.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Entrance on Miodowa street",
+        "sourceUrl": "https://www.instagram.com/p/DfKttIoqK-b/",
+        "hash": "4bcd2ca4b63ad8de"
+      },
+      {
+        "src": "photos/ristorantino/02-aa319b50.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Tagliatelle with meat ragù",
+        "sourceUrl": "https://www.instagram.com/p/Dar4WqWq_75/",
+        "hash": "aa319b500dde31e6"
+      },
+      {
+        "src": "photos/ristorantino/03-0a0b525b.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Prawns in tomato sauce",
+        "sourceUrl": "https://www.instagram.com/p/DLAmwj6qLfc/",
+        "hash": "0a0b525b77fce503"
+      },
+      {
+        "src": "photos/ristorantino/04-7de007ed.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Seafood platter",
+        "sourceUrl": "https://www.instagram.com/p/DOOYtLLClu5/",
+        "hash": "7de007edc6fffd57"
+      },
+      {
+        "src": "photos/ristorantino/05-8ca50076.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Handmade pasta being shaped",
+        "sourceUrl": "https://www.instagram.com/p/Df42IjqKbde/",
+        "hash": "8ca50076484d1760"
+      },
+      {
+        "src": "photos/ristorantino/06-05b1844b.webp",
+        "credit": "@ristorantino_miodowa51 on Instagram, used with permission",
+        "caption": "Piadina with prosciutto",
+        "sourceUrl": "https://www.instagram.com/p/DLC-ZAhKlV5/",
+        "hash": "05b1844b452a9ccc"
       }
     ]
   },
@@ -7794,10 +10192,69 @@
         "name": "Red borscht with goat-cheese tortellini (December special)",
         "type": "dish",
         "desc": "“Barszcz z tortellini z kozim serem”. House sourdough borscht with goat-cheese tortellini. (Seen on Instagram; not on the online menu, may be a special.)",
-        "link": "https://www.instagram.com/restauracjanolio/p/DgnWlpSiDX9/"
+        "link": "https://www.instagram.com/restauracjanolio/p/DgnWlpSiDX9/",
+        "photo": "photos/restauracja-nolio/06-ac3dc6ce.webp"
       }
     ],
-    "menu": "restauracja-nolio"
+    "menu": "restauracja-nolio",
+    "photos": [
+      {
+        "src": "photos/restauracja-nolio/01-56dce237.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Long table by the wine shelves",
+        "sourceUrl": "https://www.instagram.com/p/Df6qv5TDuSW/",
+        "hash": "56dce2374aabc175"
+      },
+      {
+        "src": "photos/restauracja-nolio/02-f1f23da4.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Neapolitan pizza with mozzarella",
+        "sourceUrl": "https://www.instagram.com/p/DgxvjmUI_AJ/",
+        "hash": "f1f23da4263f5c07"
+      },
+      {
+        "src": "photos/restauracja-nolio/03-9b47f7af.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Pizza with chilli threads",
+        "sourceUrl": "https://www.instagram.com/p/Del3d6ZO_t8/",
+        "hash": "9b47f7afb681003a"
+      },
+      {
+        "src": "photos/restauracja-nolio/04-f59710ad.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Three pizzas, one with burrata",
+        "sourceUrl": "https://www.instagram.com/p/DdmIS71DoYq/",
+        "hash": "f59710adfb9f93c0"
+      },
+      {
+        "src": "photos/restauracja-nolio/05-9e158689.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Cappelletti",
+        "sourceUrl": "https://www.instagram.com/p/DfryWTQDsli/",
+        "hash": "9e15868924a62152"
+      },
+      {
+        "src": "photos/restauracja-nolio/06-ac3dc6ce.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Filled pasta with cheese",
+        "sourceUrl": "https://www.instagram.com/p/DgnWlpSiDX9/",
+        "hash": "ac3dc6ce6ab963ee"
+      },
+      {
+        "src": "photos/restauracja-nolio/07-f0661bca.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Mushrooms with egg-yolk sauce and cheese",
+        "sourceUrl": "https://www.instagram.com/p/DeRRA_ODswr/",
+        "hash": "f0661bca7df17039"
+      },
+      {
+        "src": "photos/restauracja-nolio/08-6a77c508.webp",
+        "credit": "@restauracjanolio on Instagram, used with permission",
+        "caption": "Bruschetta with mushrooms",
+        "sourceUrl": "https://www.instagram.com/p/DfAA3QcjoJb/",
+        "hash": "6a77c508186c5afe"
+      }
+    ]
   },
   {
     "id": "corleone",
@@ -7852,7 +10309,8 @@
         "name": "Brittany oysters (fresh or baked)",
         "type": "dish",
         "desc": "“Fresh Oyster – Brittany oyster”. Fresh with lemon (20 zł) or baked with homemade mayonnaise, white wine & seaweed (22 zł). 1 pc.",
-        "price": "20–22"
+        "price": "20–22",
+        "photo": "photos/corleone/05-373c1279.webp"
       },
       {
         "name": "Tagliolini nero with vongole, bottarga and chili",
@@ -7867,7 +10325,65 @@
         "price": 31
       }
     ],
-    "menu": "corleone"
+    "menu": "corleone",
+    "photos": [
+      {
+        "src": "photos/corleone/01-f7f9379a.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Courtyard table with mussels",
+        "sourceUrl": "https://www.instagram.com/p/DZVIJyJN-ZX/",
+        "hash": "f7f9379ab41fbd69"
+      },
+      {
+        "src": "photos/corleone/02-60c754b7.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Courtyard with fountain",
+        "sourceUrl": "https://www.instagram.com/p/DVObZSsiPsk/",
+        "hash": "60c754b7308f4ae2"
+      },
+      {
+        "src": "photos/corleone/03-98d8d44a.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Grilled octopus",
+        "sourceUrl": "https://www.instagram.com/p/DbA1GR0jeRd/",
+        "hash": "98d8d44a4f75e4c5"
+      },
+      {
+        "src": "photos/corleone/04-18f79ce3.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Burrata with tomatoes",
+        "sourceUrl": "https://www.instagram.com/p/DbGFvVgiJ1B/",
+        "hash": "18f79ce3423f5df4"
+      },
+      {
+        "src": "photos/corleone/05-373c1279.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Oysters with lemon",
+        "sourceUrl": "https://www.instagram.com/p/DZKlF_qNWWJ/",
+        "hash": "373c1279659c7c2b"
+      },
+      {
+        "src": "photos/corleone/06-547ae3c7.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Pasta with mushrooms",
+        "sourceUrl": "https://www.instagram.com/p/DYCnCTwjWFF/",
+        "hash": "547ae3c7293c85df"
+      },
+      {
+        "src": "photos/corleone/07-9a77432c.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Raviolo with crumble",
+        "sourceUrl": "https://www.instagram.com/p/DW09hwFDTJL/",
+        "hash": "9a77432c77d2b78a"
+      },
+      {
+        "src": "photos/corleone/08-d71a35da.webp",
+        "credit": "@restauracja_corleone on Instagram, used with permission",
+        "caption": "Carpaccio with rocket",
+        "sourceUrl": "https://www.instagram.com/p/DU0hR1QiIQW/",
+        "hash": "d71a35da88af1951"
+      }
+    ]
   },
   {
     "id": "norma-krakow",
@@ -7948,7 +10464,65 @@
         "link": "https://www.norma-krakow.pl/strony/norma/menu-en.pdf"
       }
     ],
-    "menu": "norma-krakow"
+    "menu": "norma-krakow",
+    "photos": [
+      {
+        "src": "photos/norma-krakow/01-cea9e0cf.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Dining room with teal booths",
+        "sourceUrl": "https://www.instagram.com/p/Df_0Mq_FTcp/",
+        "hash": "cea9e0cf16b969c8"
+      },
+      {
+        "src": "photos/norma-krakow/02-2d82ab86.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Plant-filled dining room",
+        "sourceUrl": "https://www.instagram.com/p/DgzS02CiTpn/",
+        "hash": "2d82ab867baf40ab"
+      },
+      {
+        "src": "photos/norma-krakow/03-b75abb7e.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Ravioli spread",
+        "sourceUrl": "https://www.instagram.com/p/DgpB0ruCQnR/",
+        "hash": "b75abb7ead23bf7d"
+      },
+      {
+        "src": "photos/norma-krakow/04-881dd855.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Ravioli with peas",
+        "sourceUrl": "https://www.instagram.com/p/Dgkkykziidn/",
+        "hash": "881dd855f311851f"
+      },
+      {
+        "src": "photos/norma-krakow/05-ce592a4e.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Panko burrata with tomatoes",
+        "sourceUrl": "https://www.instagram.com/p/DgcOjOkk-v3/",
+        "hash": "ce592a4e990f3240"
+      },
+      {
+        "src": "photos/norma-krakow/06-27a86c56.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Fusilli with meat",
+        "sourceUrl": "https://www.instagram.com/p/DgMwoBsgQ8M/",
+        "hash": "27a86c5670a5e714"
+      },
+      {
+        "src": "photos/norma-krakow/07-c8e62a08.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Gnocchi quattro formaggi",
+        "sourceUrl": "https://www.instagram.com/p/Dfy9Ql7k574/",
+        "hash": "c8e62a08940034be"
+      },
+      {
+        "src": "photos/norma-krakow/08-59b20210.webp",
+        "credit": "@norma.krakow on Instagram, used with permission",
+        "caption": "Ravioli with sage butter",
+        "sourceUrl": "https://www.instagram.com/p/De_b-OWD1su/",
+        "hash": "59b202107d4ed3b7"
+      }
+    ]
   },
   {
     "id": "pasta-bar-slawkowska",
@@ -8020,17 +10594,77 @@
         "type": "dish",
         "desc": "“Świeży ser burrata”. On rocket with tomatoes and toasts with tapenade. 300 g.",
         "price": 47,
-        "link": "https://pastabar.com.pl/menu/"
+        "link": "https://pastabar.com.pl/menu/",
+        "photo": "photos/pasta-bar-slawkowska/02-3b4ab19f.webp"
       },
       {
         "name": "Spaghetti alle vongole",
         "type": "dish",
         "desc": "With garlic, peperoncino, parsley, cherry tomatoes and white wine. 450 g.",
         "price": 59,
-        "link": "https://pastabar.com.pl/menu/"
+        "link": "https://pastabar.com.pl/menu/",
+        "photo": "photos/pasta-bar-slawkowska/03-f05e745f.webp"
       }
     ],
-    "menu": "pasta-bar-slawkowska"
+    "menu": "pasta-bar-slawkowska",
+    "photos": [
+      {
+        "src": "photos/pasta-bar-slawkowska/01-3f8cd27d.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Seafood spaghetti",
+        "sourceUrl": "https://www.instagram.com/p/De1J8QQlMlM/",
+        "hash": "3f8cd27d82b88c44"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/02-3b4ab19f.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Burrata with tomatoes",
+        "sourceUrl": "https://www.instagram.com/p/DOamdE_DCqB/",
+        "hash": "3b4ab19fef6bbaa1"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/03-f05e745f.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Spaghetti with clams",
+        "sourceUrl": "https://www.instagram.com/p/DKMV7v0MbeC/",
+        "hash": "f05e745f7d0d9400"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/04-fd72594f.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Pasta with cherry tomatoes and mozzarella",
+        "sourceUrl": "https://www.instagram.com/p/DIyJo5CARbc/",
+        "hash": "fd72594fc34d2ee7"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/05-bdf8704b.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Gnocchi with tomato",
+        "sourceUrl": "https://www.instagram.com/p/DfHhBR8D-MU/",
+        "hash": "bdf8704b92342705"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/06-c7e9bc71.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Pasta twirled at the table",
+        "sourceUrl": "https://www.instagram.com/p/Df7Rh3FCCMI/",
+        "hash": "c7e9bc71ac425627"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/07-1e6d25c9.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Tiramisu",
+        "sourceUrl": "https://www.instagram.com/p/DK_vIL-s1k4/",
+        "hash": "1e6d25c977e3f14f"
+      },
+      {
+        "src": "photos/pasta-bar-slawkowska/08-05966588.webp",
+        "credit": "@pastabarandwine.krk on Instagram, used with permission",
+        "caption": "Chocolate dessert with fruit",
+        "sourceUrl": "https://www.instagram.com/p/DMKxVs4M_qS/",
+        "hash": "05966588cb3d88f4"
+      }
+    ]
   },
   {
     "id": "pauzza",
@@ -8111,7 +10745,65 @@
         "link": "https://www.pauzzakrakow.pl/wp-content/uploads/2026/10/Menu-Pauzza-1.pdf"
       }
     ],
-    "menu": "pauzza"
+    "menu": "pauzza",
+    "photos": [
+      {
+        "src": "photos/pauzza/01-891ec341.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Entrance with the PAUZZA sign",
+        "sourceUrl": "https://www.instagram.com/p/De_vGghKW9o/",
+        "hash": "891ec34134cfbf12"
+      },
+      {
+        "src": "photos/pauzza/02-5bac2000.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Courtyard dining room in the evening",
+        "sourceUrl": "https://www.instagram.com/p/DdB4DTPCnA6/",
+        "hash": "5bac2000da160f87"
+      },
+      {
+        "src": "photos/pauzza/03-3fd51015.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Pizza with burrata and prosciutto",
+        "sourceUrl": "https://www.instagram.com/p/DfznT9OCt02/",
+        "hash": "3fd5101539191d18"
+      },
+      {
+        "src": "photos/pauzza/04-e25f6be9.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Three Neapolitan pizzas",
+        "sourceUrl": "https://www.instagram.com/p/DfmChJKCqZQ/",
+        "hash": "e25f6be971098d65"
+      },
+      {
+        "src": "photos/pauzza/05-d5bf7cd1.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Pizza with burrata and basil",
+        "sourceUrl": "https://www.instagram.com/p/Db-vO6LKB-S/",
+        "hash": "d5bf7cd1ea153167"
+      },
+      {
+        "src": "photos/pauzza/06-6836d8ba.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Pizza in the courtyard",
+        "sourceUrl": "https://www.instagram.com/p/Dcs5y7siszg/",
+        "hash": "6836d8bab9656931"
+      },
+      {
+        "src": "photos/pauzza/07-ae81ada1.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Pizza with greens",
+        "sourceUrl": "https://www.instagram.com/p/DgXT0VGiFWY/",
+        "hash": "ae81ada12ea36258"
+      },
+      {
+        "src": "photos/pauzza/08-d321ea5c.webp",
+        "credit": "@pauzza_pizza on Instagram, used with permission",
+        "caption": "Pizza and salad spread",
+        "sourceUrl": "https://www.instagram.com/p/De1MtTguVe4/",
+        "hash": "d321ea5cffea6e26"
+      }
+    ]
   },
   {
     "id": "sant-antioco",
@@ -8192,7 +10884,65 @@
         "link": "https://ristorantesantantioco.pl/santantiocomenu4.pdf"
       }
     ],
-    "menu": "sant-antioco"
+    "menu": "sant-antioco",
+    "photos": [
+      {
+        "src": "photos/sant-antioco/01-bba57a79.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Mussels in tomato broth",
+        "sourceUrl": "https://www.instagram.com/p/DIyirdxo9u6/",
+        "hash": "bba57a79113e52b8"
+      },
+      {
+        "src": "photos/sant-antioco/02-ef090ace.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Pasta with pecorino",
+        "sourceUrl": "https://www.instagram.com/p/DFcrnrZIvbk/",
+        "hash": "ef090ace1c6da5eb"
+      },
+      {
+        "src": "photos/sant-antioco/03-eda7b8b9.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Gnocchi with truffle",
+        "sourceUrl": "https://www.instagram.com/foodnomadmalta/p/DFAkRhhI5Hj/",
+        "hash": "eda7b8b9fc7c16c1"
+      },
+      {
+        "src": "photos/sant-antioco/04-13c00b93.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Beef tartare with yolk",
+        "sourceUrl": "https://www.instagram.com/p/DIbmsTCoIaX/",
+        "hash": "13c00b936696710d"
+      },
+      {
+        "src": "photos/sant-antioco/05-278ea2d8.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Crostini",
+        "sourceUrl": "https://www.instagram.com/p/DFsVLwQIHk1/",
+        "hash": "278ea2d8f6f8ded2"
+      },
+      {
+        "src": "photos/sant-antioco/06-09f8cc67.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Seafood with tomato",
+        "sourceUrl": "https://www.instagram.com/p/DFVpWXgoZZq/",
+        "hash": "09f8cc6701082a5c"
+      },
+      {
+        "src": "photos/sant-antioco/07-3bc13e6c.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Sliced steak with potatoes",
+        "sourceUrl": "https://www.instagram.com/p/DH8i-41ofC4/",
+        "hash": "3bc13e6ce269e7bf"
+      },
+      {
+        "src": "photos/sant-antioco/08-6f4a201c.webp",
+        "credit": "@ristorantesantantioco on Instagram, used with permission",
+        "caption": "Steak with truffle and vegetables",
+        "sourceUrl": "https://www.instagram.com/p/DFFfavxo6h9/",
+        "hash": "6f4a201c47c24daa"
+      }
+    ]
   },
   {
     "id": "jarmark-rynek-glowny",
@@ -8388,6 +11138,27 @@
         "caption": "Townhouses on the east side of Mały Rynek on a wet December day",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ma%C5%82y_Rynek_2-7_Krak%C3%B3w.jpg",
         "hash": "ee955838fd0b3ea4"
+      },
+      {
+        "src": "photos/kiermasz-maly-rynek/06-18727c4a.webp",
+        "credit": "IMAGO Kraków official website (photo: Michał Lepecki), used with permission",
+        "caption": "Crowds under glowing garlands of lights between the stalls (opening days, 2026 edition)",
+        "sourceUrl": "https://imagokrakow.pl/kiermasz-bozonarodzeniowy-na-malym-rynku-oficjalnie-otwarty-za-nami-pierwsze-dni-pelne-swiatecznych-spotkan/",
+        "hash": "18727c4ab801b05a"
+      },
+      {
+        "src": "photos/kiermasz-maly-rynek/07-34851159.webp",
+        "credit": "IMAGO Kraków official website (photo: Michał Lepecki), used with permission",
+        "caption": "Christmas tree and stalls on Mały Rynek with St Mary's Basilica behind (2026 edition)",
+        "sourceUrl": "https://imagokrakow.pl/kiermasz-bozonarodzeniowy-na-malym-rynku-oficjalnie-otwarty-za-nami-pierwsze-dni-pelne-swiatecznych-spotkan/",
+        "hash": "348511590ee7e9fe"
+      },
+      {
+        "src": "photos/kiermasz-maly-rynek/08-7a0ca731.webp",
+        "credit": "IMAGO Kraków official website (photo: Michał Lepecki), used with permission",
+        "caption": "Visitors in winter hats under evergreen garlands (2026 edition)",
+        "sourceUrl": "https://imagokrakow.pl/kiermasz-bozonarodzeniowy-na-malym-rynku-oficjalnie-otwarty-za-nami-pierwsze-dni-pelne-swiatecznych-spotkan/",
+        "hash": "7a0ca7317cb9a442"
       }
     ]
   },
@@ -8432,7 +11203,44 @@
         "url": "https://www.instagram.com/p/Dgp6ltLETi0/"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/ice-park-park-jordana/01-091dc0dd.webp",
+        "credit": "Ice Park Kraków (operator) · official website, used with permission",
+        "caption": "Aerial view of the winding ice alleys through the snowy trees of Park Jordana",
+        "sourceUrl": "https://www.ice-park.pl",
+        "hash": "091dc0dd785f12d5"
+      },
+      {
+        "src": "photos/ice-park-park-jordana/02-5b92a5eb.webp",
+        "credit": "Ice Park Kraków (operator) · official website, used with permission",
+        "caption": "Skaters on the large open-air rink seen from above",
+        "sourceUrl": "https://www.ice-park.pl",
+        "hash": "5b92a5eb1d98e769"
+      },
+      {
+        "src": "photos/ice-park-park-jordana/03-1dab1eba.webp",
+        "credit": "Ice Park Kraków (operator) · official website, used with permission",
+        "caption": "The covered rink with skaters, snow around the tent",
+        "sourceUrl": "https://www.ice-park.pl",
+        "hash": "1dab1eba8e4b7daf"
+      },
+      {
+        "src": "photos/ice-park-park-jordana/04-f81c1704.webp",
+        "credit": "Ice Park Kraków (operator) · official website, used with permission",
+        "caption": "Skate rental and sharpening room",
+        "sourceUrl": "https://www.ice-park.pl",
+        "hash": "f81c170417b374dc"
+      },
+      {
+        "src": "photos/ice-park-park-jordana/05-8ceee220.webp",
+        "credit": "krakow.pl official city website, used with permission",
+        "caption": "Skaters on the big outdoor rink among bare winter trees (lead photo of the city's rink guide featuring Park Jordana; location not captioned)",
+        "sourceUrl": "https://www.krakow.pl/aktualnosci/255648,202,komunikat,slizgiem_po_krakowie___gdzie_wybrac_sie_na_lodowisko_.html",
+        "hash": "8ceee220a82c8478"
+      }
+    ]
   },
   {
     "id": "wystawa-szopek-krzysztofory",
@@ -8546,6 +11354,13 @@
         "caption": "Tadeusz Gillert's towering szopka at the 2019 competition",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szopka_krakowska_Gillert_Tadeusz_2019.jpg",
         "hash": "ac45a35b5e06926d"
+      },
+      {
+        "src": "photos/wystawa-szopek-krzysztofory/08-2ce1f749.webp",
+        "credit": "Bogusław Świerzowski / krakow.pl (official city website), used with permission",
+        "caption": "Szopka makers carrying their cribs across a wet, grey Rynek Główny on competition day (2024)",
+        "sourceUrl": "https://krakow.pl/aktualnosci/289557,26,komunikat,spacerem_wokol_szopki.html",
+        "hash": "2ce1f74928a7db17"
       }
     ]
   },
@@ -9996,6 +12811,20 @@
         "caption": "Timber-roofed tram hall with a vintage tram",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_dawnej_zajezdni_tramwajowej_w_Krakowie_(8630900851).jpg",
         "hash": "ffd8087318c73cd3"
+      },
+      {
+        "src": "photos/muzeum-inzynierii-i-techniki/07-dc4e20cd.webp",
+        "credit": "Muzeum Inżynierii i Techniki (MIT) official website, used with permission",
+        "caption": "Giant red retro rotary-telephone light installation in the depot courtyard at dusk (2026 edition)",
+        "sourceUrl": "https://www.mit.krakow.pl/aktualnosc/23488/",
+        "hash": "dc4e20cd57cc8fdc"
+      },
+      {
+        "src": "photos/muzeum-inzynierii-i-techniki/08-7c5ef0d7.webp",
+        "credit": "Muzeum Inżynierii i Techniki (MIT) official website, used with permission",
+        "caption": "Illuminated vintage Kraków tram (line 3) made of lights (2026 edition)",
+        "sourceUrl": "https://www.mit.krakow.pl/aktualnosc/23488/",
+        "hash": "7c5ef0d762690b06"
       }
     ]
   },
@@ -10098,7 +12927,44 @@
         "url": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/chopin-gallery/01-deaf1aa8.webp",
+        "credit": "Cracow Concerts (operator) · official website, used with permission",
+        "caption": "Grand piano surrounded by candlelight in the Chopin Gallery concert room",
+        "sourceUrl": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine",
+        "hash": "deaf1aa8763d6798"
+      },
+      {
+        "src": "photos/chopin-gallery/02-e93c9013.webp",
+        "credit": "Cracow Concerts (operator) · official website, used with permission",
+        "caption": "The intimate townhouse salon during a candlelit Chopin recital",
+        "sourceUrl": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine",
+        "hash": "e93c901331eac0b6"
+      },
+      {
+        "src": "photos/chopin-gallery/03-e0440caa.webp",
+        "credit": "Cracow Concerts (operator) · official website, used with permission",
+        "caption": "A pianist performing Chopin beneath the composer's portrait",
+        "sourceUrl": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine",
+        "hash": "e0440caa90012b8a"
+      },
+      {
+        "src": "photos/chopin-gallery/04-dd17e7d5.webp",
+        "credit": "Cracow Concerts (operator) · official website, used with permission",
+        "caption": "Chopin portrait and bust among candles in the gallery",
+        "sourceUrl": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine",
+        "hash": "dd17e7d56b4336fe"
+      },
+      {
+        "src": "photos/chopin-gallery/05-07cafb4b.webp",
+        "credit": "Cracow Concerts (operator) · official website, used with permission",
+        "caption": "The glass of wine included with the concert",
+        "sourceUrl": "https://cracowconcerts.com/tour/chopin-piano-concert-at-chopin-gallery-in-krakow-with-glass-of-wine",
+        "hash": "07cafb4b27d50a9f"
+      }
+    ]
   },
   {
     "id": "piwnica-pod-baranami",
@@ -10295,7 +13161,44 @@
         "url": "https://www.deliciouspoland.com/pierogi-cooking-class"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/delicious-poland-pierogi/01-385a754c.webp",
+        "credit": "Delicious Poland (operator) · official website, used with permission",
+        "caption": "Participants in aprons shaping pierogi together during the class",
+        "sourceUrl": "https://www.deliciouspoland.com/pierogi-cooking-class",
+        "hash": "385a754c11249b3e"
+      },
+      {
+        "src": "photos/delicious-poland-pierogi/02-455ff818.webp",
+        "credit": "Delicious Poland (operator) · official website, used with permission",
+        "caption": "Lifting boiled pierogi out of the pot onto a plate",
+        "sourceUrl": "https://www.deliciouspoland.com/pierogi-cooking-class",
+        "hash": "455ff81831f859a3"
+      },
+      {
+        "src": "photos/delicious-poland-pierogi/03-8af8ae36.webp",
+        "credit": "Delicious Poland (operator) · official website, used with permission",
+        "caption": "Class participants proudly holding trays of pierogi they made",
+        "sourceUrl": "https://www.deliciouspoland.com/pierogi-cooking-class",
+        "hash": "8af8ae361b642641"
+      },
+      {
+        "src": "photos/delicious-poland-pierogi/04-420a55a3.webp",
+        "credit": "Delicious Poland (operator) · official website, used with permission",
+        "caption": "Freshly folded pierogi and dough rounds on the work table",
+        "sourceUrl": "https://www.deliciouspoland.com/pierogi-cooking-class",
+        "hash": "420a55a37f1aa627"
+      },
+      {
+        "src": "photos/delicious-poland-pierogi/05-7bd892c3.webp",
+        "credit": "Delicious Poland (operator) · official website, used with permission",
+        "caption": "The finished pierogi served with a glass of wine",
+        "sourceUrl": "https://www.deliciouspoland.com/pierogi-cooking-class",
+        "hash": "7bd892c36c68689a"
+      }
+    ]
   },
   {
     "id": "wawel-z-bulwaru-poleskiego",
@@ -10321,10 +13224,41 @@
         "name": "Photo spot",
         "type": "highlight",
         "desc": "From the water's edge on Bulwar Poleski, facing north-east across the river to Wawel Hill.",
-        "link": "https://www.instagram.com/p/DgcIUz8tXaN/"
+        "link": "https://www.instagram.com/p/DgcIUz8tXaN/",
+        "photo": "photos/wawel-z-bulwaru-poleskiego/01-442250b9.webp"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/wawel-z-bulwaru-poleskiego/01-442250b9.webp",
+        "credit": "@waphco on Instagram, used with permission",
+        "caption": "Wawel Castle mirrored in the Vistula above snowy riverbanks",
+        "sourceUrl": "https://www.instagram.com/p/DgcIUz8tXaN/",
+        "hash": "442250b90de30f1d"
+      },
+      {
+        "src": "photos/wawel-z-bulwaru-poleskiego/02-25baad39.webp",
+        "credit": "@tomana_foto_art on Instagram, used with permission",
+        "caption": "Frosty sunrise: Wawel above the partly frozen Vistula",
+        "sourceUrl": "https://www.instagram.com/p/DgfzTAhBGj9/",
+        "hash": "25baad39b2b4748a"
+      },
+      {
+        "src": "photos/wawel-z-bulwaru-poleskiego/03-70ce4505.webp",
+        "credit": "@waphco on Instagram, used with permission",
+        "caption": "Snow-covered riverside boulevard with Wawel and moored boats",
+        "sourceUrl": "https://www.instagram.com/p/DgXWcKrtWsA/",
+        "hash": "70ce450512da7f9a"
+      },
+      {
+        "src": "photos/wawel-z-bulwaru-poleskiego/04-8d6493f8.webp",
+        "credit": "@tomana_foto_art on Instagram, used with permission",
+        "caption": "Wawel at dusk behind river barges reflected in calm water",
+        "sourceUrl": "https://www.instagram.com/p/DgDfGCiBnk-/",
+        "hash": "8d6493f8e5fd10ad"
+      }
+    ]
   },
   {
     "id": "kladka-bernatka",
@@ -10350,10 +13284,48 @@
         "name": "Photo spot",
         "type": "highlight",
         "desc": "Option A: on the deck, shoot down the axis of the arches with an acrobat figure overhead. Option B: from the Podgórze bank, shoot across with the bridge and its reflection.",
-        "link": "https://www.instagram.com/p/DgzJXegopy6/"
+        "link": "https://www.instagram.com/p/DgzJXegopy6/",
+        "photo": "photos/kladka-bernatka/01-4c5d8af5.webp"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/kladka-bernatka/01-4c5d8af5.webp",
+        "credit": "@ania.zawal on Instagram, used with permission",
+        "caption": "The footbridge's arch and red-lit deck glowing at blue hour",
+        "sourceUrl": "https://www.instagram.com/p/DgzJXegopy6/",
+        "hash": "4c5d8af5c87cdffc"
+      },
+      {
+        "src": "photos/kladka-bernatka/02-884da89d.webp",
+        "credit": "@beata_o on Instagram, used with permission",
+        "caption": "Jerzy Kędziora's balancing acrobat over the red-lit bridge at night",
+        "sourceUrl": "https://www.instagram.com/p/DFQfoEhMbCq/?img_index=2",
+        "hash": "884da89d8d999bf1"
+      },
+      {
+        "src": "photos/kladka-bernatka/03-992995c9.webp",
+        "credit": "@vsval on Instagram, used with permission",
+        "caption": "Suspended acrobat sculptures among the bridge cables after dark",
+        "sourceUrl": "https://www.instagram.com/p/DSyJ_L3jYjk/?img_index=1",
+        "hash": "992995c9248ec752"
+      },
+      {
+        "src": "photos/kladka-bernatka/04-2be48d9e.webp",
+        "credit": "@beata_o on Instagram, used with permission",
+        "caption": "Acrobat balancing on a hoop above the illuminated walkway",
+        "sourceUrl": "https://www.instagram.com/p/DFQfoEhMbCq/?img_index=1",
+        "hash": "2be48d9e29a014e5"
+      },
+      {
+        "src": "photos/kladka-bernatka/05-8ec2e6a3.webp",
+        "credit": "@dextermejia on Instagram, used with permission",
+        "caption": "Daytime view along the bridge with the acrobats overhead",
+        "sourceUrl": "https://www.instagram.com/p/DbfihW3KXe0/",
+        "hash": "8ec2e6a313918a01"
+      }
+    ]
   },
   {
     "id": "ulica-florianska",
@@ -10382,10 +13354,48 @@
         "name": "Photo spot",
         "type": "highlight",
         "desc": "Centre of the street, facing north, with the gate tower closing the perspective.",
-        "link": "https://www.instagram.com/p/Dgsg4jpMz3b/"
+        "link": "https://www.instagram.com/p/Dgsg4jpMz3b/",
+        "photo": "photos/ulica-florianska/01-30e1aa26.webp"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/ulica-florianska/01-30e1aa26.webp",
+        "credit": "@foto.violka on Instagram, used with permission",
+        "caption": "Christmas light garlands over Floriańska at dusk, St Mary's towers beyond",
+        "sourceUrl": "https://www.instagram.com/p/Dgsg4jpMz3b/",
+        "hash": "30e1aa2674e82081"
+      },
+      {
+        "src": "photos/ulica-florianska/02-ca0b8ef1.webp",
+        "credit": "@foto.violka on Instagram, used with permission",
+        "caption": "Snow falling on the festive Old Town street under strings of lights",
+        "sourceUrl": "https://www.instagram.com/p/Dgb_-lJISq3/",
+        "hash": "ca0b8ef105a3f57e"
+      },
+      {
+        "src": "photos/ulica-florianska/03-039d842a.webp",
+        "credit": "@jan_graczynski on Instagram, used with permission",
+        "caption": "Brama Floriańska and snow-laden trees seen from above in winter",
+        "sourceUrl": "https://www.instagram.com/p/Cnq2ullIxt4/",
+        "hash": "039d842a5dba4826"
+      },
+      {
+        "src": "photos/ulica-florianska/04-76591c01.webp",
+        "credit": "@alluttka on Instagram, used with permission",
+        "caption": "Open-air painting gallery on the city walls beside Brama Floriańska",
+        "sourceUrl": "https://www.instagram.com/p/CWjAEGWMt3V/",
+        "hash": "76591c01489b8b9a"
+      },
+      {
+        "src": "photos/ulica-florianska/05-a4f8adb6.webp",
+        "credit": "@kaffeetrinker99 on Instagram, used with permission",
+        "caption": "Brama Floriańska, the Gothic gate at the top of the street",
+        "sourceUrl": "https://www.instagram.com/p/BYCztruFk4L/",
+        "hash": "a4f8adb6de68164d"
+      }
+    ]
   },
   {
     "id": "calik",
@@ -10423,7 +13433,51 @@
         "desc": "Hand-blown glass baubles in these categories: traditional, round, monuments, figurines, eggs, tree-toppers, religious, harlequins. Custom designs on request."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/calik/01-03d3cc33.webp",
+        "credit": "@calik_art on Instagram, used with permission",
+        "caption": "Hand-painted glass bauble of Frida Kahlo with a parrot",
+        "sourceUrl": "https://www.instagram.com/p/CxYmUIBo4_R/",
+        "hash": "03d3cc332fd75070"
+      },
+      {
+        "src": "photos/calik/02-7d7ef74c.webp",
+        "credit": "@calik_art on Instagram, used with permission",
+        "caption": "Nativity set of hand-painted glass ornaments",
+        "sourceUrl": "https://www.instagram.com/p/Cmeqw6xIC3S/",
+        "hash": "7d7ef74c201176f7"
+      },
+      {
+        "src": "photos/calik/03-7463d2ef.webp",
+        "credit": "@calik_art on Instagram, used with permission",
+        "caption": "Glittering Three Kings bauble in deep blue and pink",
+        "sourceUrl": "https://www.instagram.com/p/Cmrg-a8oDFu/",
+        "hash": "7463d2ef652580d9"
+      },
+      {
+        "src": "photos/calik/04-5e45209f.webp",
+        "credit": "@calik_art on Instagram, used with permission",
+        "caption": "Trio of harlequin clown baubles",
+        "sourceUrl": "https://www.instagram.com/p/ConQtgjIDt7/",
+        "hash": "5e45209f963bd357"
+      },
+      {
+        "src": "photos/calik/05-6c1a66db.webp",
+        "credit": "calik.pl (official website), used with permission",
+        "caption": "Wawel Dragon glass ornaments, a Kraków classic",
+        "sourceUrl": "https://www.calik.pl/",
+        "hash": "6c1a66db191060f7"
+      },
+      {
+        "src": "photos/calik/06-275bde8f.webp",
+        "credit": "calik.pl (official website), used with permission",
+        "caption": "Lajkonik hobby-horse rider baubles from Kraków folklore",
+        "sourceUrl": "https://www.calik.pl/",
+        "hash": "275bde8f9c926eb5"
+      }
+    ]
   },
   {
     "id": "galeria-plakatu",
@@ -10458,7 +13512,44 @@
         "desc": "Original Polish posters (theatre, film, music, Kraków motifs) and postcard-size reprints."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/galeria-plakatu/01-d7c8d919.webp",
+        "credit": "@marthasmic on Instagram, used with permission",
+        "caption": "Gallery entrance on Stolarska with posters on easels under the arcade",
+        "sourceUrl": "https://www.instagram.com/p/Cykzx-Mshdq/?img_index=2",
+        "hash": "d7c8d9198922fd30"
+      },
+      {
+        "src": "photos/galeria-plakatu/02-2b198207.webp",
+        "credit": "@marthasmic on Instagram, used with permission",
+        "caption": "Display of Polish School posters, incl. Lem's 'Cyberiada'",
+        "sourceUrl": "https://www.instagram.com/p/Cykzx-Mshdq/?img_index=3",
+        "hash": "2b198207deb743bb"
+      },
+      {
+        "src": "photos/galeria-plakatu/03-dd391752.webp",
+        "credit": "@luke_compton on Instagram, used with permission",
+        "caption": "Polish poster for 'The Shining'",
+        "sourceUrl": "https://www.instagram.com/p/Bzq_1U-nOWI/?img_index=1",
+        "hash": "dd3917524d04014e"
+      },
+      {
+        "src": "photos/galeria-plakatu/04-5b36e1d2.webp",
+        "credit": "@luke_compton on Instagram, used with permission",
+        "caption": "Polish poster for 'Raging Bull' ('Wściekły byk')",
+        "sourceUrl": "https://www.instagram.com/p/Bzq_1U-nOWI/?img_index=3",
+        "hash": "5b36e1d21f778d4d"
+      },
+      {
+        "src": "photos/galeria-plakatu/05-2a55b8c4.webp",
+        "credit": "@themathlucca on Instagram, used with permission",
+        "caption": "'Kocie Góry' poster with black cats in an autumn landscape",
+        "sourceUrl": "https://www.instagram.com/p/CNdOHXtHNQD/?img_index=2",
+        "hash": "2a55b8c4e91cac51"
+      }
+    ]
   },
   {
     "id": "rzeczy-same",
@@ -10494,7 +13585,44 @@
         "desc": "Polish ceramics, glass, blankets, stationery and planners, puzzles, natural cosmetics, jewellery, books."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/rzeczy-same/01-d7439473.webp",
+        "credit": "@rzeczy_same on Instagram, used with permission",
+        "caption": "Shopfront on Nadwiślańska with the door open onto the bright, wood-ceilinged interior",
+        "sourceUrl": "https://www.instagram.com/p/DbX19F-smpI/",
+        "hash": "d74394733a7ec715"
+      },
+      {
+        "src": "photos/rzeczy-same/02-c6112ff2.webp",
+        "credit": "@rzeczy_same on Instagram, used with permission",
+        "caption": "Christmas gift picks: Polish-made perfumes and natural cosmetics",
+        "sourceUrl": "https://www.instagram.com/p/Dg0JFk4CMtp/?img_index=1",
+        "hash": "c6112ff2e62cb751"
+      },
+      {
+        "src": "photos/rzeczy-same/03-13c2a0e1.webp",
+        "credit": "@rzeczy_same on Instagram, used with permission",
+        "caption": "Flat lay of Polish design: merino beanie, leather notebook, jewellery and ceramics",
+        "sourceUrl": "https://www.instagram.com/p/DecfY2wDPvt/?img_index=5",
+        "hash": "13c2a0e1cbfe8c66"
+      },
+      {
+        "src": "photos/rzeczy-same/04-51fbae33.webp",
+        "credit": "@rzeczy_same on Instagram, used with permission",
+        "caption": "LUDA herbal tea boxes and dried-flower blends on the shelf",
+        "sourceUrl": "https://www.instagram.com/p/DehwhqAs957/",
+        "hash": "51fbae338299dd26"
+      },
+      {
+        "src": "photos/rzeczy-same/05-58367fba.webp",
+        "credit": "@rzeczy_same on Instagram, used with permission",
+        "caption": "Stack of colourful Polish merino wool beanies",
+        "sourceUrl": "https://www.instagram.com/p/DdcQm22MOCg/",
+        "hash": "58367fba2054a7d0"
+      }
+    ]
   },
   {
     "id": "massolit-books",
@@ -10531,7 +13659,51 @@
         "desc": "New and used English-language books, Polish literature in translation, history."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/massolit-books/01-3f85f721.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Wood-panelled reading room lined with floor-to-ceiling bookshelves",
+        "sourceUrl": "https://www.instagram.com/p/Dfj-YKwNCT5/",
+        "hash": "3f85f721d8815c69"
+      },
+      {
+        "src": "photos/massolit-books/02-325ca7c6.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Black-and-white view through velvet curtains into the café room",
+        "sourceUrl": "https://www.instagram.com/p/DfepsWOIphs/",
+        "hash": "325ca7c643e78dac"
+      },
+      {
+        "src": "photos/massolit-books/03-3fde9c97.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Book tables in the shop with the resident dog asleep underneath",
+        "sourceUrl": "https://www.instagram.com/p/DgPmkMKN4hk/",
+        "hash": "3fde9c971a52236f"
+      },
+      {
+        "src": "photos/massolit-books/04-68afa6a4.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Coffee on the window sill under fairy lights",
+        "sourceUrl": "https://www.instagram.com/p/DgPgZhKNKYY/",
+        "hash": "68afa6a4263d1d59"
+      },
+      {
+        "src": "photos/massolit-books/05-d7b5f980.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Flower-lined entrance on Felicjanek street",
+        "sourceUrl": "https://www.instagram.com/p/DeAhfE_tnXI/",
+        "hash": "d7b5f980f52d74b2"
+      },
+      {
+        "src": "photos/massolit-books/06-3b753df6.webp",
+        "credit": "@massolitbooks on Instagram, used with permission",
+        "caption": "Red velvet cake from the café counter",
+        "sourceUrl": "https://www.instagram.com/p/DgulOevM-fD/",
+        "hash": "3b753df6756fe0ff"
+      }
+    ]
   },
   {
     "id": "antykwariat-rara-avis",
@@ -10566,7 +13738,37 @@
         "desc": "Antiquarian books, maps, atlases, Kraków city views, graphics, posters, old photographs."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/antykwariat-rara-avis/01-523e4a5c.webp",
+        "credit": "raraavis.krakow.pl (official website), used with permission",
+        "caption": "Wooden shopfront of the antiquarian bookshop on Szpitalna",
+        "sourceUrl": "https://raraavis.krakow.pl/",
+        "hash": "523e4a5cd73fe09a"
+      },
+      {
+        "src": "photos/antykwariat-rara-avis/02-9ae05ecb.webp",
+        "credit": "raraavis.krakow.pl (official website), used with permission",
+        "caption": "Antique 'Kalendarz Krakowski' from 1898",
+        "sourceUrl": "https://raraavis.krakow.pl/",
+        "hash": "9ae05ecb8f6fa431"
+      },
+      {
+        "src": "photos/antykwariat-rara-avis/03-ea16378b.webp",
+        "credit": "raraavis.krakow.pl (official website), used with permission",
+        "caption": "Art-nouveau cover of 'Rocznik Sokoli' 1899",
+        "sourceUrl": "https://raraavis.krakow.pl/",
+        "hash": "ea16378bc384d0f8"
+      },
+      {
+        "src": "photos/antykwariat-rara-avis/04-5291fd17.webp",
+        "credit": "raraavis.krakow.pl (official website), used with permission",
+        "caption": "Illustrated 1907 'Wieniec-Pszczółka' family almanac",
+        "sourceUrl": "https://raraavis.krakow.pl/",
+        "hash": "5291fd179bd9c44e"
+      }
+    ]
   },
   {
     "id": "de-revolutionibus",
@@ -10602,7 +13804,37 @@
         "desc": "Polish and English books, philosophy, literature, author events."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/de-revolutionibus/01-24cc8678.webp",
+        "credit": "@de_revolutionibus_books on Instagram, used with permission",
+        "caption": "Tall wooden bookshelves with a library ladder under the arched ceiling",
+        "sourceUrl": "https://www.instagram.com/p/DecCcASITwl/",
+        "hash": "24cc86781b3ac276"
+      },
+      {
+        "src": "photos/de-revolutionibus/02-14a85c85.webp",
+        "credit": "@de_revolutionibus_books on Instagram, used with permission",
+        "caption": "Shopfront and pavement café tables on Rynek Podgórski",
+        "sourceUrl": "https://www.instagram.com/p/DYr7IMmI2MP/?img_index=1",
+        "hash": "14a85c8587426d20"
+      },
+      {
+        "src": "photos/de-revolutionibus/03-12400216.webp",
+        "credit": "@de_revolutionibus_books on Instagram, used with permission",
+        "caption": "Christmas book stack in a Santa hat by the snowy window",
+        "sourceUrl": "https://www.instagram.com/p/DgkcxKVuucE/",
+        "hash": "12400216cdc98e90"
+      },
+      {
+        "src": "photos/de-revolutionibus/04-38ee59cc.webp",
+        "credit": "@de_revolutionibus_books on Instagram, used with permission",
+        "caption": "Shelves of new Polish fiction and colourful book spines",
+        "sourceUrl": "https://www.instagram.com/p/De1l8zMIQGA/",
+        "hash": "38ee59cc50099869"
+      }
+    ]
   },
   {
     "id": "niebieska-kropka",
@@ -10633,7 +13865,44 @@
         "desc": "Hand-decorated Bolesławiec stoneware: mugs, plates, bowls, teapots, seasonal pieces."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/niebieska-kropka/01-5a681326.webp",
+        "credit": "@niebieskakropka on Instagram, used with permission",
+        "caption": "Vaulted shop interior packed with hand-stamped Bolesławiec pottery",
+        "sourceUrl": "https://www.instagram.com/p/DY4enm6CEJK/?img_index=5",
+        "hash": "5a68132630a3b493"
+      },
+      {
+        "src": "photos/niebieska-kropka/02-d651ce20.webp",
+        "credit": "@niebieskakropka on Instagram, used with permission",
+        "caption": "Stacks of Bolesławiec bowls with the teddy-bear pattern",
+        "sourceUrl": "https://www.instagram.com/p/DY4enm6CEJK/?img_index=10",
+        "hash": "d651ce20ce545aec"
+      },
+      {
+        "src": "photos/niebieska-kropka/03-d553d9ad.webp",
+        "credit": "@niebieskakropka on Instagram, used with permission",
+        "caption": "Hand-painted mug and plate in classic blue-rimmed Bolesławiec style",
+        "sourceUrl": "https://www.instagram.com/p/DY4enm6CEJK/?img_index=1",
+        "hash": "d553d9adcec99503"
+      },
+      {
+        "src": "photos/niebieska-kropka/04-8ba1572a.webp",
+        "credit": "@niebieskakropka on Instagram, used with permission",
+        "caption": "Polka-dot Bolesławiec cake stand",
+        "sourceUrl": "https://www.instagram.com/p/Dakh5IeHTpB/?img_index=1",
+        "hash": "8ba1572a618b117a"
+      },
+      {
+        "src": "photos/niebieska-kropka/05-79da064d.webp",
+        "credit": "@niebieskakropka on Instagram, used with permission",
+        "caption": "Hand-painted hydrangea serving platter",
+        "sourceUrl": "https://www.instagram.com/p/DacfW_ZiOEO/?img_index=3",
+        "hash": "79da064d7ae2f41a"
+      }
+    ]
   },
   {
     "id": "lokator",
@@ -10669,7 +13938,16 @@
         "desc": "Polish literature and reportage, Lokator's own titles, some English books."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/lokator/01-3ae9f18e.webp",
+        "credit": "@a.e.markova on Instagram, used with permission",
+        "caption": "Frans Masereel woodcut-novel prints from Lokator's own publishing list",
+        "sourceUrl": "https://www.instagram.com/p/DI9p_P2A-KU/",
+        "hash": "3ae9f18e54a380ad"
+      }
+    ]
   },
   {
     "id": "krakowska-manufaktura-czekolady",
@@ -10703,7 +13981,30 @@
         "desc": "Hand-made pralines, chocolate bars, gift boxes, chocolate workshops."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/krakowska-manufaktura-czekolady/01-aafb7b14.webp",
+        "credit": "chocolate.krakow.pl (official website), used with permission",
+        "caption": "Chocolate workshop in the brick-walled cellar room",
+        "sourceUrl": "https://chocolate.krakow.pl/",
+        "hash": "aafb7b149463d36c"
+      },
+      {
+        "src": "photos/krakowska-manufaktura-czekolady/02-99b6edd1.webp",
+        "credit": "chocolate.krakow.pl (official website), used with permission",
+        "caption": "Adults decorating their own chocolates in a workshop",
+        "sourceUrl": "https://chocolate.krakow.pl/",
+        "hash": "99b6edd10feecd48"
+      },
+      {
+        "src": "photos/krakowska-manufaktura-czekolady/03-36b8b289.webp",
+        "credit": "chocolate.krakow.pl (official website), used with permission",
+        "caption": "Hands-on: filling moulds and decorating chocolate",
+        "sourceUrl": "https://chocolate.krakow.pl/",
+        "hash": "36b8b289405f5bc0"
+      }
+    ]
   },
   {
     "id": "tag-cocktail-bar",
@@ -10747,7 +14048,16 @@
         "desc": "Tequila, wasabi, shiitake, molasses (Trueschool menu, per 50 Best)."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/tag-cocktail-bar/01-8a56b138.webp",
+        "credit": "TAG. cocktail bar official website, used with permission",
+        "caption": "Bar counter with yellow TAG graffiti wall, back-bar bottles and leather stools",
+        "sourceUrl": "https://tagcocktails.com/",
+        "hash": "8a56b1389fae5c83"
+      }
+    ]
   },
   {
     "id": "mercy-brown",
@@ -10794,7 +14104,51 @@
         "desc": "Gin, jasmine-tea cordial, elderflower liqueur (2020 menu; may have changed)."
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/mercy-brown/01-28c595a0.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Main bar room with herringbone floor, velvet armchairs and warm lamp light",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "28c595a0dad40f60"
+      },
+      {
+        "src": "photos/mercy-brown/02-54b0b4e1.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Rows of velvet chairs and the long bar under pendant lamps",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "54b0b4e12d99a50a"
+      },
+      {
+        "src": "photos/mercy-brown/03-1d623102.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Packed candle-lit room during an evening show",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "1d623102dfc3222a"
+      },
+      {
+        "src": "photos/mercy-brown/04-18ea2e37.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Guests at a lamp-lit table being served",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "18ea2e3774224c10"
+      },
+      {
+        "src": "photos/mercy-brown/05-401ed883.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Coupe cocktail on a dark wood table by a velvet booth",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "401ed8837a747877"
+      },
+      {
+        "src": "photos/mercy-brown/06-39d34453.webp",
+        "credit": "Mercy Brown official website, used with permission",
+        "caption": "Signature cocktail with a garnish against the red curtains",
+        "sourceUrl": "https://mercybrown.pl/",
+        "hash": "39d34453b977cc1d"
+      }
+    ]
   },
   {
     "id": "eszeweria",
@@ -10955,7 +14309,51 @@
         "url": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/restauracja-copernicus/01-28572403.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Candle-warm dining room with wooden cabinets and laid tables",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "28572403618650a3"
+      },
+      {
+        "src": "photos/restauracja-copernicus/02-d52f48eb.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Arched doorway and dining room lit by wall sconces",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "d52f48eb768f2940"
+      },
+      {
+        "src": "photos/restauracja-copernicus/03-d9c7fa23.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Tables set with linen, flowers and candles",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "d9c7fa23f7f5fb85"
+      },
+      {
+        "src": "photos/restauracja-copernicus/04-3bb1fed2.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Backlit bar and wine wall with leather armchairs",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "3bb1fed20a20ec42"
+      },
+      {
+        "src": "photos/restauracja-copernicus/05-748bc6ea.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Tasting-menu amuse-bouche tartlet with caviar and flowers",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "748bc6ea7ecd5757"
+      },
+      {
+        "src": "photos/restauracja-copernicus/06-a8af5e4f.webp",
+        "credit": "Hotel Copernicus official website, used with permission",
+        "caption": "Raw fish course with trout roe on a crystal plate",
+        "sourceUrl": "https://copernicus.hotel.com.pl/hotel-copernicus/restauracja-copernicus",
+        "hash": "a8af5e4f5d408bec"
+      }
+    ]
   },
   {
     "id": "klimaty-poludnia",
@@ -11013,7 +14411,37 @@
       }
     ],
     "visit": true,
-    "menu": "klimaty-poludnia"
+    "menu": "klimaty-poludnia",
+    "photos": [
+      {
+        "src": "photos/klimaty-poludnia/01-62dbe046.webp",
+        "credit": "Klimaty Południa official website, used with permission",
+        "caption": "Cosy white-and-wood dining room with candles, lamps and beamed ceiling",
+        "sourceUrl": "https://klimatypoludnia.pl/index.php/galeria/",
+        "hash": "62dbe046b30148a1"
+      },
+      {
+        "src": "photos/klimaty-poludnia/02-916296e2.webp",
+        "credit": "Klimaty Południa official website, used with permission",
+        "caption": "Table set for two with wine glasses, red flowers and candles",
+        "sourceUrl": "https://klimatypoludnia.pl/index.php/galeria/",
+        "hash": "916296e2127aa1a2"
+      },
+      {
+        "src": "photos/klimaty-poludnia/03-1b9da2a9.webp",
+        "credit": "Klimaty Południa official website, used with permission",
+        "caption": "Dining room with wine shelves, candles and roses",
+        "sourceUrl": "https://klimatypoludnia.pl/index.php/galeria/",
+        "hash": "1b9da2a90b9ba9b9"
+      },
+      {
+        "src": "photos/klimaty-poludnia/04-be33af3b.webp",
+        "credit": "Klimaty Południa official website, used with permission",
+        "caption": "Fireplace corner with lamp and wine-themed décor",
+        "sourceUrl": "https://klimatypoludnia.pl/index.php/galeria/",
+        "hash": "be33af3b791dc980"
+      }
+    ]
   },
   {
     "id": "unity-eye",
@@ -11066,6 +14494,41 @@
         "caption": "Unity Tower rising above Rondo Mogilskie on a snowy January day",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Unity_Tower_w_Krakowie,_20210131_1031_1835.jpg",
         "hash": "e6508f090a1febe9"
+      },
+      {
+        "src": "photos/unity-eye/02-47704c79.webp",
+        "credit": "Unity Eye official website, used with permission",
+        "caption": "Circular back-lit bar on the 26th floor with night city lights through the windows",
+        "sourceUrl": "https://eyetop.pl/punkt-widokowy-i-bar/",
+        "hash": "47704c791fff8a9e"
+      },
+      {
+        "src": "photos/unity-eye/03-484f1d4f.webp",
+        "credit": "Unity Eye official website, used with permission",
+        "caption": "Tiered illuminated back-bar and bar stools at night",
+        "sourceUrl": "https://eyetop.pl/",
+        "hash": "484f1d4fdbbb47a6"
+      },
+      {
+        "src": "photos/unity-eye/04-1d2fc52f.webp",
+        "credit": "Unity Eye official website, used with permission",
+        "caption": "Lounge sofas by floor-to-ceiling windows at night",
+        "sourceUrl": "https://eyetop.pl/",
+        "hash": "1d2fc52f9821ef0d"
+      },
+      {
+        "src": "photos/unity-eye/05-4ce66dd3.webp",
+        "credit": "Unity Eye official website, used with permission",
+        "caption": "Table set with glassware in golden sunset light by the windows",
+        "sourceUrl": "https://eyetop.pl/restauracja/",
+        "hash": "4ce66dd326a21ea2"
+      },
+      {
+        "src": "photos/unity-eye/06-e4c98af5.webp",
+        "credit": "Unity Eye official website, used with permission",
+        "caption": "View over Kraków from the 26th-floor windows of Unity Tower (small image)",
+        "sourceUrl": "https://eyetop.pl/",
+        "hash": "e4c98af559dd6960"
       }
     ]
   },
@@ -11104,7 +14567,51 @@
       }
     ],
     "visit": true,
-    "menu": "harris-piano-jazz-bar"
+    "menu": "harris-piano-jazz-bar",
+    "photos": [
+      {
+        "src": "photos/harris-piano-jazz-bar/01-c5b6f301.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Jazz band on the cellar stage with the audience in the vaulted room",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "c5b6f301c64330e7"
+      },
+      {
+        "src": "photos/harris-piano-jazz-bar/02-a23b6ee6.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Bass player and band performing in front of the Harris Piano Jazz Bar mural",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "a23b6ee66fecc031"
+      },
+      {
+        "src": "photos/harris-piano-jazz-bar/03-2dc3c13b.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Packed audience cheering in the brick cellar",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "2dc3c13b6e6d3f18"
+      },
+      {
+        "src": "photos/harris-piano-jazz-bar/04-4f00b628.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Busy bar counter in the cellar",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "4f00b628a9d69fd6"
+      },
+      {
+        "src": "photos/harris-piano-jazz-bar/05-5e2fb2ec.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Trumpeter performing live",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "5e2fb2ecb71b028c"
+      },
+      {
+        "src": "photos/harris-piano-jazz-bar/06-a8c893e0.webp",
+        "credit": "Harris Piano Jazz Bar official website, used with permission",
+        "caption": "Double-bass player on stage",
+        "sourceUrl": "https://harris.krakow.pl/en/galeria/",
+        "hash": "a8c893e00522c496"
+      }
+    ]
   },
   {
     "id": "prozak-2-0",
@@ -11131,7 +14638,23 @@
         "url": "https://ra.co/events/2606779"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/prozak-2-0/01-73277d8c.webp",
+        "credit": "Prozak 2.0 official website, used with permission",
+        "caption": "Two DJs playing at the decks (small image)",
+        "sourceUrl": "https://www.prozakclub.com/",
+        "hash": "73277d8c4a2fdd49"
+      },
+      {
+        "src": "photos/prozak-2-0/02-43d282c2.webp",
+        "credit": "Prozak 2.0 official website, used with permission",
+        "caption": "Clubbers posing by the DJ booth (small image)",
+        "sourceUrl": "https://www.prozakclub.com/",
+        "hash": "43d282c205eef945"
+      }
+    ]
   },
   {
     "id": "wesola-immersive",
@@ -11157,7 +14680,44 @@
         "url": "https://ra.co/events/2601695"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/wesola-immersive/01-34766bb2.webp",
+        "credit": "Wesoła Immersive official website, used with permission",
+        "caption": "Visitors under a curtain of glowing light strands in an immersive installation",
+        "sourceUrl": "https://wesola.im/en",
+        "hash": "34766bb27d45e4fa"
+      },
+      {
+        "src": "photos/wesola-immersive/02-5cc84e2f.webp",
+        "credit": "Wesoła Immersive official website, used with permission",
+        "caption": "Visitor silhouetted before a light-and-mist installation in the former church hall",
+        "sourceUrl": "https://wesola.im/en",
+        "hash": "5cc84e2fd4a53050"
+      },
+      {
+        "src": "photos/wesola-immersive/03-ab095ab1.webp",
+        "credit": "Wesoła Immersive official website, used with permission",
+        "caption": "Visitor beneath a ceiling of thousands of tiny lights",
+        "sourceUrl": "https://wesola.im/en",
+        "hash": "ab095ab101bd315b"
+      },
+      {
+        "src": "photos/wesola-immersive/04-1e572e67.webp",
+        "credit": "Wesoła Immersive official website, used with permission",
+        "caption": "Visitor bathed in projected red-and-gold visuals",
+        "sourceUrl": "https://wesola.im/en",
+        "hash": "1e572e67fa1ff64e"
+      },
+      {
+        "src": "photos/wesola-immersive/05-3908946d.webp",
+        "credit": "Wesoła Immersive official website, used with permission",
+        "caption": "Interactive red-lit net installation with a game console",
+        "sourceUrl": "https://wesola.im/en",
+        "hash": "3908946da01315e9"
+      }
+    ]
   },
   {
     "id": "stk47-warehouse",
@@ -11212,7 +14772,51 @@
       }
     ],
     "visit": true,
-    "menu": "shine-club"
+    "menu": "shine-club",
+    "photos": [
+      {
+        "src": "photos/shine-club/01-7f782d2a.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "Main room with red-lit round bar and chandelier",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "7f782d2aa740f9b2"
+      },
+      {
+        "src": "photos/shine-club/02-3705e88d.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "LED dance floor with projected ceiling visuals",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "3705e88d498c2fdd"
+      },
+      {
+        "src": "photos/shine-club/03-c97267cf.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "Illuminated LED dance floor, disco ball and white piano",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "c97267cf195a20f3"
+      },
+      {
+        "src": "photos/shine-club/04-c503375c.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "Glowing blue bar under a big LED screen",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "c503375c0b8ed03f"
+      },
+      {
+        "src": "photos/shine-club/05-7d068211.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "VIP booths with lit tables and LED columns",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "7d0682110babd613"
+      },
+      {
+        "src": "photos/shine-club/06-9a4bbf88.webp",
+        "credit": "Shine Club official website, used with permission",
+        "caption": "Quilted copper bar with chandeliers",
+        "sourceUrl": "https://krakow.shineclub.com.pl/",
+        "hash": "9a4bbf880d1ccf4a"
+      }
+    ]
   },
   {
     "id": "klub-studio",
@@ -11239,7 +14843,51 @@
       }
     ],
     "visit": true,
-    "menu": "klub-studio"
+    "menu": "klub-studio",
+    "photos": [
+      {
+        "src": "photos/klub-studio/01-4ffb7843.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Concert crowd under purple and blue light beams",
+        "sourceUrl": "https://www.klubstudio.pl/o-klubie/galeria",
+        "hash": "4ffb7843fd25933e"
+      },
+      {
+        "src": "photos/klub-studio/02-dceac63e.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Fans with raised hands at the front of the stage",
+        "sourceUrl": "https://www.klubstudio.pl/o-klubie/galeria",
+        "hash": "dceac63edf896151"
+      },
+      {
+        "src": "photos/klub-studio/03-3cace45f.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Band on stage in front of a packed hall",
+        "sourceUrl": "https://www.klubstudio.pl/o-klubie/galeria",
+        "hash": "3cace45f01d5c30a"
+      },
+      {
+        "src": "photos/klub-studio/04-a4fd0abf.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Light-cube stage set over a full concert hall",
+        "sourceUrl": "https://www.klubstudio.pl/o-klubie/galeria",
+        "hash": "a4fd0abfa4d37681"
+      },
+      {
+        "src": "photos/klub-studio/05-9c84eb28.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Packed main floor seen from the balcony",
+        "sourceUrl": "https://www.klubstudio.pl/o-klubie/widownia",
+        "hash": "9c84eb28d80c82ae"
+      },
+      {
+        "src": "photos/klub-studio/06-301605f2.webp",
+        "credit": "Klub Studio official website, used with permission",
+        "caption": "Rust-red club building with summer terrace (summer photo)",
+        "sourceUrl": "https://www.klubstudio.pl/",
+        "hash": "301605f2c64a3d99"
+      }
+    ]
   },
   {
     "id": "wokol-szopki-trail",
@@ -11292,6 +14940,27 @@
         "caption": "Illuminated szopka showcase at night below Wawel Castle (2016)",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wojciech_Domaga%C5%82a_L1600488_Krak%C3%B3w_Tradycja_Szopek_bo%C5%BCe_Narodzenie.jpg",
         "hash": "545623b619f42b91"
+      },
+      {
+        "src": "photos/wokol-szopki-trail/04-abbdacb1.webp",
+        "credit": "Bogusław Świerzowski / krakow.pl (official city website), used with permission",
+        "caption": "Glittering Kraków szopka displayed in front of a shop window on the Rynek (2024)",
+        "sourceUrl": "https://krakow.pl/aktualnosci/289557,26,komunikat,spacerem_wokol_szopki.html",
+        "hash": "abbdacb169c1c043"
+      },
+      {
+        "src": "photos/wokol-szopki-trail/05-3462c3c1.webp",
+        "credit": "Bogusław Świerzowski / krakow.pl (official city website), used with permission",
+        "caption": "Passers-by admiring szopki displayed by shop windows under the Sukiennice arcades (2024)",
+        "sourceUrl": "https://krakow.pl/aktualnosci/289557,26,komunikat,spacerem_wokol_szopki.html",
+        "hash": "3462c3c1a318dfd9"
+      },
+      {
+        "src": "photos/wokol-szopki-trail/06-c48ba189.webp",
+        "credit": "Bogusław Świerzowski / krakow.pl (official city website), used with permission",
+        "caption": "Close-up of a szopka's towers, foil decorations and nativity figures (2024)",
+        "sourceUrl": "https://krakow.pl/aktualnosci/289557,26,komunikat,spacerem_wokol_szopki.html",
+        "hash": "c48ba189aad0d6a0"
       }
     ]
   },
@@ -11326,7 +14995,23 @@
         "url": "https://krknews.pl/kiermash-spacery-z-przewodnikiem-i-gipsy-kings-co-robic-w-krakowie-12-i-13-grudnia-polecamy-wydarzenia/"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/targ-pietruszkowy-christmas-fair/01-3858e1c5.webp",
+        "credit": "Targ Pietruszkowy official website, used with permission",
+        "caption": "Targ Pietruszkowy stalls on plac Niepodległości in Podgórze on a bare-tree market day (regular market, not the Christmas fair)",
+        "sourceUrl": "https://targpietruszkowy.pl/",
+        "hash": "3858e1c5e7f7bcc2"
+      },
+      {
+        "src": "photos/targ-pietruszkowy-christmas-fair/02-b0ece21c.webp",
+        "credit": "Targ Pietruszkowy official website, used with permission",
+        "caption": "Vendor holding a bouquet of fresh vegetables at the market stall (regular market day)",
+        "sourceUrl": "https://targpietruszkowy.pl/",
+        "hash": "b0ece21cd3be34ba"
+      }
+    ]
   },
   {
     "id": "park-miliona-swiatel",
@@ -11359,6 +15044,50 @@
         "url": "https://www.instagram.com/p/Df2Nk5CtyTD/"
       }
     ],
-    "visit": true
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/park-miliona-swiatel/01-be2e5601.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Visitors walking through a glowing coral-reef lantern tunnel",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "be2e56019c48d73f"
+      },
+      {
+        "src": "photos/park-miliona-swiatel/02-3ad9f6d6.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Illuminated lion, giraffes and jungle plants of the \"Animal Kingdom\" light garden",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "3ad9f6d6db1ad9f2"
+      },
+      {
+        "src": "photos/park-miliona-swiatel/03-d4298732.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Lantern elephant among glowing tropical flowers",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "d429873282b9484d"
+      },
+      {
+        "src": "photos/park-miliona-swiatel/04-362c5dbe.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Golden owl-shaped light gate with visitors in silhouette",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "362c5dbe482cdcb9"
+      },
+      {
+        "src": "photos/park-miliona-swiatel/05-cbd7c12e.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Child playing under a purple arch of lights",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "cbd7c12e2260dc10"
+      },
+      {
+        "src": "photos/park-miliona-swiatel/06-e08830f4.webp",
+        "credit": "Park Miliona Świateł official website, used with permission",
+        "caption": "Lantern tortoise under trees wrapped in fairy lights",
+        "sourceUrl": "https://parkmilionaswiatel.pl/krakow/",
+        "hash": "e08830f4a024e35f"
+      }
+    ]
   }
 ]
