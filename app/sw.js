@@ -4,8 +4,8 @@
 //   capped, and refreshed after 7 days. No area is ever downloaded in advance.
 // - Place photos (photos/) and welcome photos (welcome/): kept once viewed, capped, refreshed in the background. Never precached.
 //   Photo files are immutable: a replaced photo gets a new file name, so an old copy is never pinned.
-// - Menus (data/menus/) and visitor info (data/visit.json): fetched only when opened, then kept (capped) and
-//   refreshed in the background, so a menu viewed once also works offline. Never precached.
+// - Menus (data/menus/), shop directories (data/shops/) and visitor info (data/visit.json): fetched only when opened,
+//   then kept (capped) and refreshed in the background, so one viewed once also works offline. Never precached.
 // - Routing requests, dev/ fixtures and the local-only private/ photo preview are never cached.
 
 // The deploy workflow replaces this value with the commit id, so every deploy installs a new
@@ -52,6 +52,7 @@ const PRECACHE = [
   'js/welcome.js',
   'js/events.js',
   'js/menu.js',
+  'js/shops.js',
   'js/visit.js',
   'data/places.json',
   'data/events.json',
@@ -128,6 +129,6 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/dev/') || url.pathname.includes('/private/')) return; // test fixtures and the local preview are never cached
   // Welcome photos are immutable too (content-hashed names), so they share the photo cache and survive deploys.
   if (url.pathname.includes('/photos/') || url.pathname.includes('/welcome/')) return event.respondWith(staleWhileRevalidate(event, PHOTOS, PHOTO_LIMIT));
-  if (url.pathname.includes('/data/menus/') || url.pathname.endsWith('/data/visit.json')) return event.respondWith(staleWhileRevalidate(event, EXTRAS, EXTRAS_LIMIT));
+  if (url.pathname.includes('/data/menus/') || url.pathname.includes('/data/shops/') || url.pathname.endsWith('/data/visit.json')) return event.respondWith(staleWhileRevalidate(event, EXTRAS, EXTRAS_LIMIT));
   event.respondWith(staleWhileRevalidate(event, SHELL));
 });

@@ -15089,5 +15089,95 @@
         "hash": "e08830f4a024e35f"
       }
     ]
+  },
+  {
+    "id": "bonarka-city-center",
+    "name": "Bonarka City Center",
+    "category": "shopping",
+    "subcategory": "mall",
+    "address": "Henryka Kamieńskiego 11, 30-644 Kraków",
+    "lat": 50.027977,
+    "lng": 19.950721,
+    "desc": "Shopping mall on three levels in Podgórze.",
+    "hours": "Dec 15–19 10:00–21:00 (most stores)",
+    "links": {
+      "website": "https://www.bonarka.com.pl"
+    },
+    "shops": 228
+  },
+  {
+    "id": "designer-outlet-krakow",
+    "name": "Designer Outlet Kraków",
+    "category": "shopping",
+    "subcategory": "outlet",
+    "address": "Galicyjska 10, 31-586 Kraków",
+    "lat": 50.060107,
+    "lng": 20.005785,
+    "desc": "Outlet centre on one level in Czyżyny. Every store sells at outlet prices; extra promotions are marked separately.",
+    "hours": "Dec 15–19 9:00–21:00",
+    "links": {
+      "website": "https://www.designeroutletkrakow.pl"
+    },
+    "shops": 71
+  },
+  {
+    "id": "galeria-krakowska",
+    "name": "Galeria Krakowska",
+    "category": "shopping",
+    "subcategory": "mall",
+    "address": "Pawia 5, 31-154 Kraków",
+    "lat": 50.067655,
+    "lng": 19.946144,
+    "desc": "Shopping mall on four levels next to Kraków Główny station, with the most reliable branch-level Tax Free list.",
+    "hours": "Dec 15–19 9:00–22:00",
+    "links": {
+      "website": "https://www.galeriakrakowska.pl/pl"
+    },
+    "shops": 241
+  },
+  {
+    "id": "galeria-kazimierz",
+    "name": "Galeria Kazimierz",
+    "category": "shopping",
+    "subcategory": "mall",
+    "address": "Podgórska 34, 31-536 Kraków",
+    "lat": 50.053494,
+    "lng": 19.956044,
+    "desc": "Shopping mall on two levels in Kazimierz.",
+    "hours": "Dec 15–19 10:00–21:00",
+    "links": {
+      "website": "https://galeriakazimierz.pl/"
+    },
+    "shops": 128
+  },
+  {
+    "id": "centrum-serenada",
+    "name": "Centrum Serenada",
+    "category": "shopping",
+    "subcategory": "mall",
+    "address": "aleja Generała Tadeusza Bora-Komorowskiego 41, 31-876 Kraków",
+    "lat": 50.088016,
+    "lng": 19.985689,
+    "desc": "Shopping mall on three levels; the food court is on level 2.",
+    "hours": "Dec 15–19 10:00–21:00",
+    "links": {
+      "website": "https://centrumserenada.pl/"
+    },
+    "shops": 143
+  },
+  {
+    "id": "factory-krakow",
+    "name": "FACTORY Kraków",
+    "category": "shopping",
+    "subcategory": "outlet",
+    "address": "Profesora Adama Rożańskiego 32, 32-085 Modlniczka",
+    "lat": 50.109595,
+    "lng": 19.845797,
+    "desc": "Outlet centre on one level by Futura Park, at the north-west edge of Kraków. Every store sells at outlet prices; extra promotions are marked separately.",
+    "hours": "Dec 15–18 10:00–21:00 · Dec 19 9:00–21:00",
+    "links": {
+      "website": "https://krakow.factory.pl/pl"
+    },
+    "shops": 93
   }
 ]

@@ -37,9 +37,11 @@ APP = ROOT / 'app'
 CATEGORIES = APP / 'data' / 'categories.json'
 MENUS = APP / 'data' / 'menus'
 MENU_FORMAT = 'krakow-menu/2'
+SHOPS = APP / 'data' / 'shops'
+SHOPS_FORMAT = 'krakow-shops/1'
 
 TOP_KEYS = {'id', 'name', 'category', 'subcategory', 'also', 'address', 'lat', 'lng', 'desc', 'links', 'hours', 'serving',
-            'rating', 'reviewCount', 'price', 'notes', 'sources', 'photos', 'items', 'menu', 'visit'}
+            'rating', 'reviewCount', 'price', 'notes', 'sources', 'photos', 'items', 'menu', 'visit', 'shops'}
 LINK_KEYS = {'instagram', 'website', 'googleMaps', 'menu', 'reservation'}
 PHOTO_KEYS = {'src', 'caption', 'credit', 'sourceUrl', 'hash'}
 ITEM_KEYS = {'name', 'type', 'desc', 'price', 'photo', 'link'}
@@ -297,6 +299,8 @@ def check_record(rec, cats, dev):
             err(f'menu "{rec["menu"]}" does not list this place in its placeIds')
     if 'visit' in rec and rec['visit'] is not True:
         err('visit must be true (the details live in data/visit.json)')
+    if 'shops' in rec and not (type(rec['shops']) is int and rec['shops'] > 0):
+        err('shops must be the number of stores in app/data/shops/<id>.json (written by shops.py)')
     lat, lng = rec.get('lat'), rec.get('lng')
     if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float)) and -90 <= lat <= 90 and -180 <= lng <= 180):
         err('lat and lng are required numbers')
@@ -429,6 +433,56 @@ TICKET_KEYS = {'type', 'pricePLN', 'couplePLN', 'includes', 'online', 'walkIn', 
 ISO_DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 CLOCK = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
 MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+# Shopping-centre directories (app/data/shops/<place id>.json, written by shops.py; SCHEMA.md → Shopping directories)
+SHOPS_KEYS = {'format', 'placeId', 'name', 'short', 'type', 'zoned', 'address', 'hours', 'website', 'maps', 'pageLabel',
+              'levels', 'notes', 'stores'}
+STORE_KEYS = {'id', 'name', 'category', 'sub', 'desc', 'levels', 'unit', 'unitText', 'pages', 'website', 'taxFree',
+              'taxFreeSome', 'taxFreeText', 'deal', 'dealHeadline', 'dealScope', 'ends', 'endsOnly', 'endsPart', 'promo',
+              'conditions', 'sources', 'status', 'checked', 'outlet'}
+TAX_FREE = {'branch', 'brand', 'unk', 'na'}  # verified at this branch / brand level only / unknown / not applicable
+DEALS = {'yes', 'maybe', 'online', 'campaign', 'expired', 'none', 'na'}
+
+
+def check_shops(pid, data, by_id):
+    """One shopping directory against its place: format, store count, enums, levels, links."""
+    errors = []
+    err = lambda m: errors.append(f'shops/{pid}.json: {m}')
+    if set(data) - SHOPS_KEYS:
+        err(f'unknown field(s) {sorted(set(data) - SHOPS_KEYS)}')
+    if data.get('format') != SHOPS_FORMAT:
+        err(f'format must be "{SHOPS_FORMAT}" (use shops.py)')
+    if data.get('placeId') != pid or pid not in by_id:
+        err('placeId must match the file name and an existing place')
+    stores = data.get('stores') or []
+    if by_id.get(pid, {}).get('shops') != len(stores):
+        err(f'the place\'s "shops" must be {len(stores)}, the number of stores')
+    levels = {lv.get('id') for lv in data.get('levels', [])} | {'u'}  # u = floor or zone unknown
+    ids = set()
+    for s in stores:
+        who = f'store {s.get("id")!r}'
+        if set(s) - STORE_KEYS:
+            err(f'{who}: unknown field(s) {sorted(set(s) - STORE_KEYS)}')
+        if not ID_RE.match(str(s.get('id', ''))) or s['id'] in ids:
+            err(f'{who}: needs a unique slug id')
+        ids.add(s.get('id'))
+        if not s.get('name') or not s.get('category'):
+            err(f'{who}: needs a name and a category')
+        if s.get('taxFree') not in TAX_FREE:
+            err(f'{who}: taxFree must be one of {", ".join(sorted(TAX_FREE))}')
+        if s.get('deal') not in DEALS:
+            err(f'{who}: deal must be one of {", ".join(sorted(DEALS))}')
+        if s.get('deal') == 'yes' and not s.get('dealHeadline'):
+            err(f'{who}: a confirmed deal needs its dealHeadline')
+        if not s.get('levels') or set(s['levels']) - levels:
+            err(f'{who}: levels must be ids from the centre\'s levels (or "u")')
+        for k in ('ends', 'checked'):
+            if k in s and not ISO_DATE.match(s[k]):
+                err(f'{who}: {k} must be YYYY-MM-DD')
+        urls = [s.get('website'), *s.get('pages', []), *(x.get('url') for x in s.get('sources', []))]
+        if any(u and not re.match(r'^https?://', u) for u in urls):
+            err(f'{who}: links must be http(s) URLs')
+    return errors
 
 
 def menu_unit(unit):
@@ -639,6 +693,14 @@ def check_extras(places, dev):
     for p in places:
         if p.get('visit') and p['id'] not in visit:
             errors.append(f'{p["id"]}: "visit": true but data/visit.json has no entry')
+
+    if not dev:
+        files = sorted(SHOPS.glob('*.json')) if SHOPS.is_dir() else []
+        for f in files:
+            errors += check_shops(f.stem, load_json(f), by_id)
+        for p in places:
+            if p.get('shops') and not (SHOPS / f'{p["id"]}.json').is_file():
+                errors.append(f'{p["id"]}: "shops" is set but app/data/shops/{p["id"]}.json does not exist')
     return errors, warnings
 
 

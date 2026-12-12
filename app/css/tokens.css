@@ -53,7 +53,8 @@
   --marigold-tint: #FDF0D3;
   --pine: #1F7A57;          /* open, visited, arrived */
   --pine-tint: #DCF0E6;
-  --tomato: #B8401F;        /* end route (text only) */
+  --tomato: #B8401F;        /* end route (text only), promotions ending soon */
+  --tomato-tint: #FBE6DE;
 
   /* Shape and elevation */
   --b-strong: 2px solid var(--ink);

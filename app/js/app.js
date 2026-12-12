@@ -36,7 +36,7 @@ function show(id) {
     browsing = false;
     if (selectedPlace()) closePlace(); // left the map with the back gesture
   }
-  if (location.hash.slice(1) !== next.id) history.replaceState(null, '', `#${next.id}`);
+  if (location.hash.slice(1) !== next.id) history.replaceState(history.state, '', `#${next.id}`); // keeps an open shop directory's entry (shops.js)
   document.documentElement.dataset.screen = next.id;
   for (const s of screens) {
     s.root.hidden = s !== next;
@@ -131,10 +131,11 @@ async function boot() {
 
 let updateWaiting = false;
 
-/** Reloads onto a freshly installed version, but never in the middle of a walk. */
+/** Reloads onto a freshly installed version, but never in the middle of a walk or with a menu or shop directory open. */
 function applyPendingUpdate() {
-  if (updateWaiting && !getRoute()) location.reload();
+  if (updateWaiting && !getRoute() && !document.querySelector('dialog[open]')) location.reload();
 }
+document.addEventListener('close', applyPendingUpdate, true); // a dialog closed (close events don't bubble, so capture)
 
 function registerServiceWorker() {
   const sw = navigator.serviceWorker;

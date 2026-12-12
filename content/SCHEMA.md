@@ -28,6 +28,7 @@ Everything in `app/` is published on a **public** website (GitHub Pages). Only p
 | `items` | no | list of item objects | Recommended dishes, drinks, products or highlights. See below. |
 | `menu` | no | menu key | The file `app/data/menus/<key>.json` (see **Menus**): shows **View menu**. Branches sharing one menu use the same key. Written by the `menu` command. |
 | `visit` | no | `true` | The place has an entry in `app/data/visit.json` (see **Visitor info**). |
+| `shops` | no | whole number | A shopping centre's store count; its directory is `app/data/shops/<id>.json` (see **Shopping directories**). Shows **Shops · N** on the sheet. Written by `shops.py`. |
 
 Any other field is rejected, including the old flat `url`, `instagram` and `photo` fields. Empty strings and empty lists are never stored: leave unknown details out instead of inventing them.
 
@@ -175,3 +176,32 @@ Create them with `places.py menu <menu-en.json>`. The command:
   - Pass `--warning "…"` for anything else: a summer card, a 2022 PDF, or online prices that may differ from dine-in.
   - Never present an old or unverified menu as current.
 - **Originals.** Original menu files (PDFs, photos) are third-party material. They stay in the research folder, never in `app/`.
+
+## Shopping directories
+
+Each shopping centre with `shops` has `app/data/shops/<place id>.json`, format `krakow-shops/1`. **Shops · N** on the centre's sheet opens it (`app/js/shops.js`). It is fetched only then, never at startup, and the service worker keeps it in the capped `extras` cache. Write it only with the importer, which reads the research guide's embedded data:
+
+```
+python content/tools/shops.py "../מחקרים/Bonarka_Interactive_Shopping_Guide.html" [--dry-run]
+```
+
+- **What the importer does.** It maps each guide centre to its place id (`CENTRES` at the top of the script), writes the six files and sets `shops` on each place.
+- **Self-checks on every run.** Before writing, it checks that every guide field survives unchanged, and that the promotion end dates read from the headlines are right.
+- **Order.** Add the centres' places first, with `places.py upsert`.
+
+The file holds the centre (`name`, `short`, `type`, `zoned`, `address`, `hours`, `website`, `maps`, `pageLabel`, `notes`) and its floors or zones, `levels: [{ id, key?, label, name }]`. A store's `levels` may also be `"u"`, for unknown.
+
+Each store has these fields:
+
+| Field | Notes |
+|---|---|
+| `id`, `name`, `category`, `sub`, `desc` | `id` is a slug of the name, unique in the centre. Favorite stores are kept on the phone by it. |
+| `levels`, `unit`, `unitText` | Floor or zone ids; unit number as on the centre map. |
+| `taxFree` | `branch` (verified for this store location), `brand` (the brand takes part in Poland, this branch is not verified), `unk` (no reliable confirmation), `na` (restaurants and services). **Never merge them.** `taxFreeSome`: the brand takes part at some branches only. `taxFreeText`: the full research note. |
+| `deal` | `yes` (confirmed promotion valid on at least one trip day), `maybe` (validity unconfirmed), `online` (online only), `campaign` (no discount), `expired` (ended before 15 Dec), `none`, `na`. |
+| `dealHeadline`, `dealScope` | The confirmed deal and where it applies ("At this branch · mall promo page", "Extra, on top of outlet price"). |
+| `ends`, `endsOnly`, `endsPart` | Read from the headline. `ends` is the earliest end date. `endsOnly` marks a single-day offer. `endsPart` means other offers in the headline run longer or are undated. The app compares them with today's Kraków date. |
+| `promo`, `conditions` | All promotions during the visit, and the conditions (minimum spend, loyalty membership, selected items). Shown in full. |
+| `outlet` | The store sells at outlet prices: the outlet price is the base, never a promotion. |
+| `website`, `pages`, `sources`, `checked`, `status` | Store website, store pages on the centre's website, research sources `{ label, url }`, research date, and a warning such as "Temporarily closed". |
+

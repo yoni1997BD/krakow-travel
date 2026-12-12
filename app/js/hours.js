@@ -176,6 +176,28 @@ export function eventTime(ev) {
   return `${short(ev.start)}–${short(ev.end)}${nextDay}`;
 }
 
+// ---------- Store promotions (data/shops/): end dates read from the research headlines ----------
+
+const DAY_MONTH = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+/** 'YYYY-MM-DD' → "Wed 16 Dec". */
+export const dayMonth = (date) => DAY_MONTH.format(new Date(`${date}T00:00:00Z`));
+
+/**
+ * Where a confirmed promotion stands on `today` (Kraków date): { active, label, urgent }.
+ * `ends` is its last day, `endsOnly` a single-day offer, `endsPart` other offers in it run longer or are undated
+ * (so it stays active). `label` is null while it simply runs through the trip (ends on or after `tripEnd`).
+ */
+export function promoTiming({ ends, endsOnly, endsPart }, today, tripEnd) {
+  if (!ends) return { active: true, label: null, urgent: false };
+  const say = (text) => (endsPart ? `One offer ${text}` : text[0].toUpperCase() + text.slice(1));
+  if (today > ends) return { active: Boolean(endsPart), label: say(`ended ${dayMonth(ends)}`), urgent: false };
+  if (endsOnly) return { active: true, label: say(today === ends ? 'today only' : `only ${dayMonth(ends)}`), urgent: true };
+  if (today === ends) return { active: true, label: say('ends today'), urgent: true };
+  if (ends < tripEnd) return { active: true, label: say(`ends ${dayMonth(ends)}`), urgent: true };
+  return { active: true, label: null, urgent: false };
+}
+
 /** 'mon'..'sun' of a 'YYYY-MM-DD' calendar date. */
 function weekdayOf(date) {
   return DAYS[(new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7];

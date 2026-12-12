@@ -96,7 +96,9 @@ The research folder (`מחקרים/Krakow_*_Import_Package/`) holds packages wit
    - `python content/tools/withheld.py --reports ../reports` prepares those reference-only photos with the same encoder into the git-ignored `app/private/` folder, viewable at `http://localhost:8123/?private`. It also writes `photo-coverage-audit.md` (every place: research photos, in the app, excluded and why) and `withheld-photos.md` (each withheld photo with its original file and post link, ready for `places.py photos` once the business agrees). Its contact-sheet exclusions and merged ids are listed at the top of the script.
    - Look at a contact sheet first. Drop near-duplicates, photos of another branch or event, and promotional graphics.
    - Keep 8 photos or fewer per place.
-8. **Validate.** `validate` checks places, menus, `events.json` and `visit.json` together.
+8. **Validate.** `validate` checks places, menus, `events.json`, `visit.json` and the shopping directories together.
+
+**Shopping centre directories** come from the interactive shopping guide, not from a package. Upsert the centres as places, then run `python content/tools/shops.py <guide.html>`. See SCHEMA.md → Shopping directories. When the guide is updated, re-run it. Store ids are slugs of the store names, so a renamed store loses its favorite.
 
 ## Welcome screen photos
 

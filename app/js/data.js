@@ -126,5 +126,8 @@ const lazy = (url) => {
 /** The structured menu `data/menus/<key>.json` (the place's `menu` field). */
 export const loadMenu = (key) => lazy(`data/menus/${encodeURIComponent(key)}.json`);
 
+/** The store directory of a shopping centre with `shops` (data/shops/<place id>.json, content/SCHEMA.md). */
+export const loadShops = (id) => lazy(`data/shops/${encodeURIComponent(id)}.json`);
+
 /** Visitor information for a place with `"visit": true`, from data/visit.json; null if it has none. */
 export const loadVisit = (id) => lazy(isDev ? 'dev/test-visit.json' : 'data/visit.json').then((v) => v?.places?.[id] ?? null);

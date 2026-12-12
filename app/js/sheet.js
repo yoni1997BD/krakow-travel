@@ -12,6 +12,7 @@ import { getMapRoot, setBottomInset, framePlace } from './map.js';
 import { hoursSummary } from './hours.js';
 import { askDay, addStop, defaultDay, dayLabel, getStops, tripDays } from './plan.js';
 import { openMenu } from './menu.js';
+import { openShops } from './shops.js';
 import { visitSection } from './visit.js';
 import { eventCard, sortEvents } from './events.js';
 
@@ -86,7 +87,10 @@ function render() {
       el('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: closePlace, html: icon('close', 'i i--sm') })),
     el('div', { class: 'facts' },
       distCell, minsCell,
-      rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))));
+      rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))),
+    // A shopping centre's store directory (js/shops.js): in the always-visible part, so it is one tap from the map.
+    place.shops > 0 && el('button', { class: 'btn btn--menu btn--shops', type: 'button', onclick: () => openShops(place) },
+      el('span', { html: icon('shop') }), `Shops · ${place.shops}`, el('span', { class: 'btn--shops__go', html: icon('chev', 'i i--sm') })));
 
   const openNow = hoursSummary(place.hours);
   // Food and drink first under the category's title ("What to order"); highlights (sights, shows, photo tips) apart.

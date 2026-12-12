@@ -6,7 +6,7 @@ Personal travel map for the Kraków trip (Dec 15–19, 2026): places, GPS and wa
 - Same app with the labelled test places: <https://yoni1997bd.github.io/krakow-travel/?dev>
 - Repository: <https://github.com/yoni1997BD/krakow-travel>
 
-**Status:** the app follows Design V4 and uses a flat 2D vector map. It holds 150 places (cafés, breakfast and brunch, steak, sushi and Italian restaurants, attractions and museums, Christmas markets and hidden gems, bars, clubs and romantic evenings, unique shops), 56 structured English menus with 5,099 items, 32 dated events for 15–19 Dec and visitor info for 56 places. Content is imported with the workflow in [`content/`](content/README.md).
+**Status:** the app follows Design V4 and uses a flat 2D vector map. It holds 156 places (cafés, breakfast and brunch, steak, sushi and Italian restaurants, attractions and museums, Christmas markets and hidden gems, bars, clubs and romantic evenings, unique shops, six shopping centres with a directory of 904 stores), 56 structured English menus with 5,099 items, 32 dated events for 15–19 Dec and visitor info for 56 places. Content is imported with the workflow in [`content/`](content/README.md).
 
 ## How the app is organised
 
@@ -29,6 +29,15 @@ Five tabs:
 **View menu** opens a full-screen English menu: sections as chips, search inside the menu, "Our picks" (the recommended dishes, starred), prices in PLN with their unit ("54 zł / 100 g"), portions, pieces, variants, extras and dietary notes, and at the top whether it is complete or partial, the menu's date, when it was checked and a caution when it may be outdated. The official menu is one tap away. The menu file loads only when opened.
 
 Save, **Instagram** (when the place has one) and **Walk there** stay pinned at the bottom edge. The close button returns to the tab you came from.
+
+**Shops** (shopping centres only: Bonarka City Center, Designer Outlet Kraków, Galeria Krakowska, Galeria Kazimierz, Centrum Serenada, FACTORY Kraków). **Shops · N** sits in the compact sheet, under the distance. It opens the centre's full store directory (`js/shops.js`, data in `data/shops/<id>.json`, loaded only when opened):
+
+- **Header:** stores, active deals and Tax Free counts.
+- **Search and filters:** search by store name; **Active deals**, **Deals + Tax Free**, Tax Free (branch verified, brand level, unknown, not applicable), category, floor or zone, and Favorites. Filters combine, and each one shows how many stores it would leave.
+- **Store cards:** floor or unit, the deal label, end dates that fall within the trip ("Ends Wed 16 Dec", "Ended …" once past, by Kraków date) and Tax Free status.
+- **Store details:** a sheet with every promotion text, its conditions and sources, exactly as researched.
+
+Back (or the iPhone swipe) closes only the top layer. The map, its zoom and the sheet underneath stay as they were. Search, filters and scroll position last for the session, per centre. Favorite stores are kept on the phone (`krakow-travel:shop-favs:v1`).
 
 **Map state 2, walking navigation.** The route, your position, and one panel: minutes left, distance left, arrival time, a progress bar, **End** and an Apple Maps link. Other tabs show a "Walking to …" bar that leads back. On arrival the panel offers **Mark as visited**, or **Complete stop** / **Skip** when the walk is part of the daily plan.
 
@@ -92,6 +101,7 @@ Travel Application/
     js/filters.js          map filters: categories, distance, opening status, saved, visited
     js/hours.js            opening hours (with date exceptions) and event times, in Kraków time
     js/menu.js             the View menu screen (loads data/menus/<key>.json on demand)
+    js/shops.js            a shopping centre's store directory and store details (loads data/shops/<id>.json on demand)
     js/visit.js            the Tickets & visitor info card (loads data/visit.json on demand)
     js/events.js           event cards, status labels, Add to plan
     js/screens/            home.js, nearby.js, plan.js, saved.js, search.js (no tab; opened from Home, also the Plan tab's picker)
@@ -99,6 +109,7 @@ Travel Application/
     welcome/               welcome photos (created by the import tool's welcome command)
     data/places.json       the places (filled with content/tools/places.py)
     data/menus/            one structured English menu per place or shared by branches (krakow-menu/2)
+    data/shops/            one store directory per shopping centre (krakow-shops/1, written by content/tools/shops.py)
     data/events.json       dated events linked to places
     data/visit.json        tickets and visitor info per place
     photos/<id>/           optimized place photos (created by the import tool)
@@ -158,7 +169,7 @@ Add one line to `app/data/categories.json`:
 
 - Map tiles: at most 600 files, refreshed after 7 days.
 - Photos: at most 300 files, refreshed in the background.
-- Menus and visitor info: at most 80 files, kept once opened and refreshed in the background, so a menu opened once with a connection also opens offline.
+- Menus, shop directories and visitor info: at most 80 files, kept once opened and refreshed in the background, so a menu or directory opened once with a connection also opens offline. Open each centre's **Shops** once before going to the malls, which often have weak signal.
 
 Nothing is downloaded in advance. Photo files are never overwritten: a replaced photo gets a new file name, so no phone keeps showing an old copy.
 

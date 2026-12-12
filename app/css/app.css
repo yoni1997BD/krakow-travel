@@ -560,6 +560,93 @@ html[data-screen="map"] .toast.is-on { transform: none; }
 .mv__foot ul { display: grid; gap: 6px; padding-left: 18px; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
 .mv__fine { color: var(--muted); font-size: 12.5px; }
 
+/* ---------- Shopping directory (js/shops.js): the menu viewer's frame, store cards, store details ---------- */
+
+/* "Shops · 228" on a centre's place sheet sits in the drag zone, so the compact sheet already shows it.
+   Marigold like the deal labels inside. */
+.btn--shops { margin: -6px 0 14px; justify-content: flex-start; gap: 10px; padding: 0 14px 0 16px; background: var(--marigold); }
+.btn--shops__go { margin-left: auto; }
+
+.shops__bar { align-items: center; justify-content: flex-start; }
+.shops__title { min-width: 0; display: grid; }
+.shops__bar h1 { font-size: 24px; }
+.shops__facts { padding: 2px 0 4px; border-top: 0; }
+.shops__facts div { align-content: start; }
+.shops__facts b { font-size: 22px; }
+.shops__facts span { line-height: 1.2; }
+
+.chip small { color: var(--muted); font-size: 13px; font-weight: 700; }
+.chip[aria-pressed="true"] small { color: var(--on-ink-muted); }
+.chip__chev { margin: 0 -5px 0 -3px; }
+.chip--deal { background: var(--marigold-tint); }
+.chip--deal[aria-pressed="true"] { background: var(--marigold); color: var(--ink); }
+.chip--deal[aria-pressed="true"] small { color: var(--ink-2); }
+.chip--fav[aria-pressed="true"] .i { fill: var(--marigold); }
+.chip__key { min-width: 24px; height: 24px; margin-left: -6px; padding: 0 5px; display: grid; place-items: center; border: 1.5px solid currentColor; border-radius: 999px; font-size: 12.5px; font-weight: 800; line-height: 1; }
+.chip__key.is-unknown { border-style: dashed; }
+
+.shops__count { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding-top: 4px; font-size: 14.5px; }
+.shops__count span { color: var(--muted); font-weight: 600; }
+.shops__clear { flex: none; min-height: 44px; padding-left: 12px; color: var(--cobalt); font-size: 14.5px; font-weight: 700; }
+.shops__list { display: grid; gap: 8px; }
+.shops__empty { display: grid; justify-items: center; gap: 12px; }
+
+/* Store card: the whole card opens the details; the heart is its own target. Confirmed deals get the strong frame. */
+.shop { display: flex; align-items: flex-start; background: var(--surface); border: var(--b-soft); border-radius: var(--r-item); transition: transform 160ms var(--ease-out); }
+.shop:has(.shop__main:active) { transform: scale(0.98); }
+.shop.is-deal { border: var(--b-strong); box-shadow: var(--shadow-sm); }
+.shop__main { flex: 1; min-width: 0; padding: 12px 0 12px 14px; display: grid; gap: 6px; }
+.shop__top { display: flex; align-items: flex-start; gap: 10px; }
+.shop__name { flex: 1; min-width: 0; font: 700 18px/1.15 var(--display); overflow-wrap: anywhere; }
+.shop__meta { margin-top: -3px; color: var(--muted); font-size: 13.5px; line-height: 1.3; }
+.shop__lv { flex: none; display: flex; gap: 4px; }
+.shop__lv b { min-width: 28px; height: 28px; padding: 0 7px; display: grid; place-items: center; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; font-size: 13px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.shop__lv b.is-unknown { border-style: dashed; border-color: var(--muted); color: var(--muted); }
+.shop__lv--lg b { min-width: 46px; height: 46px; border-width: 2px; font: 800 19px/1 var(--display); }
+.shop__fav { flex: none; width: 50px; height: 56px; display: grid; place-items: center; color: var(--muted); transition: transform 160ms var(--ease-out); }
+.shop__fav:active { transform: scale(0.9); }
+.shop__fav[aria-pressed="true"] { color: var(--ink); }
+.shop__fav[aria-pressed="true"] .i { fill: var(--marigold); }
+.shop__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.shop__tags:empty { display: none; }
+.shop__tags .tag { min-height: 24px; padding: 1px 9px; font-size: 12.5px; }
+.shop.is-ended .deal { opacity: 0.55; }
+
+/* The yellow deal label (the guide's legend calls it that) and the tags beside it. */
+.deal { display: grid; gap: 2px; padding: 7px 10px 7px 11px; background: var(--marigold-tint); border-left: 4px solid var(--marigold); border-radius: 10px; }
+.deal b { font-size: 15px; font-weight: 700; line-height: 1.3; }
+.deal small { color: var(--ink-2); font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.deal--lg b { font: 800 19px/1.2 var(--display); }
+.tag { gap: 4px; }
+.tag--end { background: var(--tomato-tint); border-color: var(--tomato); color: var(--tomato); }
+.tag--maybe { border-style: dashed; border-color: var(--muted); }
+/* Tax Free: dark green = verified at this branch, light green = brand level only, grey = unknown. */
+.tag--tf-branch { background: var(--pine); border-color: var(--pine); color: #fff; }
+.tag--tf-brand { background: var(--pine-tint); border-color: transparent; color: var(--pine); }
+.tag--tf-unk { color: var(--muted); }
+
+/* Store details (a bottom sheet) */
+.store { display: grid; gap: 16px; }
+.store__meta { margin-top: -6px; color: var(--muted); font-size: 14.5px; }
+.store__where { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--paper); border: var(--b-soft); border-radius: 16px; }
+.store__where > div > b { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+.store__where small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; }
+.store__sec { display: grid; gap: 10px; }
+.store__sec h3 { font: 800 19px/1.1 var(--display); }
+.store__text h4 { margin: 0 0 2px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.store__text p, .store__p { color: var(--ink-2); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.store__cond { padding: 10px 12px; background: var(--marigold-tint); border: 1.5px solid var(--marigold); border-radius: 12px; }
+.store__cond h4 { color: var(--ink); }
+.store__note { color: var(--ink-2); font-size: 13.5px; line-height: 1.4; }
+.store__site { flex: 1; min-height: 58px; }
+
+/* Tax Free and category pickers */
+.opts { display: grid; gap: 8px; }
+.opts .check-row { min-height: 56px; text-align: left; }
+.opts .check-row:disabled { opacity: 0.4; }
+.opt__label { flex: 1; min-width: 0; }
+.opt__n { flex: none; color: var(--muted); font-size: 14px; font-weight: 700; }
+
 /* ---------- Welcome (js/welcome.js) ---------- */
 /* Photos drift and crossfade (WAAPI, transform/opacity only); the title, dates and button never move. */
 

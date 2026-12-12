@@ -9,7 +9,7 @@
 <script type="module">
   // Checks for the pure logic in js/geo.js and js/hours.js (opening hours and event times). Open this page through the local server.
   import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
-  import { parseHours, hoursStatus, warsawNow, hoursSummary, eventWindow, eventState, eventTime } from '../js/hours.js';
+  import { parseHours, hoursStatus, warsawNow, hoursSummary, eventWindow, eventState, eventTime, promoTiming, dayMonth } from '../js/hours.js';
 
   const results = [];
   const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
@@ -87,6 +87,17 @@
   check('event state: upcoming on Friday afternoon', eventState(party, new Date('2026-12-18T14:00:00Z')) === 'upcoming');
   check('event without a start time runs all day', eventState({ date: '2026-12-15' }, new Date('2026-12-15T20:00:00Z')) === 'live' && eventState({ date: '2026-12-15' }, new Date('2026-12-15T23:30:00Z')) === 'ended');
   check('event time label', eventTime(party) === '22:30–6:00 (Sat)' && eventTime({ date: '2026-12-17', start: '18:00', end: '19:00' }) === '18:00–19:00' && eventTime({ date: '2026-12-17', start: '22:00' }) === 'from 22:00');
+
+  // Store promotions (js/shops.js): end dates read from the research headlines, judged on the Kraków date.
+  const promo = (s, today) => promoTiming(s, today, '2026-12-19');
+  check('promo: ending mid-trip is flagged before the trip', JSON.stringify(promo({ ends: '2026-12-17' }, '2026-12-12')) === JSON.stringify({ active: true, label: 'Ends Thu 17 Dec', urgent: true }));
+  check('promo: last day says "Ends today"', promo({ ends: '2026-12-17' }, '2026-12-17').label === 'Ends today');
+  check('promo: the day after it has ended and is no longer active', JSON.stringify(promo({ ends: '2026-12-17' }, '2026-12-18')) === JSON.stringify({ active: false, label: 'Ended Thu 17 Dec', urgent: false }));
+  check('promo: a partly ended offer stays active', JSON.stringify(promo({ ends: '2026-12-16', endsPart: true }, '2026-12-18')) === JSON.stringify({ active: true, label: 'One offer ended Wed 16 Dec', urgent: false }));
+  check('promo: single-day offer', promo({ ends: '2026-12-16', endsOnly: true }, '2026-12-15').label === 'Only Wed 16 Dec' && promo({ ends: '2026-12-16', endsOnly: true }, '2026-12-16').label === 'Today only');
+  check('promo: running past the trip needs no label', JSON.stringify(promo({ ends: '2026-12-26' }, '2026-12-15')) === JSON.stringify({ active: true, label: null, urgent: false }));
+  check('promo: ending on the last trip day needs no label', promo({ ends: '2026-12-19' }, '2026-12-15').label === null);
+  check('promo: no end date stays active', promo({}, '2026-12-18').active === true && dayMonth('2027-01-10') === 'Sun 10 Jan');
 
   const failed = results.filter((r) => r.startsWith('FAIL')).length;
   document.getElementById('out').textContent = `${results.join('\n')}\n\n${failed ? `${failed} FAILED` : 'ALL PASSED'}`;
