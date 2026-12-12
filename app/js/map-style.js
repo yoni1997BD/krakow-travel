@@ -20,6 +20,8 @@ const C = {
   labelPark: '#557246',
   halo: '#F7F6F2',
   cobalt: '#2F45D8',
+  marigold: '#F5B841',
+  pine: '#1F7A57',
   ink: '#1F1D1B',
 };
 
@@ -61,7 +63,11 @@ export function mapStyle() {
       openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
       // Filled in by map.js: GPS accuracy circle, the active walking route and the imported places.
       accuracy: { type: 'geojson', data: EMPTY },
+      radius: { type: 'geojson', data: EMPTY }, // the distance filter's circle
       route: { type: 'geojson', data: EMPTY },
+      // The daily plan: its planned legs (dashed, under the live route) and numbered stops (above the places).
+      'plan-route': { type: 'geojson', data: EMPTY },
+      'plan-stops': { type: 'geojson', data: EMPTY },
       // Places closer than ~44 px merge into a numbered cluster until street level, so markers never pile up.
       places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16 },
     },
@@ -94,6 +100,9 @@ export function mapStyle() {
       // Your position and route sit under the labels so street names stay readable
       { id: 'accuracy', type: 'fill', source: 'accuracy', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.12 } },
       { id: 'accuracy-edge', type: 'line', source: 'accuracy', paint: { 'line-color': C.cobalt, 'line-opacity': 0.35, 'line-width': 1 } },
+      { id: 'radius', type: 'fill', source: 'radius', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.05 } },
+      { id: 'radius-edge', type: 'line', source: 'radius', paint: { 'line-color': C.cobalt, 'line-opacity': 0.5, 'line-width': 1.5, 'line-dasharray': [2, 2] } },
+      { id: 'plan-route-line', type: 'line', source: 'plan-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-opacity': 0.6, 'line-width': width([12, 2.5], [16, 4.5], [19, 7]), 'line-dasharray': [1.2, 1.6] } },
       { id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': width([12, 6], [16, 10], [19, 14]) } },
       { id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.cobalt, 'line-width': width([12, 3], [16, 6], [19, 9]) } },
 
@@ -134,6 +143,16 @@ export function mapStyle() {
       { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': C.ink, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 21], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
       { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
       { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
+
+      // Planned stops: numbered in itinerary order. The next stop is marigold, done and skipped stops fade.
+      { id: 'plan-stop-circle', type: 'circle', source: 'plan-stops', paint: {
+        'circle-color': ['case', ['get', 'next'], C.marigold, ['==', ['get', 'status'], 'done'], C.pine, C.cobalt],
+        'circle-radius': ['case', ['get', 'next'], 16, 13],
+        'circle-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1],
+        'circle-stroke-color': C.ink, 'circle-stroke-width': 2,
+        'circle-stroke-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1] } },
+      { id: 'plan-stop-num', type: 'symbol', source: 'plan-stops', layout: { 'text-field': ['get', 'n'], 'text-font': BOLD, 'text-size': 13.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
+        paint: { 'text-color': ['case', ['get', 'next'], C.ink, C.halo], 'text-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.7, 1] } },
     ],
   };
 }

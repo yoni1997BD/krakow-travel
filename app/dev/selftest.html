@@ -7,8 +7,9 @@
 <h1>Self-test</h1>
 <pre id="out">running…</pre>
 <script type="module">
-  // Checks for the pure logic in js/geo.js. Open this page through the local server.
+  // Checks for the pure logic in js/geo.js and js/hours.js. Open this page through the local server.
   import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
+  import { parseHours, hoursStatus, warsawNow, hoursSummary } from '../js/hours.js';
 
   const results = [];
   const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
@@ -49,6 +50,27 @@
   check('single-point path', near(pathProgress(rynek, [[wawel.lat, wawel.lng]]).off, 867, 10));
 
   check('Apple Maps link', appleMapsUrl(wawel) === 'https://maps.apple.com/directions?destination=50.054,19.9354&mode=walking');
+
+  // Opening hours (js/hours.js). Fixed instants, so the result is the same whatever timezone the browser runs in.
+  const tue1030 = new Date('2026-12-15T09:30:00Z'); // Kraków (CET): Tuesday 10:30
+  const now = warsawNow(tue1030);
+  check('warsawNow: Tuesday 10:30 in Kraków', now.day === 1 && now.minutes === 630);
+  check('warsawNow: 23:30 UTC is already Wednesday 0:30 in Kraków', warsawNow(new Date('2026-12-15T23:30:00Z')).day === 2 && warsawNow(new Date('2026-12-15T23:30:00Z')).minutes === 30);
+  const weekdays = parseHours('Mon–Fri 7:00–15:30 · Sat 9:00–15:00 · Sun closed');
+  check('parseHours: three segments, closed day dropped', weekdays.length === 2 && weekdays[0].days.join() === '0,1,2,3,4' && weekdays[0].open === 420 && weekdays[0].close === 930 && weekdays[1].days.join() === '5');
+  const wrapped = parseHours('Sun–Thu 9:00–23:00 · Fri–Sat 9:00–1:00');
+  check('parseHours: Sun–Thu wraps the week', wrapped[0].days.join() === '6,0,1,2,3');
+  check('parseHours: 9:00–1:00 closes after midnight', wrapped[1].close === 1440 + 60);
+  check('parseHours: Daily + trailing note', parseHours('Daily 7:00–18:30 (Instagram bio, per research)').length === 1 && parseHours('Daily 7:00–18:30 (x)')[0].days.length === 7);
+  check('parseHours: unreadable or missing → null (unknown)', parseHours('Test hours · 7:00–18:00') === null && parseHours(undefined) === null && parseHours('') === null);
+  check('hoursStatus: open, closes in 5 h', JSON.stringify(hoursStatus('Mon–Fri 7:00–15:30', tue1030)) === '{"state":"open","closesIn":300}');
+  check('hoursStatus: closed, opens in 90 min', JSON.stringify(hoursStatus('Tue–Sun 12:00–20:00', tue1030)) === '{"state":"closed","opensIn":90}');
+  check('hoursStatus: unknown hours are never open', hoursStatus(undefined, tue1030).state === 'unknown' && hoursStatus('whenever', tue1030).state === 'unknown');
+  const sat0030 = new Date('2026-12-18T23:30:00Z'); // Saturday 0:30 in Kraków: Friday's 9:00–1:00 is still running
+  check('hoursStatus: overnight period still open after midnight', JSON.stringify(hoursStatus('Fri–Sat 9:00–1:00', sat0030)) === '{"state":"open","closesIn":30}');
+  const sun10 = new Date('2026-12-20T09:00:00Z'); // Sunday 10:00
+  check('hoursStatus: closed day, opens Monday 7:00 (21 h)', JSON.stringify(hoursStatus('Mon–Fri 7:00–15:30 · Sun closed', sun10)) === '{"state":"closed","opensIn":1260}');
+  check('hoursSummary wording', hoursSummary('Mon–Fri 7:00–15:30', tue1030) === 'Open now · closes 15:30' && hoursSummary('Mon–Fri 7:00–15:30 · Sun closed', sun10) === 'Closed · opens Mon 7:00' && hoursSummary(undefined) === null);
 
   const failed = results.filter((r) => r.startsWith('FAIL')).length;
   document.getElementById('out').textContent = `${results.join('\n')}\n\n${failed ? `${failed} FAILED` : 'ALL PASSED'}`;

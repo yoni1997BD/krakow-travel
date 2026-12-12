@@ -7,7 +7,12 @@ const KEY = 'krakow-travel:v1';
 const RECENT_MAX = 5;
 const bus = new EventTarget();
 
-export const on = (type, fn) => bus.addEventListener(type, (e) => fn(e.detail));
+/** Subscribes; returns a function that unsubscribes. */
+export function on(type, fn) {
+  const handler = (e) => fn(e.detail);
+  bus.addEventListener(type, handler);
+  return () => bus.removeEventListener(type, handler);
+}
 export const emit = (type, detail) => bus.dispatchEvent(new CustomEvent(type, { detail }));
 
 function load() {
@@ -18,7 +23,21 @@ function load() {
     // unreadable or blocked storage: start clean
   }
   const list = (v) => (Array.isArray(v) ? v.filter((id) => typeof id === 'string') : []);
-  return { favs: list(saved.favs), visited: list(saved.visited), recent: list(saved.recent), prefs: { ...saved.prefs } };
+  return { favs: list(saved.favs), visited: list(saved.visited), recent: list(saved.recent), prefs: { ...saved.prefs }, plan: planOf(saved.plan) };
+}
+
+// Daily plan: { days: { 'YYYY-MM-DD': [{ id, placeId, time: 'HH:MM' | null, status }] } }.
+// `id` is the stop's own id (a place can be planned twice); `placeId` is the permanent place id.
+export const STOP_STATUSES = ['pending', 'arrived', 'done', 'skipped'];
+function planOf(saved) {
+  const days = {};
+  for (const [date, stops] of Object.entries(saved?.days ?? {})) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(stops)) continue;
+    days[date] = stops
+      .filter((s) => s && typeof s.id === 'string' && typeof s.placeId === 'string')
+      .map((s) => ({ id: s.id, placeId: s.placeId, time: typeof s.time === 'string' ? s.time : null, status: STOP_STATUSES.includes(s.status) ? s.status : 'pending' }));
+  }
+  return { days };
 }
 
 const state = load();
@@ -55,6 +74,13 @@ export function addRecent(id) {
 export const getPref = (key, fallback) => state.prefs[key] ?? fallback;
 export function setPref(key, value) {
   state.prefs[key] = value;
+  save();
+}
+
+/** The daily plan (see planOf). Change it through updatePlan so it is saved and the UI hears about it. */
+export const getPlan = () => state.plan;
+export function updatePlan(fn) {
+  fn(state.plan);
   save();
 }
 

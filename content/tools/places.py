@@ -49,6 +49,16 @@ INSTAGRAM_RE = re.compile(r'^https://www\.instagram\.com/[A-Za-z0-9_.]+/$')
 PHOTO_NAME_RE = re.compile(r'^(\d{2,3})-([0-9a-f]{8})\.webp$')  # NN-<content hash>.webp: new content = new URL
 KRAKOW_BOX = (49.95, 50.15, 19.75, 20.15)  # lat min/max, lng min/max: outside only warns
 
+# Opening-hours format the app can read (app/js/hours.js): segments joined by " · ", each "Mon–Fri 7:00–15:30",
+# "Sun closed" or "Daily 9:00–18:00", with an optional trailing "(note)". Anything else is shown as text only.
+_DAY = r'(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?'
+HOURS_SEGMENT = re.compile(rf'^(?:daily|every day|{_DAY}(?:\s*[–-]\s*{_DAY})?)\s+(?:closed|\d{{1,2}}[:.]\d{{2}}\s*[–-]\s*\d{{1,2}}[:.]\d{{2}})$', re.I)
+
+
+def hours_readable(text):
+    clean = re.sub(r'\s*\([^)]*\)\s*$', '', text).strip()
+    return all(HOURS_SEGMENT.match(seg.strip()) for seg in re.split(r'\s*·\s*', clean))
+
 DUPLICATE_RADIUS_M = 40
 NAME_SIMILARITY = 0.85
 
@@ -263,6 +273,8 @@ def check_record(rec, cats, dev):
     for k in ('name', 'subcategory', 'address', 'desc', 'hours', 'notes'):
         if k in rec and not isinstance(rec[k], str):
             err(f'{k} must be text')
+    if isinstance(rec.get('hours'), str) and not hours_readable(rec['hours']):
+        warn('hours are shown as text only: write them like "Mon–Fri 7:00–15:30 · Sat 9:00–15:00 · Sun closed" so the app can tell when it is open')
     if 'rating' in rec and not (isinstance(rec['rating'], (int, float)) and 0 <= rec['rating'] <= 5):
         err('rating must be a number from 0 to 5')
     if 'reviewCount' in rec and not (isinstance(rec['reviewCount'], int) and rec['reviewCount'] >= 0):

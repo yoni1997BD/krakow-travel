@@ -5,6 +5,8 @@
 export const isDev = new URLSearchParams(location.search).has('dev');
 
 const FALLBACK_CATEGORY = { id: 'other', label: 'Other', one: 'Place', icon: 'pin', color: '#D9D4CA' };
+// Categories that exist for the UI but never appear in chips, tiles or filters (no places have them).
+const HIDDEN_CATEGORIES = { stay: { id: 'stay', label: 'Stay', one: 'Accommodation', icon: 'bed', color: '#B9A7FF' } };
 const FALLBACK_TRIP = { name: 'Kraków', center: [50.0617, 19.9373], zoom: 14 };
 
 let places = [];
@@ -64,7 +66,7 @@ export async function loadData() {
 export const getPlaces = () => places;
 export const getPlace = (id) => placeById.get(id);
 export const getCategories = () => categories;
-export const getCategory = (id) => categoryById.get(id) ?? FALLBACK_CATEGORY;
+export const getCategory = (id) => categoryById.get(id) ?? HIDDEN_CATEGORIES[id] ?? FALLBACK_CATEGORY;
 export const getTrip = () => trip;
 /** The place's subcategory from its category's "subcategories" list, or null. */
 export const getSubcategory = (place) =>

@@ -50,6 +50,15 @@ export const ICONS = {
   breakfast: '<path d="M8.5 5.5c2.5-2 6-1.5 8 .5 2.3 2.3 1.5 4.6 2.6 6.7 1.3 2.6-.3 6.3-4.1 6.8-2.6.4-3.6-1.5-6.4-1-3.2.6-5.4-2.6-4.4-5.6.9-2.8 1.8-5.5 4.3-7.4z"/><circle cx="12" cy="11.5" r="2.8"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   bed: '<path d="M3.5 18.5V6M3.5 15h17v3.5M20.5 15v-2.5a3 3 0 0 0-3-3H10V15M6.8 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/>',
+  // Planner, toolbar and filters
+  plan: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M9 15.5l2 2 4-4"/>',
+  route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/>',
+  filter: '<path d="M4 7h16M7.5 12h9M10.5 17h3"/>',
+  plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+  drag: '<path d="M8 8h8M8 12h8M8 16h8"/>',
+  up: '<path d="m6 14.5 6-6 6 6"/>',
+  down: '<path d="m6 9.5 6 6 6-6"/>',
+  skip: '<path d="M6 5.5v13l9-6.5zM18 5.5v13"/>',
 };
 
 export const icon = (name, cls = 'i') =>
@@ -114,22 +123,27 @@ function flags(place, { fav = true } = {}) {
   ];
 }
 
-/** One place row. Tapping it opens the place on the map; `walk` adds a one-tap Walk button. */
-export function placeItem(place, { walk = false, showFav = true } = {}) {
+/**
+ * One place row. Tapping it opens the place on the map; `walk` adds a one-tap Walk button.
+ * With `pick`, the row is a picker instead: tapping it (or its + button) calls pick(place).
+ */
+export function placeItem(place, { walk = false, showFav = true, pick = null } = {}) {
   const metres = metresTo(place);
   const meta = walk && metres != null
     ? `${getCategory(place.category).one ?? getCategory(place.category).label} · ${fmtDistance(metres)} · ${walkMinutes(metres)} min`
     : placeMeta(place);
+  const main = () => (pick ? pick(place) : emit('open-place', place));
   return el('div', { class: 'item' },
-    el('button', { class: 'item__main', type: 'button', onclick: () => emit('open-place', place) },
+    el('button', { class: 'item__main', type: 'button', onclick: main },
       categoryBadge(getCategory(place.category)),
       el('span', { class: 'item__body' },
         el('span', { class: 'item__name' }, el('span', {}, place.name), flags(place, { fav: showFav })),
         el('span', { class: 'item__meta num' }, meta)),
-      !walk && metres != null && el('span', { class: 'item__side' },
+      !walk && !pick && metres != null && el('span', { class: 'item__side' },
         el('span', { class: 'dist num' }, fmtDistance(metres)),
         el('span', { class: 'mins num' }, `${walkMinutes(metres)} min`))),
-    walk && el('button', { class: 'item__walk', type: 'button', 'aria-label': `Walk to ${place.name}`, onclick: () => emit('walk', place), html: icon('walk') }));
+    walk && el('button', { class: 'item__walk', type: 'button', 'aria-label': `Walk to ${place.name}`, onclick: () => emit('walk', place), html: icon('walk') }),
+    pick && el('button', { class: 'item__walk', type: 'button', 'aria-label': `Add ${place.name}`, onclick: main, html: icon('plus') }));
 }
 
 /** The closest result: larger card with its own Walk button. */
@@ -174,6 +188,38 @@ export function emptyState({ kind = 'pin', stampLabel = 'DEC 2026', title, text,
     el('h2', {}, title),
     text && el('p', {}, text),
     action && el('button', { class: 'btn btn--primary', type: 'button', onclick: action.onclick }, action.label));
+}
+
+// ---------- Map toolbar button: a round button with a short label under it ----------
+
+export function toolButton(name, label, onclick) {
+  return el('button', { class: 'round round--tool', type: 'button', 'aria-label': label, onclick },
+    el('span', { class: 'round__icon', html: icon(name) }),
+    el('span', { class: 'round__label' }, label));
+}
+
+// ---------- Bottom sheet dialog for a short task (filters, picking a day, Stay setup) ----------
+
+/**
+ * Opens a modal bottom sheet and returns the <dialog>. It closes on the scrim, the Close button or dialog.close(value);
+ * `onclose(returnValue)` runs afterwards and the element is removed. Nothing else on the map moves for it.
+ */
+export function sheetDialog({ title, body, actions = [], onclose }) {
+  const dialog = el('dialog', { class: 'fsheet', 'aria-label': title },
+    el('div', { class: 'fsheet__panel' },
+      el('div', { class: 'fsheet__head' },
+        el('h2', {}, title),
+        el('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: () => dialog.close(), html: icon('close', 'i i--sm') })),
+      el('div', { class: 'fsheet__body' }, body),
+      actions.length ? el('div', { class: 'fsheet__foot' }, actions) : null));
+  dialog.addEventListener('click', (e) => e.target === dialog && dialog.close()); // a tap on the scrim
+  dialog.addEventListener('close', () => {
+    onclose?.(dialog.returnValue);
+    dialog.remove();
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+  return dialog;
 }
 
 // ---------- Toast (optionally with Undo) ----------

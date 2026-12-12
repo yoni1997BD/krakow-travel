@@ -1,14 +1,18 @@
 // Boot, navigation and wiring between modules.
 
 import { on } from './store.js';
-import { loadData, getTrip } from './data.js';
+import { loadData, getTrip, getPlace } from './data.js';
 import { showWelcome } from './welcome.js';
 import { el, icon, toast } from './components.js';
-import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe } from './map.js';
+import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe, addMapTool } from './map.js';
 import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from './sheet.js';
 import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
+import { initPlan, activePlanDay, setPlanPanelVisible, planButton } from './plan.js';
+import { stayButton } from './stay.js';
+import { filterButton } from './filters.js';
 import home from './screens/home.js';
 import nearby from './screens/nearby.js';
+import plan from './screens/plan.js';
 import saved from './screens/saved.js';
 import search from './screens/search.js';
 
@@ -16,7 +20,7 @@ import search from './screens/search.js';
 // { id, label, icon, tab: true, mount?(root), render?() } and list it here. Nothing else changes.
 // Without `tab` a screen has no nav tab; `under: '<tab id>'` keeps that tab highlighted (Search sits under Home).
 // The Map tab opens a plain live map centred on you; selecting a place or starting a walk also opens it.
-const screens = [home, nearby, saved, mapScreen, search];
+const screens = [home, nearby, plan, saved, mapScreen, search];
 
 let current = null;
 let lastTab = home; // where closing the map returns to
@@ -41,23 +45,27 @@ function show(id) {
   next.render?.();
   if (entering && browsing) {
     syncMap();
-    centerOnMe();
+    if (!activePlanDay()) centerOnMe(); // a day on the map frames its itinerary instead (plan.js)
   }
 }
 
 /**
- * The map has two states. "place": a selected place with its sheet. "walk": active navigation.
+ * The map has three states. "place": a selected place with its sheet. "walk": active navigation.
+ * "plan": a day's itinerary on the map with its panel (only when neither of the first two applies).
  * A place sheet may sit on top of a walk to somewhere else; closing it returns to the walk.
+ * The day's numbered stops and legs stay drawn in every state; filters never touch them or the destination.
  */
 function syncMap() {
   const place = selectedPlace();
   const route = getRoute();
   const showSheet = Boolean(place) && route?.place.id !== place.id;
-  document.documentElement.dataset.map = showSheet ? 'place' : route ? 'walk' : 'none';
+  const mode = showSheet ? 'place' : route ? 'walk' : activePlanDay() ? 'plan' : 'none';
+  document.documentElement.dataset.map = mode;
   setPanelAllowed(!showSheet);
   setSheetVisible(showSheet);
   setDestination(showSheet ? place : route?.place ?? null);
-  if (!place && !route) {
+  setPlanPanelVisible(mode === 'plan');
+  if (mode === 'none') {
     if (current === mapScreen && !browsing) return show(lastTab.id);
     const nav = document.getElementById('nav');
     setBottomInset(getMapRoot().clientHeight - nav.offsetTop); // the nav owns the bottom edge
@@ -73,13 +81,18 @@ async function boot() {
     s.root = el('section', { class: 'screen', id: `screen-${s.id}`, 'aria-label': s.label, hidden: true });
     main.append(s.root);
     if (s.tab) {
-      s.tab = el('a', { class: 'nav__tab', href: `#${s.id}` }, el('span', { html: icon(s.icon) }), s.label);
+      s.tab = el('a', { class: 'nav__tab', href: `#${s.id}` }, el('span', { html: icon(s.icon) }), el('span', { class: 'nav__label' }, s.label));
       nav.append(s.tab);
     }
     s.mount?.(s.root);
   }
   initSheet();
   initRouting();
+  initPlan();
+  // Map toolbar, bottom-up above Locate and Compass: Filter, Plan, Stay.
+  addMapTool(filterButton());
+  addMapTool(planButton());
+  addMapTool(stayButton());
 
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   on('go', show);
@@ -97,8 +110,9 @@ async function boot() {
     syncMap();
   });
   on('place', syncMap);
+  on('plan', syncMap);
   on('route', (detail) => {
-    if (detail?.reason === 'cancel') openPlace(detail.ended); // End returns to the destination's sheet
+    if (detail?.reason === 'cancel' && getPlace(detail.ended.id)) openPlace(detail.ended); // End returns to the destination's sheet (the stay has none)
     else if (detail?.reason === 'done') closePlace();
     syncMap();
     applyPendingUpdate();

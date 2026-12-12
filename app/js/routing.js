@@ -5,7 +5,7 @@
 // Terms: https://fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/ (max 1 request per second).
 
 import { on, emit, gps, isVisited } from './store.js';
-import { getCategory } from './data.js';
+import { getCategory, getPlace } from './data.js';
 import { distance, fmtDistance, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from './geo.js';
 import { getMapRoot, setRouteLine, setBottomInset, frame } from './map.js';
 import { el, icon, categoryBadge, toggleVisit } from './components.js';
@@ -15,8 +15,13 @@ const OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/';
 const VALHALLA = 'https://valhalla1.openstreetmap.de/route';
 const MIN_GAP_MS = 1100; // between any two requests (service limit: 1 per second)
 const REROUTE_GAP_MS = 15000; // between automatic re-routes
-const OFF_ROUTE_M = 40;
-const ARRIVED_M = 25;
+// Decisions (arrival, re-route) need consecutive agreeing fixes, so one GPS jump never triggers them.
+const OFF_ROUTE_M = 40; // metres from the line (or the GPS accuracy, whichever is larger)
+const OFF_ROUTE_FIXES = 3;
+const ARRIVED_M = 35;
+const ARRIVED_FIXES = 2;
+const ARRIVED_ACC_M = 50; // arrival needs at least this accuracy
+const DECISION_ACC_M = 100; // worse than this and a fix only updates the figures
 
 // ---------- Service calls ----------
 
@@ -57,7 +62,8 @@ async function valhallaRoute(from, to) {
   return { coords: decodePolyline6(leg.shape), metres: data.trip.summary.length * 1000, seconds: data.trip.summary.time };
 }
 
-async function fetchRoute(from, to) {
+/** Walking route between two { lat, lng } points (plan.js uses it for the legs between planned stops). */
+export async function fetchRoute(from, to) {
   try {
     return await osrmRoute(from, to);
   } catch (err) {
@@ -68,12 +74,15 @@ async function fetchRoute(from, to) {
 
 // ---------- Active route ----------
 
-// { place, status: 'locating' | 'loading' | 'ok' | 'error' | 'arrived', coords, metres, seconds, pathLength, requestedAt, busy }
+// { place, stopId?, status: 'locating' | 'loading' | 'ok' | 'error' | 'arrived', coords, metres, seconds, pathLength,
+//   requestedAt, busy, rerouting, rerouteFailed, offCount, nearCount }
+// `place` may be a pseudo-place (the accommodation, see stay.js); `stopId` ties the walk to a planned stop.
 let route = null;
 let panel;
 let walkbar;
 let live = {}; // nodes updated in place on every GPS tick
 let panelAllowed = true; // false while the sheet of another place covers the map
+let seq = 0; // request sequence: a late answer to an older request is dropped
 
 export const getRoute = () => route;
 
@@ -104,26 +113,35 @@ function renderPanel() {
 
   if (status === 'arrived') {
     const visited = isVisited(place.id);
+    const isPlace = Boolean(getPlace(place.id)); // not the accommodation
+    const actions = route.stopId
+      ? [ // a planned stop: completing moves the plan on (plan.js listens)
+        el('button', { class: 'btn btn--primary', type: 'button', onclick: () => emit('stop-done', route.stopId) }, el('span', { html: icon('check') }), 'Complete stop'),
+        el('button', { class: 'btn', type: 'button', onclick: () => emit('stop-skip', route.stopId) }, 'Skip')]
+      : [
+        isPlace && !visited && el('button', { class: 'btn btn--primary', type: 'button', onclick: () => { toggleVisit(place); endRoute('done'); } }, el('span', { html: icon('check') }), 'Mark as visited'),
+        el('button', { class: visited || !isPlace ? 'btn btn--primary' : 'btn', type: 'button', onclick: () => endRoute('done') }, 'Done')];
     panel.replaceChildren(
       el('div', { class: 'arrived' },
         el('span', { class: 'kicker' }, el('span', { html: icon('flag', 'i i--sm') }), "You've arrived"),
         el('h3', {}, place.name)),
-      el('div', { class: 'route__actions' },
-        !visited && el('button', { class: 'btn btn--primary', type: 'button', onclick: () => { toggleVisit(place); endRoute('done'); } }, el('span', { html: icon('check') }), 'Mark as visited'),
-        el('button', { class: visited ? 'btn btn--primary' : 'btn', type: 'button', onclick: () => endRoute('done') }, 'Done')));
+      el('div', { class: 'route__actions' }, actions));
   } else if (status === 'ok') {
     const now = remaining();
     live.minutes = document.createTextNode(String(now.minutes));
     live.metres = el('b', { class: 'num' }, fmtDistance(now.metres));
     live.arrival = el('b', { class: 'num' }, fmtClock(now.arrival));
     live.bar = el('i', { style: `transform:scaleX(${1 - now.left})` });
+    live.note = el('span', { class: 'route__note', hidden: true });
     panel.replaceChildren(
       header('Walking to'),
       el('div', { class: 'route__eta' },
         el('span', { class: 'big num' }, live.minutes, el('small', {}, 'min')),
         el('span', { class: 'rest' }, el('span', {}, live.metres, ' left'), el('span', {}, 'arrive ', live.arrival))),
       el('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Route progress' }, live.bar),
-      maps);
+      maps,
+      live.note);
+    updateNote();
   } else {
     const message = {
       locating: ['Finding your location…', 'Allow location if your phone asks.'],
@@ -136,7 +154,7 @@ function renderPanel() {
       header(status === 'error' ? 'Route to' : 'Walking to'),
       el('div', { class: 'route__status' }, el('b', {}, message[0]), message[1] && el('span', {}, message[1])),
       el('div', { class: 'route__links' },
-        status === 'error' && el('button', { class: 'btn btn--small', type: 'button', onclick: () => walkTo(place) }, 'Try again'),
+        status === 'error' && el('button', { class: 'btn btn--small', type: 'button', onclick: () => walkTo(place, { stopId: route.stopId }) }, 'Try again'),
         maps));
   }
   // The panel sits just above the nav; tell the map how much of its bottom is covered.
@@ -162,17 +180,29 @@ function changed(detail) {
   emit('route', detail);
 }
 
+/** "Rerouting…" / "Rerouting unavailable" under the figures; the previous route stays on the map meanwhile. */
+function updateNote() {
+  if (!live.note || !route) return;
+  const text = route.rerouting ? 'Rerouting…' : route.rerouteFailed ? `Rerouting unavailable${navigator.onLine ? '' : ' · offline'} · showing the last route` : '';
+  live.note.textContent = text;
+  live.note.hidden = !text;
+}
+
 async function calculate() {
   const current = route;
+  const mine = ++seq;
   const isFirst = !current.coords;
   if (isFirst) current.status = 'loading';
   current.busy = true;
+  current.rerouting = !isFirst;
+  current.rerouteFailed = false;
   current.requestedAt = Date.now();
   if (isFirst) changed();
+  else updateNote();
   try {
     const result = await fetchRoute(gps.position, current.place);
-    if (route !== current) return; // cancelled or replaced while waiting
-    Object.assign(current, result, { status: 'ok' });
+    if (route !== current || mine !== seq) return; // cancelled, replaced or superseded while waiting
+    Object.assign(current, result, { status: 'ok', rerouting: false, offCount: 0 });
     const [lat, lng] = result.coords[0];
     current.pathLength = pathProgress({ lat, lng }, result.coords).remaining || 1;
     setRouteLine(current.coords);
@@ -180,19 +210,27 @@ async function calculate() {
     if (isFirst) frame([gps.position, current.place, ...current.coords.map(([la, ln]) => ({ lat: la, lng: ln }))]);
   } catch (err) {
     console.warn('Walking route failed:', err.message);
-    if (route === current && isFirst) { // a failed re-route keeps the old line
+    if (route !== current || mine !== seq) return;
+    current.rerouting = false;
+    if (isFirst) {
       current.status = 'error';
       changed();
+    } else { // a failed re-route keeps the old line and says so
+      current.rerouteFailed = true;
+      updateNote();
     }
   } finally {
     current.busy = false;
   }
 }
 
-/** Starts (or replaces) the walking route to a place. Asks for GPS first if there is no position yet. */
-export function walkTo(place) {
+/**
+ * Starts (or replaces) the walking route to a place (or the accommodation pseudo-place). Asks for GPS first
+ * if there is no position yet. `stopId` marks the walk as part of the daily plan (plan.js).
+ */
+export function walkTo(place, { stopId = null } = {}) {
   setRouteLine(null);
-  route = { place, status: 'locating' };
+  route = { place, stopId, status: 'locating', offCount: 0, nearCount: 0 };
   if (gps.position) calculate();
   else {
     changed();
@@ -222,15 +260,24 @@ function onGps() {
   }
   if (route.status !== 'ok' || !pos) return;
 
-  if (distance(pos, route.place) < ARRIVED_M && pos.accuracy < 2 * ARRIVED_M) {
-    route.status = 'arrived';
-    setRouteLine(null);
-    changed();
-    return frame([route.place]);
+  if (pos.accuracy <= DECISION_ACC_M) {
+    // Arrival: close enough, accurate enough, on consecutive fixes.
+    route.nearCount = distance(pos, route.place) < ARRIVED_M && pos.accuracy < ARRIVED_ACC_M ? route.nearCount + 1 : 0;
+    if (route.nearCount >= ARRIVED_FIXES) {
+      route.status = 'arrived';
+      setRouteLine(null);
+      changed();
+      return frame([route.place]);
+    }
+    // Off route: clearly beside the line on consecutive fixes, and not more often than REROUTE_GAP_MS.
+    const { off } = pathProgress(pos, route.coords);
+    route.offCount = off > Math.max(OFF_ROUTE_M, pos.accuracy) ? route.offCount + 1 : 0;
+    const canReroute = !route.busy && Date.now() - route.requestedAt >= REROUTE_GAP_MS;
+    if (route.offCount >= OFF_ROUTE_FIXES && canReroute) {
+      route.offCount = 0;
+      calculate(); // the current line and figures stay until the new route arrives
+    }
   }
-  const { off } = pathProgress(pos, route.coords);
-  const canReroute = !route.busy && Date.now() - route.requestedAt >= REROUTE_GAP_MS;
-  if (off > Math.max(OFF_ROUTE_M, pos.accuracy) && canReroute) return calculate();
 
   // Update the figures in place: rebuilding the panel every GPS tick could swallow a tap on End.
   const now = remaining();

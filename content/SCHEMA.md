@@ -16,7 +16,7 @@ Everything in `app/` is published on a **public** website (GitHub Pages). Only p
 | `lat`, `lng` | **yes** | numbers | The entrance of this exact branch, at least 5 decimals. |
 | `desc` | no | text | 1–2 sentences. |
 | `links` | no | object | See below. |
-| `hours` | no | text | Shown as written ("Mon–Fri 7:00–22:00 · Sat–Sun 8:00–22:00"). The app does not work out "open now". |
+| `hours` | no | text | Shown as written. Keep the format `Mon–Fri 7:00–22:00 · Sat 8:00–22:00 · Sun closed` (segments joined by ` · `; days `Mon`, `Mon–Fri`, `Sun–Thu` or `Daily`; 24-hour times; a closing time before the opening time means after midnight, e.g. `Fri–Sat 9:00–1:00`; an optional trailing `(note)`). The app reads this format to show "Open now" and the Open now / Opening soon filters, in Kraków time. Anything else is shown as text only and counts as unknown hours (never as open); the validator warns. |
 | `rating` | no | number 0–5 | Shown with one decimal. |
 | `reviewCount` | no | whole number | "1.2k reviews" under the rating. |
 | `price` | no | text or number | Price range: `"25–60 zł per person"`. A number is shown as "N zł". |

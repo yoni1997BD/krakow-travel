@@ -5,9 +5,11 @@
 import { on, emit, isFav, isVisited, addRecent } from './store.js';
 import { getCategory } from './data.js';
 import { fmtDistance, walkMinutes, appleMapsUrl, googleMapsUrl } from './geo.js';
-import { el, icon, categoryBadge, kindLabel, metresTo, toggleFavorite, toggleVisit } from './components.js';
+import { el, icon, categoryBadge, kindLabel, metresTo, toggleFavorite, toggleVisit, toast } from './components.js';
 import { galleryStrip, openLightbox, photoUrl, thumbUrl } from './gallery.js';
 import { getMapRoot, setBottomInset, framePlace } from './map.js';
+import { hoursSummary } from './hours.js';
+import { askDay, addStop, defaultDay, dayLabel, getStops, tripDays } from './plan.js';
 
 let place = null;
 let visible = false;
@@ -82,9 +84,15 @@ function render() {
       distCell, minsCell,
       rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))));
 
+  const openNow = hoursSummary(place.hours);
+  const plannedOn = tripDays().filter((d) => getStops(d).some((s) => s.placeId === place.id));
+  const addToDay = () => askDay(defaultDay()).then((d) => { if (d) { addStop(d, place.id); toast(`Added to ${dayLabel(d)}`); } });
+
   more.replaceChildren(...[
     galleryStrip(photos),
     place.hours && el('p', { class: 'ps__hours' }, el('span', { html: icon('clock', 'i i--sm') }), place.hours),
+    // Worked out from the published hours in Kraków time; it is not live availability.
+    openNow && el('p', { class: `ps__open${openNow.startsWith('Open') ? ' is-open' : ''}` }, openNow, el('small', {}, ' · by published hours')),
     place.price && el('p', { class: 'ps__hours' }, el('span', { html: icon('price', 'i i--sm') }), fmtPrice(place.price)),
     place.desc && el('p', { class: 'ps__desc' }, place.desc),
     items.length && el('section', { class: 'ps__section' }, el('h3', {}, category.itemsTitle ?? 'Recommended'), itemList(items, photos)),
@@ -92,6 +100,9 @@ function render() {
     el('button', { class: 'check-row', type: 'button', 'aria-pressed': String(visited), onclick: () => toggleVisit(place) },
       el('span', { class: 'box', html: icon('check') }),
       el('span', {}, el('b', {}, visited ? 'Visited' : 'Mark as visited'), el('small', {}, visited ? 'Tap to undo' : 'Adds it to your Visited list'))),
+    el('button', { class: 'check-row check-row--plan', type: 'button', 'aria-pressed': String(plannedOn.length > 0), onclick: addToDay },
+      el('span', { class: 'box', html: icon('plan', 'i i--xs') }),
+      el('span', {}, el('b', {}, 'Add to a day'), el('small', {}, plannedOn.length ? `In your plan: ${plannedOn.map((d) => dayLabel(d)).join(', ')}` : 'Put it on your daily plan'))),
     el('div', { class: 'links' },
       link(instagram, 'Instagram', 'instagram'),
       link(safeUrl(links.website), 'Website'),

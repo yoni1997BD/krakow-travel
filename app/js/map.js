@@ -4,19 +4,22 @@
 
 /* global maplibregl */
 import { on, emit, gps, isFav } from './store.js';
-import { getTrip, getCategory, getCategories, getPlaces, getPlace } from './data.js';
+import { getTrip, getCategory, getCategories, getPlaces, getPlace, isDev } from './data.js';
 import { distance } from './geo.js';
 import { el, icon, categoryBadge, ICONS } from './components.js';
 import { mapStyle, MAP_ATTRIBUTION } from './map-style.js';
 import { startGps } from './gps.js';
+import { placeVisible, getFilters } from './filters.js';
 
 const LOW_ACCURACY_M = 100;
 const FRAME_BOTH_WITHIN_M = 15000; // further apart than this, the map shows the place only
+const REFILTER_AFTER_M = 15; // a distance filter follows you, but only after a real move
 const EMPTY = { type: 'FeatureCollection', features: [] };
 
 let root;
 let mapEl;
 let floatEl;
+let tools;
 let recenterButton;
 let compassButton;
 let notice;
@@ -26,9 +29,11 @@ let loaded = false;
 let meMarker = null;
 let destMarker = null;
 let destination = null;
+let planOverlay = null; // { stops: [{ n, id, placeId, status, next, lat, lng }], legs: [[[lat, lng], ...]] } from plan.js
 let bottomInset = 0;
 let following = false;
 let frameOnFirstFix = null;
+let filteredAt = null; // the position the place markers were last filtered for
 
 let resolveReady;
 /** Resolves once the map exists and its style has loaded. The map is created the first time the screen is shown. */
@@ -43,19 +48,24 @@ function mount(node) {
   notice = el('div', { class: 'map-notice', role: 'status', hidden: true });
   recenterButton = el('button', { class: 'round', type: 'button', 'aria-label': 'Center on my location', 'aria-pressed': 'false', onclick: recenter, html: icon('locate') });
   compassButton = el('button', { class: 'round round--compass', type: 'button', 'aria-label': 'Reset map to north', hidden: true, onclick: () => map.easeTo({ bearing: 0, duration: 400 }), html: icon('compass') });
+  // The toolbar: Locate at the bottom, Compass above it (only while rotated), then the buttons app.js adds (addMapTool).
+  tools = el('div', { class: 'map-tools' }, recenterButton, compassButton);
   floatEl = el('div', { class: 'map-float' },
     el('span', { class: 'attrib' }, MAP_ATTRIBUTION.flatMap(([text, href], i) => [i ? ' ' : null, el('a', { href, target: '_blank', rel: 'noopener' }, text)])),
-    compassButton,
-    recenterButton);
+    tools);
   probe = el('div', { class: 'top-probe' });
   root.append(mapEl, el('div', { class: 'map-fade' }), notice, floatEl, probe);
 
   on('gps', onGps);
   on('heading', updateHeading);
-  on('change', () => destination && setDestination(destination)); // favorite badge on the pin
+  on('change', () => destination && setDestination(destination)); // favorite badge on the pin, saved/visited filters
+  on('filters', () => ready.then(() => { showPlaces(); updateRadius(); }));
   window.addEventListener('online', updateNotice);
   window.addEventListener('offline', updateNotice);
 }
+
+/** Adds a button to the map toolbar, above the ones already there. */
+export const addMapTool = (button) => tools.append(button);
 
 function createMap() {
   const trip = getTrip();
@@ -80,6 +90,7 @@ function createMap() {
     frameOnFirstFix = null;
   });
   map.on('error', (e) => console.warn('Map:', e.error?.message ?? e));
+  if (isDev) window.krakowMap = map; // for the browser tests only (?dev)
   map.once('load', async () => {
     loaded = true;
     await addPlaces();
@@ -130,11 +141,16 @@ async function addPlaces() {
   showPlaces();
 }
 
-/** All imported places except the current destination, whose big pin replaces its marker (and its cluster count). */
+/**
+ * The imported places that pass the map filters, except the current destination (its big pin replaces the marker)
+ * and the active day's planned stops (they have numbered markers). Filters never touch those two.
+ */
 function showPlaces() {
+  filteredAt = gps.position;
+  const hidden = new Set([destination?.id, ...(planOverlay?.stops.map((s) => s.placeId) ?? [])]);
   map.getSource('places').setData({
     type: 'FeatureCollection',
-    features: getPlaces().filter((p) => p.id !== destination?.id).map((p) => ({
+    features: getPlaces().filter((p) => !hidden.has(p.id) && placeVisible(p)).map((p) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: lngLat(p) },
       properties: { id: p.id, badge: `badge-${getCategory(p.category).id}` },
@@ -142,10 +158,29 @@ function showPlaces() {
   });
 }
 
-/** A tap within 22 px of a marker counts (44 px target). A cluster zooms in; a place opens its sheet. */
+/** The distance filter's circle around you (straight-line radius, so it is drawn as one). */
+function updateRadius() {
+  const { radius } = getFilters();
+  map.getSource('radius').setData(radius && gps.position ? circlePolygon({ ...gps.position, accuracy: radius }) : EMPTY);
+}
+
+/** Numbered stop markers and the dashed planned legs. The stop being walked to shows as the big pin instead. */
+function refreshPlan() {
+  const stops = (planOverlay?.stops ?? []).filter((s) => s.placeId !== destination?.id);
+  map.getSource('plan-stops').setData({
+    type: 'FeatureCollection',
+    features: stops.map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lng, s.lat] }, properties: { n: String(s.n), placeId: s.placeId, status: s.status, next: s.next } })),
+  });
+  const legs = planOverlay?.legs ?? [];
+  map.getSource('plan-route').setData(legs.length
+    ? { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: legs.map((leg) => leg.map(([lat, lng]) => [lng, lat])) } }
+    : EMPTY);
+}
+
+/** A tap within 22 px of a marker counts (44 px target). A cluster zooms in; a place or planned stop opens its sheet. */
 function onMapTap(e) {
   const { x, y } = e.point;
-  const hits = map.queryRenderedFeatures([[x - 22, y - 22], [x + 22, y + 22]], { layers: ['place-cluster', 'place-badge'] });
+  const hits = map.queryRenderedFeatures([[x - 22, y - 22], [x + 22, y + 22]], { layers: ['plan-stop-circle', 'place-cluster', 'place-badge'] });
   if (!hits.length) return;
   const at = (f) => map.project(f.geometry.coordinates);
   const hit = hits.reduce((best, f) => (at(f).dist(e.point) < at(best).dist(e.point) ? f : best));
@@ -153,7 +188,7 @@ function onMapTap(e) {
     map.getSource('places').getClusterExpansionZoom(hit.properties.cluster_id)
       .then((zoom) => map.easeTo({ center: hit.geometry.coordinates, zoom: zoom + 0.5, offset: cameraOffset() }));
   } else {
-    const place = getPlace(hit.properties.id);
+    const place = getPlace(hit.properties.placeId ?? hit.properties.id);
     if (place) emit('open-place', place);
   }
 }
@@ -175,6 +210,10 @@ function onGps() {
   if (!loaded) return;
   const pos = gps.position;
   map.getSource('accuracy')?.setData(pos ? circlePolygon(pos) : EMPTY);
+  if (getFilters().radius && (Boolean(pos) !== Boolean(filteredAt) || (pos && filteredAt && distance(pos, filteredAt) > REFILTER_AFTER_M))) {
+    showPlaces(); // the distance filter follows you, but not on every GPS tick
+    updateRadius();
+  }
   if (!pos) {
     meMarker?.remove();
     meMarker = null;
@@ -281,12 +320,22 @@ export function setDestination(place) {
     destMarker?.remove();
     destMarker = null;
     showPlaces();
+    refreshPlan();
     if (!destination) return;
     const pin = el('div', { class: 'pin-anchor' },
       el('div', { class: `pin${isFav(destination.id) ? ' is-fav' : ''}` },
         el('span', { class: 'pin__label' }, destination.name),
         categoryBadge(getCategory(destination.category))));
     destMarker = new maplibregl.Marker({ element: pin, anchor: 'bottom' }).setLngLat(lngLat(destination)).addTo(map);
+  });
+}
+
+/** Shows a day's plan (numbered stops and the planned legs between them) or clears it with null. See plan.js. */
+export function setPlanOverlay(data) {
+  planOverlay = data;
+  ready.then(() => {
+    refreshPlan();
+    showPlaces();
   });
 }
 
