@@ -3,7 +3,7 @@
 // hours.js in Kraków time. Filters touch only the place markers: never the route, the destination, the stay or the plan.
 
 import { on, emit, gps, getPref, setPref, isFav, isVisited } from './store.js';
-import { getPlaces, getCategories, getCategory } from './data.js';
+import { getPlaces, getCategories, getCategory, inCategory } from './data.js';
 import { distance } from './geo.js';
 import { hoursStatus } from './hours.js';
 import { el, icon, sheetDialog, toolButton } from './components.js';
@@ -31,9 +31,11 @@ export const filtersActive = (f = filters) => Boolean(f.cats.length || f.subs.le
 
 /** Whether the map shows this place under the given filters. The radius needs a GPS position; without one it is not applied. */
 export function placeVisible(place, f = filters, now = new Date()) {
-  if (f.cats.length && !f.cats.includes(place.category)) return false;
-  const subs = f.subs.filter((key) => key.startsWith(`${place.category}/`)); // subcategories narrow only their own category
-  if (subs.length && !subs.includes(`${place.category}/${place.subcategory}`)) return false;
+  // A place passes if it is listed under any chosen category (primary or `also`); chosen subcategories narrow only their own category.
+  if (f.cats.length && !f.cats.some((cat) => {
+    const subs = f.subs.filter((key) => key.startsWith(`${cat}/`)).map((key) => key.slice(cat.length + 1));
+    return subs.length ? subs.some((sub) => inCategory(place, cat, sub)) : inCategory(place, cat);
+  })) return false;
   if (f.radius && gps.position && distance(gps.position, place) > f.radius) return false;
   if (f.hours !== 'any') {
     const s = hoursStatus(place.hours, now);
@@ -80,7 +82,7 @@ export function openFilters() {
     const n = matchCount(draft);
     count.textContent = `${n} ${n === 1 ? 'place' : 'places'}`;
     const subRows = draft.cats.flatMap((id) => {
-      const subs = getCategory(id).subcategories ?? [];
+      const subs = (getCategory(id).subcategories ?? []).filter((s) => getPlaces().some((p) => inCategory(p, id, s.id))); // empty ones stay hidden
       return subs.length ? [el('div', { class: 'chip-row chip-row--sub chip-row--in', role: 'group', 'aria-label': `${getCategory(id).label} subcategories` },
         subs.map((s) => chip(s.label, draft.subs.includes(`${id}/${s.id}`), () => toggle(draft.subs, `${id}/${s.id}`))))] : [];
     });

@@ -4,6 +4,8 @@
 //   capped, and refreshed after 7 days. No area is ever downloaded in advance.
 // - Place photos (photos/) and welcome photos (welcome/): kept once viewed, capped, refreshed in the background. Never precached.
 //   Photo files are immutable: a replaced photo gets a new file name, so an old copy is never pinned.
+// - Menus (data/menus/) and visitor info (data/visit.json): fetched only when opened, then kept (capped) and
+//   refreshed in the background, so a menu viewed once also works offline. Never precached.
 // - Routing requests and dev/ fixtures are never cached.
 
 // The deploy workflow replaces this value with the commit id, so every deploy installs a new
@@ -16,6 +18,8 @@ const TILE_LIMIT = 600;
 const TILE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 const PHOTOS = 'photos-v1';
 const PHOTO_LIMIT = 300;
+const EXTRAS = 'extras-v1';
+const EXTRAS_LIMIT = 80;
 
 // Everything needed for a first offline launch. Files missing from this list are still
 // cached the first time they are used, so forgetting one only affects the very first offline run.
@@ -46,7 +50,11 @@ const PRECACHE = [
   'js/screens/saved.js',
   'js/screens/search.js',
   'js/welcome.js',
+  'js/events.js',
+  'js/menu.js',
+  'js/visit.js',
   'data/places.json',
+  'data/events.json',
   'data/categories.json',
   'data/trip.json',
   'vendor/maplibre/maplibre-gl.js',
@@ -68,7 +76,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => ![SHELL, TILES, PHOTOS].includes(k)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ![SHELL, TILES, PHOTOS, EXTRAS].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()));
 });
 
@@ -120,5 +128,6 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/dev/')) return; // test fixtures are never cached
   // Welcome photos are immutable too (content-hashed names), so they share the photo cache and survive deploys.
   if (url.pathname.includes('/photos/') || url.pathname.includes('/welcome/')) return event.respondWith(staleWhileRevalidate(event, PHOTOS, PHOTO_LIMIT));
+  if (url.pathname.includes('/data/menus/') || url.pathname.endsWith('/data/visit.json')) return event.respondWith(staleWhileRevalidate(event, EXTRAS, EXTRAS_LIMIT));
   event.respondWith(staleWhileRevalidate(event, SHELL));
 });

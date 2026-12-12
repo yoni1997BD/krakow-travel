@@ -2,7 +2,7 @@
 // category filter chips, place rows, empty state and the toast. No screen-specific logic here.
 
 import { on, emit, gps, isFav, isVisited, toggleFav, toggleVisited, getPref, setPref } from './store.js';
-import { getCategory, getCategories, getSubcategory } from './data.js';
+import { getCategory, getCategories, getSubcategory, inCategory } from './data.js';
 import { distance, fmtDistance, walkMinutes } from './geo.js';
 
 /** el('button', { class, onclick, ... }, ...children). Strings become text nodes, never HTML. */
@@ -48,6 +48,7 @@ export const ICONS = {
   park: '<path d="M12 21v-6M12 15a5 5 0 0 1-4.5-7.2A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 4.5 4.8A5 5 0 0 1 12 15z"/>',
   bakery: '<path d="M5 11.5a7 4.5 0 0 1 14 0V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="m9 9.5-1 3M12.5 9l-1 3.5M16 9.5l-1 3"/>',
   breakfast: '<path d="M8.5 5.5c2.5-2 6-1.5 8 .5 2.3 2.3 1.5 4.6 2.6 6.7 1.3 2.6-.3 6.3-4.1 6.8-2.6.4-3.6-1.5-6.4-1-3.2.6-5.4-2.6-4.4-5.6.9-2.8 1.8-5.5 4.3-7.4z"/><circle cx="12" cy="11.5" r="2.8"/>',
+  tree: '<path d="M12 3 7 9.5h2.5L6 14.5h3L5 19.5h14l-4-5h3l-3.5-5H17z"/><path d="M12 19.5V22"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   bed: '<path d="M3.5 18.5V6M3.5 15h17v3.5M20.5 15v-2.5a3 3 0 0 0-3-3H10V15M6.8 12.2a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/>',
   // Planner, toolbar and filters
@@ -59,6 +60,10 @@ export const ICONS = {
   up: '<path d="m6 14.5 6-6 6 6"/>',
   down: '<path d="m6 9.5 6 6 6-6"/>',
   skip: '<path d="M6 5.5v13l9-6.5zM18 5.5v13"/>',
+  // Menus, tickets, events
+  menu: '<path d="M6 3.5h10.5a1.5 1.5 0 0 1 1.5 1.5v14.5a1 1 0 0 1-1 1H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5z"/><path d="M8.5 8h6M8.5 11.5h6M8.5 15h4"/>',
+  ticket: '<path d="M4 8a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2a2 2 0 0 0 0 4v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a2 2 0 0 0 0-4z"/><path d="M14.5 7v10" stroke-dasharray="1.5 2"/>',
+  event: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="m12 12.6.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
 };
 
 export const icon = (name, cls = 'i') =>
@@ -96,7 +101,7 @@ export function activeCategory() {
 }
 
 export const setCategory = (id) => setPref('cat', id);
-export const matchesFilter = (place) => !activeCategory() || place.category === activeCategory();
+export const matchesFilter = (place) => inCategory(place, activeCategory());
 
 export function categoryChips() {
   // Tapping the active category again returns to All.

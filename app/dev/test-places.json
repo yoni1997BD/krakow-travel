@@ -250,7 +250,8 @@
         "type": "highlight",
         "desc": "Test highlight without a price."
       }
-    ]
+    ],
+    "visit": true
   },
   {
     "id": "test-planty",

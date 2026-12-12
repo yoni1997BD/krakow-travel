@@ -6,7 +6,7 @@ Personal travel map for the Kraków trip (Dec 15–19, 2026): places, GPS and wa
 - Same app with the labelled test places: <https://yoni1997bd.github.io/krakow-travel/?dev>
 - Repository: <https://github.com/yoni1997BD/krakow-travel>
 
-**Status:** the app follows Design V4 and uses a flat 2D vector map. The places dataset is intentionally empty; places are imported later with the workflow in [`content/`](content/README.md).
+**Status:** the app follows Design V4 and uses a flat 2D vector map. It holds 150 places (cafés, breakfast and brunch, steak, sushi and Italian restaurants, attractions and museums, Christmas markets and hidden gems, bars, clubs and romantic evenings, unique shops), 56 structured English menus with 5,099 items, 32 dated events for 15–19 Dec and visitor info for 56 places. Content is imported with the workflow in [`content/`](content/README.md).
 
 ## How the app is organised
 
@@ -14,16 +14,19 @@ Five tabs:
 
 | Screen | What it does |
 |---|---|
-| **Home** | The closest place with a one-tap walk, category shortcuts, recently viewed places. |
+| **Home** | The closest place with a one-tap walk, category shortcuts (a place counts in every category it is classified in), **What's on** (events by day), recently viewed places. |
 | **Nearby** | Every place, nearest first, with one category filter. |
+| **Search** (from Home) | Name, dish, street or event; category and subcategory chips; a **Places / Events** switch with one chip per trip day when the category has events. |
 | **Plan** | One itinerary per trip day: add places from Search (or **Add to a day** on any place), order them by drag or arrows, give each a planned time, see the real walking legs between them and the day's totals, and start walking. See [Daily plan, Stay and filters](#daily-plan-stay-and-filters). |
 | **Saved** | Favorites and Visited, nearest first, each row with its own Walk button. |
 | **Map** | A live map centred on your GPS position, wherever you are. Every imported place is a category marker; markers that are close together merge into a numbered cluster (tap to zoom in). Pan, pinch to zoom and rotate with two fingers. The toolbar on the right has **Stay** (walk to your accommodation), **Plan** (the day's itinerary on the map), **Filter**, the compass (while rotated) and the location button (recentres and follows you). Tapping a marker, selecting a place elsewhere or starting a walk opens one of the states below. |
 
 **Map state 1, selected place.** The destination pin, your GPS position, and a draggable sheet. The sheet shows:
 
-- Always: name, category and address, distance and walking time.
-- When the data has them: a swipeable photo gallery (tap to view full screen), rating and reviews, hours, price range, description, recommended dishes or highlights with prices and photos, personal notes, and links (Instagram, website, menu, reservations, Google Maps, Apple Maps).
+- Always: name, category (plus its other classifications, e.g. "Breakfast spot · Coffee Shops") and address, distance and walking time.
+- When the data has them: a swipeable photo gallery (tap to view full screen), rating and reviews, hours with "Open now", breakfast/brunch serving times, price range, **View menu**, description, **Tickets & visitor info** (or "Good to know" for bars), the place's events with **Add to plan**, recommended items ("What to order", "Signature drinks") and highlights ("What to see", "Photography tips") kept apart, personal notes, and links (Instagram, website, official menu, reservations, Google Maps, Apple Maps).
+
+**View menu** opens a full-screen English menu: sections as chips, search inside the menu, "Our picks" (the recommended dishes, starred), prices in PLN with their unit ("54 zł / 100 g"), portions, pieces, variants, extras and dietary notes, and at the top whether it is complete or partial, the menu's date, when it was checked and a caution when it may be outdated. The official menu is one tap away. The menu file loads only when opened.
 
 Save, **Instagram** (when the place has one) and **Walk there** stay pinned at the bottom edge. The close button returns to the tab you came from.
 
@@ -86,11 +89,17 @@ Travel Application/
     js/plan.js             map state 3 and the daily plan: stops, progress, cached legs, resume, plan panel
     js/stay.js             the accommodation: setup sheet, stored on the phone only
     js/filters.js          map filters: categories, distance, opening status, saved, visited
-    js/hours.js            opening-hours parser and open/closed status in Kraków time
+    js/hours.js            opening hours (with date exceptions) and event times, in Kraków time
+    js/menu.js             the View menu screen (loads data/menus/<key>.json on demand)
+    js/visit.js            the Tickets & visitor info card (loads data/visit.json on demand)
+    js/events.js           event cards, status labels, Add to plan
     js/screens/            home.js, nearby.js, plan.js, saved.js, search.js (no tab; opened from Home, also the Plan tab's picker)
     js/welcome.js          welcome screen: trip photos crossfading behind the title, first launch each day
     welcome/               welcome photos (created by the import tool's welcome command)
-    data/places.json       the places          ← empty for now; filled with content/tools/places.py
+    data/places.json       the places (filled with content/tools/places.py)
+    data/menus/            one structured English menu per place or shared by branches (krakow-menu/2)
+    data/events.json       dated events linked to places
+    data/visit.json        tickets and visitor info per place
     photos/<id>/           optimized place photos (created by the import tool)
     data/categories.json   category config
     data/trip.json         trip name, dates, map centre, contact, welcome photos
@@ -118,13 +127,14 @@ Home, Nearby, Saved, the map markers and the sheet all read from `app/data/place
 Add one line to `app/data/categories.json`:
 
 ```json
-{ "id": "bar", "label": "Bars", "one": "Bar", "icon": "bar", "color": "#B9A7FF", "itemsTitle": "What to order" }
+{ "id": "spa", "label": "Spas", "one": "Spa", "icon": "star", "color": "#9ED9E8", "itemsTitle": "What to book" }
 ```
 
 - `label` is the plural used on chips and tiles; `one` is the singular used in "Bar · ul. Szeroka".
 - `subcategories` (optional): `[{ "id": "wine", "label": "Wine Bars", "one": "Wine bar" }]`. Search shows them as a second row of chips once the category is picked; a place's `"subcategory"` is one of these ids.
 - `icon` is one of the names in the `ICONS` map in `js/components.js`: `food`, `cafe`, `bakery`, `breakfast`, `sight`, `shop`, `bar`, `museum`, `park`, `bed`, `star`, `pin`. To add another icon, add its SVG path there.
-- `itemsTitle` is the heading of the recommended-items section ("What to order"); `addressOptional: true` lets places in this category skip the street address (outdoor attractions).
+- `itemsTitle` is the heading of the recommended-items section ("What to order"), `highlightsTitle` the heading for items of type `highlight` ("What to see"); both can be set per subcategory too. `addressOptional: true` lets places in this category skip the street address (outdoor attractions).
+- A place belongs to one primary category and may list more in `also` (`["breakfast/brunch"]`): it then appears, once, under each of them. See `content/SCHEMA.md`.
 
 ## Add a screen
 
@@ -147,6 +157,7 @@ Add one line to `app/data/categories.json`:
 
 - Map tiles: at most 600 files, refreshed after 7 days.
 - Photos: at most 300 files, refreshed in the background.
+- Menus and visitor info: at most 80 files, kept once opened and refreshed in the background, so a menu opened once with a connection also opens offline.
 
 Nothing is downloaded in advance. Photo files are never overwritten: a replaced photo gets a new file name, so no phone keeps showing an old copy.
 
@@ -170,6 +181,8 @@ The contact address the routing service's terms ask for is set in `app/data/trip
 - iOS may ask for location permission again after a relaunch.
 - Offline: the app, places, favorites and already-viewed map areas work. New map areas and walking routes need a connection.
 - Favorites live in the browser's storage on one device. There is no sync or export yet.
+- Photos of the breakfast places, restaurants and bars from the Dec 2026 research are not published: they come from the businesses' Instagram accounts without republication permission (marked reference-only in the research packages). Those places show their details, menus and links without a gallery. Attractions, museums and Christmas places use Wikimedia Commons photos with their credit.
+- Menus are translations of the official menus as checked on 12 Dec 2026. Some are partial or older; the menu screen says so.
 - Remaining distance and time during a walk are scaled from the original route, not recalculated by the service.
 - Map labels use the OpenFreeMap font (Noto Sans), not the app's fonts.
 

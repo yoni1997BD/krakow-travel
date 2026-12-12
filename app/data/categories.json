@@ -13,10 +13,33 @@
    ]},
   {"id": "restaurant", "label": "Restaurants", "one": "Restaurant", "icon": "food", "color": "#F28B6D", "itemsTitle": "What to order",
    "subcategories": [
-     {"id": "italian", "label": "Italian", "one": "Italian restaurant"},
-     {"id": "asian", "label": "Asian", "one": "Asian restaurant"},
-     {"id": "steak", "label": "Steaks & Meat", "one": "Steakhouse"}
+     {"id": "steak", "label": "Steaks & Meat", "one": "Steakhouse"},
+     {"id": "sushi", "label": "Sushi", "one": "Sushi restaurant"},
+     {"id": "italian", "label": "Italian", "one": "Italian restaurant"}
    ]},
-  {"id": "attraction", "label": "Attractions", "one": "Attraction", "icon": "sight", "color": "#8FA3FA", "itemsTitle": "Highlights", "addressOptional": true},
-  {"id": "shopping", "label": "Shopping", "one": "Shop", "icon": "shop", "color": "#F09DC0", "itemsTitle": "What to look for"}
+  {"id": "attraction", "label": "Attractions & Sightseeing", "one": "Attraction", "icon": "sight", "color": "#8FA3FA", "itemsTitle": "What to look for", "highlightsTitle": "Highlights", "addressOptional": true,
+   "subcategories": [
+     {"id": "scenic", "label": "Beautiful Places", "one": "Beautiful place", "highlightsTitle": "What to see"},
+     {"id": "museum", "label": "Museums", "one": "Museum"},
+     {"id": "experience", "label": "Attractions & Experiences", "one": "Experience", "highlightsTitle": "What to do"},
+     {"id": "photo", "label": "Photography Spots", "one": "Photo spot", "highlightsTitle": "Photography tips"}
+   ]},
+  {"id": "christmas", "label": "Christmas", "one": "Christmas", "icon": "tree", "color": "#8DD3B0", "itemsTitle": "What to look for", "highlightsTitle": "Highlights", "addressOptional": true,
+   "subcategories": [
+     {"id": "market", "label": "Christmas Markets", "one": "Christmas market"},
+     {"id": "seasonal", "label": "Seasonal Events", "one": "Seasonal event"},
+     {"id": "gem", "label": "Christmas Hidden Gems", "one": "Christmas hidden gem"}
+   ]},
+  {"id": "nightlife", "label": "Nightlife", "one": "Bar", "icon": "bar", "color": "#B49BFF", "itemsTitle": "What to order", "highlightsTitle": "Highlights",
+   "subcategories": [
+     {"id": "bar", "label": "Bars & Cocktails", "one": "Bar", "itemsTitle": "Signature drinks"},
+     {"id": "romantic", "label": "Romantic Evenings", "one": "Romantic evening"},
+     {"id": "club", "label": "Clubs & Parties", "one": "Club"}
+   ]},
+  {"id": "shopping", "label": "Shopping", "one": "Shop", "icon": "shop", "color": "#F09DC0", "itemsTitle": "What to look for",
+   "subcategories": [
+     {"id": "unique", "label": "Unique Shops", "one": "Unique shop"},
+     {"id": "mall", "label": "Shopping Centers", "one": "Shopping center"},
+     {"id": "outlet", "label": "Outlets", "one": "Outlet"}
+   ]}
 ]

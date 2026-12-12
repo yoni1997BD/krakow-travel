@@ -10,6 +10,7 @@ const HIDDEN_CATEGORIES = { stay: { id: 'stay', label: 'Stay', one: 'Accommodati
 const FALLBACK_TRIP = { name: 'Kraków', center: [50.0617, 19.9373], zoom: 14 };
 
 let places = [];
+let events = [];
 let categories = [];
 let trip = FALLBACK_TRIP;
 let placeById = new Map();
@@ -44,6 +45,7 @@ const normalize = (p) => ({
   photos: objects(p.photos).filter((ph) => typeof ph.src === 'string' && ph.src),
   items: objects(p.items).filter((item) => typeof item.name === 'string' && item.name),
   sources: objects(p.sources).filter((src) => typeof src.url === 'string'),
+  also: Array.isArray(p.also) ? p.also.filter((c) => typeof c === 'string') : [],
 });
 
 /** Returns false if something could not be loaded (the app still starts, with what it has). */
@@ -52,18 +54,23 @@ export async function loadData() {
     getJson('data/categories.json'),
     getJson(isDev ? 'dev/test-places.json' : 'data/places.json'),
     getJson('data/trip.json'),
+    getJson(isDev ? 'dev/test-events.json' : 'data/events.json'),
   ]);
-  const [cats, recs, tripInfo] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
+  const [cats, recs, tripInfo, evs] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
   categories = Array.isArray(cats) ? cats.filter((c) => c && c.id && c.label) : [];
   places = Array.isArray(recs) ? validPlaces(recs).map(normalize) : [];
   trip = { ...FALLBACK_TRIP, ...tripInfo };
   placeById = new Map(places.map((p) => [p.id, p]));
   categoryById = new Map(categories.map((c) => [c.id, c]));
+  // Events (content/SCHEMA.md → Events) belong to a place; one whose place is missing is dropped.
+  events = (Array.isArray(evs) ? evs : []).filter((e) => e && e.name && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && placeById.has(e.placeId));
   results.forEach((r) => r.status === 'rejected' && console.warn('Data failed to load:', r.reason));
   return results.every((r) => r.status === 'fulfilled');
 }
 
 export const getPlaces = () => places;
+export const getEvents = () => events;
+export const eventsAt = (placeId) => events.filter((e) => e.placeId === placeId);
 export const getPlace = (id) => placeById.get(id);
 export const getCategories = () => categories;
 export const getCategory = (id) => categoryById.get(id) ?? HIDDEN_CATEGORIES[id] ?? FALLBACK_CATEGORY;
@@ -71,3 +78,42 @@ export const getTrip = () => trip;
 /** The place's subcategory from its category's "subcategories" list, or null. */
 export const getSubcategory = (place) =>
   getCategory(place.category).subcategories?.find((s) => s.id === place.subcategory) ?? null;
+
+/**
+ * Every classification of a place: its primary category/subcategory first, then its `also` list
+ * ("breakfast/brunch" or "christmas"). One record, one map pin, listed under each of them.
+ */
+export const classesOf = (place) => [
+  place.subcategory ? `${place.category}/${place.subcategory}` : place.category,
+  ...place.also,
+];
+
+/** Whether the place is listed under the category (and, when given, the subcategory), primary or `also`. */
+export function inCategory(place, category, subcategory = '') {
+  if (!category) return true;
+  return classesOf(place).some((c) => {
+    const [cat, sub] = c.split('/');
+    return cat === category && (!subcategory || sub === subcategory);
+  });
+}
+
+/** The extra classifications as labels ("Breakfast", "Romantic Evenings"), without the primary one. */
+export const alsoLabels = (place) => place.also.map((c) => {
+  const [cat, sub] = c.split('/');
+  const category = categoryById.get(cat);
+  return category?.subcategories?.find((s) => s.id === sub)?.label ?? category?.label;
+}).filter(Boolean);
+
+// ---------- Loaded on demand: menus and visitor information (never at startup) ----------
+
+const cache = new Map();
+const lazy = (url) => {
+  if (!cache.has(url)) cache.set(url, getJson(url).catch((err) => { cache.delete(url); throw err; }));
+  return cache.get(url);
+};
+
+/** The structured menu `data/menus/<key>.json` (the place's `menu` field). */
+export const loadMenu = (key) => lazy(`data/menus/${encodeURIComponent(key)}.json`);
+
+/** Visitor information for a place with `"visit": true`, from data/visit.json; null if it has none. */
+export const loadVisit = (id) => lazy(isDev ? 'dev/test-visit.json' : 'data/visit.json').then((v) => v?.places?.[id] ?? null);

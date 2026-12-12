@@ -9,6 +9,7 @@ Field reference: content/SCHEMA.md. Workflow: content/README.md.
   python content/tools/places.py remove-photo PLACE_ID NN [--dev]   (NN = the number at the start of the file name)
   python content/tools/places.py verify PLACE_ID|--all [--links] [--dev]
   python content/tools/places.py welcome IMAGE... --credit TEXT... [--source-url URL...] [--focus X...]   (welcome screen photos, in order)
+  python content/tools/places.py menu MENU.json [--key KEY] [--warning TEXT] [--dev]   (structured menu -> app/data/menus/KEY.json)
 
 --dev works on the test dataset (app/dev/test-places.json, photos in app/dev/photos/).
 Every write is all-or-nothing: the dataset is validated in memory first and replaced atomically.
@@ -34,9 +35,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]  # "Travel Application/"
 APP = ROOT / 'app'
 CATEGORIES = APP / 'data' / 'categories.json'
+MENUS = APP / 'data' / 'menus'
+MENU_FORMAT = 'krakow-menu/2'
 
-TOP_KEYS = {'id', 'name', 'category', 'subcategory', 'address', 'lat', 'lng', 'desc', 'links', 'hours',
-            'rating', 'reviewCount', 'price', 'notes', 'sources', 'photos', 'items'}
+TOP_KEYS = {'id', 'name', 'category', 'subcategory', 'also', 'address', 'lat', 'lng', 'desc', 'links', 'hours', 'serving',
+            'rating', 'reviewCount', 'price', 'notes', 'sources', 'photos', 'items', 'menu', 'visit'}
 LINK_KEYS = {'instagram', 'website', 'googleMaps', 'menu', 'reservation'}
 PHOTO_KEYS = {'src', 'caption', 'credit', 'sourceUrl', 'hash'}
 ITEM_KEYS = {'name', 'type', 'desc', 'price', 'photo', 'link'}
@@ -51,8 +54,10 @@ KRAKOW_BOX = (49.95, 50.15, 19.75, 20.15)  # lat min/max, lng min/max: outside o
 
 # Opening-hours format the app can read (app/js/hours.js): segments joined by " · ", each "Mon–Fri 7:00–15:30",
 # "Sun closed" or "Daily 9:00–18:00", with an optional trailing "(note)". Anything else is shown as text only.
+# A segment may also start with a date ("Dec 17 8:00–16:00", "Dec 24–26 closed"): an exception for that date only.
 _DAY = r'(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?'
-HOURS_SEGMENT = re.compile(rf'^(?:daily|every day|{_DAY}(?:\s*[–-]\s*{_DAY})?)\s+(?:closed|\d{{1,2}}[:.]\d{{2}}\s*[–-]\s*\d{{1,2}}[:.]\d{{2}})$', re.I)
+_DATE = r'(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(?:[1-9]|[12]\d|3[01])(?:\s*[–-]\s*(?:[1-9]|[12]\d|3[01]))?'
+HOURS_SEGMENT = re.compile(rf'^(?:daily|every day|{_DAY}(?:\s*[–-]\s*{_DAY})?|{_DATE})\s+(?:closed|\d{{1,2}}[:.]\d{{2}}\s*[–-]\s*\d{{1,2}}[:.]\d{{2}})$', re.I)
 
 
 def hours_readable(text):
@@ -80,6 +85,14 @@ TRIP = APP / 'data' / 'trip.json'
 
 def dataset_path(dev):
     return APP / ('dev/test-places.json' if dev else 'data/places.json')
+
+
+def events_path(dev):
+    return APP / ('dev/test-events.json' if dev else 'data/events.json')
+
+
+def visit_path(dev):
+    return APP / ('dev/test-visit.json' if dev else 'data/visit.json')
 
 
 def photo_prefix(dev, place_id):
@@ -263,6 +276,27 @@ def check_record(rec, cats, dev):
         subs = [s['id'] for s in cat.get('subcategories', [])]
         if rec['subcategory'] not in subs:
             err(f'subcategory must be one of: {", ".join(subs)}' if subs else f'category "{cat["id"]}" has no subcategories')
+    also = rec.get('also', [])
+    if not isinstance(also, list):
+        err('also must be a list like ["breakfast/brunch", "christmas"]')
+        also = []
+    primary = f"{rec.get('category')}/{rec['subcategory']}" if rec.get('subcategory') else rec.get('category')
+    for c in also:
+        c_cat, _, c_sub = str(c).partition('/')
+        if c_cat not in cats:
+            err(f'also "{c}": category must be one of {", ".join(cats)}')
+        elif c_sub and c_sub not in [s['id'] for s in cats[c_cat].get('subcategories', [])]:
+            err(f'also "{c}": "{c_sub}" is not a subcategory of {c_cat}')
+        elif c == primary or also.count(c) > 1:
+            err(f'also "{c}" repeats a classification the place already has')
+    if 'menu' in rec:
+        menu_file = MENUS / f"{rec['menu']}.json"
+        if not (isinstance(rec['menu'], str) and ID_RE.match(rec['menu']) and menu_file.is_file()):
+            err(f'menu "{rec["menu"]}": app/data/menus/{rec["menu"]}.json does not exist (add it with the menu command)')
+        elif pid not in load_json(menu_file).get('placeIds', []):
+            err(f'menu "{rec["menu"]}" does not list this place in its placeIds')
+    if 'visit' in rec and rec['visit'] is not True:
+        err('visit must be true (the details live in data/visit.json)')
     lat, lng = rec.get('lat'), rec.get('lng')
     if not (isinstance(lat, (int, float)) and isinstance(lng, (int, float)) and -90 <= lat <= 90 and -180 <= lng <= 180):
         err('lat and lng are required numbers')
@@ -270,7 +304,7 @@ def check_record(rec, cats, dev):
         warn(f'coordinates {lat}, {lng} are outside Kraków: check they are not swapped')
     if not rec.get('address') and not (cat and cat.get('addressOptional')):
         err('address is required for this category')
-    for k in ('name', 'subcategory', 'address', 'desc', 'hours', 'notes'):
+    for k in ('name', 'subcategory', 'address', 'desc', 'hours', 'serving', 'notes'):
         if k in rec and not isinstance(rec[k], str):
             err(f'{k} must be text')
     if isinstance(rec.get('hours'), str) and not hours_readable(rec['hours']):
@@ -379,6 +413,235 @@ def report(errors, warnings):
         print(f'  ERROR: {e}')
 
 
+# ---------- Menus, events and visitor info (app/data/menus/, events.json, visit.json) ----------
+
+MENU_KEYS = {'format', 'placeIds', 'name', 'title', 'status', 'menuDate', 'dateNote', 'verified', 'sourceUrl',
+             'warning', 'serving', 'notes', 'sections'}
+MENU_ITEM_KEYS = {'name', 'nameOriginal', 'desc', 'price', 'priceText', 'unit', 'portion', 'pieces', 'origin', 'ageing',
+                  'variants', 'extras', 'dietary', 'allergens', 'flags', 'recommended'}
+EVENT_KEYS = {'id', 'placeId', 'name', 'date', 'start', 'end', 'type', 'desc', 'where', 'price', 'ticket', 'status',
+              'note', 'verified', 'source'}
+EVENT_STATUSES = {'confirmed', 'weekly', 'unconfirmed'}
+VISIT_KEYS = {'admission', 'priceSummary', 'tickets', 'dates', 'season', 'eventTimes', 'freeDays', 'duration', 'bestTime',
+              'indoor', 'weatherDependent', 'winter', 'reservation', 'bookingUrl', 'restrictions', 'costForTwo',
+              'dressCode', 'age', 'accessibility', 'priceVerified', 'sources'}
+TICKET_KEYS = {'type', 'pricePLN', 'couplePLN', 'includes', 'online', 'walkIn', 'notes'}
+ISO_DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+CLOCK = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
+MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+
+def menu_unit(unit):
+    """Research price units -> (unit shown after the price, portion text). 'per100g' -> ('100 g', None)."""
+    u = (unit or '').strip()
+    if not u or u in ('portion', 'extra') or u.startswith(('single price', 'surcharge')):
+        return None, None
+    if u == 'portion (for 2)':
+        return None, 'for 2'
+    if u.startswith('per serving'):
+        return None, u[len('per serving'):].strip(' ()')
+    if '×' in u:
+        return None, u
+    m = re.match(r'^per[\s-]*(.+)$', u)
+    u = m.group(1) if m else u
+    return re.sub(r'^(\d+)\s*(g|ml|l)\b', r'\1 \2', u), None
+
+
+def _pairs(values, label_key):
+    out = []
+    for v in values or []:
+        if isinstance(v, dict) and v.get(label_key) or (isinstance(v, dict) and v.get('name')):
+            entry = {'name': v.get(label_key) or v.get('name')}
+            if isinstance(v.get('price'), (int, float)):
+                entry['price'] = v['price']
+            elif v.get('price') not in (None, ''):
+                entry['priceText'] = str(v['price'])
+            out.append(entry)
+    return out
+
+
+def normalize_menu(raw):
+    """Any research menu (krakow-menu/1, the sushi/Italian format, the steak format) -> krakow-menu/2.
+    Keeps sections in order, English and original names, prices in PLN, units, portions, pieces, variants, extras,
+    dietary and allergen notes, flags and recommendations. Drops research-only fields (photo paths, usage notes)."""
+    src = raw.get('source') or {}
+    steak = 'schemaVersion' in raw
+    notes = raw.get('notes') or []
+    notes = [notes] if isinstance(notes, str) else list(notes)
+    if src.get('notes'):
+        notes.insert(0, src['notes'])
+    if raw.get('branchNotes'):
+        notes.append(raw['branchNotes'])
+    legend = raw.get('legend')
+    if isinstance(legend, dict):
+        notes.append('Menu symbols: ' + '; '.join(f'{k} = {v}' for k, v in legend.items()))
+    elif legend:
+        notes.append(f'Menu symbols: {legend}' if isinstance(legend, str) else 'Menu symbols: ' + '; '.join(map(str, legend)))
+    if steak and raw.get('completeness'):
+        notes.insert(0, f"Coverage: {raw['completeness']}")
+    if 'complete' in src:
+        status = 'complete' if src['complete'] else 'partial'
+    elif raw.get('status'):
+        status = raw['status']
+    else:
+        status = 'complete' if str(raw.get('completeness', '')).lower().startswith('complete') else 'partial'
+    serving = raw.get('servingHours')
+    if isinstance(serving, dict):
+        serving = ' · '.join(f'{k.capitalize()}: {v}' for k, v in serving.items() if k != 'note' and v) or serving.get('note')
+    sections = []
+    for sec in raw.get('sections', []):
+        items = []
+        for it in sec.get('items', []):
+            item = {'name': it.get('name'),
+                    'nameOriginal': it.get('nameOriginal') or it.get('namePl'),
+                    'desc': it.get('desc')}
+            if it.get('includes'):
+                item['desc'] = f"{item['desc'] or ''} Includes: {it['includes']}".strip()
+            if isinstance(it.get('price'), (int, float)):
+                item['price'] = it['price']
+            item['priceText'] = it.get('priceText')
+            unit, portion = menu_unit(it.get('unit'))
+            item['unit'] = unit if 'price' in item else None
+            item['portion'] = it.get('portion') or it.get('size') or it.get('weight') or portion
+            item['pieces'] = it.get('pieces')
+            item['origin'] = it.get('origin')
+            item['ageing'] = it.get('ageing')
+            item['variants'] = _pairs(it.get('variants') or it.get('options'), 'label')
+            item['extras'] = _pairs(it.get('extras'), 'label')
+            item['dietary'] = it.get('dietary')
+            item['allergens'] = it.get('allergens')
+            item['flags'] = it.get('flags')
+            item['recommended'] = it.get('recommended') is True or None
+            items.append(clean(item))
+        sections.append(clean({'title': sec.get('title') or sec.get('name'), 'titleOriginal': sec.get('titleOriginal') or sec.get('namePl'),
+                               'note': sec.get('note'), 'items': items}))
+    menu = {
+        'format': MENU_FORMAT,
+        'placeIds': raw.get('placeIds') or [raw.get('placeId')],
+        'name': raw.get('business') or raw.get('name'),
+        'title': raw.get('title'),
+        'status': status,
+        'menuDate': src.get('menuDate'),
+        'dateNote': src.get('validity'),
+        'verified': src.get('verified') or src.get('retrieved'),
+        'sourceUrl': src.get('url') if is_https(src.get('url')) or str(src.get('url', '')).startswith('http://') else None,
+        'serving': serving,
+        'notes': notes,
+        'sections': sections,
+    }
+    return clean(menu)
+
+
+def auto_warning(menu):
+    """A short caution for an undated menu or one dated more than four months before it was checked."""
+    date, checked = menu.get('menuDate'), menu.get('verified', '')
+    if not date:
+        return None if menu.get('dateNote') else 'Undated menu: prices and dishes may have changed.'
+    if re.match(r'^\d{4}-\d{2}', date) and re.match(r'^\d{4}-\d{2}', checked):
+        months = (int(checked[:4]) - int(date[:4])) * 12 + int(checked[5:7]) - int(date[5:7])
+        if months > 4:
+            return f'Menu from {MONTHS[int(date[5:7]) - 1]} {date[:4]}: prices and dishes may have changed.'
+    return None
+
+
+def mark_recommended(menu, places):
+    """Stars menu items whose name matches one of the place's recommended items (same name, accents and case ignored)."""
+    strip = lambda t: re.sub(r'\s*\([^)]*\)', '', fold(t)).strip()
+    wanted = {strip(i['name']) for p in places if p.get('id') in menu['placeIds'] for i in p.get('items', [])}
+    n = 0
+    for sec in menu['sections']:
+        for item in sec['items']:
+            if not item.get('recommended') and ({strip(item['name']), strip(item.get('nameOriginal', ''))} & wanted):
+                item['recommended'] = True
+                n += 1
+    return n
+
+
+def check_menu(key, menu, place_ids):
+    errors, warnings = [], []
+    err = lambda m: errors.append(f'menus/{key}.json: {m}')
+    if set(menu) - MENU_KEYS:
+        err(f'unknown field(s) {sorted(set(menu) - MENU_KEYS)}')
+    if menu.get('format') != MENU_FORMAT:
+        err(f'format must be "{MENU_FORMAT}" (use the menu command)')
+    if menu.get('status') not in ('complete', 'partial'):
+        err('status must be "complete" or "partial"')
+    if not ISO_DATE.match(str(menu.get('verified', ''))):
+        err('verified must be the date the menu was checked (YYYY-MM-DD)')
+    for pid in menu.get('placeIds', []):
+        if pid not in place_ids:
+            warnings.append(f'menus/{key}.json: place "{pid}" is not in the dataset')
+    if not menu.get('sections'):
+        err('has no sections')
+    for sec in menu.get('sections', []):
+        if not sec.get('title') or not sec.get('items'):
+            err(f'section "{sec.get("title")}" needs a title and items')
+        for it in sec.get('items', []):
+            if set(it) - MENU_ITEM_KEYS or not it.get('name'):
+                err(f'item {it.get("name")!r}: needs a name; unknown field(s) {sorted(set(it) - MENU_ITEM_KEYS)}')
+            if 'price' in it and not isinstance(it['price'], (int, float)):
+                err(f'item {it.get("name")!r}: price must be a number (PLN); use priceText for ranges')
+    return errors, warnings
+
+
+def check_extras(places, dev):
+    """Menus, events and visitor info, checked against the places they belong to."""
+    errors, warnings = [], []
+    by_id = {p.get('id'): p for p in places}
+    menu_keys = {p['menu'] for p in places if p.get('menu')}
+    if MENUS.is_dir() and not dev:
+        for f in sorted(MENUS.glob('*.json')):
+            e, w = check_menu(f.stem, load_json(f), by_id)
+            errors += e
+            warnings += w
+            if f.stem not in menu_keys:
+                warnings.append(f'unused menu file app/data/menus/{f.name}')
+
+    ep = events_path(dev)
+    events = load_json(ep) if ep.is_file() else []
+    ids = set()
+    for ev in events:
+        who = f'events: {ev.get("id")}'
+        if set(ev) - EVENT_KEYS:
+            errors.append(f'{who}: unknown field(s) {sorted(set(ev) - EVENT_KEYS)}')
+        if not ev.get('id') or ev['id'] in ids:
+            errors.append(f'{who}: needs a unique id')
+        ids.add(ev.get('id'))
+        if ev.get('placeId') not in by_id:
+            errors.append(f'{who}: placeId "{ev.get("placeId")}" is not a place')
+        if not ev.get('name') or not ISO_DATE.match(str(ev.get('date', ''))):
+            errors.append(f'{who}: needs a name and a date (YYYY-MM-DD)')
+        for k in ('start', 'end'):
+            if k in ev and not CLOCK.match(str(ev[k])):
+                errors.append(f'{who}: {k} must be HH:MM (24 h, Kraków time)')
+        if ev.get('status') not in EVENT_STATUSES:
+            errors.append(f'{who}: status must be one of {", ".join(sorted(EVENT_STATUSES))}')
+        for k in ('ticket', 'source'):
+            if k in ev and not is_https(ev[k]):
+                errors.append(f'{who}: {k} must be https://')
+
+    vp = visit_path(dev)
+    visit = load_json(vp).get('places', {}) if vp.is_file() else {}
+    for pid, v in visit.items():
+        who = f'visit: {pid}'
+        if not by_id.get(pid, {}).get('visit'):
+            errors.append(f'{who}: the place is missing or has no "visit": true')
+        if set(v) - VISIT_KEYS:
+            errors.append(f'{who}: unknown field(s) {sorted(set(v) - VISIT_KEYS)}')
+        for t in v.get('tickets', []):
+            if set(t) - TICKET_KEYS or not t.get('type'):
+                errors.append(f'{who}: tickets need a type; allowed fields {sorted(TICKET_KEYS)}')
+            for k in ('pricePLN', 'couplePLN'):
+                if t.get(k) is not None and not isinstance(t[k], (int, float)):
+                    errors.append(f'{who}: {k} must be a number or null (unknown)')
+        if v.get('bookingUrl') and not is_https(v['bookingUrl']):
+            errors.append(f'{who}: bookingUrl must be https://')
+    for p in places:
+        if p.get('visit') and p['id'] not in visit:
+            errors.append(f'{p["id"]}: "visit": true but data/visit.json has no entry')
+    return errors, warnings
+
+
 # ---------- Commands ----------
 
 def check_welcome():
@@ -400,6 +663,9 @@ def cmd_validate(args):
     cats = load_categories()
     places = load_json(dataset_path(args.dev))
     errors, warnings = check_dataset(places, cats, args.dev)
+    e, w = check_extras(places, args.dev)
+    errors += e
+    warnings += w
     if not args.dev:
         errors += check_welcome()
     report(errors, warnings)
@@ -469,7 +735,8 @@ def cmd_upsert(args):
 
 
 def encode(img, spec):
-    """Resized WebP bytes under the size cap (quality steps down as needed). No metadata is written."""
+    """Resized WebP bytes under the size cap (quality steps down as needed). No metadata is written.
+    A very grainy photo still over the hard cap (1.5 x cap) at the lowest quality is made 15 % smaller until it fits."""
     from PIL import Image
     edge, qualities, cap = spec
     im = img.copy()
@@ -479,6 +746,10 @@ def encode(img, spec):
         im.save(buf, 'WEBP', quality=q, method=6)
         if buf.tell() <= cap:
             break
+    while buf.tell() > cap * 1.5 and max(im.size) > edge // 2:
+        im.thumbnail((int(max(im.size) * 0.85),) * 2, Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, 'WEBP', quality=qualities[-1], method=6)
     return buf.getvalue()
 
 
@@ -656,6 +927,40 @@ def cmd_remove_photo(args):
     return 0
 
 
+def cmd_menu(args):
+    """Normalizes a research menu and writes app/data/menus/<key>.json; sets `menu` on every place it lists."""
+    path = dataset_path(args.dev)
+    places = load_json(path)
+    menu = normalize_menu(load_json(args.input))
+    key = args.key or menu['placeIds'][0]
+    if args.warning is not None:
+        menu['warning'] = args.warning
+    elif auto_warning(menu):
+        menu['warning'] = auto_warning(menu)
+    menu = clean(menu)
+    starred = mark_recommended(menu, places)
+    menu = {k: menu[k] for k in ['format', 'placeIds', 'name', 'title', 'status', 'menuDate', 'dateNote', 'verified',
+                                 'sourceUrl', 'warning', 'serving', 'notes', 'sections'] if k in menu}
+    errors, warnings = check_menu(key, menu, {p['id'] for p in places})
+    report(errors, warnings)
+    if errors:
+        print('Nothing was written.')
+        return 1
+    MENUS.mkdir(parents=True, exist_ok=True)
+    out = MENUS / f'{key}.json'
+    text = json.dumps(menu, ensure_ascii=False, separators=(',', ':')) + '\n'  # compact: fetched on demand over the network
+    out.write_text(text, encoding='utf-8', newline='\n')
+    linked = [p['id'] for p in places if p['id'] in menu['placeIds']]
+    for p in places:
+        if p['id'] in linked:
+            p['menu'] = key
+    write_json_atomic(path, places)
+    items = sum(len(s['items']) for s in menu['sections'])
+    print(f'{out.relative_to(ROOT).as_posix()}: {len(menu["sections"])} sections, {items} items, {menu["status"]}, '
+          f'{len(text) // 1000} KB, {starred} recommended item(s) starred; linked to {", ".join(linked) or "no place yet"}')
+    return 0
+
+
 def http_get(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'krakow-travel-import/1.0 (personal trip app)'})
     with urllib.request.urlopen(req, timeout=15) as res:
@@ -721,7 +1026,11 @@ def main(argv=None):
     ve.add_argument('place_id', nargs='?')
     ve.add_argument('--all', action='store_true')
     ve.add_argument('--links', action='store_true')
-    for p in (v, u, ph, rm, ve):
+    mn = sub.add_parser('menu')
+    mn.add_argument('input', help='a menu-en.json from a research package (any of its formats) or a krakow-menu/2 file')
+    mn.add_argument('--key', help='file name in app/data/menus/ (default: the first place id); branches share one file')
+    mn.add_argument('--warning', help='caution shown above the menu (default: worked out from the menu date; "" for none)')
+    for p in (v, u, ph, rm, ve, mn):
         p.add_argument('--dev', action='store_true', help='work on the test dataset (app/dev/)')
     w = sub.add_parser('welcome')
     w.add_argument('images', nargs='+')
@@ -732,7 +1041,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding='utf-8')
     return {'validate': cmd_validate, 'upsert': cmd_upsert, 'photos': cmd_photos, 'welcome': cmd_welcome,
-            'remove-photo': cmd_remove_photo, 'verify': cmd_verify}[args.cmd](args)
+            'remove-photo': cmd_remove_photo, 'verify': cmd_verify, 'menu': cmd_menu}[args.cmd](args)
 
 
 if __name__ == '__main__':

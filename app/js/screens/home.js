@@ -1,7 +1,8 @@
 // Home: what is closest right now, the way into Search (search bar and category tiles) and recently viewed places.
 
 import { on, emit, gps, getRecent } from '../store.js';
-import { getPlaces, getPlace, getCategories, getTrip, isDev } from '../data.js';
+import { getPlaces, getPlace, getCategories, getTrip, getEvents, inCategory, isDev } from '../data.js';
+import { eventState } from '../hours.js';
 import { distance, walkMinutes } from '../geo.js';
 import { el, icon, categoryBadge, placeItem, placeMeta, sortPlaces, setCategory } from '../components.js';
 import { startGps } from '../gps.js';
@@ -69,6 +70,7 @@ function render() {
   const trip = getTrip();
   const chip = tripChip(trip);
   const recent = getRecent().map(getPlace).filter(Boolean).slice(0, 3);
+  const upcoming = getEvents().filter((e) => eventState(e) !== 'ended').length;
   lastKey = viewKey();
 
   root.replaceChildren(...[
@@ -83,11 +85,16 @@ function render() {
     el('button', { class: 'searchbar', type: 'button', onclick: () => openSearch({ focus: true }) },
       el('span', { html: icon('search') }), 'Search places, dishes, streets'),
     el('div', { class: 'tiles' }, getCategories().map((category) => {
-      const count = places.filter((p) => p.category === category.id).length;
+      const count = places.filter((p) => inCategory(p, category.id)).length;
       return el('button', { class: 'tile', type: 'button', onclick: () => openSearch({ category: category.id }) },
         categoryBadge(category),
         el('span', {}, el('b', {}, category.label), el('span', { class: 'tile__count num' }, count === 1 ? '1 place' : `${count} places`)));
     })),
+
+    upcoming > 0 && el('button', { class: 'tile tile--wide', type: 'button', onclick: () => openSearch({ events: true }) },
+      el('span', { class: 'badge', style: '--c:var(--marigold)', html: icon('event') }),
+      el('span', {}, el('b', {}, "What's on"), el('span', { class: 'tile__count num' }, `${upcoming} upcoming ${upcoming === 1 ? 'event' : 'events'} · concerts, parties, fairs`)),
+      el('span', { class: 'tile__chev', html: icon('chev', 'i i--sm') })),
 
     recent.length && el('div', { class: 'section-head' }, el('h2', {}, 'Recently viewed')),
     recent.length && el('div', { class: 'list' }, recent.map((place) => placeItem(place))),

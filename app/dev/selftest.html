@@ -7,9 +7,9 @@
 <h1>Self-test</h1>
 <pre id="out">running…</pre>
 <script type="module">
-  // Checks for the pure logic in js/geo.js and js/hours.js. Open this page through the local server.
+  // Checks for the pure logic in js/geo.js and js/hours.js (opening hours and event times). Open this page through the local server.
   import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
-  import { parseHours, hoursStatus, warsawNow, hoursSummary } from '../js/hours.js';
+  import { parseHours, hoursStatus, warsawNow, hoursSummary, eventWindow, eventState, eventTime } from '../js/hours.js';
 
   const results = [];
   const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
@@ -71,6 +71,22 @@
   const sun10 = new Date('2026-12-20T09:00:00Z'); // Sunday 10:00
   check('hoursStatus: closed day, opens Monday 7:00 (21 h)', JSON.stringify(hoursStatus('Mon–Fri 7:00–15:30 · Sun closed', sun10)) === '{"state":"closed","opensIn":1260}');
   check('hoursSummary wording', hoursSummary('Mon–Fri 7:00–15:30', tue1030) === 'Open now · closes 15:30' && hoursSummary('Mon–Fri 7:00–15:30 · Sun closed', sun10) === 'Closed · opens Mon 7:00' && hoursSummary(undefined) === null);
+  check('warsawNow: calendar date in Kraków', now.date === '2026-12-15' && warsawNow(new Date('2026-12-15T23:30:00Z')).date === '2026-12-16');
+  // Date exceptions replace the weekday rule on that date only.
+  const thu17at17 = new Date('2026-12-17T16:00:00Z'); // Thursday 17 Dec, 17:00 in Kraków
+  check('hours exception: closes early on Dec 17', hoursStatus('Mon–Sat 8:00–20:00 · Dec 17 8:00–16:00', thu17at17).state === 'closed');
+  check('hours exception: other Thursdays unchanged', hoursStatus('Mon–Sat 8:00–20:00 · Dec 17 8:00–16:00', new Date('2026-12-10T16:00:00Z')).state === 'open');
+  check('hours exception: closed date skips to the next day', JSON.stringify(hoursStatus('Daily 10:00–18:00 · Dec 15 closed', tue1030)) === '{"state":"closed","opensIn":1410}');
+  check('hours exception: one-day event (only a date) is closed on other days', hoursStatus('Dec 19 8:00–13:00', tue1030).state === 'closed' && hoursStatus('Dec 19 8:00–13:00', new Date('2026-12-19T09:00:00Z')).state === 'open');
+  check('hours exception: unreadable date → unknown', parseHours('Dec 40 8:00–13:00') === null);
+  // Events (js/events.js): a night that ends after midnight belongs to the night it starts.
+  const party = { date: '2026-12-18', start: '22:30', end: '06:00' };
+  check('event window: ends next morning', JSON.stringify(eventWindow(party)) === JSON.stringify({ startDate: '2026-12-18', endDate: '2026-12-19', endKnown: true }));
+  check('event state: live at 2:00 Saturday', eventState(party, new Date('2026-12-19T01:00:00Z')) === 'live');
+  check('event state: ended at 7:00 Saturday', eventState(party, new Date('2026-12-19T06:00:00Z')) === 'ended');
+  check('event state: upcoming on Friday afternoon', eventState(party, new Date('2026-12-18T14:00:00Z')) === 'upcoming');
+  check('event without a start time runs all day', eventState({ date: '2026-12-15' }, new Date('2026-12-15T20:00:00Z')) === 'live' && eventState({ date: '2026-12-15' }, new Date('2026-12-15T23:30:00Z')) === 'ended');
+  check('event time label', eventTime(party) === '22:30–6:00 (Sat)' && eventTime({ date: '2026-12-17', start: '18:00', end: '19:00' }) === '18:00–19:00' && eventTime({ date: '2026-12-17', start: '22:00' }) === 'from 22:00');
 
   const failed = results.filter((r) => r.startsWith('FAIL')).length;
   document.getElementById('out').textContent = `${results.join('\n')}\n\n${failed ? `${failed} FAILED` : 'ALL PASSED'}`;

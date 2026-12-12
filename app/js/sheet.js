@@ -1,15 +1,19 @@
 // Map state 1, "Selected place": a compact, draggable sheet over the map with the place's
 // details, plus a footer that keeps Save, Instagram and Walk there in thumb reach.
 // Everything comes from the place record (content/SCHEMA.md); fields that are missing are simply not shown.
+// The menu (menu.js) and the visitor info (visit.js) load only when needed; events come from data/events.json.
 
 import { on, emit, isFav, isVisited, addRecent } from './store.js';
-import { getCategory } from './data.js';
+import { getCategory, getSubcategory, alsoLabels, eventsAt } from './data.js';
 import { fmtDistance, walkMinutes, appleMapsUrl, googleMapsUrl } from './geo.js';
 import { el, icon, categoryBadge, kindLabel, metresTo, toggleFavorite, toggleVisit, toast } from './components.js';
 import { galleryStrip, openLightbox, photoUrl, thumbUrl } from './gallery.js';
 import { getMapRoot, setBottomInset, framePlace } from './map.js';
 import { hoursSummary } from './hours.js';
 import { askDay, addStop, defaultDay, dayLabel, getStops, tripDays } from './plan.js';
+import { openMenu } from './menu.js';
+import { visitSection } from './visit.js';
+import { eventCard, sortEvents } from './events.js';
 
 let place = null;
 let visible = false;
@@ -77,7 +81,7 @@ function render() {
       categoryBadge(category, 'badge--lg'),
       el('div', { class: 'ps__titles' },
         el('h2', { class: 'ps__name' }, place.name),
-        el('p', { class: 'ps__meta' }, kindLabel(place)),
+        el('p', { class: 'ps__meta' }, [kindLabel(place), ...alsoLabels(place)].join(' · ')),
         place.address && el('p', { class: 'ps__addr' }, place.address)),
       el('button', { class: 'close', type: 'button', 'aria-label': 'Close', onclick: closePlace, html: icon('close', 'i i--sm') })),
     el('div', { class: 'facts' },
@@ -85,6 +89,12 @@ function render() {
       rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))));
 
   const openNow = hoursSummary(place.hours);
+  // Food and drink first under the category's title ("What to order"); highlights (sights, shows, photo tips) apart.
+  const sub = getSubcategory(place);
+  const highlights = items.filter((item) => item.type === 'highlight');
+  const others = items.filter((item) => item.type !== 'highlight');
+  const section = (title, list) => list.length > 0 && el('section', { class: 'ps__section' }, el('h3', {}, title), itemList(list, photos));
+  const events = sortEvents(eventsAt(place.id));
   const plannedOn = tripDays().filter((d) => getStops(d).some((s) => s.placeId === place.id));
   const addToDay = () => askDay(defaultDay()).then((d) => { if (d) { addStop(d, place.id); toast(`Added to ${dayLabel(d)}`); } });
 
@@ -93,9 +103,15 @@ function render() {
     place.hours && el('p', { class: 'ps__hours' }, el('span', { html: icon('clock', 'i i--sm') }), place.hours),
     // Worked out from the published hours in Kraków time; it is not live availability.
     openNow && el('p', { class: `ps__open${openNow.startsWith('Open') ? ' is-open' : ''}` }, openNow, el('small', {}, ' · by published hours')),
+    // Breakfast and brunch serving times differ from the venue's opening hours.
+    place.serving && el('p', { class: 'ps__hours ps__serving' }, el('span', { html: icon('breakfast', 'i i--sm') }), place.serving),
     place.price && el('p', { class: 'ps__hours' }, el('span', { html: icon('price', 'i i--sm') }), fmtPrice(place.price)),
+    place.menu && el('button', { class: 'btn btn--menu', type: 'button', onclick: () => openMenu(place) }, el('span', { html: icon('menu') }), 'View menu'),
     place.desc && el('p', { class: 'ps__desc' }, place.desc),
-    items.length && el('section', { class: 'ps__section' }, el('h3', {}, category.itemsTitle ?? 'Recommended'), itemList(items, photos)),
+    visitSection(place, measure),
+    events.length > 0 && el('section', { class: 'ps__section' }, el('h3', {}, events.length === 1 ? 'Event' : 'Events'), el('div', { class: 'evs' }, events.map((e) => eventCard(e)))),
+    section(sub?.itemsTitle ?? category.itemsTitle ?? 'Recommended', others),
+    section(sub?.highlightsTitle ?? category.highlightsTitle ?? 'Highlights', highlights),
     place.notes && el('section', { class: 'ps__notes' }, el('h3', {}, 'My notes'), el('p', {}, place.notes)),
     el('button', { class: 'check-row', type: 'button', 'aria-pressed': String(visited), onclick: () => toggleVisit(place) },
       el('span', { class: 'box', html: icon('check') }),
@@ -106,7 +122,7 @@ function render() {
     el('div', { class: 'links' },
       link(instagram, 'Instagram', 'instagram'),
       link(safeUrl(links.website), 'Website'),
-      link(safeUrl(links.menu), 'Menu'),
+      link(safeUrl(links.menu), place.menu ? 'Official menu' : 'Menu'),
       link(safeUrl(links.reservation), 'Reserve'),
       link(safeUrl(links.googleMaps) ?? googleMapsUrl(place), 'Google Maps'),
       link(appleMapsUrl(place), 'Apple Maps')),

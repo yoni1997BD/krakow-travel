@@ -1,0 +1,5 @@
+[
+  {"id": "test-wawel-12-16-1800", "placeId": "test-wawel", "name": "TEST concert in the courtyard", "date": "2026-12-16", "start": "18:00", "end": "19:30", "type": "Concert", "price": "40 zł", "status": "confirmed", "verified": "2026-12-12"},
+  {"id": "test-restaurant-12-18-2230", "placeId": "test-restaurant", "name": "TEST late party (ends next morning)", "date": "2026-12-18", "start": "22:30", "end": "06:00", "type": "Club night", "status": "weekly", "note": "Fixture: a weekly night not announced for these dates.", "verified": "2026-12-12"},
+  {"id": "test-planty-12-19-1130", "placeId": "test-planty", "name": "TEST procession (unconfirmed time)", "date": "2026-12-19", "start": "11:30", "type": "Procession", "price": "Free", "status": "unconfirmed", "verified": "2026-12-12"}
+]

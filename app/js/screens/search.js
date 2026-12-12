@@ -1,13 +1,20 @@
 // Search: find places by name, dish, street or description, narrowed by category and subcategory.
 // Categories and subcategories come from data/categories.json, so new ones show up here without code changes.
-// Opened from Home (the search bar and the category tiles); it has no tab of its own.
+// A place appears under every category it is classified in (primary or `also`), still as one row.
+// When the chosen category has events (data/events.json), a Places / Events switch shows them by trip day.
+// Opened from Home (the search bar, the category tiles and What's on); it has no tab of its own.
 
 import { on, emit, gps } from '../store.js';
-import { getPlaces, getCategories, getCategory, getSubcategory } from '../data.js';
+import { getPlaces, getPlace, getEvents, getCategories, getCategory, inCategory, alsoLabels, eventsAt } from '../data.js';
 import { distance } from '../geo.js';
 import { el, icon, placeItem, sortPlaces, emptyState } from '../components.js';
+import { eventCard, sortEvents } from '../events.js';
+import { eventState, warsawNow } from '../hours.js';
+import { tripDays, dayLabel } from '../plan.js';
 
 const RERENDER_AFTER_M = 15;
+const NIGHT_ENDS_H = 6; // until 6:00 the current night still counts as the previous day (club nights end after midnight)
+const warsawToday = () => warsawNow(new Date(Date.now() - NIGHT_ENDS_H * 3600000)).date;
 
 let root;
 let input;
@@ -21,6 +28,10 @@ let lastPosition = null;
 let pick = null; // picker mode (the Plan tab adds stops): { fn(place), label }
 let titleEl;
 let pickBar;
+let viewRow;
+let dayRow;
+let view = 'places'; // or 'events'
+let day = ''; // '' = every day
 
 /** Lower case without accents, so "krakow" finds "Kraków" and "lodz" finds "Łódź". */
 const fold = (text) => String(text ?? '').toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/\p{M}/gu, '');
@@ -28,8 +39,9 @@ const fold = (text) => String(text ?? '').toLowerCase().replace(/ł/g, 'l').norm
 const haystacks = new WeakMap();
 function haystack(place) {
   if (!haystacks.has(place)) {
-    const words = [place.name, place.address, place.desc, getCategory(place.category).label, getSubcategory(place)?.label,
-      ...place.items.map((item) => item.name)];
+    const words = [place.name, place.address, place.desc, getCategory(place.category).label, ...alsoLabels(place),
+      ...(getCategory(place.category).subcategories ?? []).filter((s) => s.id === place.subcategory).map((s) => s.label),
+      ...place.items.map((item) => item.name), ...eventsAt(place.id).map((e) => `${e.name} ${e.type ?? ''}`)];
     haystacks.set(place, fold(words.join(' ')));
   }
   return haystacks.get(place);
@@ -37,12 +49,22 @@ function haystack(place) {
 
 function results() {
   const words = fold(input.value).split(/\s+/).filter(Boolean);
-  return sortPlaces(getPlaces().filter((p) =>
-    (!cat || p.category === cat) && (!sub || p.subcategory === sub) && words.every((w) => haystack(p).includes(w))));
+  return sortPlaces(getPlaces().filter((p) => inCategory(p, cat, sub) && words.every((w) => haystack(p).includes(w))));
 }
 
-const chip = (label, onclick, attrs = {}, color) =>
-  el('button', { class: 'chip', type: 'button', onclick, ...attrs }, color && el('span', { class: 'dot', style: `--c:${color}` }), label);
+/** Events at places in the chosen category, matching the search words; `onDay` narrows to one trip day. */
+function eventResults(onDay = day) {
+  const words = fold(input.value).split(/\s+/).filter(Boolean);
+  return sortEvents(getEvents().filter((e) => {
+    const place = getPlace(e.placeId);
+    const text = fold(`${e.name} ${e.type ?? ''} ${e.desc ?? ''} ${place.name}`);
+    return inCategory(place, cat, sub) && (!onDay || e.date === onDay) && words.every((w) => text.includes(w));
+  }));
+}
+
+const chip = (label, onclick, attrs = {}, color, n) =>
+  el('button', { class: 'chip', type: 'button', onclick, ...attrs }, color && el('span', { class: 'dot', style: `--c:${color}` }), label,
+    n > 0 && el('span', { class: 'chip__count num' }, String(n)));
 
 /** Tapping the active chip again clears it. */
 function choose(category, subcategory = '') {
@@ -54,18 +76,43 @@ function choose(category, subcategory = '') {
 
 function renderChips() {
   for (const button of catRow.children) button.setAttribute('aria-pressed', String(button.dataset.cat === cat));
-  const subs = cat ? getCategory(cat).subcategories ?? [] : [];
+  const subs = cat ? (getCategory(cat).subcategories ?? []).filter((s) => getPlaces().some((p) => inCategory(p, cat, s.id))) : []; // empty ones stay hidden
   subRow.hidden = !subs.length;
   subRow.replaceChildren(...subs.map((s) =>
     chip(s.label, () => choose(cat, s.id === sub ? '' : s.id), { 'aria-pressed': String(s.id === sub) })));
 }
 
+const seg = (id, label) => el('button', { type: 'button', 'aria-pressed': String(view === id), onclick: () => { view = id; render(); } }, label);
+
+function renderEvents() {
+  const all = eventResults('');
+  const days = tripDays();
+  dayRow.hidden = false;
+  dayRow.replaceChildren(
+    chip('All days', () => { day = ''; render(); }, { 'aria-pressed': String(!day) }),
+    ...days.map((d) => {
+      const n = all.filter((e) => e.date === d && eventState(e) !== 'ended').length;
+      return chip(dayLabel(d), () => { day = d === day ? '' : d; render(); }, { 'aria-pressed': String(d === day) }, null, n);
+    }));
+  const events = eventResults();
+  const upcoming = events.filter((e) => eventState(e) !== 'ended').length;
+  count.textContent = `${upcoming} upcoming ${upcoming === 1 ? 'event' : 'events'}`;
+  list.replaceChildren(...(events.length ? events.map((e) => eventCard(e, { withPlace: true }))
+    : [emptyState({ kind: 'pin', title: 'No events', text: day ? `Nothing listed for ${dayLabel(day)} in this category.` : 'Nothing listed in this category.' })]));
+}
+
 function render() {
   lastPosition = gps.position;
   renderChips();
-  const places = results();
-  titleEl.textContent = pick ? pick.label : 'Search';
   pickBar.hidden = !pick;
+  const hasEvents = !pick && eventResults('').length > 0;
+  if (!hasEvents) view = 'places';
+  titleEl.textContent = pick ? pick.label : view === 'events' ? "What's on" : 'Search';
+  viewRow.hidden = !hasEvents;
+  viewRow.replaceChildren(seg('places', 'Places'), seg('events', 'Events'));
+  dayRow.hidden = true;
+  if (view === 'events') return renderEvents();
+  const places = results();
   count.textContent = getPlaces().length ? `${places.length} ${places.length === 1 ? 'place' : 'places'} · ${gps.position ? 'nearest first' : 'A–Z'}` : '';
   list.replaceChildren(...(
     !getPlaces().length ? [emptyState({ kind: 'pin', title: 'No places yet', text: 'Once places are added, you can search them here.' })]
@@ -85,18 +132,20 @@ function mount(node) {
     chip('All', () => choose(''), { 'data-cat': '' }),
     getCategories().map((c) => chip(c.label, () => choose(c.id === cat ? '' : c.id), { 'data-cat': c.id }, c.color)));
   subRow = el('div', { class: 'chip-row chip-row--sub', role: 'group', 'aria-label': 'Subcategory' });
+  viewRow = el('div', { class: 'segment', role: 'group', 'aria-label': 'Show places or events', hidden: true });
+  dayRow = el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Day', hidden: true });
   count = el('span', { class: 'hint num' });
   list = el('div', { class: 'list' });
   titleEl = el('h1', { class: 'title' }, 'Search');
   // Picker mode: tap a row (or its +) to add the place; Done returns to the Plan tab.
   pickBar = el('div', { class: 'banner', hidden: true }, 'Tap a place to add it to the day.',
     el('button', { class: 'btn btn--small', type: 'button', onclick: () => { pick = null; emit('go', 'plan'); } }, 'Done'));
-  root.append(el('div', { class: 'title-row' }, titleEl, count), pickBar, form, catRow, subRow, list);
+  root.append(el('div', { class: 'title-row' }, titleEl, count), pickBar, form, catRow, subRow, viewRow, dayRow, list);
 
   on('gps', () => {
     if (root.hidden) return;
     const moved = gps.position && lastPosition ? distance(gps.position, lastPosition) : Infinity;
-    if (Boolean(gps.position) !== Boolean(lastPosition) || moved > RERENDER_AFTER_M) render();
+    if (view === 'places' && (Boolean(gps.position) !== Boolean(lastPosition) || moved > RERENDER_AFTER_M)) render();
   });
 }
 
@@ -104,10 +153,12 @@ function mount(node) {
  * Opens Search fresh, optionally on one category. `focus` brings up the keyboard, so call it inside the tap.
  * With `pick(place)` the screen is a picker (used by the Plan tab) titled `pickLabel`; rows call pick instead of opening the place.
  */
-export function openSearch({ category = '', focus = false, pick: fn = null, pickLabel = '' } = {}) {
+export function openSearch({ category = '', focus = false, pick: fn = null, pickLabel = '', events = false } = {}) {
   input.value = '';
   cat = category;
   sub = '';
+  view = events ? 'events' : 'places';
+  day = events && tripDays().includes(warsawToday()) ? warsawToday() : '';
   pick = fn ? { fn, label: pickLabel } : null;
   emit('go', 'search');
   if (focus) input.focus();

@@ -1,16 +1,16 @@
 # Importing places: workflow
 
-This page is for any Claude Code session that receives new place information (cafés, bakeries, restaurants, attractions, shops) for the Kraków app. Follow it step by step; it does not depend on earlier conversations.
+This page is for any Claude Code session that receives new place information (cafés, restaurants, attractions, Christmas markets, bars, shops, menus, events) for the Kraków app. Follow it step by step; it does not depend on earlier conversations.
 
 | File | Purpose |
 |---|---|
 | [`SCHEMA.md`](SCHEMA.md) | Canonical fields, categories, id and duplicate rules |
 | [`INPUT-FORMAT.md`](INPUT-FORMAT.md) | What the user sends (plain text + photo folder) |
 | [`templates/`](templates/) | Blank text template, blank JSON, complete example café (text + JSON) |
-| [`tools/places.py`](tools/places.py) | Import, photo processing, validation, verification (Python 3.10+ and Pillow) |
+| [`tools/places.py`](tools/places.py) | Import, menus, photo processing, validation, verification (Python 3.10+ and Pillow) |
 | [`tools/test_places.py`](tools/test_places.py) | Self-check of the tool's rules (`python content/tools/test_places.py`) |
 
-Data: production places in `app/data/places.json` (published at the live URL), test places in `app/dev/test-places.json` (`?dev`). Photos: `app/photos/<id>/` (test: `app/dev/photos/<id>/`). Add `--dev` to any command to work on the test dataset.
+Data: production places in `app/data/places.json` (published at the live URL), test places in `app/dev/test-places.json` (`?dev`). Next to the places: `app/data/menus/*.json`, `app/data/events.json` and `app/data/visit.json` (test: `app/dev/test-events.json`, `test-visit.json`). Photos: `app/photos/<id>/` (test: `app/dev/photos/<id>/`). Add `--dev` to any command to work on the test dataset.
 
 **Everything in `app/` is public on GitHub Pages.** Publish only information and photos the user approved for public use.
 
@@ -76,6 +76,26 @@ Run commands from `Travel Application/`.
 
 Put all places in one input JSON list and run `upsert` once: it is all-or-nothing and prints added / updated / unchanged / rejected. Then run `photos` per place, `validate` once at the end, one commit.
 
+## Research packages (menus, events, visitor info)
+
+The research folder (`מחקרים/Krakow_*_Import_Package/`) holds packages with `places.json`, `branch-verification.json`, `photo-sources.json`, menus and sometimes `visitor-info.json` or `events.json`. The Dec 2026 integration of six packages followed these steps. Repeat them for a new package:
+
+1. **Compare before importing.** Match the package's records against production and the other packages: same id, a similar name within about 60 m, or the same address.
+   - A duplicate physical place keeps the existing id. Its items, sources and notes are merged in, and its classification goes into `also`.
+   - An event at a known venue goes to `events.json` (SCHEMA.md → Events). Dated highlight items such as "Fri 18 Dec: party" move there too.
+2. **Classify.** Map each record to a primary `category`/`subcategory` and add the other fitting classifications to `also` (SCHEMA.md → Categories). A new category needs a line in `categories.json`.
+3. **Upsert** the records as in step 6 above. The tool keeps the ids and merges updates.
+4. **Menus.** Run `python content/tools/places.py menu <package>/menus/<id>/menu-en.json [--warning "…"]` once per menu. It writes `app/data/menus/<key>.json` and sets `menu` on every place listed in the menu's `placeIds`, so add the places first.
+   - Pass `--warning` when the package's `import-review.md` says a menu is old, seasonal or branch-unconfirmed.
+   - Original menu files (PDF, JPG) are never copied into `app/`.
+5. **Visitor info.** Add entries to `app/data/visit.json` and set `"visit": true` on the place (SCHEMA.md → Visitor info). Ticket prices come only from the package; an unknown price is `null`.
+6. **Hours and serving times.** Write date-specific changes as exceptions (`Dec 18 10:00–14:00`). Put breakfast or brunch times in `serving`, not in `hours`.
+7. **Photos.** Import only photos whose `usage.publishable` is `true` in `photo-sources.json`, such as Wikimedia Commons files under CC BY, CC BY-SA or public domain. Pass the given `--credit`, `--caption` and `--source-url`.
+   - Instagram and official-website photos marked reference-only stay in the research folder until the business allows publication. Permission for one collection never covers another.
+   - Look at a contact sheet first. Drop near-duplicates, photos of another branch or event, and promotional graphics.
+   - Keep 8 photos or fewer per place.
+8. **Validate.** `validate` checks places, menus, `events.json` and `visit.json` together.
+
 ## Welcome screen photos
 
 The welcome screen (`app/js/welcome.js`) crossfades the photos listed in `app/data/trip.json` under `"welcome"`, with each photo's credit as a link to its source. With no list there is no welcome screen. It appears on the first launch of each day; add `?welcome` to the URL to see it again.
@@ -99,7 +119,9 @@ They are stored on the phone by place `id`. Keeping ids stable (the tool never c
 
 ## Performance budget
 
-Tested with 300 places × 5 photos:
+Measured with the 150 places of Dec 2026 (442 photos, 56 menus, 32 events): Home is ready in about 0.3 s on localhost. Startup loads `places.json` (480 KB, about 1/4 of that gzipped), `events.json` (14 KB) and the app files. It loads no photo, menu or visitor info. A menu (4–36 KB) loads only when opened.
+
+Earlier test with 300 places × 5 photos:
 - 565 KB JSON
 - Home renders in under 0.2 s, Nearby in about 0.1 s
 - About 56 fps on the map

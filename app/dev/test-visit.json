@@ -1,0 +1,3 @@
+{"verified": "2026-12-12", "currency": "PLN", "places": {
+  "test-wawel": {"admission": "paid", "priceSummary": "TEST 30 zł per adult · 60 zł for two", "tickets": [{"type": "TEST normal", "pricePLN": 30, "couplePLN": 60, "online": true, "walkIn": true}, {"type": "TEST unknown price", "pricePLN": null, "couplePLN": null}], "dates": {"start": "2026-12-01", "end": "2027-02-28"}, "duration": "1–2 h", "bestTime": "Morning", "indoor": "mixed", "weatherDependent": true, "reservation": "Recommended", "bookingUrl": "https://example.com/", "priceVerified": "Fixture, not real"}
+}}

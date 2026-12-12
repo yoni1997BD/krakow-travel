@@ -10,15 +10,19 @@
 - **Stay** (`app/js/stay.js`): the accommodation lives only in the phone's preferences (set up in the app: address lookup via Nominatim, current location, or typed coordinates). Never put the address or coordinates in the repo.
 - **Opening hours** (`app/js/hours.js`) are parsed from the free-text `hours` field in the format documented in `content/SCHEMA.md`, evaluated in Europe/Warsaw; unreadable hours are "unknown" and never count as open. Checked by `app/dev/selftest.html`.
 - Tabs are Home, Nearby, Plan, Saved, Map. `README.md` explains how to add categories and screens.
-- `app/data/places.json` stays empty until the user adds places. Test places live in `app/dev/test-places.json` (`?dev`).
+- **Categories** (`app/data/categories.json`): Cafés & Desserts, Breakfast & Brunch, Restaurants (steak, sushi, italian), Attractions & Sightseeing, Christmas, Nightlife, Shopping, each with subcategories. A place has one primary `category`/`subcategory` (badge, marker colour) plus optional `also` classifications; `inCategory()` in `app/js/data.js` is the single test used by Home counts, Search, Nearby, filters and the Plan picker. One record = one map pin.
+- **Lazy extras:** structured menus (`app/data/menus/<key>.json`, `app/js/menu.js`, opened by **View menu**) and visitor info (`app/data/visit.json`, `app/js/visit.js`) load only when needed and sit in the service worker's capped `extras` cache, never precached. Events (`app/data/events.json`, `app/js/events.js`, Kraków time in `app/js/hours.js`) load with the places; Search shows them by day under "What's on" and in each place sheet, and **Add to plan** adds the venue at the event's time.
+- Photos are published only with permission or an open licence; Instagram photos marked reference-only in the research packages stay local.
+- Production data: 150 places, 56 menus, 32 events (Dec 2026). Test places live in `app/dev/test-places.json` (`?dev`, with `test-events.json` and `test-visit.json`).
 - Pushing to `main` deploys `app/` to GitHub Pages. Ask before pushing.
 
 ## Place content (adding or updating places)
 
 When the user sends places (names, addresses, Instagram links, photos, recommended dishes), follow **`content/README.md`** step by step. Don't hand-edit `places.json` or photo files.
 
-- **Data:** `app/data/places.json` (production, public), `app/dev/test-places.json` (test, `--dev`). Fields and rules: `content/SCHEMA.md`. The format the user sends: `content/INPUT-FORMAT.md` and `content/templates/`.
-- **Tool:** `python content/tools/places.py upsert | photos | remove-photo | validate | verify` (Python + Pillow). Self-check: `python content/tools/test_places.py`.
+- **Data:** `app/data/places.json` (production, public), `app/dev/test-places.json` (test, `--dev`), plus `app/data/menus/`, `events.json` and `visit.json`. Fields and rules (also `also`, `serving`, `menu`, `visit`, events, visitor info, menus): `content/SCHEMA.md`. The format the user sends: `content/INPUT-FORMAT.md` and `content/templates/`. Research packages: `content/README.md` → "Research packages".
+- **Tool:** `python content/tools/places.py upsert | menu | photos | remove-photo | validate | verify` (Python + Pillow). Self-check: `python content/tools/test_places.py`.
+- **One record per physical place:** merge duplicates from different research packages into the existing id (`also` for the extra classification); events at a venue go to `events.json`, not a new place.
 - **Ids are permanent:** favorites and visited history are stored on the phone by `id`. Updates keep the id; never rename or delete a place unless asked.
 - **No duplicates:** `upsert` refuses a similar name within 40 m or at the same address. Branches sharing an Instagram account are separate places with their own address and coordinates.
 - **Never invent details;** leave unknown fields out. An exact address is required except for outdoor attractions. Verify coordinates (`verify <id>`).
