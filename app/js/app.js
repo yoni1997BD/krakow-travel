@@ -4,7 +4,7 @@ import { on } from './store.js';
 import { loadData, getTrip, getPlace } from './data.js';
 import { showWelcome } from './welcome.js';
 import { el, icon, toast } from './components.js';
-import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe, addMapTool } from './map.js';
+import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe, addMapTool, layersButton } from './map.js';
 import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from './sheet.js';
 import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
 import { initPlan, activePlanDay, setPlanPanelVisible, planButton } from './plan.js';
@@ -89,10 +89,11 @@ async function boot() {
   initSheet();
   initRouting();
   initPlan();
-  // Map toolbar, bottom-up above Locate and Compass: Filter, Plan, Stay.
+  // Map toolbar, bottom-up above Locate and Compass: Filter, Plan, Stay, Layers.
   addMapTool(filterButton());
   addMapTool(planButton());
   addMapTool(stayButton());
+  addMapTool(layersButton());
 
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   on('go', show);

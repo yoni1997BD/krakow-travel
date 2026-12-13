@@ -10,6 +10,7 @@
   // Checks for the pure logic in js/geo.js and js/hours.js (opening hours and event times). Open this page through the local server.
   import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
   import { parseHours, hoursStatus, warsawNow, hoursSummary, eventWindow, eventState, eventTime, promoTiming, dayMonth } from '../js/hours.js';
+  import { mapStyle, flatStreets, withOverlays, carryOverlays } from '../js/map-style.js';
 
   const results = [];
   const check = (name, ok) => results.push(`${ok ? 'PASS' : 'FAIL'}  ${name}`);
@@ -98,6 +99,25 @@
   check('promo: running past the trip needs no label', JSON.stringify(promo({ ends: '2026-12-26' }, '2026-12-15')) === JSON.stringify({ active: true, label: null, urgent: false }));
   check('promo: ending on the last trip day needs no label', promo({ ends: '2026-12-19' }, '2026-12-15').label === null);
   check('promo: no end date stays active', promo({}, '2026-12-18').active === true && dayMonth('2027-01-10') === 'Sun 10 Jan');
+
+  // Base maps (js/map-style.js): Streets v4 made 2D with local names; the app's layers ride on either base map.
+  const streets = flatStreets({ version: 8, center: [0, 0], zoom: 1, pitch: 0, glyphs: 'g', sprite: 's',
+    sources: { maptiler_planet_v4: { type: 'vector', url: 'u' }, maptiler_attribution: { type: 'vector' } },
+    layers: [
+      { id: 'Building', type: 'fill', source: 'maptiler_planet_v4', maxzoom: 15 },
+      { id: 'Building 3D', type: 'fill-extrusion', source: 'maptiler_planet_v4' },
+      { id: 'Pathway labels', type: 'symbol', source: 'maptiler_planet_v4', layout: { 'text-field': ['coalesce', ['get', 'name:en'], ['get', 'name']] } },
+      { id: 'Food', type: 'symbol', source: 'maptiler_planet_v4' },
+    ] });
+  check('Streets v4: no 3D layer, buildings flat at every zoom', streets.layers.every((l) => l.type !== 'fill-extrusion') && !('maxzoom' in streets.layers.find((l) => l.id === 'Building')));
+  check('Streets v4: local names ("Rynek Główny", not "Main Square")', JSON.stringify(streets.layers.find((l) => l.id === 'Pathway labels').layout['text-field']) === '["coalesce",["get","name"],["get","name"]]');
+  check('Streets v4: food POI icons hidden, no camera, no tile-less source', !streets.layers.some((l) => l.id === 'Food') && !('center' in streets) && !('zoom' in streets) && Object.keys(streets.sources).join() === 'maptiler_planet_v4');
+  const ids = withOverlays(streets).layers.map((l) => l.id);
+  check('overlays: route under the first label, markers on top', ids.indexOf('route-line') < ids.indexOf('Pathway labels') && ids.at(-1) === 'plan-stop-num');
+  const classic = mapStyle();
+  const live = JSON.parse(JSON.stringify(classic));
+  live.sources.places.data = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [19.9, 50] }, properties: {} }] };
+  check('switch keeps overlay data', carryOverlays(live, withOverlays(streets)).sources.places.data.features.length === 1 && carryOverlays(undefined, classic) === classic);
 
   const failed = results.filter((r) => r.startsWith('FAIL')).length;
   document.getElementById('out').textContent = `${results.join('\n')}\n\n${failed ? `${failed} FAILED` : 'ALL PASSED'}`;

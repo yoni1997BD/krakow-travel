@@ -56,6 +56,7 @@ export const ICONS = {
   plan: '<rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M9 15.5l2 2 4-4"/>',
   route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5.5"/>',
   filter: '<path d="M4 7h16M7.5 12h9M10.5 17h3"/>',
+  layers: '<path d="M12 3.5 20.5 8 12 12.5 3.5 8z"/><path d="m3.5 12 8.5 4.5 8.5-4.5"/><path d="m3.5 16 8.5 4.5 8.5-4.5"/>',
   plus: '<path d="M12 5.5v13M5.5 12h13"/>',
   drag: '<path d="M8 8h8M8 12h8M8 16h8"/>',
   up: '<path d="m6 14.5 6-6 6 6"/>',

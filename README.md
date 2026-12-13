@@ -19,7 +19,7 @@ Five tabs:
 | **Search** (from Home) | Name, dish, street or event; category and subcategory chips; a **Places / Events** switch with one chip per trip day when the category has events. |
 | **Plan** | One itinerary per trip day: add places from Search (or **Add to a day** on any place), order them by drag or arrows, give each a planned time, see the real walking legs between them and the day's totals, and start walking. See [Daily plan, Stay and filters](#daily-plan-stay-and-filters). |
 | **Saved** | Favorites and Visited, nearest first, each row with its own Walk button. |
-| **Map** | A live map centred on your GPS position, wherever you are. Every imported place is a category marker; markers that are close together merge into a numbered cluster (tap to zoom in). Pan, pinch to zoom and rotate with two fingers. The toolbar on the right has **Stay** (walk to your accommodation), **Plan** (the day's itinerary on the map), **Filter**, the compass (while rotated) and the location button (recentres and follows you). Tapping a marker, selecting a place elsewhere or starting a walk opens one of the states below. |
+| **Map** | A live map centred on your GPS position, wherever you are. Every imported place is a category marker; markers that are close together merge into a numbered cluster (tap to zoom in). Pan, pinch to zoom and rotate with two fingers. The toolbar on the right has **Layers** (the map style: Classic or Detailed Streets, see [Map styles](#map-styles-classic-and-detailed-streets)), **Stay** (walk to your accommodation), **Plan** (the day's itinerary on the map), **Filter**, the compass (while rotated) and the location button (recentres and follows you). Tapping a marker, selecting a place elsewhere or starting a walk opens one of the states below. |
 
 **Map state 1, selected place.** The destination pin, your GPS position, and a draggable sheet. The sheet shows:
 
@@ -92,7 +92,8 @@ Travel Application/
     js/components.js       icons, category badge, filter chips, place rows, empty state, toast with Undo
     js/gps.js              GPS position and compass heading
     js/map.js              the map view: MapLibre map, place markers and clusters, compass, position marker, destination pin, route line, camera
-    js/map-style.js        the map's visual style (colours, which streets and labels show)
+    js/map-style.js        the map styles: Classic (colours, which streets and labels show), Detailed Streets made 2D, the app's own layers on top
+    js/basemap.js          the map style picker (Layers), the MapTiler key and loading of Detailed Streets
     js/sheet.js            map state 1: the place sheet
     js/gallery.js          photo strip and full-screen photo viewer
     js/routing.js          map state 2: route requests, progress, re-routing, arrival
@@ -116,7 +117,7 @@ Travel Application/
     data/categories.json   category config
     data/trip.json         trip name, dates, map centre, contact, welcome photos
     dev/                   test fixtures, self-test, icon source (not part of the app)
-    icons/                 app icons
+    icons/                 app icons and the two map style thumbnails
     vendor/                MapLibre GL JS and the two fonts, each with its license
   content/                 place schema, input format, templates and the import/validation tool; never deployed
   inbox/                   raw photos and notes from the user (git-ignored)
@@ -163,6 +164,28 @@ Add one line to `app/data/categories.json`:
 - OpenFreeMap is free, needs no key or account, and sets no request limit. Attribution (OpenFreeMap, OpenMapTiles, OpenStreetMap) is shown on the map.
 - Cost: MapLibre is a larger download than Leaflet (about 1 MB, cached after the first visit) and needs WebGL, which every current iPhone has.
 
+### Map styles: Classic and Detailed Streets
+
+**Layers** in the map toolbar opens the map style picker: tap a style and the map switches (two taps in all). The choice is saved on the phone (`prefs.basemap` in `krakow-travel:v1`) and restored on the next launch. Classic is the default.
+
+| | Classic (default) | Detailed Streets (optional) |
+|---|---|---|
+| Source | OpenFreeMap vector tiles, our own style (`js/map-style.js`) | MapTiler Streets v4 (`streets-v4`), MapTiler's style made 2D (`flatStreets`) |
+| Data | OpenStreetMap, tiles up to z14 | OpenStreetMap, tiles up to z15 |
+| Shows | streets, paths, buildings, parks, water, street names, a few landmarks | also sidewalks, crossings, steps, one-way arrows, trees, landmark and museum labels, ATMs, pharmacies, toilets |
+| Offline | viewed areas, from the service worker | no (falls back to Classic) |
+| Cost | free, no key, no limit | free MapTiler plan, billed per request (below) |
+
+**What a switch changes.** Only the base map. `setBasemap()` in `js/map.js` calls MapLibre's `setStyle` with `carryOverlays`, which copies the app's own sources (places, plan stops and legs, walking route, GPS circle, distance filter) with their current data into the new style, so nothing is recalculated and nothing reloads: camera, rotation, follow mode, the open sheet, the walk, the plan, filters, favorites and visited all stay. Marker icons are re-added if MapLibre rebuilds the style (`styleimagemissing`). Streets v4 is adapted in `flatStreets`: the 3D building layer is removed (the flat building layer continues at every zoom), labels use the local Polish `name` (Streets v4 prefers English on some, e.g. "Main Square"), POI icons that compete with the app's places (food, shops, hotels, malls) and car-only ones (parking, fuel, charging) are hidden, and the style's camera is dropped so a switch never moves the map. Rotation and the compass work as on Classic; tilt stays off.
+
+**Fallback.** If Detailed Streets cannot load (no key, key refused, origin not allowed, network error, no answer within 6 s) or three of its requests fail later (offline, quota used up, MapTiler down), the map switches to Classic once and says "Detailed Streets is temporarily unavailable. Switched to Classic Map." It never retries by itself; picking Detailed Streets again retries, and the saved choice stays, so the next launch tries again.
+
+**MapTiler account and key.** Free plan of the trip's MapTiler Cloud account: 100,000 API requests and 5,000 map sessions a month, no card on file; when a limit is reached MapTiler pauses the service until the next month (it does not charge), and the app falls back to Classic. The free plan requires the MapTiler logo on the map (shown bottom left with "© MapTiler © OpenStreetMap contributors"). The app uses plain MapLibre, so MapTiler counts **requests**, not sessions (session billing needs MapTiler's own SDK): each vector tile is one request; the style, fonts and sprites are free. Tiles stop at z15, so walking zooms (16–19) reuse the z15 tiles, and the browser caches tiles for 4 hours. Opening a new area costs about 10–15 requests. Check usage at cloud.maptiler.com → Analytics.
+
+The key (`MAPTILER_KEY` in `js/basemap.js`, key "Krakow Travel Application") is a browser key, so it is public by design; it is locked in MapTiler Cloud → API keys → Allowed HTTP origins to `yoni1997bd.github.io`. For local testing add `localhost` there (MapTiler refuses the key from any other origin, and the app then falls back to Classic), and remove it again afterwards. To turn Detailed Streets off, set the key to `''`.
+
+**Caching.** MapTiler's terms allow caching only in the user's own browser cache, so the service worker never stores Detailed Streets responses (`sw.js` lets them through to the network) and nothing is downloaded in advance.
+
 **Walking routes: FOSSGIS `routed-foot`, with FOSSGIS Valhalla as fallback.** No API key. A route is requested when a walk starts and, for the daily plan, once per pair of consecutive stops (then cached); all requests go through one queue at least 1.1 s apart, and automatic re-routing (three consecutive fixes more than 40 m off the route) happens at most every 15 s. Lists and the place sheet use straight-line distance and an estimated walking time (distance × 1.25 at about 80 m a minute), never the routing service. If routing is unavailable, the panel offers **Try again** and Apple Maps.
 
 **Offline:** only map tiles and place photos that were actually viewed are cached:
@@ -171,7 +194,7 @@ Add one line to `app/data/categories.json`:
 - Photos: at most 300 files, refreshed in the background.
 - Menus, shop directories and visitor info: at most 80 files, kept once opened and refreshed in the background, so a menu or directory opened once with a connection also opens offline. Open each centre's **Shops** once before going to the malls, which often have weak signal.
 
-Nothing is downloaded in advance. Photo files are never overwritten: a replaced photo gets a new file name, so no phone keeps showing an old copy.
+Detailed Streets (MapTiler) is never cached by the service worker; without a connection the map uses Classic. Nothing is downloaded in advance. Photo files are never overwritten: a replaced photo gets a new file name, so no phone keeps showing an old copy.
 
 ## Deploy and updates
 
@@ -191,7 +214,8 @@ The contact address the routing service's terms ask for is set in `app/data/trip
 - **Only tested in Chrome's iPhone emulation.** Still to verify on a real iPhone: the Safari location prompt, the compass cone (iOS asks for motion access once), map performance, Home Screen install, safe areas around the notch and home bar, the drag feel of the place sheet and of reordering stops, the bottom-sheet dialogs (filters, day picker, Stay setup) with the keyboard open, arrival detection and rerouting with real GPS noise, GPS inside the installed app, and the hand-off to Apple Maps.
 - iOS gives web apps no GPS in the background or with the screen locked. The position updates only while the app is open.
 - iOS may ask for location permission again after a relaunch.
-- Offline: the app, places, favorites and already-viewed map areas work. New map areas and walking routes need a connection.
+- Offline: the app, places, favorites and already-viewed map areas (Classic) work. New map areas, Detailed Streets and walking routes need a connection.
+- Detailed Streets: switching shows the new base map once its first tiles arrive (about 1–2 s in emulation, faster with cached tiles); the app's markers, plan and route stay drawn throughout. It draws more layers than Classic (169 vs 37), so it settles about 0.5–1.5 s later per view in emulation; scrolling and zooming ran at 60 fps in both. Real-iPhone performance is still to be checked. Some MapTiler POI icons are missing from MapTiler's own sprite (the console warns once per icon; the label still shows).
 - Favorites live in the browser's storage on one device. There is no sync or export yet.
 - Photos of the breakfast places, restaurants and bars from the Dec 2026 research are not published: they come from the businesses' Instagram accounts without republication permission (marked reference-only in the research packages). Those places show their details, menus and links without a gallery. Attractions, museums and Christmas places use Wikimedia Commons photos with their credit.
 - Menus are translations of the official menus as checked on 12 Dec 2026. Some are partial or older; the menu screen says so.

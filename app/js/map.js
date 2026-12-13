@@ -1,13 +1,15 @@
 // The map view: a flat 2D MapLibre map (it rotates, it never tilts) with the user's position,
 // the imported places (clustered when close together), one destination pin and one walking route.
 // sheet.js and routing.js put their panels on top of it and tell it what to show.
+// The base map underneath is Classic or Detailed Streets (basemap.js); switching it keeps everything else.
 
 /* global maplibregl */
-import { on, emit, gps, isFav } from './store.js';
+import { on, emit, gps, isFav, getPref, setPref } from './store.js';
 import { getTrip, getCategory, getCategories, getPlaces, getPlace, isDev } from './data.js';
 import { distance } from './geo.js';
-import { el, icon, categoryBadge, ICONS } from './components.js';
-import { mapStyle, MAP_ATTRIBUTION } from './map-style.js';
+import { el, icon, categoryBadge, ICONS, toast, toolButton } from './components.js';
+import { carryOverlays } from './map-style.js';
+import { BASEMAPS, basemapStyle, openBasemaps, isMapTilerError, redact } from './basemap.js';
 import { startGps } from './gps.js';
 import { placeVisible, getFilters } from './filters.js';
 
@@ -24,6 +26,8 @@ let recenterButton;
 let compassButton;
 let notice;
 let probe;
+let attrib;
+let logo;
 let map = null;
 let loaded = false;
 let meMarker = null;
@@ -50,9 +54,9 @@ function mount(node) {
   compassButton = el('button', { class: 'round round--compass', type: 'button', 'aria-label': 'Reset map to north', hidden: true, onclick: () => map.easeTo({ bearing: 0, duration: 400 }), html: icon('compass') });
   // The toolbar: Locate at the bottom, Compass above it (only while rotated), then the buttons app.js adds (addMapTool).
   tools = el('div', { class: 'map-tools' }, recenterButton, compassButton);
-  floatEl = el('div', { class: 'map-float' },
-    el('span', { class: 'attrib' }, MAP_ATTRIBUTION.flatMap(([text, href], i) => [i ? ' ' : null, el('a', { href, target: '_blank', rel: 'noopener' }, text)])),
-    tools);
+  attrib = el('span', { class: 'attrib' });
+  logo = el('a', { class: 'map-logo', target: '_blank', rel: 'noopener', hidden: true });
+  floatEl = el('div', { class: 'map-float' }, logo, attrib, tools);
   probe = el('div', { class: 'top-probe' });
   root.append(mapEl, el('div', { class: 'map-fade' }), notice, floatEl, probe);
 
@@ -70,8 +74,7 @@ export const addMapTool = (button) => tools.append(button);
 function createMap() {
   const trip = getTrip();
   map = new maplibregl.Map({
-    container: mapEl,
-    style: mapStyle(),
+    container: mapEl, // the style comes from setBasemap below
     center: [trip.center[1], trip.center[0]],
     zoom: trip.zoom,
     minZoom: 2,
@@ -89,7 +92,8 @@ function createMap() {
     setFollowing(false);
     frameOnFirstFix = null;
   });
-  map.on('error', (e) => console.warn('Map:', e.error?.message ?? e));
+  map.on('error', onMapError);
+  map.on('styleimagemissing', (e) => badges.has(e.id) && map.addImage(e.id, badges.get(e.id), { pixelRatio: BADGE_RATIO })); // after a full style rebuild
   if (isDev) window.krakowMap = map; // for the browser tests only (?dev)
   map.once('load', async () => {
     loaded = true;
@@ -97,6 +101,63 @@ function createMap() {
     resolveReady();
     onGps();
   });
+  setBasemap(getPref('basemap', 'classic'));
+}
+
+// ---------- Base map (Classic or Detailed Streets, basemap.js) ----------
+
+let basemap = null; // the one on screen
+let switching = 0; // the latest request wins when picks overlap
+let failures = 0; // Detailed Streets request errors since it was switched on
+
+/**
+ * Replaces only the base map; the camera, markers, places, plan, route and position stay exactly as they are.
+ * If Detailed Streets cannot load, the map falls back to Classic once (the saved choice stays, so the next
+ * launch tries again, and the user can retry from the picker).
+ */
+async function setBasemap(id) {
+  if (!Object.hasOwn(BASEMAPS, id)) id = 'classic'; // a saved choice this version does not know
+  const request = ++switching;
+  let style;
+  try {
+    style = await basemapStyle(id);
+  } catch (err) {
+    if (request !== switching) return;
+    console.warn('Base map:', redact(err.message ?? err));
+    return fallBack();
+  }
+  if (request !== switching) return;
+  basemap = id;
+  failures = 0;
+  map.setStyle(style, { transformStyle: carryOverlays });
+  const b = BASEMAPS[id];
+  attrib.replaceChildren(...b.attribution.flatMap(([text, href], i) => [i ? ' ' : '', el('a', { href, target: '_blank', rel: 'noopener' }, text)]));
+  logo.hidden = !b.logo;
+  if (b.logo && !logo.firstChild) { // the logo image loads only once Detailed Streets is used
+    logo.href = b.logo.href;
+    logo.append(el('img', { src: b.logo.src, alt: 'MapTiler', width: 67, height: 20 }));
+  }
+}
+
+function fallBack() {
+  toast('Detailed Streets is temporarily unavailable. Switched to Classic Map.');
+  if (basemap !== 'classic') setBasemap('classic');
+}
+
+function onMapError(e) {
+  console.warn('Map:', redact(e.error?.message ?? e));
+  // Three failed MapTiler requests (offline, quota used up, key refused): fall back once rather than show gaps.
+  if (basemap === 'detailed' && isMapTilerError(e) && ++failures === 3) fallBack();
+}
+
+/** The Layers button: the map style picker. It stays available while a place sheet is open. */
+export function layersButton() {
+  const button = toolButton('layers', 'Layers', () => ready.then(() => openBasemaps(basemap, (id) => {
+    setPref('basemap', id);
+    setBasemap(id);
+  })));
+  button.classList.add('round--layers');
+  return button;
 }
 
 // ---------- Compass ----------
@@ -111,10 +172,12 @@ function updateCompass() {
 // ---------- Imported places ----------
 
 const BADGE_PX = 30; // on-screen size of a place marker
+const BADGE_RATIO = 2;
+const badges = new Map(); // image id → pixels, kept so a base map switch can re-add them
 
 /** A small category badge (Design V4: colour, ink border, line icon) drawn once per category for the map. */
 function badgeImage(category) {
-  const ratio = 2;
+  const ratio = BADGE_RATIO;
   const size = BADGE_PX * ratio;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#1F1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[category.icon] ?? ICONS.pin}</svg>`;
   const img = new Image();
@@ -132,7 +195,9 @@ function badgeImage(category) {
     ctx.stroke();
     const inner = size * 0.56;
     ctx.drawImage(img, (size - inner) / 2, (size - inner) / 2, inner, inner);
-    map.addImage(`badge-${category.id}`, ctx.getImageData(0, 0, size, size), { pixelRatio: ratio });
+    const id = `badge-${category.id}`;
+    badges.set(id, ctx.getImageData(0, 0, size, size));
+    if (!map.hasImage(id)) map.addImage(id, badges.get(id), { pixelRatio: ratio });
   });
 }
 

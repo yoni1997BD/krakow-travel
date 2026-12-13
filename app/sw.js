@@ -6,6 +6,8 @@
 //   Photo files are immutable: a replaced photo gets a new file name, so an old copy is never pinned.
 // - Menus (data/menus/), shop directories (data/shops/) and visitor info (data/visit.json): fetched only when opened,
 //   then kept (capped) and refreshed in the background, so one viewed once also works offline. Never precached.
+// - Detailed Streets (MapTiler, api.maptiler.com) is never cached here: MapTiler's terms allow only the browser's own
+//   cache, so it works online only and the app falls back to Classic without a connection (basemap.js).
 // - Routing requests, dev/ fixtures and the local-only private/ photo preview are never cached.
 
 // The deploy workflow replaces this value with the commit id, so every deploy installs a new
@@ -37,6 +39,7 @@ const PRECACHE = [
   'js/gps.js',
   'js/map.js',
   'js/map-style.js',
+  'js/basemap.js',
   'js/sheet.js',
   'js/gallery.js',
   'js/routing.js',
@@ -66,6 +69,8 @@ const PRECACHE = [
   'vendor/fonts/figtree-latin-ext.woff2',
   'icons/icon-192.png',
   'icons/apple-touch-icon.png',
+  'icons/basemap-classic.webp',
+  'icons/basemap-detailed.webp',
 ];
 
 self.addEventListener('install', (event) => {

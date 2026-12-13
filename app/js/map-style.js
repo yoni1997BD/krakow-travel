@@ -1,6 +1,7 @@
-// Map style for MapLibre GL JS: a flat 2D walking map in the Design V4 palette.
-// Vector tiles and label fonts come from OpenFreeMap (OpenMapTiles schema, OpenStreetMap data),
-// which needs no API key. No POI icons, no 3D buildings, no terrain: only what helps on foot.
+// Map styles for MapLibre GL JS, both flat 2D walking maps.
+// Classic (the default): the Design V4 palette on OpenFreeMap vector tiles and label fonts (OpenMapTiles schema,
+// OpenStreetMap data), which need no API key. No POI icons, no 3D buildings, no terrain: only what helps on foot.
+// Detailed Streets: MapTiler Streets v4 made 2D (flatStreets). The app's own layers sit on top of either (withOverlays).
 
 const C = {
   land: '#ECE8E0',
@@ -55,21 +56,15 @@ const text = (color, haloWidth = 1.5) => ({ 'text-color': color, 'text-halo-colo
 
 const EMPTY = { type: 'FeatureCollection', features: [] };
 
-export function mapStyle() {
+/** The Classic base map (the default). */
+export const mapStyle = () => withOverlays(classicBase());
+
+function classicBase() {
   return {
     version: 8,
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
     sources: {
       openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
-      // Filled in by map.js: GPS accuracy circle, the active walking route and the imported places.
-      accuracy: { type: 'geojson', data: EMPTY },
-      radius: { type: 'geojson', data: EMPTY }, // the distance filter's circle
-      route: { type: 'geojson', data: EMPTY },
-      // The daily plan: its planned legs (dashed, under the live route) and numbered stops (above the places).
-      'plan-route': { type: 'geojson', data: EMPTY },
-      'plan-stops': { type: 'geojson', data: EMPTY },
-      // Places closer than ~44 px merge into a numbered cluster until street level, so markers never pile up.
-      places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16 },
     },
     layers: [
       { id: 'land', type: 'background', paint: { 'background-color': C.land } },
@@ -96,15 +91,6 @@ export function mapStyle() {
       road('minor', roadClass('minor'), C.road, width([13, 0.8], [14, 1.6], [16, 5.2], [18, 14.5], [20, 36])),
       road('medium', roadClass(...MEDIUM), C.road, width([11, 0.8], [14, 3.2], [16, 8], [18, 20], [20, 48])),
       road('major', roadClass(...MAJOR), C.road, width([9, 0.8], [11, 1.4], [14, 4.4], [16, 10.5], [18, 26], [20, 60])),
-
-      // Your position and route sit under the labels so street names stay readable
-      { id: 'accuracy', type: 'fill', source: 'accuracy', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.12 } },
-      { id: 'accuracy-edge', type: 'line', source: 'accuracy', paint: { 'line-color': C.cobalt, 'line-opacity': 0.35, 'line-width': 1 } },
-      { id: 'radius', type: 'fill', source: 'radius', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.05 } },
-      { id: 'radius-edge', type: 'line', source: 'radius', paint: { 'line-color': C.cobalt, 'line-opacity': 0.5, 'line-width': 1.5, 'line-dasharray': [2, 2] } },
-      { id: 'plan-route-line', type: 'line', source: 'plan-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-opacity': 0.6, 'line-width': width([12, 2.5], [16, 4.5], [19, 7]), 'line-dasharray': [1.2, 1.6] } },
-      { id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': width([12, 6], [16, 10], [19, 14]) } },
-      { id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.cobalt, 'line-width': width([12, 3], [16, 6], [19, 9]) } },
 
       // Labels
       label('water-label', 'water_name', { filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-field': NAME, 'text-font': ITALIC, 'text-size': 12.5, 'text-max-width': 6 }, paint: text(C.labelWater, 1) }),
@@ -138,26 +124,99 @@ export function mapStyle() {
         layout: { 'text-field': NAME, 'text-font': BOLD, 'text-size': ['match', ['get', 'class'], 'city', 16, 13], 'text-max-width': 8 },
         paint: text(C.labelStrong, 2),
       }),
-
-      // Imported places, above everything else. Badge images are added by map.js (one per category).
-      { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': C.ink, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 21], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
-      { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
-      { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
-
-      // Planned stops: numbered in itinerary order. The next stop is marigold, done and skipped stops fade.
-      { id: 'plan-stop-circle', type: 'circle', source: 'plan-stops', paint: {
-        'circle-color': ['case', ['get', 'next'], C.marigold, ['==', ['get', 'status'], 'done'], C.pine, C.cobalt],
-        'circle-radius': ['case', ['get', 'next'], 16, 13],
-        'circle-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1],
-        'circle-stroke-color': C.ink, 'circle-stroke-width': 2,
-        'circle-stroke-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1] } },
-      { id: 'plan-stop-num', type: 'symbol', source: 'plan-stops', layout: { 'text-field': ['get', 'n'], 'text-font': BOLD, 'text-size': 13.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
-        paint: { 'text-color': ['case', ['get', 'next'], C.ink, C.halo], 'text-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.7, 1] } },
     ],
   };
 }
 
-/** Required attribution for the tiles (shown on the map by map.js). */
+// ---------- Detailed Streets: MapTiler Streets v4, adapted (loaded by basemap.js) ----------
+
+// POI icons that would compete with the app's own places (only imported places are marked on the map),
+// and car-only ones (parking, fuel, charging). Sights, ATMs, exchange, pharmacies and toilets stay.
+const HIDDEN_LAYERS = new Set(['Food', 'Shopping', 'Accommodation', 'Mall', 'Transport', 'Parking special']);
+
+/** Local (Polish) names, as on Classic: Streets v4 prefers English on some labels ("Main Square" for Rynek Główny). */
+const localNames = (field) => JSON.parse(JSON.stringify(field).replaceAll('"name:en"', '"name"'));
+
+/**
+ * Streets v4 made strictly 2D and calm: no 3D building extrusions (the flat building layer continues at every zoom
+ * instead), none of the POI icons above, local names, and no camera (center, zoom, pitch) so a switch never moves the map.
+ */
+export function flatStreets(style) {
+  const layers = style.layers
+    .filter((l) => l.type !== 'fill-extrusion' && !HIDDEN_LAYERS.has(l.id))
+    .map((l) => {
+      if (l.layout?.['text-field']) l = { ...l, layout: { ...l.layout, 'text-field': localNames(l.layout['text-field']) } };
+      if (l.id !== 'Building') return l;
+      const { maxzoom, ...flat } = l; // Streets v4 hands buildings over to the 3D layer at z15
+      return flat;
+    });
+  const { maptiler_attribution: _, ...sources } = style.sources; // an attribution-only source with no tiles
+  return { version: 8, glyphs: style.glyphs, sprite: style.sprite, sources, layers };
+}
+
+// ---------- The app's own layers, the same on every base map ----------
+
+/** Filled in by map.js. A base map switch carries these sources over with their data (carryOverlays). */
+const overlaySources = () => ({
+  // GPS accuracy circle, the distance filter's circle and the active walking route.
+  accuracy: { type: 'geojson', data: EMPTY },
+  radius: { type: 'geojson', data: EMPTY },
+  route: { type: 'geojson', data: EMPTY },
+  // The daily plan: its planned legs (dashed, under the live route) and numbered stops (above the places).
+  'plan-route': { type: 'geojson', data: EMPTY },
+  'plan-stops': { type: 'geojson', data: EMPTY },
+  // Places closer than ~44 px merge into a numbered cluster until street level, so markers never pile up.
+  places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16 },
+});
+const OVERLAY_IDS = Object.keys(overlaySources());
+
+/** Adds the app's layers to a base map: position and routes under its first label layer, so street names stay readable; markers on top. */
+export function withOverlays(base) {
+  const i = base.layers.findIndex((l) => l.type === 'symbol');
+  const at = i < 0 ? base.layers.length : i;
+  return {
+    ...base,
+    sources: { ...base.sources, ...overlaySources() },
+    layers: [...base.layers.slice(0, at), ...UNDER_LABELS, ...base.layers.slice(at), ...ON_TOP],
+  };
+}
+
+/** MapLibre setStyle transformStyle: the next base map keeps the current overlay data (places, plan, route, position). */
+export function carryOverlays(previous, next) {
+  if (!previous) return next;
+  const sources = { ...next.sources };
+  for (const id of OVERLAY_IDS) if (previous.sources[id]) sources[id] = previous.sources[id];
+  return { ...next, sources };
+}
+
+const UNDER_LABELS = [
+  { id: 'accuracy', type: 'fill', source: 'accuracy', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.12 } },
+  { id: 'accuracy-edge', type: 'line', source: 'accuracy', paint: { 'line-color': C.cobalt, 'line-opacity': 0.35, 'line-width': 1 } },
+  { id: 'radius', type: 'fill', source: 'radius', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.05 } },
+  { id: 'radius-edge', type: 'line', source: 'radius', paint: { 'line-color': C.cobalt, 'line-opacity': 0.5, 'line-width': 1.5, 'line-dasharray': [2, 2] } },
+  { id: 'plan-route-line', type: 'line', source: 'plan-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-opacity': 0.6, 'line-width': width([12, 2.5], [16, 4.5], [19, 7]), 'line-dasharray': [1.2, 1.6] } },
+  { id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': width([12, 6], [16, 10], [19, 14]) } },
+  { id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.cobalt, 'line-width': width([12, 3], [16, 6], [19, 9]) } },
+];
+
+const ON_TOP = [
+  // Imported places, above everything else. Badge images are added by map.js (one per category).
+  { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': C.ink, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 21], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
+  { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
+  { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
+
+  // Planned stops: numbered in itinerary order. The next stop is marigold, done and skipped stops fade.
+  { id: 'plan-stop-circle', type: 'circle', source: 'plan-stops', paint: {
+    'circle-color': ['case', ['get', 'next'], C.marigold, ['==', ['get', 'status'], 'done'], C.pine, C.cobalt],
+    'circle-radius': ['case', ['get', 'next'], 16, 13],
+    'circle-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1],
+    'circle-stroke-color': C.ink, 'circle-stroke-width': 2,
+    'circle-stroke-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1] } },
+  { id: 'plan-stop-num', type: 'symbol', source: 'plan-stops', layout: { 'text-field': ['get', 'n'], 'text-font': BOLD, 'text-size': 13.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
+    paint: { 'text-color': ['case', ['get', 'next'], C.ink, C.halo], 'text-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.7, 1] } },
+];
+
+/** Required attribution for the Classic tiles (shown on the map by map.js). */
 export const MAP_ATTRIBUTION = [
   ['OpenFreeMap', 'https://openfreemap.org'],
   ['© OpenMapTiles', 'https://www.openmaptiles.org/'],
