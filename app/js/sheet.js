@@ -10,7 +10,7 @@ import { el, icon, categoryBadge, kindLabel, metresTo, toggleFavorite, toggleVis
 import { galleryStrip, openLightbox, photoUrl, thumbUrl } from './gallery.js';
 import { getMapRoot, setBottomInset, framePlace } from './map.js';
 import { hoursSummary } from './hours.js';
-import { askDay, addStop, defaultDay, dayLabel, getStops, tripDays } from './plan.js';
+import { askDay, addStop, defaultDay, activePlanDay, dayLabel, getStops, tripDays } from './plan.js';
 import { openMenu } from './menu.js';
 import { openShops } from './shops.js';
 import { visitSection } from './visit.js';
@@ -33,8 +33,10 @@ const safeUrl = (url) => (typeof url === 'string' && /^https?:\/\//i.test(url) ?
 const link = (href, label, iconName = 'ext') =>
   href && el('a', { class: 'text-link', href, target: '_blank', rel: 'noopener' }, el('span', { html: icon(iconName, 'i i--sm') }), label);
 
-/** 12 → "12 zł"; "20–40 zł per person" stays as written. */
-const fmtPrice = (value) => (typeof value === 'number' ? `${value} zł` : /zł|pln/i.test(value) ? value : `${value} zł`);
+/** 12 → "12 zł", "14–18" → "14–18 zł"; text such as "20–40 zł per person" or "Free entry" stays as written. */
+const fmtPrice = (value) => (typeof value === 'number' || /^[\d\s.,–-]+$/.test(value) ? `${value} zł` : value);
+/** Instagram reels among the sources get their own section; the rest stay in the "Sources" line. */
+const isReel = (src) => /instagram\.com\/(?:[\w.]+\/)?reels?\/[\w-]+/i.test(src.url || '');
 const fmtCount = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '')}k` : String(n));
 
 /** Recommended dishes, drinks or highlights. A photo opens the viewer (at its place in the gallery when it is part of it). */
@@ -66,7 +68,9 @@ function render() {
   const metres = metresTo(place);
   const fav = isFav(place.id);
   const visited = isVisited(place.id);
-  const { links, photos, items, sources } = place;
+  const { links, photos, items } = place;
+  const reels = place.sources.filter((src) => isReel(src) && safeUrl(src.url));
+  const sources = place.sources.filter((src) => !isReel(src));
   const instagram = safeUrl(links.instagram);
   const rating = Number.isFinite(place.rating) ? place.rating.toFixed(1) : null;
   const reviews = Number.isFinite(place.reviewCount) ? `${fmtCount(place.reviewCount)} reviews` : 'rating';
@@ -89,8 +93,8 @@ function render() {
       distCell, minsCell,
       rating && el('div', {}, el('b', { class: 'num' }, rating), el('span', { class: 'facts__star' }, el('span', { html: icon('star', 'i i--xs') }), reviews))),
     // A shopping centre's store directory (js/shops.js): in the always-visible part, so it is one tap from the map.
-    place.shops > 0 && el('button', { class: 'btn btn--menu btn--shops', type: 'button', onclick: () => openShops(place) },
-      el('span', { html: icon('shop') }), `Shops · ${place.shops}`, el('span', { class: 'btn--shops__go', html: icon('chev', 'i i--sm') })));
+    place.shops > 0 ? el('button', { class: 'btn btn--menu btn--shops', type: 'button', onclick: () => openShops(place) },
+      el('span', { html: icon('shop') }), `Shops · ${place.shops}`, el('span', { class: 'btn--shops__go', html: icon('chev', 'i i--sm') })) : '');
 
   const openNow = hoursSummary(place.hours);
   // Food and drink first under the category's title ("What to order"); highlights (sights, shows, photo tips) apart.
@@ -100,7 +104,8 @@ function render() {
   const section = (title, list) => list.length > 0 && el('section', { class: 'ps__section' }, el('h3', {}, title), itemList(list, photos));
   const events = sortEvents(eventsAt(place.id));
   const plannedOn = tripDays().filter((d) => getStops(d).some((s) => s.placeId === place.id));
-  const addToDay = () => askDay(defaultDay()).then((d) => { if (d) { addStop(d, place.id); toast(`Added to ${dayLabel(d)}`); } });
+  const addToDay = () => askDay(activePlanDay() ?? defaultDay()).then( // the day on the map is the one you are planning
+    (d) => { if (d) { addStop(d, place.id); toast(`Added to ${dayLabel(d)}`); } });
 
   more.replaceChildren(...[
     galleryStrip(photos),
@@ -116,6 +121,8 @@ function render() {
     events.length > 0 && el('section', { class: 'ps__section' }, el('h3', {}, events.length === 1 ? 'Event' : 'Events'), el('div', { class: 'evs' }, events.map((e) => eventCard(e)))),
     section(sub?.itemsTitle ?? category.itemsTitle ?? 'Recommended', others),
     section(sub?.highlightsTitle ?? category.highlightsTitle ?? 'Highlights', highlights),
+    reels.length > 0 && el('section', { class: 'ps__section' }, el('h3', {}, 'Instagram Reels'),
+      el('div', { class: 'links' }, reels.map((src) => link(src.url, src.label || 'Reel', 'instagram')))),
     place.notes && el('section', { class: 'ps__notes' }, el('h3', {}, 'My notes'), el('p', {}, place.notes)),
     el('button', { class: 'check-row', type: 'button', 'aria-pressed': String(visited), onclick: () => toggleVisit(place) },
       el('span', { class: 'box', html: icon('check') }),

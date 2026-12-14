@@ -26,18 +26,28 @@ function load() {
   return { favs: list(saved.favs), visited: list(saved.visited), recent: list(saved.recent), prefs: { ...saved.prefs }, plan: planOf(saved.plan) };
 }
 
-// Daily plan: { days: { 'YYYY-MM-DD': [{ id, placeId, time: 'HH:MM' | null, status }] } }.
-// `id` is the stop's own id (a place can be planned twice); `placeId` is the permanent place id.
+// Daily plan: { days: { 'YYYY-MM-DD': [{ id, placeId, time: 'HH:MM' | null, status, locked? }] }, opts: { 'YYYY-MM-DD': { start?, end?, undo? } } }.
+// `id` is the stop's own id (a place can be planned twice); `placeId` is the permanent place id; `locked` keeps the stop's
+// position when the route is optimized. `opts` holds each day's own settings (plan.js): where it starts ('home' | 'gps' |
+// 'first' | 'place:<id>') and ends ('home' | 'last' | 'place:<id>'), and the stop order from before an optimization.
+// Plans saved before `opts` and `locked` existed load unchanged and get the defaults.
 export const STOP_STATUSES = ['pending', 'arrived', 'done', 'skipped'];
+const isDate = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date);
+const pointOpt = (v, fixed) => (typeof v === 'string' && (fixed.includes(v) || /^place:./.test(v)) ? v : undefined);
 function planOf(saved) {
   const days = {};
   for (const [date, stops] of Object.entries(saved?.days ?? {})) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Array.isArray(stops)) continue;
+    if (!isDate(date) || !Array.isArray(stops)) continue;
     days[date] = stops
       .filter((s) => s && typeof s.id === 'string' && typeof s.placeId === 'string')
-      .map((s) => ({ id: s.id, placeId: s.placeId, time: typeof s.time === 'string' ? s.time : null, status: STOP_STATUSES.includes(s.status) ? s.status : 'pending' }));
+      .map((s) => ({ id: s.id, placeId: s.placeId, time: typeof s.time === 'string' ? s.time : null, status: STOP_STATUSES.includes(s.status) ? s.status : 'pending', ...(s.locked === true && { locked: true }) }));
   }
-  return { days };
+  const opts = {};
+  for (const [date, o] of Object.entries(saved?.opts ?? {})) {
+    if (!isDate(date) || !o || typeof o !== 'object') continue;
+    opts[date] = { start: pointOpt(o.start, ['home', 'gps', 'first']), end: pointOpt(o.end, ['home', 'last']), undo: Array.isArray(o.undo) ? o.undo.filter((id) => typeof id === 'string') : undefined };
+  }
+  return { days, opts };
 }
 
 const state = load();

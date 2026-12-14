@@ -23,7 +23,7 @@ Everything in `app/` is published on a **public** website (GitHub Pages). Only p
 | `reviewCount` | no | whole number | "1.2k reviews" under the rating. |
 | `price` | no | text or number | Price range: `"25–60 zł per person"`. A number is shown as "N zł". |
 | `notes` | no | text | Personal notes, shown in a "My notes" card. Line breaks are kept. These notes are public too. |
-| `sources` | no | list of `{ "label", "url" }` | Where the information came from. Small "Sources:" line. |
+| `sources` | no | list of `{ "label", "url" }` | Where the information came from. Small "Sources:" line. Instagram reel URLs (`/reel/`) are shown apart, in an "Instagram Reels" section; label them `Reel 1 · @handle`. |
 | `photos` | no | list of photo objects | Gallery. `photos[0]` is the cover. See below. |
 | `items` | no | list of item objects | Recommended dishes, drinks, products or highlights. See below. |
 | `menu` | no | menu key | The file `app/data/menus/<key>.json` (see **Menus**): shows **View menu**. Branches sharing one menu use the same key. Written by the `menu` command. |
@@ -82,8 +82,8 @@ Items of type `highlight` are listed apart, under the subcategory's or category'
 |---|---|---|
 | `cafe` | Cafés & Desserts | `coffee`, `bakery`, `desserts`, `hot-chocolate` |
 | `breakfast` | Breakfast & Brunch | `breakfast`, `brunch` |
-| `restaurant` | Restaurants | `steak`, `sushi`, `italian` |
-| `attraction` | Attractions & Sightseeing | `scenic` (Beautiful Places), `museum`, `experience` (Attractions & Experiences), `photo` (Photography Spots) |
+| `restaurant` | Restaurants | `steak`, `sushi`, `italian`, `polish`, `asian` |
+| `attraction` | Attractions & Sightseeing | `scenic` (Beautiful Places), `museum`, `experience` (Attractions & Experiences), `photo` (Photography Spots), `church` (Churches) |
 | `christmas` | Christmas | `market`, `seasonal` (Seasonal Events), `gem` (Christmas Hidden Gems) |
 | `nightlife` | Nightlife | `bar` (Bars & Cocktails), `romantic` (Romantic Evenings), `club` (Clubs & Parties) |
 | `shopping` | Shopping | `unique`, `mall` (Shopping Centers), `outlet` |

@@ -3491,6 +3491,14 @@
       {
         "label": "Google Maps",
         "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b148e8e3691:0x54c780cf1fec7ad7"
+      },
+      {
+        "label": "Reel 1 · @cukierniacichowscy",
+        "url": "https://www.instagram.com/reel/DUnIj3VjB-I/"
+      },
+      {
+        "label": "Reel 2 · @cukierniacichowscy",
+        "url": "https://www.instagram.com/reel/DbIIwppK2sH/"
       }
     ],
     "items": [
@@ -3507,6 +3515,12 @@
         "desc": "Pistachio-raspberry ice-cream dessert (summer menu, Jun 2026; may not be served in Dec). Past post: may not be available.",
         "price": 35,
         "link": "https://www.instagram.com/cukierniacichowscy/p/DZMiuJqqK8b/"
+      },
+      {
+        "name": "Kremówka",
+        "type": "dessert",
+        "desc": "Classic Polish cream cake.",
+        "price": 11
       }
     ],
     "photos": [
@@ -3719,6 +3733,14 @@
       {
         "label": "Google Maps",
         "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b5da641bc0d:0xf4136f8bcc8334f6"
+      },
+      {
+        "label": "Reel 1 · @noel_ciacho_i_kawa_2.0",
+        "url": "https://www.instagram.com/reel/Dfr9TvGRuAx/"
+      },
+      {
+        "label": "Reel 2 · @noel_ciacho_i_kawa_2.0",
+        "url": "https://www.instagram.com/reel/Df7pdl5oauW/"
       }
     ],
     "items": [
@@ -6575,6 +6597,14 @@
       {
         "label": "Google Maps",
         "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165b0ef4a476b1:0x6c0bd85bace01359"
+      },
+      {
+        "label": "Reel 1 · @charlotte_bistro",
+        "url": "https://www.instagram.com/reel/Dgap_1aKkg9/"
+      },
+      {
+        "label": "Reel 2 · @charlotte_bistro",
+        "url": "https://www.instagram.com/reel/DcTb2GfKPS4/"
       }
     ],
     "items": [
@@ -8255,6 +8285,14 @@
       {
         "label": "Google Maps",
         "url": "https://www.google.com/maps/place/data=!4m2!3m1!1s0x47165be1da92142f:0x106eb0184229f911"
+      },
+      {
+        "label": "Reel 1 · @charlotte_bistro",
+        "url": "https://www.instagram.com/reel/Dgap_1aKkg9/"
+      },
+      {
+        "label": "Reel 2 · @charlotte_bistro",
+        "url": "https://www.instagram.com/reel/DcTb2GfKPS4/"
       }
     ],
     "items": [
@@ -8966,7 +9004,7 @@
     "rating": 4.7,
     "reviewCount": 1536,
     "price": "≈188 zł per person (est.: 300 g ribeye, side, sauce; no drinks)",
-    "notes": "The most detailed independent praise of any candidate (Dec 2026). Order bone-in entrecôte or tomahawk for value; ask for rare and finish it on the stone. Ageing method (dry/wet) and origin not stated on the menu. Reserve on TheFork.",
+    "notes": "The most detailed independent praise of any candidate (Dec 2026). Order bone-in entrecôte or tomahawk for value; ask for rare and finish it on the stone. Ageing method (dry/wet) and origin not stated on the menu. Reserve on TheFork.\nThe steak boards (1.2–1.6 kg) come with a hot lava stone to finish the meat to your liking at the table. Book well ahead for Dec 15–19.",
     "sources": [
       {
         "label": "Official menu",
@@ -8979,6 +9017,14 @@
       {
         "label": "Instagram (official)",
         "url": "https://www.instagram.com/mrjerry_krakow/"
+      },
+      {
+        "label": "Reel 1 · @mrjerry_krakow",
+        "url": "https://www.instagram.com/reel/DgFrR2MRLXh/"
+      },
+      {
+        "label": "Reel 2 · @mrjerry_krakow",
+        "url": "https://www.instagram.com/reel/DgZ4Q-7RavY/"
       }
     ],
     "items": [
@@ -9654,6 +9700,14 @@
       {
         "label": "Instagram: @pedropecego",
         "url": "https://www.instagram.com/pedropecego/reel/DZcalHTvay7/"
+      },
+      {
+        "label": "Reel 1 · @hanasushikrakow",
+        "url": "https://www.instagram.com/reel/DegfQSOgN6g/"
+      },
+      {
+        "label": "Reel 2 · @hanasushikrakow",
+        "url": "https://www.instagram.com/reel/DgcUqaVwd3x/"
       }
     ],
     "items": [
@@ -11000,6 +11054,10 @@
       {
         "label": "Gość Krakowski (route)",
         "url": "https://krakow.gosc.pl/doc/1403506.Ludowa-koleda-na-rynku"
+      },
+      {
+        "label": "Museum of Kraków: Town Hall Tower",
+        "url": "https://muzeumkrakowa.pl/en/branches/town-hall-tower"
       }
     ],
     "items": [
@@ -11013,6 +11071,16 @@
         "type": "highlight",
         "desc": "From the monument plinth area, facing east to north-east toward the Mariacki towers. For a second frame, walk to the north-east corner by ul. Floriańska and shoot back south-west at the Sukiennice facade.",
         "link": "https://www.instagram.com/p/DgxKLO8NI2p/"
+      },
+      {
+        "name": "Adam Mickiewicz monument",
+        "type": "highlight",
+        "desc": "The classic meeting point at the centre of the square."
+      },
+      {
+        "name": "Wieża Ratuszowa (Town Hall Tower)",
+        "type": "highlight",
+        "desc": "The Gothic tower on the square. Its museum and viewing platform are likely closed in winter (Museum of Kraków lists the branch as temporarily closed); see it from outside."
       }
     ],
     "visit": true,
@@ -11757,6 +11825,11 @@
         "type": "highlight",
         "desc": "From the Old Synagogue end, facing north along Szeroka.",
         "link": "https://www.instagram.com/p/DgeqncRo2aE/"
+      },
+      {
+        "name": "Plac Nowy",
+        "type": "highlight",
+        "desc": "Kazimierz's social hub, known for its Okrąglak and late-night zapiekanki."
       }
     ],
     "visit": true,
@@ -12223,7 +12296,7 @@
     },
     "hours": "Tue–Sun 10:00–18:00 · Mon closed",
     "price": "30 zł per adult · 60 zł for two",
-    "notes": "Snowy Japanese prints in December, a calm and beautiful indoor date, and a view of Wawel across the river. One 30 PLN ticket covers everything, and it is free on Tuesday.\nWhere: Main entrance on ul. Konopnickiej, across the Vistula from Wawel (cross the Dębnicki bridge or walk along the boulevard).",
+    "notes": "Snowy Japanese prints in December, a calm and beautiful indoor date, and a view of Wawel across the river. One 30 PLN ticket covers everything, and it is free on Tuesday.\nWhere: Main entrance on ul. Konopnickiej, across the Vistula from Wawel (cross the Dębnicki bridge or walk along the boulevard).\nCafé Manggha (inside, same entrance, @cafemanggha): Museum café inside Manggha with Japanese teishoku breakfasts and lunches, vegan sets, Japanese teas and a terrace facing the Vistula and Wawel. Café hours Tue–Sun 10:00–18:00.",
     "sources": [
       {
         "label": "Manggha home",
@@ -12236,6 +12309,26 @@
       {
         "label": "Temporary exhibitions",
         "url": "https://manggha.pl/en/temporary-exhibitions"
+      },
+      {
+        "label": "Manggha café page",
+        "url": "https://manggha.pl/en/cafe-manggha-en"
+      },
+      {
+        "label": "Spinach guide (menu, prices, rating)",
+        "url": "https://spinach.guide/venues/cafe-manggha-61/"
+      },
+      {
+        "label": "Photon/OSM geocode",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @cafemanggha",
+        "url": "https://www.instagram.com/reel/DfQIL27JkmQ/"
+      },
+      {
+        "label": "Reel 2 · @cafemanggha",
+        "url": "https://www.instagram.com/reel/DgvU6VMx-zD/"
       }
     ],
     "items": [
@@ -12243,6 +12336,34 @@
         "name": "Kawase Hasui: Whispers of Rain, Silence of Snow",
         "type": "highlight",
         "desc": "Japanese winter woodblock prints, 29 Nov 2026 – 28 Feb 2027; included in the ticket."
+      },
+      {
+        "name": "Tofu breakfast set",
+        "type": "dish",
+        "desc": "Miso soup, rice, sides.",
+        "price": 36
+      },
+      {
+        "name": "Tofu set menu",
+        "type": "dish",
+        "desc": "Teishoku set.",
+        "price": 47
+      },
+      {
+        "name": "Soba noodles with eggplant",
+        "type": "dish",
+        "price": 29
+      },
+      {
+        "name": "Vegan mousse with cherries",
+        "type": "dessert",
+        "price": 26
+      },
+      {
+        "name": "Matcha latte",
+        "type": "drink",
+        "desc": "Hot or iced, can be vegan.",
+        "price": 22
       }
     ],
     "visit": true,
@@ -12289,6 +12410,9 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawase_Hasui_(1930s)_Evening_of_Ushibori.jpg",
         "hash": "04898b256bca3c6f"
       }
+    ],
+    "also": [
+      "cafe"
     ]
   },
   {
@@ -12391,12 +12515,12 @@
       "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.06201,19.93778",
       "reservation": "https://bilety.mhk.pl/rezerwacja/wydarzenie.html?idl=20"
     },
-    "hours": "Mon 10:00–19:00 · Tue 10:00–15:00 · Wed–Thu 10:00–19:00 · Fri–Sun 10:00–20:00 · Dec 18 10:00–14:00 (last entry 75 min before closing)",
+    "hours": "Mon 10:00–19:00 · Tue 10:00–15:00 · Wed–Thu 10:00–19:00 · Fri–Sun 10:00–20:00 · Dec 18 10:00–14:00 · Dec 24–25 closed · Dec 26 10:00–18:00 · Dec 31 10:00–15:00 (last entry 75 min before closing)",
     "price": "45 zł per adult · 90 zł for two",
-    "notes": "Kraków's most immersive history museum, right under the Christmas market. It's a great warm hour on a cold day.\nWhere: Entrance on the north (Rynek) side of the Sukiennice (Cloth Hall).",
+    "notes": "Kraków's most immersive history museum, right under the Christmas market. It's a great warm hour on a cold day.\nWhere: Entrance on the north (Rynek) side of the Sukiennice (Cloth Hall).\nDecember: Tue Dec 15 closes at 15:00, Fri Dec 18 at 14:00; closed Dec 24–25. Tuesday is the museum's free-admission day (limited tickets).",
     "sources": [
       {
-        "label": "Branch page",
+        "label": "Muzeum Krakowa - Rynek Underground branch page (hours, closures, prices)",
         "url": "https://muzeumkrakowa.pl/en/branches/rynek-underground"
       }
     ],
@@ -12443,6 +12567,18 @@
         "caption": "Medieval-style wooden cart on the reconstructed cobbled street",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cart_-_Rynek_Underground_(9159113128).jpg",
         "hash": "c792f94c96c5a451"
+      }
+    ],
+    "items": [
+      {
+        "name": "Excavated medieval trade stalls and streets",
+        "type": "highlight",
+        "desc": "The original archaeological route under the Cloth Hall."
+      },
+      {
+        "name": "Holograms and projections",
+        "type": "highlight",
+        "desc": "Multimedia installations that tell the story of medieval merchants."
       }
     ]
   },
@@ -15179,5 +15315,4426 @@
       "website": "https://krakow.factory.pl/pl"
     },
     "shops": 93
+  },
+  {
+    "id": "sukiennice",
+    "name": "Sukiennice",
+    "category": "attraction",
+    "subcategory": "museum",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "Rynek Główny 1/3, 31-042 Kraków",
+    "lat": 50.0617,
+    "lng": 19.93735,
+    "desc": "The Renaissance Cloth Hall in the middle of the square: souvenir and amber stalls on the ground floor, and upstairs the National Museum's Gallery of 19th-century Polish Art.",
+    "hours": "Tue–Sun 10:00–18:00 · Mon closed",
+    "price": "Gallery: 35 zł normal · 25 zł reduced · 70 zł family · 1 zł ages 7–26 (stalls and arcades free)",
+    "links": {
+      "website": "https://mnk.pl/en/branch/mnk-the-sukiennice",
+      "reservation": "https://mnk.pl/en/branch/mnk-the-sukiennice/tickets-information",
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.0617,19.93735"
+    },
+    "notes": "December: no closures announced. Last entry 20 min before closing.\nCheck before going: some sites mention free entry on Tuesdays, but the museum's ticket page does not.",
+    "sources": [
+      {
+        "label": "MNK Sukiennice tickets and hours",
+        "url": "https://mnk.pl/en/branch/mnk-the-sukiennice/tickets-information"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Gallery of 19th-century Polish Art",
+        "type": "highlight",
+        "desc": "Polish Romantic and historical painting, including Matejko, on the first floor."
+      },
+      {
+        "name": "Ground-floor souvenir stalls",
+        "type": "highlight",
+        "desc": "Amber, wood carvings, wool and gifts under the vaulted trading hall."
+      },
+      {
+        "name": "Audioguide",
+        "type": "highlight",
+        "desc": "Rental 12 zł.",
+        "price": 12
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/sukiennice/01-2075520a.webp",
+        "credit": "Chris Olszewski · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Sukiennice (Cloth Hall) lit up at night on Rynek Główny",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sukiennice_at_night,_Krak%C3%B3w,_2024,_03.jpg",
+        "hash": "2075520adc7c77cf"
+      },
+      {
+        "src": "photos/sukiennice/02-d5d2acc6.webp",
+        "credit": "Andrzej Otrębski · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Sukiennice and the Christmas tree on Rynek Główny in the evening fog",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_Sukiennice_1.jpg",
+        "hash": "d5d2acc654864b6f"
+      },
+      {
+        "src": "photos/sukiennice/03-b17127af.webp",
+        "credit": "Jeremiah Z. Cockroach · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The arcaded hall of the Sukiennice with stalls and Christmas decorations",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cloth_Hall_(Sukiennice)_interior,_3_Main_Market_Square,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "b17127af652ed7dd"
+      },
+      {
+        "src": "photos/sukiennice/04-7330e7b0.webp",
+        "credit": "Pudelek (Marcin Szala) · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "A room of the Gallery of 19th-Century Polish Art in the Sukiennice",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galeria_Sztuki_Polskiej_XIX_wieku_w_Sukiennicach_-_sala_Bacciarellego.jpg",
+        "hash": "7330e7b0ea14629a"
+      },
+      {
+        "src": "photos/sukiennice/05-aa3fc852.webp",
+        "credit": "Kgbo · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Horse-drawn carriages in front of the Sukiennice at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Town_Market_Square_in_Krak%C3%B3w_at_night,_2023,_04.jpg",
+        "hash": "aa3fc852e1449ec2"
+      }
+    ]
+  },
+  {
+    "id": "brama-florianska",
+    "name": "Brama Floriańska",
+    "category": "attraction",
+    "subcategory": "photo",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "ul. Floriańska, 31-021 Kraków",
+    "lat": 50.06486,
+    "lng": 19.94135,
+    "desc": "The Gothic gate tower that closes the north end of Floriańska Street, the last surviving of the medieval city's gates with its adjoining walls.",
+    "price": "Free to see",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.06486,19.94135"
+    },
+    "notes": "December: Floriańska is lit with Christmas lights; the walls and gate area connect to the Pijarska art display and the Barbakan.\nBooking: Not needed\nAllow: 10–15 min\nBest time: Evening, shooting south along the lit street.",
+    "sources": [
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "In Your Pocket: Pijarska Art Market",
+        "url": "https://www.inyourpocket.com/krakow/pijarska-art-market_165248v"
+      }
+    ],
+    "items": [
+      {
+        "name": "Walk through the gate",
+        "type": "highlight",
+        "desc": "Continue to the Barbakan and the Planty."
+      },
+      {
+        "name": "Pijarska wall display",
+        "type": "highlight",
+        "desc": "Paintings hung on the walls just west of the gate."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/brama-florianska/01-cf9f21be.webp",
+        "credit": "Fotoomnia · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "St. Florian's Gate (Brama Floriańska) under a blue sky",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brama_Florianska_Krakow.jpg",
+        "hash": "cf9f21bea39419c8"
+      },
+      {
+        "src": "photos/brama-florianska/02-72318d6b.webp",
+        "credit": "Polar123 · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "Brama Floriańska glowing at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w,_Brama_Floria%C5%84ska,_03.JPG",
+        "hash": "72318d6b258de2ff"
+      },
+      {
+        "src": "photos/brama-florianska/03-1850ba68.webp",
+        "credit": "Scotch Mist · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Brama Floriańska with the city walls and the open-air cafes on ul. Pijarska",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florian_Gate_01.jpg",
+        "hash": "1850ba68850e69d5"
+      },
+      {
+        "src": "photos/brama-florianska/04-1c5546b5.webp",
+        "credit": "Scotch Mist · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Florian Gate tower and the defensive walls beside it",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florian_Gate_20.jpg",
+        "hash": "1c5546b55d1f9ec1"
+      },
+      {
+        "src": "photos/brama-florianska/05-5b4c82cb.webp",
+        "credit": "Laima Gūtmane · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "Looking up ul. Floriańska towards Brama Floriańska",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brama_Floria%C5%84ska_Krakow_-_panoramio.jpg",
+        "hash": "5b4c82cb5975bf9b"
+      }
+    ]
+  },
+  {
+    "id": "barbakan",
+    "name": "Barbakan",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Basztowa, Kraków",
+    "lat": 50.06547,
+    "lng": 19.94164,
+    "desc": "A round 15th-century brick fortress just outside the Floriańska Gate, the best-preserved barbican in Europe.",
+    "price": "22 zł normal · 16 zł reduced · 44 zł family; combined 'Kraków Średniowieczny' ticket 64 / 56 zł (official, branch closed)",
+    "links": {
+      "website": "https://www.muzeumkrakowa.pl/en/branches/barbican",
+      "instagram": "https://www.instagram.com/muzeumkrakowa/",
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.06547,19.94164"
+    },
+    "notes": "December: Likely CLOSED to enter: the Museum of Kraków lists it as 'temporarily closed' (a Aug 2026 notice mentions partial renovation) and an independent source gives a season of May–Oct. The exterior can be seen free at any time.\nBooking: N/A while closed\nAllow: 10 min outside; 30–40 min inside when open\nBest time: Dusk, lit from below.\nCheck before going: Museum of Kraków +48 12 426 50 60 (renovation or seasonal closure).",
+    "sources": [
+      {
+        "label": "Museum of Kraków: Barbican",
+        "url": "https://www.muzeumkrakowa.pl/en/branches/barbican"
+      },
+      {
+        "label": "Museum of Kraków opening hours and ticket prices",
+        "url": "https://muzeumkrakowa.pl/godziny-otwarcia-i-ceny-biletow"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "Reel 1 · @muzeumkrakowa",
+        "url": "https://www.instagram.com/reel/DgzFqbySrc6/"
+      },
+      {
+        "label": "Reel 2 · @muzeumkrakowa",
+        "url": "https://www.instagram.com/reel/Dgfe8h5O-pP/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Exterior of the Barbican",
+        "type": "highlight",
+        "desc": "Photograph the walls, seven turrets and moat line from the Planty."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/barbakan/01-9585347e.webp",
+        "credit": "Kgbo · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Kraków Barbican (Barbakan), the Gothic brick fortification",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbakan,_Krak%C3%B3w,_Poland,_2022.jpg",
+        "hash": "9585347e66f2d038"
+      },
+      {
+        "src": "photos/barbakan/02-285821f8.webp",
+        "credit": "Gswito · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Barbakan at dawn with warm light on the street",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barbakan_przed_wschodem_s%C5%82o%C5%84ca.jpg",
+        "hash": "285821f81cd8ae5a"
+      },
+      {
+        "src": "photos/barbakan/03-690a3f79.webp",
+        "credit": "Damir-zg · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "View through the Barbakan gateway arch at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow-PL-(Barbakan)-damir-zg.jpg",
+        "hash": "690a3f79a62e709b"
+      },
+      {
+        "src": "photos/barbakan/04-9c52f91b.webp",
+        "credit": "Marcin Konsek · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Barbakan's round brick walls and seven turrets",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Krak%C3%B3w,_Barbakan_02.jpg",
+        "hash": "9c52f91b8f381cbd"
+      },
+      {
+        "src": "photos/barbakan/05-f83375a4.webp",
+        "credit": "marek7400 · CC BY 3.0 (Wikimedia Commons)",
+        "caption": "The covered wall walk inside the Barbakan",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w-Barbakan_i_Mury_Miejskie_12_-_panoramio.jpg",
+        "hash": "f83375a481685f8f"
+      },
+      {
+        "src": "photos/barbakan/06-733ce7d4.webp",
+        "credit": "Bornholm · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A keyhole-shaped loophole in the Barbakan wall",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Barbakan_strzelnica_kluczowa.jpg",
+        "hash": "733ce7d416643683"
+      },
+      {
+        "src": "photos/barbakan/07-d55dceef.webp",
+        "credit": "Museum of Kraków website, used with permission",
+        "caption": "The red-brick towers of the Barbakan seen from the courtyard",
+        "sourceUrl": "https://muzeumkrakowa.pl/oddzialy/barbakan",
+        "hash": "d55dceeff0102f6d"
+      }
+    ]
+  },
+  {
+    "id": "ulica-pijarska",
+    "name": "Ulica Pijarska",
+    "category": "attraction",
+    "subcategory": "photo",
+    "also": [
+      "shopping/unique"
+    ],
+    "address": "ul. Pijarska, 31-015 Kraków",
+    "lat": 50.06479,
+    "lng": 19.94004,
+    "desc": "Local painters hang framed works directly on the medieval city walls between the Floriańska Gate and the Carpenters' Tower.",
+    "price": "Free to browse",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.06479,19.94004"
+    },
+    "notes": "December: said to run daily, including in winter.\nBooking: Not needed\nAllow: 15–20 min\nBest time: Dry daytime hours; weather-dependent.\nCheck before going: artists may not be out in cold or rainy weather.",
+    "sources": [
+      {
+        "label": "In Your Pocket: Pijarska Art Market",
+        "url": "https://www.inyourpocket.com/krakow/pijarska-art-market_165248v"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Paintings on the city walls",
+        "type": "highlight",
+        "desc": "Cityscapes and Kraków views by local artists, bought directly from them."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-pijarska/01-97638878.webp",
+        "credit": "Maksym Kozlenko · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Paintings displayed along the city walls on ul. Pijarska",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-05-31_Pijarska_Street_in_Krak%C3%B3w.jpg",
+        "hash": "9763887819a7c868"
+      },
+      {
+        "src": "photos/ulica-pijarska/02-5547128c.webp",
+        "credit": "Maksym Kozlenko · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Ul. Pijarska with the open-air art display on the walls",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-05-29_Ulica_Pijarska,_Krak%C3%B3w_1.jpg",
+        "hash": "5547128cb56bbd3e"
+      },
+      {
+        "src": "photos/ulica-pijarska/03-93b7e754.webp",
+        "credit": "Maksym Kozlenko · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Art hung on the medieval walls beside Brama Floriańska",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-07-04_Pijarska_Street_in_Krak%C3%B3w.jpg",
+        "hash": "93b7e7542cd29957"
+      },
+      {
+        "src": "photos/ulica-pijarska/04-b3ac8f5a.webp",
+        "credit": "Tonący rekin · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "Close-up of paintings for sale on the city walls",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mury_miejskie_04tr.JPG",
+        "hash": "b3ac8f5a9b1593ff"
+      },
+      {
+        "src": "photos/ulica-pijarska/05-158da405.webp",
+        "credit": "Kgbo · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Visitors browsing the wall gallery on ul. Pijarska",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Old_Town,_2023,_05.jpg",
+        "hash": "158da405e2486956"
+      }
+    ]
+  },
+  {
+    "id": "zamek-krolewski-na-wawelu",
+    "name": "Zamek Królewski na Wawelu",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "Wawel 5, 31-001 Kraków",
+    "lat": 50.05441,
+    "lng": 19.93602,
+    "desc": "Poland's royal castle with its Renaissance arcaded courtyard, State Rooms, Royal Private Apartments, Crown Treasury and Armoury. Each exhibition has its own timed ticket.",
+    "hours": "Tue–Sun 9:00–17:00 · Mon 10:00–16:00 · Dec 18 9:00–15:00 · Dec 24–25 closed (Mon: free entry to selected exhibitions only)",
+    "price": "Castle 1st+2nd floor 95 / 71 zł (with audioguide) · One floor 57 / 43 zł · Treasury or Armoury 47 / 35 zł · Underground 47 / 35 zł · Wawel for Enthusiasts 199 / 149 zł",
+    "links": {
+      "website": "https://wawel.krakow.pl",
+      "reservation": "https://bilety.wawel.krakow.pl",
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.05441,19.93602"
+    },
+    "notes": "December: Fri 18 Dec: castle open until 15:00, ticket office until 14:30. 24–25 Dec closed; 26 Dec only Castle Underground; 31 Dec only 2nd floor and Treasury. Temporary: Anna Jagiellon (to 14 Feb), Bernini at Wawel (to 6 Jan), Vermeer at Wawel (from 27 Nov, Bird Room), Enlightened and Silk and Splendor (from 20 Nov); Between the Walls to 30 Dec. Light shows only 28–30 Dec.\nGood to know: Monday free entry covers selected rooms only and is limited in number. Prices are from the official site; confirm when buying.",
+    "sources": [
+      {
+        "label": "Wawel exhibitions, hours and tickets (official)",
+        "url": "https://wawel.krakow.pl/en/exhibitions"
+      },
+      {
+        "label": "Wawel Christmas / New Year changes (official)",
+        "url": "https://wawel.krakow.pl/en/merry-christmas-and-happy-new-year-1"
+      },
+      {
+        "label": "Wawel Christmas and New Year",
+        "url": "https://wawel.krakow.pl/en/merry-christmas-and-happy-new-year-1"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Castle Second Floor: State Rooms",
+        "type": "highlight",
+        "desc": "Tapestries, Ottoman tents and the Bernini and Vermeer exhibitions."
+      },
+      {
+        "name": "Royal Private Apartments",
+        "type": "highlight",
+        "desc": "First floor; 57 / 43 zł.",
+        "price": 57
+      },
+      {
+        "name": "Crown Treasury and Armoury",
+        "type": "highlight",
+        "desc": "47 / 35 zł each.",
+        "price": 47
+      },
+      {
+        "name": "Castle Underground (Lost Wawel)",
+        "type": "highlight",
+        "desc": "Open even on 26 Dec; 47 / 35 zł.",
+        "price": 47
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/zamek-krolewski-na-wawelu/01-3680aa59.webp",
+        "credit": "Dennis G. Jarvis · CC BY-SA 2.0 (Wikimedia Commons)",
+        "caption": "The Renaissance arcaded courtyard of Wawel Royal Castle",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poland-01788_-_Courtyard_(32000957141).jpg",
+        "hash": "3680aa590e6d420e"
+      },
+      {
+        "src": "photos/zamek-krolewski-na-wawelu/02-a0e241c3.webp",
+        "credit": "Macckey49 · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Wawel Royal Castle and Cathedral lit up at night on the hill above the Vistula",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zamek_Kr%C3%B3lewski_na_Wawelu_(noc%C4%85).jpg",
+        "hash": "a0e241c34022d840"
+      },
+      {
+        "src": "photos/zamek-krolewski-na-wawelu/03-f93ac3bc.webp",
+        "credit": "Bornholm · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Senators' Hall (Sala Senatorska) with its tapestries and coffered ceiling",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawel_Sala_Senatorska.jpg",
+        "hash": "f93ac3bce0894571"
+      },
+      {
+        "src": "photos/zamek-krolewski-na-wawelu/04-9c84afc3.webp",
+        "credit": "Zala · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A State Room with a large painting, carved chairs and gilded lamps",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Wawel_komnaty_kr%C3%B3lewskie_12.jpg",
+        "hash": "9c84afc3e112b6ad"
+      },
+      {
+        "src": "photos/zamek-krolewski-na-wawelu/05-aa31c2fa.webp",
+        "credit": "Zala · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Ornate stucco ceiling in the Royal Chambers at Wawel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Wawel_komnaty_kr%C3%B3lewskie_04.jpg",
+        "hash": "aa31c2fa4fa83bdc"
+      }
+    ]
+  },
+  {
+    "id": "katedra-wawelska",
+    "name": "Katedra Wawelska",
+    "category": "attraction",
+    "subcategory": "church",
+    "also": [
+      "attraction/museum"
+    ],
+    "address": "Wawel 3, 31-001 Kraków",
+    "lat": 50.05465,
+    "lng": 19.93546,
+    "desc": "The coronation church of Polish kings: royal tombs, the Sigismund Chapel and the Sigismund Bell tower, sold on a separate ticket from the castle.",
+    "hours": "Mon–Sat 9:00–16:30 · Sun 12:30–16:30",
+    "links": {
+      "website": "https://www.katedra-wawelska.pl",
+      "reservation": "https://bilety-wawel.pl",
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.05465,19.93546"
+    },
+    "notes": "December: Official page lists no December closures, but Dec 24–25 will be Christmas Eve/Day: check katedra-wawelska.pl before going. Cathedral Museum Mon–Sat 9:00–17:00 (closed Sun).\nBooking: Recommended: online tickets at bilety-wawel.pl (queue-free); separate from the castle.\nAllow: 1 h with tombs and bell tower\nBest time: Morning\nCheck before going: cathedral ticket prices, and whether the Sigismund Bell tower is open in winter.",
+    "sources": [
+      {
+        "label": "Wawel Cathedral visiting hours (official)",
+        "url": "https://www.katedra-wawelska.pl"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Royal Tombs",
+        "type": "highlight",
+        "desc": "Crypt of kings and national heroes."
+      },
+      {
+        "name": "Sigismund Bell",
+        "type": "highlight",
+        "desc": "The famous bell on the tower, with views of the city."
+      },
+      {
+        "name": "Cathedral Museum",
+        "type": "highlight",
+        "desc": "Treasury and relics, Mon–Sat to 17:00."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/katedra-wawelska/01-db333359.webp",
+        "credit": "Sdkb · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Wawel Cathedral with the golden dome of the Sigismund Chapel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawel_Cathedral_in_October_2026.jpg",
+        "hash": "db3333599763981b"
+      },
+      {
+        "src": "photos/katedra-wawelska/02-7185943f.webp",
+        "credit": "Franek Vetulani · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "Wawel Cathedral towers and chapel domes in winter light",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katedra_wawelska_w_lutym_2026_r._02.jpg",
+        "hash": "7185943fd69e5779"
+      },
+      {
+        "src": "photos/katedra-wawelska/03-427b6b72.webp",
+        "credit": "Zala · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Wawel Cathedral lit up at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_Wawel_katedra_noc_01.jpg",
+        "hash": "427b6b72f13aeba4"
+      },
+      {
+        "src": "photos/katedra-wawelska/04-8b8f0d34.webp",
+        "credit": "Ingo Mehling · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The gilded dome of the Sigismund Chapel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawel_-_Sigismund_Chapel.jpg",
+        "hash": "8b8f0d34d726396c"
+      },
+      {
+        "src": "photos/katedra-wawelska/05-7e92371f.webp",
+        "credit": "Olliebailie · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The nave and high altar of Wawel Cathedral",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Wawel_Cathedral_-_20240418010646.jpg",
+        "hash": "7e92371f718da905"
+      },
+      {
+        "src": "photos/katedra-wawelska/06-fa661203.webp",
+        "credit": "Jorge Láscar · CC BY 2.0 (Wikimedia Commons)",
+        "caption": "The black marble Vasa Chapel inside Wawel Cathedral",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vasa_Chapel,_Wawel_Cathedral.jpg",
+        "hash": "fa6612032c628b43"
+      }
+    ]
+  },
+  {
+    "id": "bazylika-mariacka",
+    "name": "Bazylika Mariacka",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "Plac Mariacki 5, 31-042 Kraków",
+    "lat": 50.06165,
+    "lng": 19.93945,
+    "desc": "The Gothic brick basilica on the square, famous for Veit Stoss's carved altarpiece and the hourly bugle call from its taller tower.",
+    "hours": "Mon–Sat 11:30–18:00 · Sun 14:00–18:00",
+    "price": "20 zł regular · 10 zł reduced (students 7–26, seniors 65+)",
+    "links": {
+      "website": "https://mariacki.com/en/",
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.06165,19.93945"
+    },
+    "notes": "December: Altarpiece opens 11:50 Mon–Sat and 14:10 Sun/holidays; on some Sundays and feast days there is no opening ceremony. The official page does not state 24–26 Dec hours: check mariacki.com. Midnight Mass is a service (not a tourist visit). Hejnał plays hourly from the tower. Tower visits (Apr–Oct) are not available in winter.\nGood to know: the bell and bugle towers are probably not open in winter.",
+    "sources": [
+      {
+        "label": "St. Mary's Basilica visiting hours (official)",
+        "url": "https://mariacki.com/en/?p=6990"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Veit Stoss altarpiece",
+        "type": "highlight",
+        "desc": "The largest Gothic altarpiece in Europe."
+      },
+      {
+        "name": "Hejnał mariacki",
+        "type": "highlight",
+        "desc": "Played hourly from the tower and ending abruptly."
+      },
+      {
+        "name": "Blue ceiling of the nave",
+        "type": "highlight",
+        "desc": "Polychrome interior by Matejko."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/bazylika-mariacka/01-fc2d5dc8.webp",
+        "credit": "Аимаина хикари · CC0 (Wikimedia Commons)",
+        "caption": "St. Mary's Basilica above the Christmas market on Rynek Główny at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bazylika_Mariacka_w_Krakowie_08.jpg",
+        "hash": "fc2d5dc8ffdc4144"
+      },
+      {
+        "src": "photos/bazylika-mariacka/02-f722d339.webp",
+        "credit": "Аимаина хикари · CC0 (Wikimedia Commons)",
+        "caption": "Horse-drawn carriages and a Christmas tree beside St. Mary's Basilica at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bazylika_Mariacka_w_Krakowie_09.jpg",
+        "hash": "f722d33954ab6efe"
+      },
+      {
+        "src": "photos/bazylika-mariacka/03-23762ff0.webp",
+        "credit": "Andrzej Otrębski · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "St. Mary's Basilica and the Christmas tree glowing in the evening fog",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_Kosciol_Mariacki_2.jpg",
+        "hash": "23762ff01be3becf"
+      },
+      {
+        "src": "photos/bazylika-mariacka/04-3027f2bf.webp",
+        "credit": "Gerd Eichmann · CC BY 4.0 (Wikimedia Commons)",
+        "caption": "The Veit Stoss altarpiece in St. Mary's Basilica",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakau-Marienkirche-Veit_Stoss-Altar-02-Festtagsseite-2014-gje.jpg",
+        "hash": "3027f2bf6bfc4eca"
+      },
+      {
+        "src": "photos/bazylika-mariacka/05-822f95a7.webp",
+        "credit": "Silar · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The chancel and Veit Stoss high altar of St. Mary's Basilica",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:02015_Krakauer_Hochaltar_von_Veit_Sto%C3%9F,_am_Fest_Mari%C3%A4_Himmelfahrt_0608.JPG",
+        "hash": "822f95a7abe4fe77"
+      },
+      {
+        "src": "photos/bazylika-mariacka/06-b12e62a2.webp",
+        "credit": "Ingo Mehling · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The two towers of St. Mary's Basilica against a blue sky",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_-_St.Mary_Basilica_-_top_of_towers.jpg",
+        "hash": "b12e62a25271bc0a"
+      }
+    ]
+  },
+  {
+    "id": "kosciol-sw-piotra-i-pawla",
+    "name": "Kościół św. Piotra i Pawła",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "ul. Grodzka 54, 31-001 Kraków",
+    "lat": 50.05693,
+    "lng": 19.93906,
+    "desc": "Kraków's first Baroque church, with statues of the twelve apostles along the fence and regular evening concerts.",
+    "price": "Free to enter; concerts ticketed",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.05693,19.93906"
+    },
+    "notes": "December: a daily 20:00 concert and Christmas concerts are listed on ebilet.pl.\nBooking: Concerts: book via ebilet.pl\nAllow: 20–30 min; concerts 1 h\nCheck before going: visiting hours and the December concert programme.",
+    "sources": [
+      {
+        "label": "Ebilet: Kościół św. Piotra i Pawła",
+        "url": "https://www.ebilet.pl/miejsce/kosciol-sw-piotra-i-pawla-w-krakowie"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Twelve apostles statues",
+        "type": "highlight",
+        "desc": "Along the street fence."
+      },
+      {
+        "name": "Evening concert",
+        "type": "highlight",
+        "desc": "Classical concerts, listed daily at 20:00 on ebilet.pl; check the December dates."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/01-cfa5255c.webp",
+        "credit": "Ken Eckert · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Church of Saints Peter and Paul on ul. Grodzka at dusk",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_Church,_Krakow.jpg",
+        "hash": "cfa5255cede33e80"
+      },
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/02-af51f9aa.webp",
+        "credit": "Steven Lek · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Baroque facade lined with the statues of the apostles",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_church_Krak%C3%B3w_2018.jpg",
+        "hash": "af51f9aa4ca10662"
+      },
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/03-9050f7fd.webp",
+        "credit": "Michał Bulsa · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Saints Peter and Paul and its square lit up on a winter night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_church_in_Krak%C3%B3w.jpg",
+        "hash": "9050f7fd4b479842"
+      },
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/04-e660aa87.webp",
+        "credit": "Kgbo · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The church facade glowing in the evening sun",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saints_Peter_and_Paul_church_in_Krak%C3%B3w,_2023.jpg",
+        "hash": "e660aa87d17257f7"
+      },
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/05-20276d88.webp",
+        "credit": "Zygmunt Put · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The domed nave and high altar of Saints Peter and Paul",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Saints_Apostles_Peter_and_Paul,_interior,_52a_Grodzka_Street,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "20276d88649cfbaf"
+      },
+      {
+        "src": "photos/kosciol-sw-piotra-i-pawla/06-7b1f60f5.webp",
+        "credit": "Jeremiah Z. Cockroach · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The organ loft and nave of Saints Peter and Paul",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Saints_Apostles_Peter_and_Paul,_interior-choir_and_pipe_organ,_52a_Grodzka_Street,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "7b1f60f53ff7f1bc"
+      }
+    ]
+  },
+  {
+    "id": "bazylika-bozego-ciala",
+    "name": "Bazylika Bożego Ciała",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "ul. Bożego Ciała 26, 31-059 Kraków",
+    "lat": 50.04976,
+    "lng": 19.94483,
+    "desc": "Gothic basilica in Kazimierz founded in 1335 by Casimir the Great, with a richly decorated Baroque interior.",
+    "price": "Free entry (donations welcome)",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.04976,19.94483"
+    },
+    "notes": "Booking: Not needed\nAllow: 20–30 min\nGood to know: open outside services; published hours differ (9:00–18:00 or 7:00–19:00).",
+    "sources": [
+      {
+        "label": "Visit Małopolska",
+        "url": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/bazylika-bozego-ciala-w-krakowie"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Baroque interior",
+        "type": "highlight",
+        "desc": "Ornate altars and the Gothic nave."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bazylika-bozego-ciala/01-d5cf0959.webp",
+        "credit": "Fred Romero from Paris, France · CC BY 2.0 (Wikimedia Commons)",
+        "caption": "The Gothic brick Corpus Christi Basilica in Kazimierz",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Bazylika_Bo%C5%BCego_Cia%C5%82a.jpg",
+        "hash": "d5cf095939743e61"
+      },
+      {
+        "src": "photos/bazylika-bozego-ciala/02-a452509b.webp",
+        "credit": "Marcin Konsek · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Corpus Christi Basilica's stepped gable and tower",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Krak%C3%B3w,_Bazylika_Bo%C5%BCego_Cia%C5%82a_08.jpg",
+        "hash": "a452509b79426fc3"
+      },
+      {
+        "src": "photos/bazylika-bozego-ciala/03-b051085a.webp",
+        "credit": "Jeremiah Z. Cockroach · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The nave of Corpus Christi Basilica with its Baroque altars",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Corpus_Christi_Church,_main_nave,_26_Bo%C5%BCego_Cia%C5%82a_Street,_Kazimierz,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "b051085a953ea697"
+      },
+      {
+        "src": "photos/bazylika-bozego-ciala/04-2a946ef9.webp",
+        "credit": "Lloyd Tudor · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Looking down the aisle to the high altar of Corpus Christi Basilica",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interior_of_Corpus_Christi_Church,_Krakow.jpg",
+        "hash": "2a946ef9eda5bbdc"
+      },
+      {
+        "src": "photos/bazylika-bozego-ciala/05-82e5ca15.webp",
+        "credit": "Edelseider · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The carved Baroque pulpit in Corpus Christi Basilica",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulpit_in_Corpus_Christi_Church_in_Krak%C3%B3w_1.jpg",
+        "hash": "82e5ca15080e1648"
+      }
+    ]
+  },
+  {
+    "id": "kosciol-sw-jozefa",
+    "name": "Kościół św. Józefa",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "ul. Jana Zamoyskiego 2, 30-523 Kraków",
+    "lat": 50.04327,
+    "lng": 19.9499,
+    "desc": "Neo-Gothic church (1905–09) on the south side of Rynek Podgórski, modelled on St. Mary's and designed by Jan Sas-Zubrzycki.",
+    "price": "Free entry",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.04327,19.9499"
+    },
+    "notes": "Booking: Not needed\nAllow: 15–20 min\nCheck before going: visiting hours are not published.",
+    "sources": [
+      {
+        "label": "Wikipedia: St. Joseph's Church, Podgórze",
+        "url": "https://en.wikipedia.org/wiki/Church_of_St._Joseph,_Krak%C3%B3w_(Podg%C3%B3rze)"
+      },
+      {
+        "label": "Photon (OpenStreetMap) geocoding",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Twin-tower neo-Gothic facade",
+        "type": "highlight",
+        "desc": "Overlooking Rynek Podgórski, near Schindler's Factory and Plac Bohaterów Getta."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kosciol-sw-jozefa/01-56239d17.webp",
+        "credit": "Mateusz Gurgul · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "St. Joseph's Church towering over Rynek Podgórski",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._J%C3%B3zefa_ul._Zamojskiego_2_(Podg%C3%B3rze).jpg",
+        "hash": "56239d17f08b020e"
+      },
+      {
+        "src": "photos/kosciol-sw-jozefa/02-1f0af7ff.webp",
+        "credit": "Jarosłw Kruk · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Rynek Podgórski and St. Joseph's Church in the snow at night with Christmas lights",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:JKRUK_200902301_KRAK%C3%93W_RYNEK_PODG%C3%93RSKI_BY_NIGHT_IMG_9539.jpg",
+        "hash": "1f0af7ff054e5a02"
+      },
+      {
+        "src": "photos/kosciol-sw-jozefa/03-653119a4.webp",
+        "credit": "Skelanard (Aleksandr Petukhov) · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "St. Joseph's Church lit up at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Joseph_church_in_Krak%C3%B3w-Podg%C3%B3rze_2016-11-05.jpg",
+        "hash": "653119a4e524251f"
+      },
+      {
+        "src": "photos/kosciol-sw-jozefa/04-f59f5ab5.webp",
+        "credit": "Zygmunt Put · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The neo-Gothic nave and organ loft of St. Joseph's Church",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Joseph,_interior-main_entrance,_pipe_organ,_1905_design._Jan_Sas-Zubrzycki,_Rynek_Podg%C3%B3rski_2,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "f59f5ab566c9cd11"
+      },
+      {
+        "src": "photos/kosciol-sw-jozefa/05-b0bd7b8f.webp",
+        "credit": "Ferdziu · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "Christmas trees on Rynek Podgórski in front of St. Joseph's Church",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._J%C3%B3zefa_w_Krakowie.jpg",
+        "hash": "b0bd7b8fa89947c3"
+      }
+    ]
+  },
+  {
+    "id": "skalka",
+    "name": "Skałka",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "ul. Skałeczna 15, 31-065 Kraków",
+    "lat": 50.048472,
+    "lng": 19.937639,
+    "desc": "The Pauline monastery church on the site of St. Stanislaus's martyrdom, with the Crypt of the Distinguished beneath it.",
+    "price": "Church free; crypt price not published",
+    "links": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.0514,19.9374"
+    },
+    "notes": "Booking: Not needed\nAllow: 30 min\nCheck before going: crypt hours and tickets.",
+    "sources": [
+      {
+        "label": "krakow.pl: Kościół na Skałce",
+        "url": "https://krakow.pl/instcbi/1297/inst/10946/784/Kosciol-na-Skalce.html"
+      },
+      {
+        "label": "Wikipedia – Skałka (church coordinates)",
+        "url": "https://en.wikipedia.org/wiki/Ska%C5%82ka"
+      }
+    ],
+    "items": [
+      {
+        "name": "Krypta Zasłużonych",
+        "type": "highlight",
+        "desc": "Burial place of notable Poles beneath the church."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/skalka/01-3dffff8e.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "Skałka, the Pauline church and monastery above the Vistula",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_na_Sk%C5%82ace_od_strony_Wis%C5%82y_2019.jpg",
+        "hash": "3dffff8e484d69e2"
+      },
+      {
+        "src": "photos/skalka/02-9df1f0e5.webp",
+        "credit": "Zygmunt Put Zetpe0202 · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Skałka church and monastery under fresh snow",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_St._Michael_the_Archangel_and_St._Stanislaus_Bishop_and_Martyr,_Pauline_Fathers_Monastery,_view_from_SW,_15_Ska%C5%82eczna_street,_Kazimierz,_Krakow,_Poland.jpg",
+        "hash": "9df1f0e5d418e568"
+      },
+      {
+        "src": "photos/skalka/03-b23cb6b2.webp",
+        "credit": "Panoramer360 · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Baroque facade of the Church of St. Michael the Archangel and St. Stanislaus",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Micha%C5%82a_Archanio%C5%82a_i_%C5%9Bw._Stanis%C5%82awa_Biskupa_w_Krakowie.jpg",
+        "hash": "b23cb6b27f89bdd4"
+      },
+      {
+        "src": "photos/skalka/04-e6e74eb7.webp",
+        "credit": "Aparat999 · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Pauline monastery at Skałka seen from the garden",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zesp%C3%B3%C5%82_klasztorny_Paulin%C3%B3w_Na_Ska%C5%82ce_1.jpg",
+        "hash": "e6e74eb78e14d12a"
+      },
+      {
+        "src": "photos/skalka/05-3132d345.webp",
+        "credit": "Jennifer Boyer from Fredrick, Maryland, USA · CC BY 2.0 (Wikimedia Commons)",
+        "caption": "Czesław Miłosz's tomb in the crypt of Skałka, the Crypt of the Distinguished",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Czes%C5%82aw_Mi%C5%82osz's_grave_in_the_crypts_of_the_Church_of_St._Stanislaw_(6608447439)_(2).jpg",
+        "hash": "3132d345f95fd9d4"
+      }
+    ]
+  },
+  {
+    "id": "fabryka-emalia-oskara-schindlera",
+    "name": "Fabryka Emalia Oskara Schindlera",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "ul. Lipowa 4, 30-702 Kraków",
+    "lat": 50.04788,
+    "lng": 19.96137,
+    "desc": "Museum of Kraków branch in the former factory, with the exhibition 'Kraków under Nazi occupation 1939–1945' and Schindler's office. Timed tickets sell out, so plan ahead.",
+    "hours": "Mon 10:00–15:00 · Tue–Sun 9:00–20:00 · Dec 24–25 closed · Dec 26 10:00–18:00 · Dec 31 10:00–15:00 (last entry 1.5 h before closing)",
+    "price": "60 zł normal · 45 zł reduced · 120 zł family (up to 4) · English guided tour 90 zł normal / 75 zł reduced",
+    "links": {
+      "website": "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory",
+      "reservation": "https://bilety.mhk.pl/"
+    },
+    "notes": "December: Closed Dec 24–25. The museum is closed on the first Tuesday of each month (Dec 1, before the trip). Free entry is on Mondays only (Dec 14 and Dec 21 are outside Dec 15–19), so there is no free day during the trip. Free tickets cannot be booked and are limited.\nGood to know: the ticket also covers the Eagle Pharmacy (Apteka pod Orłem) and Pomorska Street within 7 days.",
+    "sources": [
+      {
+        "label": "Muzeum Krakowa - Schindler's Factory branch page (hours, prices, booking rules)",
+        "url": "https://muzeumkrakowa.pl/en/branches/oskar-schindlers-enamel-factory"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim, 'Lipowa 4, Kraków' (resolved to the neighbouring MOCAK entrance in the same complex)",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Permanent exhibition 'Kraków under Nazi occupation 1939–1945'",
+        "type": "highlight",
+        "desc": "Reconstructed interiors, film and documents on the occupation."
+      },
+      {
+        "name": "Schindler's office and the Wall of Names",
+        "type": "highlight",
+        "desc": "The administrative building with the factory entrance hall."
+      },
+      {
+        "name": "Eagle Pharmacy and Pomorska Street entry",
+        "type": "highlight",
+        "desc": "The same ticket also covers these two Museum of Kraków sites within 7 days of the ticket date."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/01-53b21a9c.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "The former Emalia enamel factory on ul. Lipowa, now the Schindler's Factory museum",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fabryka_Schindlera_w_Krakowie_2019.jpg",
+        "hash": "53b21a9c867c5022"
+      },
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/02-dd6e5b7e.webp",
+        "credit": "Andrzej Otrębski · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The administration building of Oskar Schindler's Enamel Factory",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_Fabryka_Schindlera.jpg",
+        "hash": "dd6e5b7e03138822"
+      },
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/03-573b9538.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "Oskar Schindler's office with the wall of enamel pots and pans",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oskar_Schindler's_desk_at_Emalia_Factory.JPG",
+        "hash": "573b95382e11096c"
+      },
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/04-69222fc9.webp",
+        "credit": "Dennis G. Jarvis · CC BY-SA 2.0 (Wikimedia Commons)",
+        "caption": "Portraits of Kraków's Jewish residents in the factory's atrium",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poland-01690_-_Schindler's_Factory_(31969941502).jpg",
+        "hash": "69222fc9219e3fa8"
+      },
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/05-68583de3.webp",
+        "credit": "Zorro2212 · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "A stairwell wall of Kraków street signs in the permanent exhibition",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schindler's_Factory,_Krak%C3%B3w,_interior_06.jpg",
+        "hash": "68583de3917f4461"
+      },
+      {
+        "src": "photos/fabryka-emalia-oskara-schindlera/06-a56c24e0.webp",
+        "credit": "Zorro2212 · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "A reconstructed ghetto street in the museum's exhibition",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schindler's_Factory,_Krak%C3%B3w,_interior_11.jpg",
+        "hash": "a56c24e085120d72"
+      }
+    ]
+  },
+  {
+    "id": "plac-bohaterow-getta",
+    "name": "Plac Bohaterów Getta",
+    "category": "attraction",
+    "address": "Plac Bohaterów Getta, 30-547 Kraków",
+    "lat": 50.04678,
+    "lng": 19.95441,
+    "desc": "The square of the former Kraków Ghetto, now a memorial of about 70 large empty metal chairs for the victims. Always open and free; combine it with the Eagle Pharmacy next door.",
+    "price": "Free",
+    "notes": "December: The open-air memorial is not affected by holidays. The Eagle Pharmacy museum on the square is closed Dec 24–26 (see its own record).\nBooking: Not needed.\nAllow: 15–30 min\nBest time: Daylight, or after dark when the area is quiet.",
+    "sources": [
+      {
+        "label": "In Your Pocket - Plac Bohaterów Getta",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/plac-bohaterow-getta"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "The empty chairs",
+        "type": "highlight",
+        "desc": "Large metal chairs spread over the square, each a memorial to the ghetto's victims."
+      },
+      {
+        "name": "Apteka pod Orłem",
+        "type": "highlight",
+        "desc": "The museum in Tadeusz Pankiewicz's pharmacy, at no. 18 on the square. See the separate record apteka-pod-orlem."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-bohaterow-getta/01-c573cbd1.webp",
+        "credit": "Stella T98 · CC BY 4.0 (Wikimedia Commons)",
+        "caption": "The empty chairs of Ghetto Heroes Square (Plac Bohaterów Getta)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Empty_Chairs_of_Krakow.jpg",
+        "hash": "c573cbd149765d05"
+      },
+      {
+        "src": "photos/plac-bohaterow-getta/02-b8f6d231.webp",
+        "credit": "Igor123121 · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Ghetto Heroes Square in the snow",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlacBohater%C3%B3wGetta-ZimowaSceneria-POL,_Krak%C3%B3w.jpg",
+        "hash": "b8f6d2315dff5001"
+      },
+      {
+        "src": "photos/plac-bohaterow-getta/03-44b2bc6b.webp",
+        "credit": "Ingo Mehling · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Bronze chairs scattered across Plac Bohaterów Getta",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_-_Plac_Bohaterow_Getta_-_2.jpg",
+        "hash": "44b2bc6bf36bf3f0"
+      },
+      {
+        "src": "photos/plac-bohaterow-getta/04-9127617f.webp",
+        "credit": "Fred Romero from Paris, France · CC BY 2.0 (Wikimedia Commons)",
+        "caption": "A single empty chair up close on Ghetto Heroes Square",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Plac_Bohater%C3%B3w_Getta.jpg",
+        "hash": "9127617f73d4ef4c"
+      },
+      {
+        "src": "photos/plac-bohaterow-getta/05-dd3159f4.webp",
+        "credit": "Ken Eckert · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A row of the memorial's empty chairs",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Heroes_Square_Monument_in_Krakow.jpg",
+        "hash": "dd3159f4c545b0a9"
+      }
+    ]
+  },
+  {
+    "id": "apteka-pod-orlem",
+    "name": "Apteka pod Orłem",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "Plac Bohaterów Getta 18, 30-547 Kraków",
+    "lat": 50.04624,
+    "lng": 19.95415,
+    "desc": "Museum in the pharmacy where Tadeusz Pankiewicz worked during the Kraków Ghetto. It sits on Ghetto Heroes Square.",
+    "hours": "Wed–Sun 9:00–17:00 · Dec 18 9:00–14:00 · Dec 24–26 closed",
+    "price": "22 zł normal · 16 zł reduced · 44 zł family (up to 4)",
+    "links": {
+      "website": "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy"
+    },
+    "notes": "December: Closed Mon–Tue and Dec 24, 25, 26, Dec 31, Jan 1 and Jan 6. Dec 18 closes at 14:00. Entry is free on Wednesdays, so Wed Dec 16 is free (limited tickets, cannot be booked in advance). The site also has a note on modified Christmas and New Year hours that I could not read.",
+    "sources": [
+      {
+        "label": "Muzeum Krakowa - Eagle Pharmacy branch page",
+        "url": "https://muzeumkrakowa.pl/en/branches/eagle-pharmacy"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pankiewicz's pharmacy interior",
+        "type": "highlight",
+        "desc": "The original rooms with the pharmacy's furnishings and archive."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/apteka-pod-orlem/01-96197cc3.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "The dispensing room of the Apteka pod Orłem museum with its wooden counter",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Izba_ekspedycyjna_Apteka_Pod_Or%C5%82em_w_Krakowie_2019.jpg",
+        "hash": "96197cc38baaefa4"
+      },
+      {
+        "src": "photos/apteka-pod-orlem/02-0ec68d3b.webp",
+        "credit": "Zygmunt Put · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Apteka pod Orłem building on Plac Bohaterów Getta",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pharmacy_Pod_Or%C5%82em_(Under_the_Eagle),_18_Bohater%C3%B3w_Getta_(Ghetto_Heroes)_square,_Podg%C3%B3rze,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "0ec68d3b4d199ee4"
+      },
+      {
+        "src": "photos/apteka-pod-orlem/03-b4d0bc4a.webp",
+        "credit": "siestecita · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Shelves of pharmacy jars beneath the eagle emblem",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Farmacia_%22Bajo_el_%C3%A1guila%22,_situada_en_el_antiguo_gueto_de_Cracovia,_Polonia_(%22Apteka_pod_Orlem%22).jpg",
+        "hash": "b4d0bc4a9e00acca"
+      },
+      {
+        "src": "photos/apteka-pod-orlem/04-86547c51.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "The green-walled display room of the pharmacy museum",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apteka_Pod_Or%C5%82em_w_Krakowie_2019a.jpg",
+        "hash": "86547c514c1498ff"
+      },
+      {
+        "src": "photos/apteka-pod-orlem/05-24b46dac.webp",
+        "credit": "Adrian Grycuk · CC BY-SA 3.0 pl (Wikimedia Commons)",
+        "caption": "Cabinets and an interactive table in the Apteka pod Orłem museum",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apteka_Pod_Or%C5%82em_w_Krakowie_2019i.jpg",
+        "hash": "24b46dacbf9b9432"
+      },
+      {
+        "src": "photos/apteka-pod-orlem/06-ac36f81a.webp",
+        "credit": "Ken Eckert · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Original pharmacy bottles on the shelves of Apteka pod Orłem",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eagle_Pharmacy_Bottles_(Apteka_pod_Or%C5%82em)_in_Krakow_Ghetto.jpg",
+        "hash": "ac36f81a1da310f5"
+      }
+    ]
+  },
+  {
+    "id": "kopalnia-soli-wieliczka",
+    "name": "Kopalnia Soli Wieliczka",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Daniłowicza 10, 32-020 Wieliczka",
+    "lat": 49.98305,
+    "lng": 20.05571,
+    "desc": "UNESCO salt mine with the Tourist Route through salt chapels, the Kaplica św. Kingi and a salt lake, plus the Cracow Saltworks Museum. A full half-day trip from Kraków.",
+    "hours": "Daily 9:00–17:00 · Dec 24–25 closed",
+    "price": "From 121 zł per person (official) · foreign-language tours cost more",
+    "links": {
+      "website": "https://www.wieliczka-saltmine.com/",
+      "reservation": "https://bilety.kopalnia.pl/"
+    },
+    "notes": "December: Dec 15–19 are normal open days; closed Dec 24–25. The route can be shortened for operational reasons.\nCheck before going: December hours (official 9:00–17:00, some guides say 8:00–18:00) and the full ticket price list; only 'from 121 zł' is confirmed.",
+    "sources": [
+      {
+        "label": "Official Tourist Route page (hours, from-price, booking)",
+        "url": "https://www.wieliczka-saltmine.com/individual-tourist/tourist-route"
+      },
+      {
+        "label": "In Your Pocket - Tourist Route",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/wieliczka-salt-mine-tourist-route"
+      },
+      {
+        "label": "Getting there: In Your Pocket and Frommer's summaries (train about 25 min to Wieliczka Rynek-Kopalnia; bus 304 from the Galeria Krakowska stop, about 30–45 min, about 6 zł)",
+        "url": "https://www.inyourpocket.com/krakow/getting-to-wieliczka-salt-mine-from-krakow_137713v"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Kaplica św. Kingi (St. Kinga's Chapel)",
+        "type": "highlight",
+        "desc": "Underground chapel about 101 m deep, carved from salt, with a working altar. It is the main stop on the Tourist Route."
+      },
+      {
+        "name": "Salt chandelier hall",
+        "type": "highlight",
+        "desc": "Chambers lit by chandeliers made of salt crystals."
+      },
+      {
+        "name": "Underground salt lake",
+        "type": "highlight",
+        "desc": "A brine lake in a mine chamber."
+      },
+      {
+        "name": "Cracow Saltworks Museum",
+        "type": "highlight",
+        "desc": "Underground exhibition included in the same ticket, about 1 extra hour."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/kopalnia-soli-wieliczka/01-573d93fd.webp",
+        "credit": "Dennis G. Jarvis · CC BY-SA 2.0 (Wikimedia Commons)",
+        "caption": "St. Kinga's Chapel carved entirely from salt, with its chandeliers",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Poland-01583_-_St._Kinga's_Chapel_(31547044100).jpg",
+        "hash": "573d93fd5f02a67a"
+      },
+      {
+        "src": "photos/kopalnia-soli-wieliczka/02-221ee18f.webp",
+        "credit": "Ingo Mehling · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A salt-crystal chandelier in St. Kinga's Chapel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wieliczka_-_chandelier_in_St.Kinga's_Chapel.jpg",
+        "hash": "221ee18f759b6cea"
+      },
+      {
+        "src": "photos/kopalnia-soli-wieliczka/03-18f8ce77.webp",
+        "credit": "ErwinMeier · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A wooden walkway above an underground salt lake in the Wieliczka mine",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wieliczka_mine_08.jpg",
+        "hash": "18f8ce77f6d37694"
+      },
+      {
+        "src": "photos/kopalnia-soli-wieliczka/04-f9dc9c6d.webp",
+        "credit": "Ingo Mehling · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "The Daniłowicz Shaft building, the main entrance to the Wieliczka Salt Mine",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wieliczka_-_Danilowicz_Shaft.jpg",
+        "hash": "f9dc9c6d7629b079"
+      },
+      {
+        "src": "photos/kopalnia-soli-wieliczka/05-9716c946.webp",
+        "credit": "ErwinMeier · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "A salt chapel with a chandelier and altar in the mine",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wieliczka_mine_06.jpg",
+        "hash": "9716c94634b940a0"
+      },
+      {
+        "src": "photos/kopalnia-soli-wieliczka/06-9e06e784.webp",
+        "credit": "Alessandro Caproni from Munich, Deutschland · CC BY 2.0 (Wikimedia Commons)",
+        "caption": "The Last Supper relief carved in salt in St. Kinga's Chapel",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Last_Supper,_St_Kinga's_Chapel,_Wielickza_-_Alessandro_Caproni.jpg",
+        "hash": "9e06e784062e46dc"
+      }
+    ]
+  },
+  {
+    "id": "house-of-attractions-grodzka-2",
+    "name": "House of Attractions – Grodzka 2",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Grodzka 2, 31-006 Kraków",
+    "lat": 50.0601,
+    "lng": 19.93796,
+    "desc": "Venue of the House of Attractions brand (operated by Ost Heim Sp. z o.o.) with the Upside Down House, 7D cinema, laser maze, ribbon maze and VR. Tickets are sold as packages.",
+    "hours": "Daily 10:00–23:00",
+    "price": "Packages per person (online / at counter): 8 attractions 80 / 89 zł · 9 attractions 98 / 109 zł · 10 attractions 116 / 129 zł · 15 attractions 143 / 159 zł",
+    "links": {
+      "website": "https://houseofattractions.club/en/"
+    },
+    "notes": "Good to know: one package ticket covers all three buildings (Grodzka 2, 14 and 48). Which attraction is in which building comes from ticket resellers.",
+    "sources": [
+      {
+        "label": "houseofattractions.club (packages, prices, hours, operator)",
+        "url": "https://houseofattractions.club/en/"
+      },
+      {
+        "label": "Which attraction is at which address: Musement and eBilet listings",
+        "url": "https://www.ebilet.pl/en/zwiedzanie/muzea/house-of-attractions-krakow"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Dom do Góry Nogami (Upside Down House)",
+        "type": "highlight",
+        "desc": "Rooms built upside down for photos."
+      },
+      {
+        "name": "Kino 7D (7D Cinema)",
+        "type": "highlight",
+        "desc": "Short film with moving seats and effects."
+      },
+      {
+        "name": "Laserowy Labirynt (Laser Maze)",
+        "type": "highlight",
+        "desc": "A corridor of laser beams to cross without touching."
+      },
+      {
+        "name": "Taśmowy Labirynt (Ribbon Maze)",
+        "type": "highlight",
+        "desc": "A maze of ribbons."
+      },
+      {
+        "name": "Wirtualna Rzeczywistość (VR Full Relax)",
+        "type": "highlight",
+        "desc": "Virtual reality experience."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/house-of-attractions-grodzka-2/01-46bfe8bf.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "The Upside Down House turns a room on its head with furniture on the ceiling",
+        "sourceUrl": "https://houseofattractions.club/en/upside-down-house/",
+        "hash": "46bfe8bfec272306"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-2/02-95363ebd.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "An upside-down bathroom inside the Upside Down House",
+        "sourceUrl": "https://houseofattractions.club/en/upside-down-house/",
+        "hash": "95363ebd2a81da08"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-2/03-b4ebf092.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "Green laser beams crisscross the dark Laser Maze",
+        "sourceUrl": "https://houseofattractions.club/en/laser-maze/",
+        "hash": "b4ebf0921a486b64"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-2/04-1a3c9528.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "The Ribbon Maze is a tunnel of colourful hanging ribbons",
+        "sourceUrl": "https://houseofattractions.club/en/ribbon-maze/",
+        "hash": "1a3c952898868032"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-2/05-754982ac.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "Motion seats and 3D glasses in the 7D cinema",
+        "sourceUrl": "https://houseofattractions.club/en/7d-cinema/",
+        "hash": "754982ac1dc9f1e2"
+      }
+    ]
+  },
+  {
+    "id": "house-of-attractions-grodzka-14",
+    "name": "House of Attractions – Grodzka 14",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Grodzka 14, 31-006 Kraków",
+    "lat": 50.0596,
+    "lng": 19.93788,
+    "desc": "Second building of the House of Attractions brand, with the Mirror Maze, Infinity Room and 3D roller coaster. The same package ticket covers all three buildings.",
+    "hours": "Daily 10:00–23:00",
+    "price": "Packages per person (online / at counter): 8 attractions 80 / 89 zł · 9 attractions 98 / 109 zł · 10 attractions 116 / 129 zł · 15 attractions 143 / 159 zł",
+    "links": {
+      "website": "https://houseofattractions.club/en/"
+    },
+    "notes": "Good to know: one package ticket covers all three buildings (Grodzka 2, 14 and 48).",
+    "sources": [
+      {
+        "label": "houseofattractions.club",
+        "url": "https://houseofattractions.club/en/"
+      },
+      {
+        "label": "Address mapping: Musement and eBilet listings",
+        "url": "https://www.ebilet.pl/en/zwiedzanie/muzea/house-of-attractions-krakow"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Lustrzany Labirynt (Mirror Maze)",
+        "type": "highlight",
+        "desc": "Included in every package."
+      },
+      {
+        "name": "Pokój Nieskończoności (Infinity Room)",
+        "type": "highlight",
+        "desc": "Mirrored room with lights that look endless."
+      },
+      {
+        "name": "Kolejka górska 3D (3D Roller Coaster)",
+        "type": "highlight",
+        "desc": "Simulator ride."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/house-of-attractions-grodzka-14/01-78a8d85c.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "The 3D roller coaster ride at House of Attractions",
+        "sourceUrl": "https://houseofattractions.club/en/3d-rollercoaster/",
+        "hash": "78a8d85c1501295d"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-14/02-7738c524.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "The Mirror Maze multiplies lights and reflections",
+        "sourceUrl": "https://houseofattractions.club/en/mirror-maze/",
+        "hash": "7738c5249313ae98"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-14/03-83ce9eb4.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "Glowing mirrored corridors of the Mirror Maze",
+        "sourceUrl": "https://houseofattractions.club/en/gallery/",
+        "hash": "83ce9eb4bd953cc9"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-14/04-6604927a.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "The Infinity Room with endless reflected light grids",
+        "sourceUrl": "https://houseofattractions.club/en/gallery/",
+        "hash": "6604927a8dceacf1"
+      },
+      {
+        "src": "photos/house-of-attractions-grodzka-14/05-399fc89c.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "A glass-walled room of the Infinity Room attraction",
+        "sourceUrl": "https://houseofattractions.club/en/infinity-room/",
+        "hash": "399fc89cbf33e00d"
+      }
+    ]
+  },
+  {
+    "id": "muzeum-zywych-motyli",
+    "name": "Muzeum Żywych Motyli",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Grodzka 48, 31-006 Kraków",
+    "lat": 50.05755,
+    "lng": 19.93834,
+    "desc": "The butterfly museum of the House of Attractions brand, a warm indoor space with live butterflies. It is included in the 9-, 10- and 15-attraction packages.",
+    "hours": "Daily 9:30–22:00",
+    "price": "Part of packages: 9 attractions 98 zł online / 109 zł counter · 10 attractions 116 / 129 zł · 15 attractions 143 / 159 zł",
+    "links": {
+      "website": "https://houseofattractions.club/en/"
+    },
+    "notes": "Good to know: included in the 9-, 10- and 15-attraction packages, not in the 8-attraction one.",
+    "sources": [
+      {
+        "label": "houseofattractions.club",
+        "url": "https://houseofattractions.club/en/"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim (Muzeum Żywych Motyli, Grodzka 48)",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Live butterflies",
+        "type": "highlight",
+        "desc": "Walk-through hall with free-flying butterflies."
+      }
+    ],
+    "visit": true,
+    "photos": [
+      {
+        "src": "photos/muzeum-zywych-motyli/01-e7274ce5.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "An owl butterfly rests on a visitor's hand at the Museum of Living Butterflies",
+        "sourceUrl": "https://houseofattractions.club/en/museum-of-living-butterflies/",
+        "hash": "e7274ce587f994a5"
+      },
+      {
+        "src": "photos/muzeum-zywych-motyli/02-1550da26.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "A butterfly perched on a hat in the Museum of Living Butterflies",
+        "sourceUrl": "https://houseofattractions.club/en/museum-of-living-butterflies/",
+        "hash": "1550da26571b26f6"
+      },
+      {
+        "src": "photos/muzeum-zywych-motyli/03-329e0a4a.webp",
+        "credit": "House of Attractions website, used with permission",
+        "caption": "A butterfly sits on a visitor in the tropical butterfly room",
+        "sourceUrl": "https://houseofattractions.club/en/gallery/",
+        "hash": "329e0a4a888dad04"
+      }
+    ]
+  },
+  {
+    "id": "be-happy-museum",
+    "name": "Be Happy Museum",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Karmelicka 3, 31-133 Kraków",
+    "lat": 50.06391,
+    "lng": 19.93287,
+    "desc": "Interactive, photo-friendly 'museum of happiness' with themed rooms, opened in 2018. A good indoor stop near Planty.",
+    "hours": "Daily 10:00–19:00 (last entry 18:00)",
+    "notes": "Booking: Tickets are sold via resellers (Headout, Expedia); the Headout tickets cannot be cancelled or rescheduled. Direct booking was not found.\nAllow: about 1.5 hours\nBest time: Weekday afternoon.\nCheck before going: hours differ between ticket sites, and no official PLN price was found.",
+    "sources": [
+      {
+        "label": "Headout listing (address, hours)",
+        "url": "https://www.headout.com/museums-in-krakow/tickets-to-be-happy-museum-in-krakow-e-24563"
+      },
+      {
+        "label": "Expedia listing (price, duration)",
+        "url": "https://www.expedia.com/things-to-do/krakow-be-happy-museum-entry-ticket.a50911529.activity-details"
+      },
+      {
+        "label": "Coordinates: OpenStreetMap Nominatim, Karmelicka 3",
+        "url": "https://nominatim.openstreetmap.org/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Themed photo rooms",
+        "type": "highlight",
+        "desc": "Colourful rooms built for photos. Children under 10 need an adult; tripods and professional lighting are not allowed."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/be-happy-museum/01-0ba82bf6.webp",
+        "credit": "Be Happy Museum website, used with permission",
+        "caption": "A pink swirl room with a bathtub at Be Happy Museum",
+        "sourceUrl": "https://behappymuseum.pl",
+        "hash": "0ba82bf68230a271"
+      }
+    ]
+  },
+  {
+    "id": "cosmic-games-pub",
+    "name": "Cosmic Games Pub",
+    "category": "nightlife",
+    "subcategory": "bar",
+    "address": "ul. Karmelicka 27, 31-131 Kraków",
+    "lat": 50.0662242,
+    "lng": 19.9301517,
+    "desc": "Space-themed pub with arcade-style and table games (beer pong, table shuffleboard, cymbergaj, cornhole). Pay once for unlimited games and switch games every 15 minutes.",
+    "hours": "Mon–Thu 14:00–1:00 · Fri–Sat 12:00–2:00 · Sun 12:00–1:00",
+    "price": "Unlimited games about 23.90 zł per person · shots from 5 zł · beers from 11 zł · drinks from 19 zł",
+    "links": {
+      "website": "https://www.cosmicgames.pl",
+      "instagram": "https://www.instagram.com/cosmic_games_pub/"
+    },
+    "notes": "Booking: Not needed (the site says reservations are not required); private events via biuro.cosmic@gmail.com.\nAllow: 1–2 hours\nBest time: Evening, as a fun alternative to a bar.\nGood to know: a bar with arcade and board games, sister venue of Cosmic Minigolf Pub.",
+    "sources": [
+      {
+        "label": "Official site cosmicgames.pl",
+        "url": "https://www.cosmicgames.pl"
+      },
+      {
+        "label": "OSM address node Karmelicka 27, 31-131",
+        "url": "https://www.openstreetmap.org/node/1918052630"
+      },
+      {
+        "label": "Reel 1 · @cosmic_games_pub",
+        "url": "https://www.instagram.com/reel/DgFW7HGNC8w/"
+      },
+      {
+        "label": "Reel 2 · @cosmic_games_pub",
+        "url": "https://www.instagram.com/reel/DgxOQaTNYU9/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Unlimited games entry",
+        "type": "highlight",
+        "desc": "One fee for all arcade and pub games, about 23.90 zł per person (the site's price section is garbled, confirm the price).",
+        "price": 23.9
+      },
+      {
+        "name": "Beer pong and table shuffleboard",
+        "type": "highlight",
+        "desc": "Popular pub games on offer."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/cosmic-games-pub/01-16e948a5.webp",
+        "credit": "Cosmic Games Pub website, used with permission",
+        "caption": "A glowing space-themed wall above a shuffleboard table",
+        "sourceUrl": "https://www.cosmicgames.pl",
+        "hash": "16e948a52aea30a2"
+      },
+      {
+        "src": "photos/cosmic-games-pub/02-4703ec76.webp",
+        "credit": "@cosmic_games_pub on Instagram, used with permission",
+        "caption": "A colourful cocktail on an air-hockey table at Cosmic Games Pub",
+        "sourceUrl": "https://www.instagram.com/cosmic_games_pub/p/DgX79X_tzo6/",
+        "hash": "4703ec76ed9ec438"
+      },
+      {
+        "src": "photos/cosmic-games-pub/03-7642befd.webp",
+        "credit": "@cosmic_games_pub on Instagram, used with permission",
+        "caption": "A dark red cocktail glowing under neon light",
+        "sourceUrl": "https://www.instagram.com/cosmic_games_pub/p/DgLClsRNFUO/",
+        "hash": "7642befd676faa55"
+      },
+      {
+        "src": "photos/cosmic-games-pub/04-b8742534.webp",
+        "credit": "@cosmic_games_pub on Instagram, used with permission",
+        "caption": "Lemonade with lemon and a striped straw",
+        "sourceUrl": "https://www.instagram.com/cosmic_games_pub/p/DgAnttHCtAe/",
+        "hash": "b87425343075f622"
+      },
+      {
+        "src": "photos/cosmic-games-pub/05-749fc88c.webp",
+        "credit": "@cosmic_games_pub on Instagram, used with permission",
+        "caption": "A layered cocktail served on an air-hockey table",
+        "sourceUrl": "https://www.instagram.com/cosmic_games_pub/p/Df2h5yat0Sc/",
+        "hash": "749fc88c7a68a9f5"
+      },
+      {
+        "src": "photos/cosmic-games-pub/06-3bb0fab2.webp",
+        "credit": "Cosmic Games Pub website, used with permission",
+        "caption": "The neon-lit pub floor with bar tables and games",
+        "sourceUrl": "https://www.cosmicgames.pl",
+        "hash": "3bb0fab295421aa8"
+      },
+      {
+        "src": "photos/cosmic-games-pub/07-b9de324b.webp",
+        "credit": "Cosmic Games Pub website, used with permission",
+        "caption": "Arcade games and a bar under neon lights",
+        "sourceUrl": "https://www.cosmicgames.pl",
+        "hash": "b9de324b8bdf298c"
+      },
+      {
+        "src": "photos/cosmic-games-pub/08-f2147fa2.webp",
+        "credit": "Cosmic Games Pub website, used with permission",
+        "caption": "An illuminated air-hockey style table in the game room",
+        "sourceUrl": "https://www.cosmicgames.pl",
+        "hash": "f2147fa2223b8429"
+      }
+    ]
+  },
+  {
+    "id": "jarmark-na-placu-sw-marii-magdaleny",
+    "name": "Jarmark na placu św. Marii Magdaleny",
+    "category": "christmas",
+    "subcategory": "market",
+    "address": "Plac św. Marii Magdaleny, 31-018 Kraków",
+    "lat": 50.0568115,
+    "lng": 19.9378458,
+    "desc": "Third city-centre Christmas fair, organised by IMAGO Centre of Folk Art, selling handmade crafts, jewellery, ceramics, Christmas decorations and local gifts.",
+    "price": "Free entry",
+    "notes": "December: runs 30 Nov 2026 – 3 Jan 2027.\nBooking: Not needed.\nAllow: 20–30 min\nCheck before going: daily hours were not published.",
+    "sources": [
+      {
+        "label": "In Your Pocket - Christmas Market on Plac Marii Magdaleny",
+        "url": "https://www.inyourpocket.com/krakow/christmas-market-on-plac-marii-magdaleny_31683e"
+      },
+      {
+        "label": "OSM way Plac Świętej Marii Magdaleny",
+        "url": "https://www.openstreetmap.org/way/25128175"
+      }
+    ],
+    "items": [
+      {
+        "name": "Handmade crafts and ceramics",
+        "type": "product",
+        "desc": "Folk-art and craft stalls."
+      },
+      {
+        "name": "Christmas decorations",
+        "type": "product",
+        "desc": "Baubles and ornaments made locally."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/jarmark-na-placu-sw-marii-magdaleny/01-365fefe0.webp",
+        "credit": "Zygmunt Put · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Plac św. Marii Magdaleny with the apostle statues of Saints Peter and Paul on the horizon",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Mary_Magdalene_square_(view_to_E),_Old_Town,_Krakow,_Poland.jpg",
+        "hash": "365fefe0b7b403d6"
+      },
+      {
+        "src": "photos/jarmark-na-placu-sw-marii-magdaleny/02-2280295b.webp",
+        "credit": "Michał Bulsa · CC0 (Wikimedia Commons)",
+        "caption": "Wet cobblestones of Plac św. Marii Magdaleny at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maria_Magdalena_Square_in_Krak%C3%B3w_(01).jpg",
+        "hash": "2280295b09ac9327"
+      },
+      {
+        "src": "photos/jarmark-na-placu-sw-marii-magdaleny/03-89680551.webp",
+        "credit": "Mateusz Giełczyński · CC BY-SA 4.0 (Wikimedia Commons)",
+        "caption": "Floodlit buildings and an arch on Plac św. Marii Magdaleny at night",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maria_Magdalena_Square_in_Krak%C3%B3w_by_night,_2016.jpg",
+        "hash": "896805516776ed75"
+      },
+      {
+        "src": "photos/jarmark-na-placu-sw-marii-magdaleny/04-6e7b484d.webp",
+        "credit": "Gerd Eichmann · CC BY 4.0 (Wikimedia Commons)",
+        "caption": "Saints Peter and Paul church and the Romanesque St. Andrew's tower seen from the square",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakau-St_Peter_und_Paul-02-Plac_Marii_Magdaleny-2014-gje.jpg",
+        "hash": "6e7b484d6e3251a6"
+      },
+      {
+        "src": "photos/jarmark-na-placu-sw-marii-magdaleny/05-0e087696.webp",
+        "credit": "Taxiarchos228 · CC BY-SA 3.0 (Wikimedia Commons)",
+        "caption": "The square with the Collegium Iuridicum and Saints Peter and Paul in the distance",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plac_%C5%9Bw._Marii_Magdaleny.jpg",
+        "hash": "0e087696d363a39c"
+      }
+    ]
+  },
+  {
+    "id": "bunny-cafe",
+    "name": "Bunny Cafe",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "ul. Długa 4, 31-146 Kraków",
+    "lat": 50.06664,
+    "lng": 19.93883,
+    "desc": "Europe's first rabbit café: a normal café plus a rabbit enclosure where you buy a timed session to pet and feed the bunnies. Watching the rabbits from the café side is free.",
+    "hours": "Daily 10:00–21:00",
+    "price": "Enclosure ticket 18.90 (reduced) / 21.90 (regular), includes a cup of rabbit snacks and unlimited entries that day; coffee and cakes extra",
+    "links": {
+      "instagram": "https://www.instagram.com/bunnycafekrakow/",
+      "website": "https://bunnycafe.pl"
+    },
+    "notes": "Booking: Reservations not accepted. First session 11:00, sessions every 25 min, each visit lasts 25 min. Buy at the till, the receipt lets you enter the next free session; places per session are limited, so come early or mid-afternoon on busy days.\nAllow: 45–60 min (25 min with the rabbits)\nBest time: Right at opening (10:00-11:00) or on a weekday; avoid the 15:00-16:00 rabbit break\nGood to know: children must be 7+; ages 7–10 enter the rabbit enclosure only with a ticketed adult. Strict enclosure rules apply.",
+    "sources": [
+      {
+        "label": "Bunny Cafe official site",
+        "url": "https://bunnycafe.pl"
+      },
+      {
+        "label": "Hopsa listing (address)",
+        "url": "https://hopsa.io/en/attractions/poland,food-drink,bunny-cafe-krolicza-kawiarnia-7-998d79d2e0"
+      },
+      {
+        "label": "Photon/OpenStreetMap coordinates (Długa 4)",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "Reel 1 · @bunnycafekrakow",
+        "url": "https://www.instagram.com/reel/DeMnBjes7iq/"
+      },
+      {
+        "label": "Reel 2 · @bunnycafekrakow",
+        "url": "https://www.instagram.com/reel/DcMAVSjMKB9/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Rabbit enclosure ticket (regular)",
+        "type": "highlight",
+        "desc": "25-minute session with the rabbits plus a cup of snacks to feed them; unlimited entries as the official page states.",
+        "price": 21.9,
+        "link": "https://bunnycafe.pl"
+      },
+      {
+        "name": "Rabbit enclosure ticket (reduced)",
+        "type": "highlight",
+        "desc": "Reduced-price ticket, same access.",
+        "price": 18.9
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bunny-cafe/01-b9093770.webp",
+        "credit": "@bunnycafekrakow on Instagram, used with permission",
+        "caption": "A white rabbit with the cafe tables behind it at Bunny Cafe Kraków",
+        "sourceUrl": "https://www.instagram.com/bunnycafekrakow/p/DPMJo0GDLTA/",
+        "hash": "b9093770108d1433"
+      },
+      {
+        "src": "photos/bunny-cafe/02-59c84070.webp",
+        "credit": "@bunnycafekrakow on Instagram, used with permission",
+        "caption": "A white rabbit perched on a pumpkin in the pink rabbit room",
+        "sourceUrl": "https://www.instagram.com/bunnycafekrakow/p/DQet7_ijPSV/",
+        "hash": "59c840707a831c6a"
+      },
+      {
+        "src": "photos/bunny-cafe/03-36cba18c.webp",
+        "credit": "@bunnycafekrakow on Instagram, used with permission",
+        "caption": "A spotted rabbit nibbling hay beside a wicker hideout",
+        "sourceUrl": "https://www.instagram.com/bunnycafekrakow/p/DIgQ_GOoI4r/",
+        "hash": "36cba18c02931d71"
+      },
+      {
+        "src": "photos/bunny-cafe/04-c3a3568f.webp",
+        "credit": "@bunnycafekrakow on Instagram, used with permission",
+        "caption": "A rabbit sitting by a heart balloon in the pink cafe room",
+        "sourceUrl": "https://www.instagram.com/bunnycafekrakow/p/DGD0WhcInc5/",
+        "hash": "c3a3568fb56b02e9"
+      },
+      {
+        "src": "photos/bunny-cafe/05-4cebea7d.webp",
+        "credit": "@bunnycafekrakow on Instagram, used with permission",
+        "caption": "A rabbit among bunny-shaped lamps and flower decorations",
+        "sourceUrl": "https://www.instagram.com/bunnycafekrakow/p/DIqEJccoKW8/",
+        "hash": "4cebea7d9995c0d6"
+      },
+      {
+        "src": "photos/bunny-cafe/06-dba3c70a.webp",
+        "credit": "Bunny Cafe website, used with permission",
+        "caption": "The rabbit lounge with wooden hideouts and a rabbit mural",
+        "sourceUrl": "https://bunnycafe.pl",
+        "hash": "dba3c70ade7b5825"
+      },
+      {
+        "src": "photos/bunny-cafe/07-e0a329d0.webp",
+        "credit": "Bunny Cafe website, used with permission",
+        "caption": "Tables by the window in the pink café room",
+        "sourceUrl": "https://bunnycafe.pl",
+        "hash": "e0a329d0dc12b3ac"
+      }
+    ]
+  },
+  {
+    "id": "rarrr-specialty-coffee",
+    "name": "RARrr Specialty Coffee",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "ul. Miodowa 4, Kraków",
+    "lat": 50.05169,
+    "lng": 19.94249,
+    "desc": "Takeaway specialty coffee in a gateway on Miodowa where a bear paw reaches out of a hatch to hand you your cup. Billed as Poland's first bear-themed café.",
+    "hours": "Daily 9:00–18:00",
+    "notes": "Booking: Not needed\nAllow: 10–15 min\nGood to know: this is the Kraków café known for the bear-shaped ice in iced coffee. Hours: confirm before going.",
+    "sources": [
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/kawa-od-niedzwiedzia-w-krakowie-na-kazimierzu-dziala-kawiarnia-ktora-od-razu-stala-sie-viralem/"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Miodowa 4)",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Specialty coffee handed by the bear paw",
+        "type": "drink",
+        "desc": "Takeaway coffee, local media mention Ethiopian beans; no prices published."
+      }
+    ]
+  },
+  {
+    "id": "pantograf-cafe",
+    "name": "Pantograf Café",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "Al. Jana Pawła II 37, 31-864 Kraków",
+    "lat": 50.0750522,
+    "lng": 19.9954297,
+    "desc": "Coffee, breakfasts, sandwiches and zapiekanki served from a restored GT6 tram car parked on the Cracow University of Technology campus near the Polish Aviation Museum, with deck chairs outside.",
+    "hours": "Daily 7:30–18:00",
+    "price": "2018 prices: latte 0.4 l 10 zł, cappuccino 8 zł (outdated)",
+    "links": {
+      "instagram": "https://www.instagram.com/pantografcafe_official/"
+    },
+    "notes": "December: no winter closure found; the tram interior is the draw (outdoor seating is cold).\nBooking: Not needed\nAllow: 30–45 min\nBest time: Morning; far from the centre (tram/bus to Czyżyny), combine with the Aviation Museum\nGood to know: the tram stands on the Politechnika campus in Czyżyny (by the Aviation Museum), not in the centre. Prices: confirm on site.",
+    "sources": [
+      {
+        "label": "Pantograf Instagram",
+        "url": "https://www.instagram.com/pantografcafe_official/"
+      },
+      {
+        "label": "Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurant_Review-g274772-d17690826-Reviews-Pantograf_Cafe-Krakow_Lesser_Poland_Province_Southern_Poland.html"
+      },
+      {
+        "label": "Hopsa listing",
+        "url": "https://hopsa.io/en/attractions/poland,food-drink,pantograf-cafe-kawiarnia-w-tramwaju-828aea4c8b"
+      },
+      {
+        "label": "Love Kraków",
+        "url": "https://lovekrakow.pl/pantograf-cafe-jedyna-w-krakowie-kawiarnia-na-szynach-zdjecia"
+      },
+      {
+        "label": "OSM way Pantograf Cafe",
+        "url": "https://www.openstreetmap.org/way/1414505063"
+      },
+      {
+        "label": "Reel 1 · @pantografcafe_official",
+        "url": "https://www.instagram.com/reel/DgFM3s5sQif/"
+      },
+      {
+        "label": "Reel 2 · @pantografcafe_official",
+        "url": "https://www.instagram.com/reel/DgXOuUro79x/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Latte (0.4 l)",
+        "type": "drink",
+        "desc": "Price from a 2018 article.",
+        "price": 10
+      },
+      {
+        "name": "Cappuccino",
+        "type": "drink",
+        "desc": "Price from a 2018 article.",
+        "price": 8
+      },
+      {
+        "name": "Breakfast, sandwiches, zapiekanki",
+        "type": "dish",
+        "desc": "Per the Instagram bio (Śniadania, Kanapki, Egg Drop, Zapiekanki)."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pantograf-cafe/01-971cbaf3.webp",
+        "credit": "@pantografcafe_official on Instagram, used with permission",
+        "caption": "A loaded brioche breakfast sandwich in a Pantograf tram-logo box",
+        "sourceUrl": "https://www.instagram.com/pantografcafe_official/p/Dgh0TdrOgo6/",
+        "hash": "971cbaf3910ca318"
+      },
+      {
+        "src": "photos/pantograf-cafe/02-e2a3b941.webp",
+        "credit": "@pantografcafe_official on Instagram, used with permission",
+        "caption": "Brioche sandwich with a cup of spiced fruit tea on a red tray",
+        "sourceUrl": "https://www.instagram.com/pantografcafe_official/p/DgzdRslSNQb/",
+        "hash": "e2a3b941c54c9661"
+      },
+      {
+        "src": "photos/pantograf-cafe/03-d127732a.webp",
+        "credit": "@pantografcafe_official on Instagram, used with permission",
+        "caption": "A whipped-cream coffee in a Pantograf cup beside the tram window",
+        "sourceUrl": "https://www.instagram.com/pantografcafe_official/p/DfHbi1QsPZ-/",
+        "hash": "d127732ac32876aa"
+      },
+      {
+        "src": "photos/pantograf-cafe/04-2a0f59e5.webp",
+        "credit": "@pantografcafe_official on Instagram, used with permission",
+        "caption": "Hot tea with an orange slice and cloves",
+        "sourceUrl": "https://www.instagram.com/pantografcafe_official/p/De1W3ULsBen/",
+        "hash": "2a0f59e598607a24"
+      },
+      {
+        "src": "photos/pantograf-cafe/05-df659335.webp",
+        "credit": "@pantografcafe_official on Instagram, used with permission",
+        "caption": "A wrapped sandwich held up in front of the tram",
+        "sourceUrl": "https://www.instagram.com/pantografcafe_official/p/Dd_OUUtsCuX/",
+        "hash": "df659335f9b246aa"
+      }
+    ]
+  },
+  {
+    "id": "dziorawy-kociol",
+    "name": "Dziórawy Kocioł",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "ul. Grodzka 50/1, Kraków",
+    "lat": 50.05745,
+    "lng": 19.9383,
+    "desc": "Harry Potter-inspired cellar café with butterbeer (kremowe piwo), pumpkin juice, potions served with dry ice, desserts and board games, plus a small shop of wands and magical sweets.",
+    "hours": "Daily 9:00–22:00",
+    "price": "About 20–40 zł per person",
+    "links": {
+      "instagram": "https://www.instagram.com/kawiarnia.dziorawykociol/",
+      "website": "https://www.dziorawykociol.pl"
+    },
+    "notes": "Booking: Not needed; queues possible on weekends\nAllow: 45–60 min",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/dziorawy-kociol_167928v"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Grodzka 50)",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "Reel 1 · @kawiarnia.dziorawykociol",
+        "url": "https://www.instagram.com/reel/DfzVF8_p_gZ/"
+      },
+      {
+        "label": "Reel 2 · @kawiarnia.dziorawykociol",
+        "url": "https://www.instagram.com/reel/DgpAQY0z6l5/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Kremowe piwo (butterbeer)",
+        "type": "drink",
+        "desc": "Non-alcoholic, quite sweet per reviewers."
+      },
+      {
+        "name": "Pumpkin juice",
+        "type": "drink",
+        "desc": "Non-alcoholic."
+      },
+      {
+        "name": "Potions and elixirs",
+        "type": "drink",
+        "desc": "Some served with dry ice."
+      },
+      {
+        "name": "Pierogi and sandwiches",
+        "type": "dish",
+        "desc": "Savoury options on the menu."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/dziorawy-kociol/01-e6852825.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "A gingerbread house in a glass dome for the festive season",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/DgNOvhciv0T/",
+        "hash": "e68528256c5bf1a2"
+      },
+      {
+        "src": "photos/dziorawy-kociol/02-e06ba91d.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "A chocolate dessert in a jar decorated with mushrooms and a pumpkin",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/DeOvUMaCg9M/",
+        "hash": "e06ba91dbce0909a"
+      },
+      {
+        "src": "photos/dziorawy-kociol/03-ca6a5829.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "A blue milkshake topped with cotton candy and kiwi",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/DbTHHsPDI1h/",
+        "hash": "ca6a582985c64cac"
+      },
+      {
+        "src": "photos/dziorawy-kociol/04-08408c92.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "A pumpkin-shaped dessert with cream and cinnamon",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/DeeEXgKij1N/",
+        "hash": "08408c929548dd41"
+      },
+      {
+        "src": "photos/dziorawy-kociol/05-b19226f0.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "Snow globes on a wooden table, part of the wizarding decor",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/Dey0045jXPy/",
+        "hash": "b19226f0c0832efc"
+      },
+      {
+        "src": "photos/dziorawy-kociol/06-9d46cbd1.webp",
+        "credit": "@kawiarnia.dziorawykociol on Instagram, used with permission",
+        "caption": "Bowls of popcorn and sweets in cauldron-style pots",
+        "sourceUrl": "https://www.instagram.com/kawiarnia.dziorawykociol/p/De9ICGYijMa/",
+        "hash": "9d46cbd12d8904f1"
+      }
+    ]
+  },
+  {
+    "id": "pozegnanie-z-afryka",
+    "name": "Pożegnanie z Afryką",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "also": [
+      "shopping/unique"
+    ],
+    "address": "ul. Św. Tomasza 21, Kraków",
+    "lat": 50.06268,
+    "lng": 19.94024,
+    "desc": "Kraków's first specialty coffee shop (30+ years): a dark, textured coffee house brewing beans from around the world by Aeropress, Chemex, drip or espresso, with a shop of 60+ coffees and 100+ teas.",
+    "links": {
+      "instagram": "https://www.instagram.com/pozegnanieafryka/"
+    },
+    "notes": "Booking: Not needed\nAllow: 30–45 min\nCheck before going: hours (sources give 10:00–19:00 or 10:00–21:00, shorter at weekends). Another branch is near Park Decjusza.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/pozegnanie-z-afryka_16377v"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Św. Tomasza 21)",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "Reel 1 · @pozegnanieafryka",
+        "url": "https://www.instagram.com/reel/DbSg48yNUTR/"
+      },
+      {
+        "label": "Reel 2 · @pozegnanieafryka",
+        "url": "https://www.instagram.com/reel/DgIK8agoLel/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Brewed-to-order specialty coffee",
+        "type": "drink",
+        "desc": "Choose bean and method: Aeropress, Chemex, drip, espresso."
+      },
+      {
+        "name": "Teas and coffee beans to take home",
+        "type": "product",
+        "desc": "100+ teas, 60+ coffees."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pozegnanie-z-afryka/01-4065e488.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "The shop and tea room of Pożegnanie z Afryką with shelves of coffee and tea",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DYwgjvVO7O2/",
+        "hash": "4065e48852cfd363"
+      },
+      {
+        "src": "photos/pozegnanie-z-afryka/02-37793ab8.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "A wall-sized world map inside Pożegnanie z Afryką",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DXPQ5KYFiQ8/",
+        "hash": "37793ab842987de1"
+      },
+      {
+        "src": "photos/pozegnanie-z-afryka/03-d39b2857.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "The espresso machine and pastry counter",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DcYAm-ijRYs/",
+        "hash": "d39b28574a936b3a"
+      },
+      {
+        "src": "photos/pozegnanie-z-afryka/04-3d8d80de.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "Boxes of single-origin coffee from Honduras, Costa Rica and more",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DYePb7NCftX/",
+        "hash": "3d8d80de21cbd643"
+      },
+      {
+        "src": "photos/pozegnanie-z-afryka/05-845dce35.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "A Christmas gift box of coffee and tea with a Santa hat",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DgZm4hRtYIj/",
+        "hash": "845dce358d53bccb"
+      },
+      {
+        "src": "photos/pozegnanie-z-afryka/06-079bd2fb.webp",
+        "credit": "@pozegnanieafryka on Instagram, used with permission",
+        "caption": "Two cups of black coffee on a wooden table",
+        "sourceUrl": "https://www.instagram.com/pozegnanieafryka/p/DdDyLE-Datx/",
+        "hash": "079bd2fb2d748a22"
+      }
+    ]
+  },
+  {
+    "id": "kolba-resto-bar",
+    "name": "Kolba Resto-Bar",
+    "category": "restaurant",
+    "also": [
+      "nightlife/bar"
+    ],
+    "address": "ul. Wiślna 5, 31-007 Kraków",
+    "lat": 50.06099,
+    "lng": 19.93481,
+    "desc": "Alchemy-themed gastropub: smoking cocktails served in flasks and test tubes, plus burgers and steaks.",
+    "price": "Burgers 47–65 zł, steaks 77–89 zł (delivery-app prices)",
+    "links": {
+      "instagram": "https://www.instagram.com/kolba_krakow/",
+      "website": "https://kolba-restobar.pl/"
+    },
+    "notes": "Entrance: through the courtyard of the tenement at Wiślna 5.\nBooking: Recommended on weekends (not confirmed; phone +48 573 050 259)\nAllow: 1–2 h\nCheck before going: opening hours (only Saturday 15:00–24:00 was found). Prices shown are delivery-app prices.",
+    "sources": [
+      {
+        "label": "TripAligner",
+        "url": "https://tripaligner.com/countries/poland-28/destinations/krakow-2651/places/kolba-resto-bar-25445959"
+      },
+      {
+        "label": "Glovo menu (delivery prices)",
+        "url": "https://glovoapp.com/en/pl/krakow/stores/kolba-resto-bar-kra"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Wiślna 5)",
+        "url": "https://photon.komoot.io"
+      },
+      {
+        "label": "Reel 1 · @kolba_krakow",
+        "url": "https://www.instagram.com/reel/DfZ28XuKg0c/"
+      },
+      {
+        "label": "Reel 2 · @kolba_krakow",
+        "url": "https://www.instagram.com/reel/DfSfhQ_Klfj/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Smoking cocktails in flasks and test tubes",
+        "type": "drink",
+        "desc": "Signature alchemy-style drinks; reviewers praise presentation, dry-ice effect fades quickly. Prices not found."
+      },
+      {
+        "name": "Burger wołowy z żurawiną i boczkiem + frytki",
+        "type": "dish",
+        "desc": "Beef burger with cranberry and bacon, with fries.",
+        "price": 65,
+        "link": "https://glovoapp.com/en/pl/krakow/stores/kolba-resto-bar-kra"
+      },
+      {
+        "name": "Stek łososiowy + frytki",
+        "type": "dish",
+        "desc": "Salmon steak with fries.",
+        "price": 89
+      },
+      {
+        "name": "Stek wieprzowy + frytki",
+        "type": "dish",
+        "desc": "Pork steak with fries.",
+        "price": 77
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kolba-resto-bar/01-1984c076.webp",
+        "credit": "@kolba_krakow on Instagram, used with permission",
+        "caption": "A framed alchemist painting with glowing laboratory flasks at Kolba Resto-Bar",
+        "sourceUrl": "https://www.instagram.com/kolba_krakow/p/DbNOIncCjAW/",
+        "hash": "1984c076a8753463"
+      },
+      {
+        "src": "photos/kolba-resto-bar/02-2cb8e1c6.webp",
+        "credit": "@kolba_krakow on Instagram, used with permission",
+        "caption": "The alchemical heart dessert served on ice among potion-bottle decor",
+        "sourceUrl": "https://www.instagram.com/kolba_krakow/p/DYXHz5vCrH5/",
+        "hash": "2cb8e1c627004aef"
+      }
+    ]
+  },
+  {
+    "id": "schizofrenia-cafe",
+    "name": "Schizofrenia Café",
+    "category": "nightlife",
+    "subcategory": "bar",
+    "address": "ul. Topolowa 42, 31-506 Kraków",
+    "lat": 50.06651,
+    "lng": 19.95567,
+    "desc": "Cosy club-café (klubokawiarnia) just outside the centre with an atmospheric interior, garden, live music and a classic rock and blues soundtrack. Known for zapiekanki, cocktails and beer; pet-friendly.",
+    "hours": "Mon closed · Tue–Thu 16:00–0:00 · Fri–Sat 16:00–1:00 · Sun 16:00–23:00",
+    "price": "About 20–40 zł per person",
+    "notes": "Booking: Reservations available; not essential on weekdays\nAllow: 1–2 h\nBest time: Evening",
+    "sources": [
+      {
+        "label": "Intravel",
+        "url": "https://intravel.net/krakow/nightlife/schizofrenia-cafe"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Topolowa 42, matched venue)",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Zapiekanka",
+        "type": "dish",
+        "desc": "Highlighted signature dish."
+      },
+      {
+        "name": "Cocktails and a range of beers",
+        "type": "drink",
+        "desc": "No prices found."
+      }
+    ]
+  },
+  {
+    "id": "lastriko",
+    "name": "Lastriko",
+    "category": "breakfast",
+    "subcategory": "brunch",
+    "also": [
+      "nightlife/bar"
+    ],
+    "address": "ul. Gołębia 6, 31-007 Kraków",
+    "lat": 50.06025,
+    "lng": 19.93533,
+    "desc": "Art Deco-style ivory-white bistro with a garden patio and weekend cellar club. Brunch served until 16:00, plus tapas, desserts, cocktails and mocktails.",
+    "links": {
+      "instagram": "https://www.instagram.com/lastrikobistro/",
+      "website": "https://www.lastriko.org"
+    },
+    "notes": "Booking: Recommended for weekend brunch (not confirmed)\nAllow: 1–1.5 h\nCheck before going: hours (published versions differ).",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/lastriko_149783v"
+      },
+      {
+        "label": "Photon/OpenStreetMap (Gołębia 6)",
+        "url": "https://photon.komoot.io"
+      }
+    ],
+    "items": [
+      {
+        "name": "Poached eggs on toast or waffles (Eggs Benedict)",
+        "type": "dish",
+        "desc": "Brunch until 16:00."
+      },
+      {
+        "name": "Pancakes, French toast, oatmeal, banana bread",
+        "type": "dish",
+        "desc": "Brunch menu items."
+      },
+      {
+        "name": "Pornstar Martini",
+        "type": "drink",
+        "desc": "Signature cocktail."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/lastriko/01-feac1354.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "The vaulted brick basement room with purple and blue lighting",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "feac1354891481e4"
+      },
+      {
+        "src": "photos/lastriko/02-a9aec915.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "The bar entrance under the arch in the evening",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "a9aec915dcbedc79"
+      },
+      {
+        "src": "photos/lastriko/03-f010669d.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "A view over the outdoor terrace from above",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "f010669d5c370865"
+      },
+      {
+        "src": "photos/lastriko/04-38a65a1f.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "A cocktail served in a coupe glass on a terrazzo table",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "38a65a1f7acc6c60"
+      },
+      {
+        "src": "photos/lastriko/05-81c0e8af.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "A long red cocktail with an orange slice",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "81c0e8af9d501467"
+      },
+      {
+        "src": "photos/lastriko/06-058605c4.webp",
+        "credit": "Lastriko website, used with permission",
+        "caption": "A plated brunch dish with eggs and sauce",
+        "sourceUrl": "https://www.lastriko.org",
+        "hash": "058605c42db4b1bc"
+      }
+    ]
+  },
+  {
+    "id": "flagolie",
+    "name": "Flagolie",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Św. Anny 3, 31-008 Kraków",
+    "lat": 50.0617093,
+    "lng": 19.9348418,
+    "desc": "Kraków brand shop of handmade soy candles, essential oils, natural cosmetics and soaps, in glass containers made at a local glassworks. A shop, not a café.",
+    "links": {
+      "instagram": "https://www.instagram.com/flagolie/",
+      "website": "https://flagolie.pl/"
+    },
+    "notes": "December: Candles make good Christmas gifts; no special hours found.\nOpen 11:00–19:00 (the days of the week are not stated).\nBooking: Not needed\nAllow: 15–30 min\nGood to know: a candle and gift shop, not a café. Other shops: Wiślna 2 and Grodzka 62.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/flagolie-concept-store"
+      },
+      {
+        "label": "Flagolie website",
+        "url": "https://flagolie.pl/"
+      },
+      {
+        "label": "OSM address node Świętej Anny 3, 31-008 (Flagolie POI at 50.06164,19.93481)",
+        "url": "https://www.openstreetmap.org/node/13364384632"
+      },
+      {
+        "label": "Reel 1 · @flagolie",
+        "url": "https://www.instagram.com/reel/DgvB_7IM73m/"
+      },
+      {
+        "label": "Reel 2 · @flagolie",
+        "url": "https://www.instagram.com/reel/DgkkqKYoO9W/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Soy candles",
+        "type": "product",
+        "desc": "Scented soy candles in decorative glass."
+      },
+      {
+        "name": "Massage candles, soaps, bath salts",
+        "type": "product",
+        "desc": "Natural cosmetics line."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/flagolie/01-b58bbebf.webp",
+        "credit": "Flagolie website, used with permission",
+        "caption": "A Flagolie gift display in front of an ornate mirror",
+        "sourceUrl": "https://flagolie.pl/",
+        "hash": "b58bbebf5c222db7"
+      },
+      {
+        "src": "photos/flagolie/02-8483c4da.webp",
+        "credit": "@flagolie on Instagram, used with permission",
+        "caption": "A Flagolie soy candle with peonies on a lace doily",
+        "sourceUrl": "https://www.instagram.com/flagolie/p/DcS1HJUtv-k/",
+        "hash": "8483c4da998614b7"
+      },
+      {
+        "src": "photos/flagolie/03-fee21cee.webp",
+        "credit": "@flagolie on Instagram, used with permission",
+        "caption": "Small Flagolie perfume bottles arranged on an ornate tray",
+        "sourceUrl": "https://www.instagram.com/flagolie/p/DgPQrviDaZf/",
+        "hash": "fee21ceed6d6277e"
+      },
+      {
+        "src": "photos/flagolie/04-df82ee06.webp",
+        "credit": "Flagolie website, used with permission",
+        "caption": "A Flagolie scented bottle glowing in warm light",
+        "sourceUrl": "https://flagolie.pl/",
+        "hash": "df82ee061965b032"
+      },
+      {
+        "src": "photos/flagolie/05-594c705e.webp",
+        "credit": "Flagolie website, used with permission",
+        "caption": "A lit three-wick Flagolie candle",
+        "sourceUrl": "https://flagolie.pl/",
+        "hash": "594c705ee7afd1f2"
+      },
+      {
+        "src": "photos/flagolie/06-741f7b41.webp",
+        "credit": "Flagolie website, used with permission",
+        "caption": "A smoking Flagolie candle in a stone-decorated glass",
+        "sourceUrl": "https://flagolie.pl/",
+        "hash": "741f7b41cf330a9d"
+      },
+      {
+        "src": "photos/flagolie/07-113a634e.webp",
+        "credit": "Flagolie website, used with permission",
+        "caption": "Flagolie candle gift boxes in green tones",
+        "sourceUrl": "https://flagolie.pl/",
+        "hash": "113a634ef81032a0"
+      }
+    ]
+  },
+  {
+    "id": "hedwigs-club",
+    "name": "Hedwig's Club",
+    "category": "nightlife",
+    "subcategory": "bar",
+    "address": "ul. Stradomska 12-14, 31-058 Kraków",
+    "lat": 50.0529443,
+    "lng": 19.9409275,
+    "desc": "Club in a former 14th-century chapel with a signature cocktail bar, wine cellar and day-and-night dining; DJ on Fridays and Saturdays. Adults only after 18:00.",
+    "hours": "Mon–Thu 15:00–0:00 · Fri–Sat 15:00–2:00",
+    "links": {
+      "instagram": "https://www.instagram.com/hedwigs.club/",
+      "website": "https://stradomhouse.com/hedwigs"
+    },
+    "notes": "Booking: Not clear; contact +48 12 201 57 00 or reception@stradomhouse.com\nAllow: 1–2 h\nBest time: Evening\nGood to know: the cocktail club of the Stradom House hotel (not a Harry Potter café); it may be members-oriented, so check before going. Sunday hours unclear.",
+    "sources": [
+      {
+        "label": "Hedwig's page",
+        "url": "https://stradomhouse.com/hedwigs"
+      },
+      {
+        "label": "OSM node Hedwig's Club",
+        "url": "https://www.openstreetmap.org/node/10828979709"
+      },
+      {
+        "label": "Reel 1 · @hedwigs.club",
+        "url": "https://www.instagram.com/reel/DgsmDIJxuFj/"
+      },
+      {
+        "label": "Reel 2 · @hedwigs.club",
+        "url": "https://www.instagram.com/reel/DgLNFQFA6YK/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Signature cocktails",
+        "type": "drink",
+        "desc": "Menu is a PDF on the site; prices not extracted."
+      },
+      {
+        "name": "Wine cellar selection",
+        "type": "drink",
+        "desc": "Wine and spirits menus on the website."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/hedwigs-club/01-16266420.webp",
+        "credit": "Hedwig's Club website, used with permission",
+        "caption": "The grand bar hall with a chandelier and lounge armchairs",
+        "sourceUrl": "https://stradomhouse.com/hedwigs",
+        "hash": "16266420868399a8"
+      },
+      {
+        "src": "photos/hedwigs-club/02-4162d305.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "Cocktails and small plates on a marble table at Hedwig's",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/DeRamzNgMbf/",
+        "hash": "4162d3057c3f725a"
+      },
+      {
+        "src": "photos/hedwigs-club/03-acb2dd2e.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "Sharing plates and cocktails around a marble table",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/DbTEP-WgAm8/",
+        "hash": "acb2dd2e1e2b5f07"
+      },
+      {
+        "src": "photos/hedwigs-club/04-f2590129.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "A pink sour cocktail garnished with a raspberry at the marble bar",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/DgSp77kGQEu/",
+        "hash": "f2590129502ba585"
+      },
+      {
+        "src": "photos/hedwigs-club/05-f72b36ba.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "A green cocktail in a coupe glass",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/DejYkrRAIzc/",
+        "hash": "f72b36ba54acd423"
+      },
+      {
+        "src": "photos/hedwigs-club/06-14470253.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "A pale mint cocktail with freshly grated topping",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/DdPTZ-_gFw7/",
+        "hash": "14470253de3f39f3"
+      },
+      {
+        "src": "photos/hedwigs-club/07-65e6aec7.webp",
+        "credit": "@hedwigs.club on Instagram, used with permission",
+        "caption": "A bartender zesting an orange over an old fashioned",
+        "sourceUrl": "https://www.instagram.com/hedwigs.club/p/Df-QZ_JAs_5/",
+        "hash": "65e6aec7be94ad48"
+      },
+      {
+        "src": "photos/hedwigs-club/08-c26e10fd.webp",
+        "credit": "Hedwig's Club website, used with permission",
+        "caption": "The brick-vaulted bar room with wooden counter",
+        "sourceUrl": "https://stradomhouse.com/hedwigs",
+        "hash": "c26e10fdbc362777"
+      }
+    ]
+  },
+  {
+    "id": "galeria-bukowski",
+    "name": "Galeria Bukowski",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Sienna 1, 31-041 Kraków",
+    "lat": 50.0610053,
+    "lng": 19.938873,
+    "desc": "Teddy-bear and plush-toy shop of the Bukowski Design brand, a few minutes from the Main Market Square. A shop, not a café.",
+    "links": {
+      "website": "https://galeriabukowski.pl"
+    },
+    "notes": "December: Good for Christmas gifts; no special hours found.\nBooking: Not needed\nAllow: 15–30 min\nGood to know: a teddy-bear and toy shop. Second shop at Floriańska 12. Check hours before going.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/galeria-bukowski"
+      },
+      {
+        "label": "Yelp",
+        "url": "https://www.yelp.com/biz/galeria-bukowski-krak%C3%B3w-3"
+      },
+      {
+        "label": "OSM address node Sienna 1, 31-041 (shop POI 50.06106,19.93882)",
+        "url": "https://www.openstreetmap.org/node/4281246640"
+      }
+    ],
+    "items": [
+      {
+        "name": "Bukowski teddy bears and plush animals",
+        "type": "product",
+        "desc": "Wide range of sizes; reviewers call prices reasonable."
+      }
+    ]
+  },
+  {
+    "id": "kawiarnia-petite-france",
+    "name": "Kawiarnia Petite France",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "ul. Lipowa 4, 30-702 Kraków",
+    "lat": 50.0477792,
+    "lng": 19.9612122,
+    "desc": "French-style café in the MOCAK contemporary art museum building with baguettes, croissants, lunches, coffee and French wines; garden for events.",
+    "hours": "Mon closed · Tue–Sun 10:00–19:00",
+    "links": {
+      "instagram": "https://www.instagram.com/kawiarnia_petite_france/",
+      "website": "https://en.mocak.pl/mocak-cafe"
+    },
+    "notes": "Booking: Not needed\nAllow: 45–60 min\nGood to know: the café in the MOCAK museum building.",
+    "sources": [
+      {
+        "label": "MOCAK café page",
+        "url": "https://en.mocak.pl/mocak-cafe"
+      },
+      {
+        "label": "OSM way Muzeum Sztuki Współczesnej, Lipowa 4",
+        "url": "https://www.openstreetmap.org/way/153173384"
+      },
+      {
+        "label": "Reel 1 · @kawiarnia_petite_france",
+        "url": "https://www.instagram.com/reel/DPgrYrmDE_F/"
+      },
+      {
+        "label": "Reel 2 · @kawiarnia_petite_france",
+        "url": "https://www.instagram.com/reel/DLsIOtLNLNh/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Crispy baguettes",
+        "type": "dish",
+        "desc": "Listed on MOCAK's café page; no prices."
+      },
+      {
+        "name": "Classic croissants and coffee",
+        "type": "pastry",
+        "desc": "Listed on MOCAK's café page."
+      },
+      {
+        "name": "French wines",
+        "type": "drink",
+        "desc": "Selected French wines."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kawiarnia-petite-france/01-f4ab3547.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "The festively decorated long table inside Kawiarnia Petite France",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/DgNhMxJCCnm/",
+        "hash": "f4ab354704a84f92"
+      },
+      {
+        "src": "photos/kawiarnia-petite-france/02-96d3909e.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "Hot chocolate on the snowy terrace with red ribbons",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/DTPsSgQjFJm/",
+        "hash": "96d3909ee3884771"
+      },
+      {
+        "src": "photos/kawiarnia-petite-france/03-28418ef4.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "Tulips and set tables in the light-filled dining room",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/DJoxC6JoUjs/",
+        "hash": "28418ef49285991e"
+      },
+      {
+        "src": "photos/kawiarnia-petite-france/04-b3d802e0.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "A long flower-decked table in the garden of Pawilon Czapskich",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/C-dURzWIv2K/",
+        "hash": "b3d802e05943a078"
+      },
+      {
+        "src": "photos/kawiarnia-petite-france/05-5355ecf2.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "A savoury crepe with a fried egg",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/DKw1-4eNs0r/",
+        "hash": "5355ecf2da535a85"
+      },
+      {
+        "src": "photos/kawiarnia-petite-france/06-fd876d4d.webp",
+        "credit": "@kawiarnia_petite_france on Instagram, used with permission",
+        "caption": "Crème brûlée served in small ramekins",
+        "sourceUrl": "https://www.instagram.com/kawiarnia_petite_france/p/DIRPUKyoVLY/",
+        "hash": "fd876d4d848f032b"
+      }
+    ]
+  },
+  {
+    "id": "floristica",
+    "name": "Floristica",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Szewska 16, 31-009 Kraków",
+    "lat": 50.06263,
+    "lng": 19.93446,
+    "desc": "Small flower shop and floral studio with bouquets, wreaths and potted plants. Not a café.",
+    "hours": "Daily 8:00–16:30",
+    "links": {
+      "instagram": "https://www.instagram.com/floristica_krakow/",
+      "website": "https://www.floristica.pl"
+    },
+    "notes": "December: Advent wreaths and Christmas arrangements likely; no special hours found.\nBooking: Not needed\nAllow: 10–20 min\nGood to know: a flower shop. One directory gives Rynek Dębnicki 16 instead; check before going.",
+    "sources": [
+      {
+        "label": "Floristica contact page",
+        "url": "https://www.floristica.pl/pl/kontakt/"
+      },
+      {
+        "label": "OpenStreetMap – POI 'Floristica Szewska'",
+        "url": "https://www.openstreetmap.org/search?query=Floristica%20Szewska%20Krak%C3%B3w"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/floristica/01-aa903b48.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "Fresh roses displayed inside Kwiaciarnia Floristica",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CJnoONRh3aR/",
+        "hash": "aa903b48623b8962"
+      },
+      {
+        "src": "photos/floristica/02-638e254a.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "Colourful flower displays crowded around the shop counter",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CMwz4bfBfLA/",
+        "hash": "638e254a67506310"
+      },
+      {
+        "src": "photos/floristica/03-bc87ffbe.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "A round bouquet of anemones in deep pinks and purples",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CL9W-zxh3NI/",
+        "hash": "bc87ffbef387e1bb"
+      },
+      {
+        "src": "photos/floristica/04-ea4b1e78.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "Cacti and succulents among the plant displays",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CKv_Q3IhvIn/",
+        "hash": "ea4b1e782dd55c9a"
+      },
+      {
+        "src": "photos/floristica/05-6d56a12d.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "A festive arrangement with gold baubles and spruce",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CJEJ5NJhNSN/",
+        "hash": "6d56a12d20f46385"
+      },
+      {
+        "src": "photos/floristica/06-b97b7f87.webp",
+        "credit": "@floristica_krakow on Instagram, used with permission",
+        "caption": "An Advent wreath with red candles and dried orange slices",
+        "sourceUrl": "https://www.instagram.com/floristica_krakow/p/CIJEECABA1n/",
+        "hash": "b97b7f8701a5d816"
+      }
+    ]
+  },
+  {
+    "id": "camelot-lulu",
+    "name": "Camelot Lulu",
+    "category": "cafe",
+    "subcategory": "coffee",
+    "address": "ul. Świętego Tomasza 13, 31-022 Kraków",
+    "lat": 50.0630342,
+    "lng": 19.9387195,
+    "desc": "Bistro-chic annex of the original Camelot Café, designed with Lulu Design: soft lighting, jazz standards, bagels, challah, omelettes, pierogi, winter mulled drinks, sparkling wine and dessert coffees.",
+    "hours": "Daily 9:00–23:00",
+    "links": {
+      "instagram": "https://www.instagram.com/camelotlulu/",
+      "website": "https://camelotlulu.pl/"
+    },
+    "notes": "December: Mulled winter drinks on offer; no special hours found.\nBooking: Recommended in the evening (not confirmed)\nAllow: 1 h\nGood to know: a separate café next door to Camelot Café (Św. Tomasza 17).",
+    "sources": [
+      {
+        "label": "Camelot Lulu website",
+        "url": "https://camelotlulu.pl/"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://inyourpocket.com/krakow/camelot-lulu_171084v"
+      },
+      {
+        "label": "OSM node Camelot Lulu",
+        "url": "https://www.openstreetmap.org/node/3049381669"
+      },
+      {
+        "label": "Reel 1 · @camelotlulu",
+        "url": "https://www.instagram.com/reel/DfkMe-koKII/"
+      },
+      {
+        "label": "Reel 2 · @camelotlulu",
+        "url": "https://www.instagram.com/reel/DghQBVDM8C5/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Bagel sandwiches and morning challah",
+        "type": "dish",
+        "desc": "Baked in the morning."
+      },
+      {
+        "name": "Lemon, truffle and pumpkin ravioli",
+        "type": "dish",
+        "desc": "Lunch dish."
+      },
+      {
+        "name": "Chocolate fondant",
+        "type": "dessert",
+        "desc": "Dessert on the menu."
+      },
+      {
+        "name": "Mulled winter drink",
+        "type": "drink",
+        "desc": "Seasonal, no price found."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/camelot-lulu/01-9f0acc5d.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "The mirrored, chandelier-lit dining room of Camelot Lulu",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/DgZfjvaIWND/",
+        "hash": "9f0acc5d299500be"
+      },
+      {
+        "src": "photos/camelot-lulu/02-2732a6fd.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "The long bar and dining room of Camelot Lulu glowing in the evening",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/DdTQwP6iG9o/",
+        "hash": "2732a6fd361949f4"
+      },
+      {
+        "src": "photos/camelot-lulu/03-4ef1562f.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "A crystal chandelier and a bouquet in front of an antique mirror",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/DfHiDFmiBpr/",
+        "hash": "4ef1562f7d3a936e"
+      },
+      {
+        "src": "photos/camelot-lulu/04-c7d5623b.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "Mulled wine in a glass mug with oranges and candlelight",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/Dgri3z3iCXH/",
+        "hash": "c7d5623bdbc966ca"
+      },
+      {
+        "src": "photos/camelot-lulu/05-fc3c70d4.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "A breakfast table with coffee, fruit pancakes and cake",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/DfCI2wtITQW/",
+        "hash": "fc3c70d41590f2c4"
+      },
+      {
+        "src": "photos/camelot-lulu/06-256b6998.webp",
+        "credit": "@camelotlulu on Instagram, used with permission",
+        "caption": "A silver tray of foamy cocktails with dried orange slices",
+        "sourceUrl": "https://www.instagram.com/camelotlulu/p/Df9W7X8CPPd/",
+        "hash": "256b6998c4deb73b"
+      },
+      {
+        "src": "photos/camelot-lulu/07-e47d42f1.webp",
+        "credit": "Camelot Lulu website, used with permission",
+        "caption": "A warm wall lamp in the café",
+        "sourceUrl": "https://camelotlulu.pl/",
+        "hash": "e47d42f137ca5e0b"
+      }
+    ]
+  },
+  {
+    "id": "cukiernia-pod-arkadami",
+    "name": "Cukiernia i kawiarenka Pod Arkadami 1971",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "Krakowska 5, 31-062 Kraków",
+    "lat": 50.050894,
+    "lng": 19.942143,
+    "desc": "Old-school Kazimierz confectionery with its own workshop, known for rose-jam doughnuts and for a doughnut ranking win credited to its master baker.",
+    "notes": "Booking: Not needed (counter service)\nCheck before going: weekday hours (only Saturday 8:30–18:00 was found).",
+    "sources": [
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Wanderlog listing",
+        "url": "https://wanderlog.com/place/details/2636818"
+      },
+      {
+        "label": "Spinach guide",
+        "url": "https://spinach.guide/venues/cukiernia-pod-arkadami-133/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pączek z różą",
+        "type": "pastry",
+        "desc": "Rose-jam doughnut; reviewers rate it among the best in Kraków (soft dough, fragrant rose filling, glaze)."
+      },
+      {
+        "name": "Pijana Hela",
+        "type": "dessert",
+        "desc": "Chocolate cake recommended by Instagram creators."
+      }
+    ]
+  },
+  {
+    "id": "nadziany-strudel",
+    "name": "Nadziany Strudel",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "ul. Wielopole 14/7, 31-072 Kraków",
+    "lat": 50.058661,
+    "lng": 19.944803,
+    "desc": "Tiny strudel bakery-café with secessionist-style decor, baking four sweet and savoury strudels daily.",
+    "hours": "Mon–Fri 10:00–17:00 · Sat 9:00–17:00",
+    "links": {
+      "instagram": "https://www.instagram.com/nadzianystrudel/"
+    },
+    "notes": "Booking: Not needed\nAllow: 20–30 min\nCheck before going: Sunday hours.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/artisan-strudel_164132v"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (building Wielopole 14)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @nadzianystrudel",
+        "url": "https://www.instagram.com/reel/Ck8xTt_IBrN/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Apple strudel with cinnamon and raisins",
+        "type": "pastry",
+        "desc": "Classic sweet strudel; best with vanilla custard."
+      },
+      {
+        "name": "Baked salmon and spinach strudel",
+        "type": "pastry",
+        "desc": "Savoury version, served with vanilla or garlic sauce."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/nadziany-strudel/01-181a5306.webp",
+        "credit": "@nadzianystrudel on Instagram, used with permission",
+        "caption": "The bright counter and hanging lamps inside Nadziany Strudel",
+        "sourceUrl": "https://www.instagram.com/nadzianystrudel/p/C7CGnhPovgS/",
+        "hash": "181a5306732d3b91"
+      },
+      {
+        "src": "photos/nadziany-strudel/02-0d773005.webp",
+        "credit": "@nadzianystrudel on Instagram, used with permission",
+        "caption": "Poppy-seed strudel dusted with sugar among winter berries",
+        "sourceUrl": "https://www.instagram.com/nadzianystrudel/p/DRnD805DEAg/",
+        "hash": "0d77300501c6baf3"
+      },
+      {
+        "src": "photos/nadziany-strudel/03-9e489d22.webp",
+        "credit": "@nadzianystrudel on Instagram, used with permission",
+        "caption": "A slice of cherry strudel on a turquoise plate",
+        "sourceUrl": "https://www.instagram.com/nadzianystrudel/p/CSJ0PG2oboz/",
+        "hash": "9e489d2232974cb8"
+      },
+      {
+        "src": "photos/nadziany-strudel/04-837ed34f.webp",
+        "credit": "@nadzianystrudel on Instagram, used with permission",
+        "caption": "Poppy-seed strudel with a Nadziany Strudel coffee mug",
+        "sourceUrl": "https://www.instagram.com/nadzianystrudel/p/CPvFUfZDema/",
+        "hash": "837ed34f46e7d4d3"
+      },
+      {
+        "src": "photos/nadziany-strudel/05-0cec973f.webp",
+        "credit": "@nadzianystrudel on Instagram, used with permission",
+        "caption": "Warm strudel with an apple and fork on a wooden board",
+        "sourceUrl": "https://www.instagram.com/nadzianystrudel/p/Czyty-8oE_0/",
+        "hash": "0cec973f8feafecd"
+      }
+    ]
+  },
+  {
+    "id": "100-bochenkow",
+    "name": "100 Bochenków",
+    "category": "cafe",
+    "subcategory": "bakery",
+    "address": "ul. Jaskółcza 2, 30-105 Kraków",
+    "lat": 50.0535021,
+    "lng": 19.9232474,
+    "desc": "Artisan bakery run by a former IT specialist, Jan Rączka; fresh breads, rolls, sweet and savoury snacks, doughnuts and New York-style pizza.",
+    "notes": "Check before going: opening hours are not published; go early for the best selection.",
+    "sources": [
+      {
+        "label": "Orły Piekarnictwa profile",
+        "url": "https://www.orlypiekarnictwa.pl/profile-129318-100bochenkow"
+      },
+      {
+        "label": "Gazeta Krakowska",
+        "url": "https://gazetakrakowska.pl/niezwykla-piekarnia-w-krakowie-jak-informatyk-zostal-piekarzem-filozofia-chleba-wedlug-jana-raczki-to-miejsce-przyciaga-smakiem/ar/c11p2-28699639"
+      },
+      {
+        "label": "Facebook (100bochenkow)",
+        "url": "https://web.facebook.com/100bochenkow/"
+      },
+      {
+        "label": "OSM address way Jaskółcza 2, 30-105",
+        "url": "https://www.openstreetmap.org/way/233092897"
+      }
+    ],
+    "items": [
+      {
+        "name": "Fresh bread (conventional and modern varieties)",
+        "type": "product",
+        "desc": "Baked from dawn; go early for the best selection."
+      },
+      {
+        "name": "New York-style pizza",
+        "type": "dish",
+        "desc": "The owner says he bakes it; slice sales are unconfirmed."
+      },
+      {
+        "name": "Drożdżówki and pączki",
+        "type": "pastry",
+        "desc": "Sweet yeast buns and doughnuts listed by Orły Piekarnictwa."
+      }
+    ]
+  },
+  {
+    "id": "szara-ges-w-kuchni",
+    "name": "Szara Gęś w Kuchni",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "also": [
+      "nightlife/romantic"
+    ],
+    "address": "Rynek Główny 17, 31-008 Kraków",
+    "lat": 50.060569,
+    "lng": 19.937258,
+    "desc": "Fine-dining Polish restaurant with a goose and poultry focus, set in a 14th-century building beneath a Gothic vault on the main square.",
+    "price": "Top price band (4 euro signs on In Your Pocket); no menu prices found. Expect fine-dining prices per person.",
+    "links": {
+      "website": "https://www.szarages.com"
+    },
+    "notes": "Booking: Strongly recommended: phone +48 12 430 63 11 or +48 530 380 050, email restauracja@szarages.com; the website has a 'Rezerwuj' page. Book ahead for Dec 15-19.\nAllow: 1.5–2.5 h\nBest time: Dinner\nCheck before going: hours (it may be closed Mon–Tue); book by phone or on the website.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/146019v"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Foie gras starter",
+        "type": "dish",
+        "desc": "Appetiser mentioned on In Your Pocket."
+      },
+      {
+        "name": "Confit goose leg",
+        "type": "dish",
+        "desc": "Signature poultry main."
+      },
+      {
+        "name": "Szara Gęś dessert",
+        "type": "dessert",
+        "desc": "Dessert styled like an oversized goose egg in a nest."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/szara-ges-w-kuchni/01-335b3627.webp",
+        "credit": "Szara Gęś w Kuchni website, used with permission",
+        "caption": "The main dining room of Szara Gęś w Kuchni with blue drapes and ornate decor",
+        "sourceUrl": "https://www.szarages.com",
+        "hash": "335b3627df388af3"
+      },
+      {
+        "src": "photos/szara-ges-w-kuchni/02-0cda417d.webp",
+        "credit": "Szara Gęś w Kuchni website, used with permission",
+        "caption": "A Gothic-style dining hall with a painted vaulted ceiling",
+        "sourceUrl": "https://www.szarages.com",
+        "hash": "0cda417df0916bc3"
+      },
+      {
+        "src": "photos/szara-ges-w-kuchni/03-21b7098e.webp",
+        "credit": "Szara Gęś w Kuchni website, used with permission",
+        "caption": "Colourful velvet armchairs and drapes in the restaurant",
+        "sourceUrl": "https://www.szarages.com",
+        "hash": "21b7098ec44f4b75"
+      },
+      {
+        "src": "photos/szara-ges-w-kuchni/04-9bc7b4b7.webp",
+        "credit": "Szara Gęś w Kuchni website, used with permission",
+        "caption": "A plated dessert served with chopsticks",
+        "sourceUrl": "https://www.szarages.com",
+        "hash": "9bc7b4b784308e30"
+      },
+      {
+        "src": "photos/szara-ges-w-kuchni/05-ebd42ecb.webp",
+        "credit": "Szara Gęś w Kuchni website, used with permission",
+        "caption": "Tables by tall windows in the historic dining room",
+        "sourceUrl": "https://www.szarages.com",
+        "hash": "ebd42ecb5a6e5cb6"
+      }
+    ]
+  },
+  {
+    "id": "czarna-kaczka",
+    "name": "Czarna Kaczka",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "address": "Poselska 22, 31-002 Kraków",
+    "lat": 50.05824,
+    "lng": 19.939193,
+    "desc": "Polish restaurant that specialises in duck, from carpaccio to roast Galician-style duck, with a summer garden.",
+    "hours": "Mon–Thu 13:00–22:00 · Fri–Sat 13:00–23:00 · Sun 13:00–22:00",
+    "price": "Medium-priced (Visit Krakow); no per-person figure found",
+    "links": {
+      "instagram": "https://www.instagram.com/czarna_kaczka_the_black_duck/"
+    },
+    "notes": "Booking: Recommended; walk-ins sometimes get a table but Fri/Sat evenings in busy periods are risky. Phone listed: +48 500 195 149 / +48 12 426 54 40 (differs by source).",
+    "sources": [
+      {
+        "label": "Visit Krakow",
+        "url": "https://visitkrakow.com/czarna-kaczka-the-black-duck/"
+      },
+      {
+        "label": "Wanderlog",
+        "url": "https://wanderlog.com/place/details/733476/czarna-kaczka-black-duck"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @czarna_kaczka_the_black_duck",
+        "url": "https://www.instagram.com/reel/DfuXxMTthkm/"
+      },
+      {
+        "label": "Reel 2 · @czarna_kaczka_the_black_duck",
+        "url": "https://www.instagram.com/reel/Df9XptytiPJ/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Roast half duck, Polish style",
+        "type": "dish",
+        "desc": "The restaurant's signature: crispy skin, tender meat."
+      },
+      {
+        "name": "Żurek in homemade sour rye bread",
+        "type": "dish",
+        "desc": "Traditional soup served in bread."
+      },
+      {
+        "name": "Bigos",
+        "type": "dish",
+        "desc": "Hunter's stew with sauerkraut."
+      },
+      {
+        "name": "Duck carpaccio / duck-fat starter",
+        "type": "dish",
+        "desc": "Starters mentioned by reviewers."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/czarna-kaczka/01-3cb42cf9.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "The flower-filled covered terrace of Czarna Kaczka",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/DcyGxu6DGYx/",
+        "hash": "3cb42cf9609aadc4"
+      },
+      {
+        "src": "photos/czarna-kaczka/02-18a905e2.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "Roast duck with red cabbage, dumplings and baked apple on a steel platter",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/Dc5m_5hCAhO/",
+        "hash": "18a905e2b4cd143c"
+      },
+      {
+        "src": "photos/czarna-kaczka/03-8ef7af5f.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "A bowl of stewed bigos with fresh herbs",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/DewuXd7kSPv/",
+        "hash": "8ef7af5fc324cc95"
+      },
+      {
+        "src": "photos/czarna-kaczka/04-ed5ed18a.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "Pan-fried fish fillet with green beans and lemon",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/DdEIeg2jA9Z/",
+        "hash": "ed5ed18a37395c74"
+      },
+      {
+        "src": "photos/czarna-kaczka/05-6faa05e7.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "Cocktails in front of the back-bar bottles",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/DeHf0BGD1Dt/",
+        "hash": "6faa05e7a29932ec"
+      },
+      {
+        "src": "photos/czarna-kaczka/06-7be92e5c.webp",
+        "credit": "@czarna_kaczka_the_black_duck on Instagram, used with permission",
+        "caption": "House-infused vodkas served as a tasting flight",
+        "sourceUrl": "https://www.instagram.com/czarna_kaczka_the_black_duck/p/De9Ik5UFAsA/",
+        "hash": "7be92e5c9176b2d1"
+      },
+      {
+        "src": "photos/czarna-kaczka/07-9ccff678.webp",
+        "credit": "Czarna Kaczka website, used with permission",
+        "caption": "The bright dining room with wood panelling and framed photographs",
+        "sourceUrl": "https://czarnakaczka.pl",
+        "hash": "9ccff6787d881838"
+      },
+      {
+        "src": "photos/czarna-kaczka/08-3d8f1824.webp",
+        "credit": "Czarna Kaczka website, used with permission",
+        "caption": "Tables beneath a landscape mural in the restaurant",
+        "sourceUrl": "https://czarnakaczka.pl",
+        "hash": "3d8f182419572659"
+      }
+    ]
+  },
+  {
+    "id": "morskie-oko",
+    "name": "Morskie Oko",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "address": "Plac Szczepański 8, 31-011 Kraków",
+    "lat": 50.063621,
+    "lng": 19.936155,
+    "desc": "Highlander-inn themed restaurant in an Art Nouveau tenement, serving regional Polish cuisine, with live highlander music in the evenings.",
+    "hours": "Daily 12:00–0:00",
+    "price": "Starters 37 zł, soups 31–43 zł, platters 98–145 zł",
+    "links": {
+      "instagram": "https://www.instagram.com/morskie_oko_restauracja/",
+      "website": "https://www.morskieoko.krakow.pl/en/home",
+      "menu": "https://www.morskieoko.krakow.pl/en/menu/"
+    },
+    "notes": "Booking: Recommended for dinner, especially with the live band; online reservation link on the website, phone +48 12 431 24 23. Table held only 15 min after booked time.",
+    "sources": [
+      {
+        "label": "Official menu",
+        "url": "https://www.morskieoko.krakow.pl/en/menu/"
+      },
+      {
+        "label": "Official offer page",
+        "url": "https://www.morskieoko.krakow.pl/en/our-offer"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @morskie_oko_restauracja",
+        "url": "https://www.instagram.com/reel/DfzJVHhBuof/"
+      },
+      {
+        "label": "Reel 2 · @morskie_oko_restauracja",
+        "url": "https://www.instagram.com/reel/DgKWslBBRe5/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Grilled mountain sheep cheese with cranberry jelly",
+        "type": "dish",
+        "desc": "The oscypek-style starter.",
+        "price": 37
+      },
+      {
+        "name": "Meat platter for two or more",
+        "type": "dish",
+        "desc": "Different meats and regional delicacies.",
+        "price": 145
+      },
+      {
+        "name": "Dumpling platter",
+        "type": "dish",
+        "desc": "Assorted pierogi-style dumplings.",
+        "price": 98
+      },
+      {
+        "name": "Meat dumplings with crispy pork bits",
+        "type": "dish",
+        "price": 46
+      },
+      {
+        "name": "Porcini mushroom soup in bread",
+        "type": "dish",
+        "price": 43
+      },
+      {
+        "name": "Regional sauerkraut soup with rib",
+        "type": "dish",
+        "price": 39
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/morskie-oko/01-35273d22.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "The garden terrace of Morskie Oko under a floral arch",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/DbxkEFetXJg/",
+        "hash": "35273d22876e9064"
+      },
+      {
+        "src": "photos/morskie-oko/02-a1e90c84.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "A candlelit table with folk-painted ceramics and wildflowers",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/DgPM1b0wjjn/",
+        "hash": "a1e90c8404f4187c"
+      },
+      {
+        "src": "photos/morskie-oko/03-90f546d6.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "Wine bottles and glasses in front of the rustic timber hearth",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/DcvzYLIt3hV/",
+        "hash": "90f546d6f8859c4b"
+      },
+      {
+        "src": "photos/morskie-oko/04-1e855f59.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "A wooden platter of roast meats with Zakopane-style carved chair behind",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/DghOaQuHM1z/",
+        "hash": "1e855f59c190b212"
+      },
+      {
+        "src": "photos/morskie-oko/05-8f7e28dc.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "Sour rye soup served in a bread bowl",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/DdGjwObtvDH/",
+        "hash": "8f7e28dc3240aebd"
+      },
+      {
+        "src": "photos/morskie-oko/06-f4e6083b.webp",
+        "credit": "@morskie_oko_restauracja on Instagram, used with permission",
+        "caption": "Soup in a crocus-painted tureen on a lace doily",
+        "sourceUrl": "https://www.instagram.com/morskie_oko_restauracja/p/Dg4uKoUJVhF/",
+        "hash": "f4e6083b3feee9d2"
+      },
+      {
+        "src": "photos/morskie-oko/07-92b71e3e.webp",
+        "credit": "Morskie Oko website, used with permission",
+        "caption": "A table set with lace, candles and sheepskins seen from above",
+        "sourceUrl": "https://www.morskieoko.krakow.pl/en/home",
+        "hash": "92b71e3e12204222"
+      },
+      {
+        "src": "photos/morskie-oko/08-0bbf611d.webp",
+        "credit": "Morskie Oko website, used with permission",
+        "caption": "Highlander musicians play in the wooden dining room",
+        "sourceUrl": "https://www.morskieoko.krakow.pl/en/home",
+        "hash": "0bbf611d8aa2cee7"
+      }
+    ]
+  },
+  {
+    "id": "goscinna-chata",
+    "name": "Gościnna Chata",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "address": "ul. Sławkowska 10, 31-014 Kraków",
+    "lat": 50.063732,
+    "lng": 19.937382,
+    "desc": "Cosy regional inn serving old-recipe Małopolska and Lemko specialities, with a festive Friday-evening folk-music show reported.",
+    "hours": "Daily 12:00–23:00",
+    "links": {
+      "instagram": "https://www.instagram.com/goscinnachata/"
+    },
+    "notes": "Booking: Recommended for Fri evening (folk show); phone +48 12 423 76 76 / +48 505 956 652.",
+    "sources": [
+      {
+        "label": "Visit Małopolska",
+        "url": "https://visitmalopolska.pl/en_GB/obiekt/-/poi/goscinna-chata-krakow"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/goscinna-chata_113871v"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @goscinnachata",
+        "url": "https://www.instagram.com/reel/De4gVPQoAyG/"
+      },
+      {
+        "label": "Reel 2 · @goscinnachata",
+        "url": "https://www.instagram.com/reel/DgVe4j7IBGv/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Żurek in a bread bowl",
+        "type": "dish",
+        "desc": "Sour rye soup served in a bread bowl."
+      },
+      {
+        "name": "Mutton in mushroom sauce",
+        "type": "dish",
+        "desc": "Mentioned by reviewers."
+      },
+      {
+        "name": "Lemko specialities",
+        "type": "dish",
+        "desc": "Regional dishes from the Lemko tradition."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/goscinna-chata/01-c71a0b3b.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "A candlelit table with folk textiles and wine at Gościnna Chata",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/DcjbuH3iGqP/",
+        "hash": "c71a0b3b1c0ed5d8"
+      },
+      {
+        "src": "photos/goscinna-chata/02-c321b752.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "Candles and a glass of white wine on a set table",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/DXcUpD_COmd/",
+        "hash": "c321b7526392fcf8"
+      },
+      {
+        "src": "photos/goscinna-chata/03-7bf22a28.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "Hunter's stew served in a bread bowl on a folk-patterned napkin",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/Dd1YtB0CC7R/",
+        "hash": "7bf22a2852f2bb15"
+      },
+      {
+        "src": "photos/goscinna-chata/04-0f6ba21f.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "Seared duck breast with potato dumpling, purple purée and kale",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/DfxHFMoCPY5/",
+        "hash": "0f6ba21f62321d8d"
+      },
+      {
+        "src": "photos/goscinna-chata/05-e8b703c3.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "A potato dumpling on beetroot carpaccio",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/DgQMRTRiLJw/",
+        "hash": "e8b703c35b0dc484"
+      },
+      {
+        "src": "photos/goscinna-chata/06-6dda849c.webp",
+        "credit": "@goscinnachata on Instagram, used with permission",
+        "caption": "Roast meat on a slate board with fresh salad",
+        "sourceUrl": "https://www.instagram.com/goscinnachata/p/Demv4cNiMOy/",
+        "hash": "6dda849c9e850344"
+      }
+    ]
+  },
+  {
+    "id": "kuchnia-u-doroty",
+    "name": "Kuchnia u Doroty",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "address": "Augustiańska 4, 31-064 Kraków",
+    "lat": 50.050592,
+    "lng": 19.941157,
+    "desc": "Homely 'Polish grandma's kitchen' in Kazimierz known for pierogi, potato pancakes and goulash.",
+    "hours": "Daily 10:00–21:00",
+    "links": {
+      "instagram": "https://www.instagram.com/kuchnia_u_doroty/"
+    },
+    "notes": "Booking: Not usually needed; call +48 517 94 53 38 for groups.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/Kuchnia-u-Doroty_97171v"
+      },
+      {
+        "label": "Wanderlog",
+        "url": "https://wanderlog.com/place/details/538403/kuchnia-u-doroty"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (coordinates)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @kuchnia_u_doroty",
+        "url": "https://www.instagram.com/reel/DgUm9BuAF63/"
+      },
+      {
+        "label": "Reel 2 · @kuchnia_u_doroty",
+        "url": "https://www.instagram.com/reel/DUYytEICHpH/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pierogi ruskie",
+        "type": "dish",
+        "desc": "Potato-and-cheese dumplings, the house favourite."
+      },
+      {
+        "name": "Potato pancakes",
+        "type": "dish",
+        "desc": "Mentioned by reviewers."
+      },
+      {
+        "name": "Goulash",
+        "type": "dish",
+        "desc": "Mentioned by reviewers."
+      },
+      {
+        "name": "Apple pie",
+        "type": "dessert",
+        "desc": "Mentioned by reviewers."
+      }
+    ]
+  },
+  {
+    "id": "szalone-widelce",
+    "name": "Szalone Widelce",
+    "category": "restaurant",
+    "subcategory": "polish",
+    "address": "Szpitalna 40, 31-024 Kraków",
+    "lat": 50.064387,
+    "lng": 19.942273,
+    "desc": "Quirky Old Town restaurant mixing traditional Polish and Italian cooking, known for golonka and mushroom soup.",
+    "price": "40–60 zł per person (listing estimate)",
+    "links": {
+      "instagram": "https://www.instagram.com/szalonewidelce/"
+    },
+    "notes": "Booking: Recommended for evenings; phone +48 12 422 23 46.\nCheck before going: opening hours.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/Szalone-Widelce_128312v"
+      },
+      {
+        "label": "Intravel",
+        "url": "https://intravel.net/krakow/restaurants-cafes/szalone-widelce"
+      },
+      {
+        "label": "Photon/OpenStreetMap geocode (matched POI 'Szalone Widelce')",
+        "url": "https://photon.komoot.io/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Golonka",
+        "type": "dish",
+        "desc": "Roast pork knuckle, a Kraków classic."
+      },
+      {
+        "name": "Mushroom soup",
+        "type": "dish",
+        "desc": "Billed on one listing as the best in Poland."
+      },
+      {
+        "name": "Traditional dumplings",
+        "type": "dish",
+        "desc": "Pierogi-style dumplings."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/szalone-widelce/01-f173bf62.webp",
+        "credit": "@szalonewidelce on Instagram, used with permission",
+        "caption": "The white-timber garden terrace of Szalone Widelce",
+        "sourceUrl": "https://www.instagram.com/szalonewidelce/p/COpnw7ajLxW/",
+        "hash": "f173bf62c5ba2d93"
+      },
+      {
+        "src": "photos/szalone-widelce/02-b5b586fd.webp",
+        "credit": "@szalonewidelce on Instagram, used with permission",
+        "caption": "Seating and framed photos along the white terrace walls",
+        "sourceUrl": "https://www.instagram.com/szalonewidelce/p/CsGVuKkoahz/",
+        "hash": "b5b586fdd76ca1e0"
+      },
+      {
+        "src": "photos/szalone-widelce/03-1a18184b.webp",
+        "credit": "@szalonewidelce on Instagram, used with permission",
+        "caption": "The Szalone Widelce food stall in a historic Old Town street",
+        "sourceUrl": "https://www.instagram.com/szalonewidelce/p/CSfGeViouKo/",
+        "hash": "1a18184b5a437b8e"
+      },
+      {
+        "src": "photos/szalone-widelce/04-225b4177.webp",
+        "credit": "@szalonewidelce on Instagram, used with permission",
+        "caption": "A Christmas table with poinsettias and candles",
+        "sourceUrl": "https://www.instagram.com/szalonewidelce/p/Bpmy0yeh0Th/",
+        "hash": "225b4177bcb53f50"
+      },
+      {
+        "src": "photos/szalone-widelce/05-0513fb78.webp",
+        "credit": "Szalone Widelce website, used with permission",
+        "caption": "A long table laid for a group dinner",
+        "sourceUrl": "https://szalonewidelce.pl",
+        "hash": "0513fb789833602c"
+      },
+      {
+        "src": "photos/szalone-widelce/06-9e14940c.webp",
+        "credit": "Szalone Widelce website, used with permission",
+        "caption": "Glazed grilled ribs with potatoes",
+        "sourceUrl": "https://szalonewidelce.pl",
+        "hash": "9e14940ceecb2fa0"
+      }
+    ]
+  },
+  {
+    "id": "mythos",
+    "name": "Mythos",
+    "category": "restaurant",
+    "address": "Czapskich 1, 31-110 Kraków",
+    "lat": 50.0607896,
+    "lng": 19.9299188,
+    "desc": "Modern European restaurant with a dark, theatrical spiritualist interior: heavy curtains, 50+ paintings, a gramophone and period-dressed waiters.",
+    "hours": "Mon–Thu 12:00–22:00 · Fri–Sat 12:00–23:00 · Sun 12:00–22:00",
+    "price": "Mains 29–72 zł, starters 22–45 zł, desserts 29–32 zł",
+    "links": {
+      "reservation": "https://zjedz.my/restauracja-mythos"
+    },
+    "notes": "Booking: Recommended: book on Zjedz.my (10 zł non-refundable booking fee). Zjedz.my promo: 50% off food daily 12:00-20:00 when each guest orders a lemonade (check before booking).\nGood to know: prices are from the Zjedz.my booking menu and may change.",
+    "sources": [
+      {
+        "label": "Zjedz.my",
+        "url": "https://zjedz.my/restauracja-mythos"
+      },
+      {
+        "label": "Google Maps (coordinates)",
+        "url": "https://www.google.com/maps/place/Restauracja+Mythos,+Czapskich+1,+31-110+Krak%C3%B3w,+Poland/@50.0607896,19.9299188,17z/"
+      },
+      {
+        "label": "TasteTown",
+        "url": "https://www.tastetown.app/en/restaurants/krakow/mythos-2346"
+      }
+    ],
+    "items": [
+      {
+        "name": "Duck confit",
+        "type": "dish",
+        "price": 72
+      },
+      {
+        "name": "Boeuf bourguignon",
+        "type": "dish",
+        "price": 69
+      },
+      {
+        "name": "Cod",
+        "type": "dish",
+        "price": 61
+      },
+      {
+        "name": "Schnitzel",
+        "type": "dish",
+        "price": 48
+      },
+      {
+        "name": "Basque cheesecake",
+        "type": "dessert",
+        "price": 29
+      },
+      {
+        "name": "Chocolate fondant",
+        "type": "dessert",
+        "price": 32
+      }
+    ]
+  },
+  {
+    "id": "urara",
+    "name": "Urara",
+    "category": "restaurant",
+    "subcategory": "sushi",
+    "also": [
+      "restaurant/asian"
+    ],
+    "address": "ul. św. Tomasza 19/4, 31-027 Kraków",
+    "lat": 50.06292,
+    "lng": 19.93947,
+    "desc": "Casual Japanese and Taiwanese eatery in the Old Town with chefs from Asia, known for shabu shabu hot pot, sushi and ramen, in a relaxed home-style room with cushions.",
+    "hours": "Daily 12:00–21:30",
+    "price": "Sets for two 148–273 zł",
+    "links": {
+      "instagram": "https://www.instagram.com/urarakrakow/",
+      "website": "https://urarasushi.pl",
+      "menu": "https://urarasushi.pl/menu/nasz-hit/"
+    },
+    "notes": "Booking: Recommended for shabu shabu (not all tables have cookers; no hot pot at the bar). Phone/WhatsApp +48 531 857 146, urarakrakow@gmail.com\nAllow: 1–1.5 h\nBest time: Dinner; book ahead for shabu shabu",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/urara-sushi-shabu-shabu_174039v"
+      },
+      {
+        "label": "Official site",
+        "url": "https://urarasushi.pl"
+      },
+      {
+        "label": "Official menu (sets)",
+        "url": "https://urarasushi.pl/menu/nasz-hit/"
+      },
+      {
+        "label": "Photon/OSM geocode (ul. Świętego Tomasza 19)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @urarakrakow",
+        "url": "https://www.instagram.com/reel/DbVqVMRlGmJ/"
+      },
+      {
+        "label": "Reel 2 · @urarakrakow",
+        "url": "https://www.instagram.com/reel/DgIw4JNKgmf/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Set for 2 (Zestaw dla 2 osób)",
+        "type": "dish",
+        "desc": "Miso soup x2, wakame, meat wonton, squid tempura, dragon tail rolls, salmon hosomaki.",
+        "price": 190
+      },
+      {
+        "name": "Vegetarian set for 2",
+        "type": "dish",
+        "desc": "Vege soup x2, wakame, Taiwanese vegetable wonton, vegetable tempura, futomaki, avocado hosomaki.",
+        "price": 148
+      },
+      {
+        "name": "Special set for 2",
+        "type": "dish",
+        "desc": "Salmon miso soup x2, salmon tartare, tiger prawn wonton, squid tempura, shrimp and salmon rolls, salmon nigiri x2.",
+        "price": 273
+      },
+      {
+        "name": "Shabu shabu hot pot",
+        "type": "dish",
+        "desc": "Cook thin-sliced meat and vegetables in broth at the table; price not found."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/urara/01-c3fde54d.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "The dark-framed storefront of Urara Sushi on ul. św. Tomasza",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/DfnSho_mwUq/",
+        "hash": "c3fde54d491f1ffd"
+      },
+      {
+        "src": "photos/urara/02-10258129.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "A bowl of ramen with a soft-boiled egg, corn and grilled pork",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/Dcbw3twjd9m/",
+        "hash": "10258129929cf12f"
+      },
+      {
+        "src": "photos/urara/03-9aa28695.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "Salmon nigiri topped with roe on a slate tray",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/DbOFio3iB1K/",
+        "hash": "9aa28695e1a699e2"
+      },
+      {
+        "src": "photos/urara/04-6cf17cbd.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "Salmon bomb rolls with black caviar and spicy mayo",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/DcNJKEylMxW/",
+        "hash": "6cf17cbd748d37f1"
+      },
+      {
+        "src": "photos/urara/05-d89fa71a.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "A bubbling split hot pot with chopsticks",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/DaX6A0JiJLi/",
+        "hash": "d89fa71a3f7a07f4"
+      },
+      {
+        "src": "photos/urara/06-685856b0.webp",
+        "credit": "@urarakrakow on Instagram, used with permission",
+        "caption": "Salmon tartare sushi beside a ceramic sake bottle",
+        "sourceUrl": "https://www.instagram.com/urarakrakow/p/DaAu2X2AZrL/",
+        "hash": "685856b0cb422ba6"
+      },
+      {
+        "src": "photos/urara/07-0fe87ab4.webp",
+        "credit": "Urara website, used with permission",
+        "caption": "The Urara dining room with fish murals and light wood furniture",
+        "sourceUrl": "https://urarasushi.pl",
+        "hash": "0fe87ab49e6e30fb"
+      },
+      {
+        "src": "photos/urara/08-de015067.webp",
+        "credit": "Urara website, used with permission",
+        "caption": "A green plant wall above the wooden tables",
+        "sourceUrl": "https://urarasushi.pl",
+        "hash": "de01506749a90ec6"
+      }
+    ]
+  },
+  {
+    "id": "molam",
+    "name": "Molam",
+    "category": "restaurant",
+    "subcategory": "asian",
+    "address": "ul. Rajska 3/4, 31-124 Kraków",
+    "lat": 50.0648507,
+    "lng": 19.9276671,
+    "desc": "Michelin Bib Gourmand Thai canteen inspired by Bangkok night food stalls: open kitchen, shared plates from all four regions of Thailand and big punch-bowl cocktails.",
+    "hours": "Mon–Thu 16:00–22:00 · Fri 16:00–23:00 · Sat 13:00–23:00 · Sun 13:00–21:30",
+    "links": {
+      "instagram": "https://www.instagram.com/molam_krk/",
+      "website": "https://www.molam.pl"
+    },
+    "notes": "Booking: Recommended (phone +48 515 585 688)\nAllow: 1–1.5 h\nBest time: Dinner; book ahead on weekends",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/molam-thai-canteen-bar_162858v"
+      },
+      {
+        "label": "Michelin Guide",
+        "url": "https://guide.michelin.com/en/lesser-poland/krakow/restaurant/molam"
+      },
+      {
+        "label": "OSM street geocode (Rajska)",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "OSM node Molam Thai Canteen & Bar",
+        "url": "https://www.openstreetmap.org/node/6638259733"
+      },
+      {
+        "label": "Reel 1 · @molam_krk",
+        "url": "https://www.instagram.com/reel/DRRtFQgDZ2q/"
+      },
+      {
+        "label": "Reel 2 · @molam_krk",
+        "url": "https://www.instagram.com/reel/DZbxZmGN0n_/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Crunchy beef",
+        "type": "dish",
+        "desc": "Recommended by In Your Pocket if available; menu changes often."
+      },
+      {
+        "name": "Sticky rice",
+        "type": "dish",
+        "desc": "Guide suggests two portions and at least two dishes per person."
+      },
+      {
+        "name": "Punch-bowl signature cocktail",
+        "type": "drink",
+        "desc": "Large sharing cocktails."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/molam/01-679c500d.webp",
+        "credit": "Molam website, used with permission",
+        "caption": "The Molam bar with a turquoise-tiled counter and industrial lighting",
+        "sourceUrl": "https://www.molam.pl",
+        "hash": "679c500db73a57e6"
+      },
+      {
+        "src": "photos/molam/02-8b44bae4.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "A bowl of northern Thai curry noodles on a Molám-branded board",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/DPQz4q9jQ8h/",
+        "hash": "8b44bae44b48daa9"
+      },
+      {
+        "src": "photos/molam/03-260ec939.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "The open charcoal grill and busy kitchen at Molám",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/DVIzOlJjShv/",
+        "hash": "260ec939899209d5"
+      },
+      {
+        "src": "photos/molam/04-38588dd7.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "Grilled chicken on a banana leaf with chilli dipping sauce",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/C76wyOfIPDq/",
+        "hash": "38588dd7916c1e9e"
+      },
+      {
+        "src": "photos/molam/05-8dca3504.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "A spicy citrus salmon dish on a blue-star plate",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/DHvXyfXoIIb/",
+        "hash": "8dca35042d56d6a9"
+      },
+      {
+        "src": "photos/molam/06-61c2228e.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "Charred Brussels sprouts with green mango and chilli",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/DDMafgToicd/",
+        "hash": "61c2228e33d567c6"
+      },
+      {
+        "src": "photos/molam/07-e5b356d4.webp",
+        "credit": "@molam_krk on Instagram, used with permission",
+        "caption": "A scallop shell served with herbs and a bright chilli dressing",
+        "sourceUrl": "https://www.instagram.com/molam_krk/p/DJt_1AzIyeS/",
+        "hash": "e5b356d4e123fd54"
+      },
+      {
+        "src": "photos/molam/08-3b8665fc.webp",
+        "credit": "Molam website, used with permission",
+        "caption": "A long communal table beneath hanging lamps",
+        "sourceUrl": "https://www.molam.pl",
+        "hash": "3b8665fc21199ff2"
+      }
+    ]
+  },
+  {
+    "id": "luktung",
+    "name": "Luktung",
+    "category": "restaurant",
+    "subcategory": "asian",
+    "address": "Rynek Podgórski 11/LU1, 30-518 Kraków",
+    "lat": 50.04464,
+    "lng": 19.94843,
+    "desc": "Lively, dim Southeast Asian sharing-plates canteen on Rynek Podgórski; pad thai is the signature, other dishes change monthly.",
+    "hours": "Mon–Thu 16:00–22:00 · Fri 16:00–23:00 · Sat 13:00–23:00 · Sun 13:00–21:00",
+    "links": {
+      "instagram": "https://www.instagram.com/luktung_krk/"
+    },
+    "notes": "Allow: 1–1.5 h\nBest time: Dinner\nCheck before going: hours differ between sources.",
+    "sources": [
+      {
+        "label": "Spinach guide",
+        "url": "https://spinach.guide/venues/luktung-southeast-asian-sharing-plates-216/"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/luktung_171019v"
+      },
+      {
+        "label": "OSM/Photon geocode",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @luktung_krk",
+        "url": "https://www.instagram.com/reel/DZiH9Y_TuYp/"
+      },
+      {
+        "label": "Reel 2 · @luktung_krk",
+        "url": "https://www.instagram.com/reel/Dck7-D7o5v9/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pad thai",
+        "type": "dish",
+        "desc": "Signature, largest portion; rice noodles, tofu, egg, bean sprouts, peanuts."
+      },
+      {
+        "name": "Beef rendang",
+        "type": "dish",
+        "desc": "Often recommended by patrons."
+      },
+      {
+        "name": "Babi ribs",
+        "type": "dish",
+        "desc": "Often recommended by patrons."
+      },
+      {
+        "name": "Signature cocktail",
+        "type": "drink",
+        "desc": "In Your Pocket suggests ordering one."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/luktung/01-e3397b88.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "The plant-filled bar with the LKTG neon sign at Luktung",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DSpY6x9DWvy/",
+        "hash": "e3397b88ddc56af7"
+      },
+      {
+        "src": "photos/luktung/02-a24af14e.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "The glowing red LKTG sign among plants and lanterns",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DRwGSbkjZuM/",
+        "hash": "a24af14e339f3439"
+      },
+      {
+        "src": "photos/luktung/03-2e0959ca.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "Green curry with rice noodles in a folk-patterned bowl",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DeTr3k3jZGw/",
+        "hash": "2e0959caaa5ab238"
+      },
+      {
+        "src": "photos/luktung/04-5383e621.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "Spicy red curry noodles with soft-boiled egg in a steel pot",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DYOz3nRDeRO/",
+        "hash": "5383e621379ddfd3"
+      },
+      {
+        "src": "photos/luktung/05-eccf859d.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "Red curry with sliced beef served on a floral plate",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DRcRWH-CKs9/",
+        "hash": "eccf859d7a0f9c0f"
+      },
+      {
+        "src": "photos/luktung/06-25b43911.webp",
+        "credit": "@luktung_krk on Instagram, used with permission",
+        "caption": "Grilled satay skewers with peanut dip on a banana leaf",
+        "sourceUrl": "https://www.instagram.com/luktung_krk/p/DUaun8tDao8/",
+        "hash": "25b4391175fb5ef1"
+      },
+      {
+        "src": "photos/luktung/07-03dd8f64.webp",
+        "credit": "Luktung website, used with permission",
+        "caption": "The dining room with dark chairs and a plant by the window",
+        "sourceUrl": "https://luktung.pl",
+        "hash": "03dd8f64e010ed3d"
+      }
+    ]
+  },
+  {
+    "id": "kinki-ramen",
+    "name": "Kinki Ramen",
+    "category": "restaurant",
+    "subcategory": "asian",
+    "address": "ul. Marszałka Józefa Piłsudskiego 1, 31-110 Kraków",
+    "lat": 50.0605359,
+    "lng": 19.9320861,
+    "desc": "Ramen bar with house-made noodles (Osaka-style nostalgia per one blogger), vegan and truffle bowls, gyoza and tempura.",
+    "price": "Ramen 54–64 zł",
+    "links": {
+      "instagram": "https://www.instagram.com/kinkiramen/"
+    },
+    "notes": "Allow: 45–60 min\nCheck before going: hours differ between sources. Prices shown are delivery-app prices.",
+    "sources": [
+      {
+        "label": "Glovo menu (delivery prices)",
+        "url": "https://glovoapp.com/pl/pl/krakow/stores/kinki-ramen-kra"
+      },
+      {
+        "label": "Pale Ale Travel",
+        "url": "https://palealetravel.beehiiv.com/p/kinki-ramen-krakow"
+      },
+      {
+        "label": "HappyCow",
+        "url": "https://www.happycow.net/reviews/kinki-ramen-krakow-449815"
+      },
+      {
+        "label": "OSM node Kinki (Piłsudskiego 1 address node 50.06058,19.93210)",
+        "url": "https://www.openstreetmap.org/node/10233642418"
+      },
+      {
+        "label": "Reel 1 · @kinkiramen",
+        "url": "https://www.instagram.com/reel/CyX2EIBoycn/"
+      },
+      {
+        "label": "Reel 2 · @kinkiramen",
+        "url": "https://www.instagram.com/reel/DgXOSEvtCSQ/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Karē Ramen",
+        "type": "dish",
+        "desc": "Bestseller.",
+        "price": 64
+      },
+      {
+        "name": "Truf'Kinki",
+        "type": "dish",
+        "desc": "Truffle ramen.",
+        "price": 64
+      },
+      {
+        "name": "Hot n'Kinki",
+        "type": "dish",
+        "desc": "Spicy ramen, bestseller.",
+        "price": 57
+      },
+      {
+        "name": "Gyoza (6 pcs)",
+        "type": "dish",
+        "price": 42
+      },
+      {
+        "name": "Prawn tempura (5 pcs)",
+        "type": "dish",
+        "price": 44
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kinki-ramen/01-c50ea285.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "The ramen counter with stacked bowls and a neon sign at Kinki Ramen",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/DcYhe8qt8RE/",
+        "hash": "c50ea2851f93cfdd"
+      },
+      {
+        "src": "photos/kinki-ramen/02-182f37a6.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "Creamy ramen with marinated egg and mushrooms in an orange bowl",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/DeelBrsDdLm/",
+        "hash": "182f37a62ba6982f"
+      },
+      {
+        "src": "photos/kinki-ramen/03-2ec279cd.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "Ramen with crispy chicken cutlet and a soft-boiled egg",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/DdYgBTvNJdp/",
+        "hash": "2ec279cdf8ff5d7e"
+      },
+      {
+        "src": "photos/kinki-ramen/04-343a7026.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "Skewers of fried kushikatsu on a rack",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/DcN-A1PDcWe/",
+        "hash": "343a7026df8e6aff"
+      },
+      {
+        "src": "photos/kinki-ramen/05-f78993b1.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "Shaved-ice kakigori topped with fine ribbons in front of a sticker-covered wall",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/Dd4FCrDjRbl/",
+        "hash": "f78993b1474f5d9b"
+      },
+      {
+        "src": "photos/kinki-ramen/06-5bfeb211.webp",
+        "credit": "@kinkiramen on Instagram, used with permission",
+        "caption": "Freshly griddled takoyaki with sauce and bonito flakes",
+        "sourceUrl": "https://www.instagram.com/kinkiramen/p/DclDXysjZi6/",
+        "hash": "5bfeb2117435c5be"
+      },
+      {
+        "src": "photos/kinki-ramen/07-2063d867.webp",
+        "credit": "Kinki Ramen website, used with permission",
+        "caption": "A neon tiger mural over the dining tables",
+        "sourceUrl": "https://kinkiramen.pl",
+        "hash": "2063d867aaefe140"
+      },
+      {
+        "src": "photos/kinki-ramen/08-49cec55e.webp",
+        "credit": "Kinki Ramen website, used with permission",
+        "caption": "The long dining room with wooden benches",
+        "sourceUrl": "https://kinkiramen.pl",
+        "hash": "49cec55ed435d10d"
+      }
+    ]
+  },
+  {
+    "id": "bawietka",
+    "name": "Bawietka",
+    "category": "restaurant",
+    "subcategory": "asian",
+    "address": "ul. Mostowa 6, 31-061 Kraków",
+    "lat": 50.04808,
+    "lng": 19.94588,
+    "desc": "Casual Vietnamese spot from the owners of Wietnam (Brodzińskiego), focused on banh mi baguettes and pho, with vegetarian options.",
+    "hours": "Daily 13:00–22:00",
+    "price": "40–60 zł per person",
+    "rating": 4.7,
+    "reviewCount": 449,
+    "links": {
+      "instagram": "https://www.instagram.com/bawietka/"
+    },
+    "notes": "Allow: 45 min",
+    "sources": [
+      {
+        "label": "Intravel",
+        "url": "https://intravel.net/krakow/restaurants-cafes/bawietka"
+      },
+      {
+        "label": "Photon/OSM geocode",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @bawietka",
+        "url": "https://www.instagram.com/reel/DC6o-fgovbe/"
+      },
+      {
+        "label": "Reel 2 · @bawietka",
+        "url": "https://www.instagram.com/reel/DWOOss3gn-V/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Pho",
+        "type": "dish",
+        "desc": "Reviewer price 38 zł (older).",
+        "price": 38
+      },
+      {
+        "name": "Bawietka (banh mi)",
+        "type": "dish",
+        "desc": "Reviewer price 28 zł (older); one reviewer found it small for the price.",
+        "price": 28
+      },
+      {
+        "name": "Pho bo sot vang",
+        "type": "dish",
+        "desc": "Beef cooked in red wine."
+      },
+      {
+        "name": "Heart of palm salad",
+        "type": "dish",
+        "desc": "Popular per reviews."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bawietka/01-7cfa099e.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "The dining room of BaWiętka with red chairs and framed art",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DRzEzjzl6Ut/",
+        "hash": "7cfa099e313c9653"
+      },
+      {
+        "src": "photos/bawietka/02-afd7c0f2.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "A decorated corner with persimmon branches, lucky cats and a Vietnamese flag teddy",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DSxA3N4l1_B/",
+        "hash": "afd7c0f2deedf1c7"
+      },
+      {
+        "src": "photos/bawietka/03-54d66f57.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "A Vietnamese household shrine with fruit offerings",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DSZ1ChajXls/",
+        "hash": "54d66f570159ef91"
+      },
+      {
+        "src": "photos/bawietka/04-5b93e66c.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "A wooden table set with dishes, sriracha and a blue-and-white vase",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DS2MjKyF4Rk/",
+        "hash": "5b93e66c9e2e82dd"
+      },
+      {
+        "src": "photos/bawietka/05-fc7b9a10.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "A spread of Vietnamese pho, soups and banh mi on a wooden table",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DVGHVKgl3HH/",
+        "hash": "fc7b9a108a02b49b"
+      },
+      {
+        "src": "photos/bawietka/06-676624ea.webp",
+        "credit": "@bawietka on Instagram, used with permission",
+        "caption": "A bánh mì filled with grilled pork",
+        "sourceUrl": "https://www.instagram.com/bawietka/p/DTaHDJql11O/",
+        "hash": "676624eac991d095"
+      }
+    ]
+  },
+  {
+    "id": "wietnam",
+    "name": "Wietnam",
+    "category": "restaurant",
+    "subcategory": "asian",
+    "address": "ul. Kazimierza Brodzińskiego 2, 30-506 Kraków",
+    "lat": 50.04493,
+    "lng": 19.94843,
+    "desc": "Popular Vietnamese restaurant by Rynek Podgórski serving pho, spring rolls and salads in large portions.",
+    "links": {
+      "instagram": "https://www.instagram.com/wietnamkrk/"
+    },
+    "notes": "Allow: 45–60 min\nCheck before going: opening hours are not published.",
+    "sources": [
+      {
+        "label": "Wolt",
+        "url": "https://wolt.com/pl/pol/krakow/restaurant/wietnam"
+      },
+      {
+        "label": "Intravel",
+        "url": "https://intravel.net/krakow/restaurants-cafes/wietnam"
+      },
+      {
+        "label": "Photon/OSM geocode",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @wietnamkrk",
+        "url": "https://www.instagram.com/reel/Cxvc86Uo0YY/"
+      },
+      {
+        "label": "Reel 2 · @wietnamkrk",
+        "url": "https://www.instagram.com/reel/C8J8haEI8ty/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Cha nem (fried spring rolls)",
+        "type": "dish",
+        "desc": "Wolt delivery price.",
+        "price": 26
+      },
+      {
+        "name": "Pho bo",
+        "type": "dish",
+        "desc": "Beef noodle soup; price not found."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/wietnam/01-c93072a0.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "A laid table of Vietnamese dishes with pumpkins and a shrine behind",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/CzBgUcoI_eB/",
+        "hash": "c93072a0221fae93"
+      },
+      {
+        "src": "photos/wietnam/02-892a9e36.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "The Więtnam sign above the door, with a fresh coconut drink in the foreground",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/CPIh_5jr6IA/",
+        "hash": "892a9e3622a252d4"
+      },
+      {
+        "src": "photos/wietnam/03-86468e90.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "Fresh shrimp rice-paper rolls with chilli dipping sauce",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/DVyVrooDex4/",
+        "hash": "86468e90d97c2da2"
+      },
+      {
+        "src": "photos/wietnam/04-0e9da3f0.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "Mooncakes and tea on a table with sunflowers",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/CxiC6yIImI8/",
+        "hash": "0e9da3f02b2916d6"
+      },
+      {
+        "src": "photos/wietnam/05-a8dcea8e.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "Vietnamese phin filter coffee under a wave-patterned backdrop",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/C4Qgnv9Ivq0/",
+        "hash": "a8dcea8e28337f3a"
+      },
+      {
+        "src": "photos/wietnam/06-cb4a288c.webp",
+        "credit": "@wietnamkrk on Instagram, used with permission",
+        "caption": "A shared spread of Vietnamese dishes under tropical leaves",
+        "sourceUrl": "https://www.instagram.com/wietnamkrk/p/CX3HaDooRvf/",
+        "hash": "cb4a288ce1b1eae0"
+      }
+    ]
+  },
+  {
+    "id": "pergamin-skybar",
+    "name": "Pergamin 2.0 Lounge & Skybar",
+    "category": "nightlife",
+    "subcategory": "bar",
+    "also": [
+      "nightlife/romantic"
+    ],
+    "address": "Al. Zygmunta Krasińskiego 1, 7. piętro, 31-111 Kraków",
+    "lat": 50.05571,
+    "lng": 19.92761,
+    "desc": "Cocktail skybar on the 7th floor of the Jubilat building with a terrace and views of Wawel and the Vistula; operated by Sky7.",
+    "hours": "Mon closed · Tue–Thu 17:00–23:00 · Fri–Sat 13:00–1:00 · Sun 13:00–23:00",
+    "links": {
+      "instagram": "https://www.instagram.com/pergamin_2.0_skybar/",
+      "website": "https://sky7cracow.pl/pergamin-krakow-skybar/"
+    },
+    "notes": "Run by Sky7 (@sky7cracow), the event venue on the same 7th floor of the Jubilat building; Sky7 itself is private events only.\nBooking: Recommended; phone +48 780 607 907, kontakt@sky7cracow.pl (no online form)\nAllow: 1–2 h\nBest time: Around sunset (view of Wawel)\nGood to know: smart-casual dress code. The Christmas photo zone on the terrace was seen on social media, not on the official site.",
+    "sources": [
+      {
+        "label": "Sky7 official page",
+        "url": "https://sky7cracow.pl/pergamin-krakow-skybar/"
+      },
+      {
+        "label": "Joinpearl listing",
+        "url": "https://joinpearl.co/bars/krakow/pergamin-2-0-lounge-and-skybar"
+      },
+      {
+        "label": "Photon/OSM geocode",
+        "url": "https://photon.komoot.io/"
+      },
+      {
+        "label": "Reel 1 · @pergamin_2.0_skybar",
+        "url": "https://www.instagram.com/reel/Dge8R-EtnvN/"
+      },
+      {
+        "label": "Reel 2 · @pergamin_2.0_skybar",
+        "url": "https://www.instagram.com/reel/Dg2PkLItnWY/"
+      }
+    ],
+    "items": [
+      {
+        "name": "Craft cocktails",
+        "type": "drink",
+        "desc": "Signature offer; menu is a PDF on the website, prices not extracted."
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pergamin-skybar/01-71e48142.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "The glass-walled rooftop bar with Wawel Castle in the window",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/DaP9mY8DfML/",
+        "hash": "71e48142dfc4d4f6"
+      },
+      {
+        "src": "photos/pergamin-skybar/02-8074dbb8.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "Wawel Castle and the Vistula bend seen from the Pergamin rooftop at sunset",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/Dca2tDfjXAS/",
+        "hash": "8074dbb8ad0bcbc7"
+      },
+      {
+        "src": "photos/pergamin-skybar/03-faa2ab8e.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "Lit Christmas trees on the rooftop with Wawel in the night sky",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/DgMnDOPjRZy/",
+        "hash": "faa2ab8e24f0b012"
+      },
+      {
+        "src": "photos/pergamin-skybar/04-1007b053.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "A gin and tonic with lime and mint in front of Wawel Castle",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/Dbp0OSmDTpP/",
+        "hash": "1007b0533f24a662"
+      },
+      {
+        "src": "photos/pergamin-skybar/05-c287e9b6.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "Wawel Castle and the Old Town lit up under a full moon",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/DeRqw1ajS2_/",
+        "hash": "c287e9b6b54c7f8f"
+      },
+      {
+        "src": "photos/pergamin-skybar/06-08b74513.webp",
+        "credit": "@pergamin_2.0_skybar on Instagram, used with permission",
+        "caption": "A negroni with an orange twist on a dark wooden bar",
+        "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/DZesh5mtvpb/",
+        "hash": "08b74513cb887bc5"
+      }
+    ]
   }
 ]

@@ -1,6 +1,8 @@
 // Loads destination data (data/*.json) and exposes it to the rest of the app.
 // Nothing here knows about specific places or categories: add records to the JSON files instead.
 
+import { distance } from './geo.js';
+
 /** `?dev` in the URL swaps the (empty) production dataset for labelled test fixtures. */
 export const isDev = new URLSearchParams(location.search).has('dev');
 /** `?private` (local only) adds the reference-only research photos from the git-ignored private/ folder (content/tools/withheld.py). */
@@ -8,7 +10,7 @@ const isPrivate = new URLSearchParams(location.search).has('private');
 
 const FALLBACK_CATEGORY = { id: 'other', label: 'Other', one: 'Place', icon: 'pin', color: '#D9D4CA' };
 // Categories that exist for the UI but never appear in chips, tiles or filters (no places have them).
-const HIDDEN_CATEGORIES = { stay: { id: 'stay', label: 'Stay', one: 'Accommodation', icon: 'bed', color: '#B9A7FF' } };
+const HIDDEN_CATEGORIES = { stay: { id: 'stay', label: 'Stay', one: 'Accommodation', icon: 'home', color: '#6CC79C' } }; // home green, like its map marker
 const FALLBACK_TRIP = { name: 'Kraków', center: [50.0617, 19.9373], zoom: 14 };
 
 let places = [];
@@ -86,6 +88,12 @@ export const getPlace = (id) => placeById.get(id);
 export const getCategories = () => categories;
 export const getCategory = (id) => categoryById.get(id) ?? HIDDEN_CATEGORIES[id] ?? FALLBACK_CATEGORY;
 export const getTrip = () => trip;
+
+// Walking navigation and "my location" as a planned start only make sense near the destination. 150 km around the
+// trip's centre covers every day trip in the data (Wieliczka, Zakopane) and nothing you could plan from home.
+const TRIP_RADIUS_M = 150000;
+/** Whether a { lat, lng } position is in the trip area. Planning never needs one; live navigation does. */
+export const inTripArea = (pos) => Boolean(pos) && distance(pos, { lat: trip.center[0], lng: trip.center[1] }) <= TRIP_RADIUS_M;
 /** The place's subcategory from its category's "subcategories" list, or null. */
 export const getSubcategory = (place) =>
   getCategory(place.category).subcategories?.find((s) => s.id === place.subcategory) ?? null;

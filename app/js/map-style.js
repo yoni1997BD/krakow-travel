@@ -162,11 +162,13 @@ const overlaySources = () => ({
   accuracy: { type: 'geojson', data: EMPTY },
   radius: { type: 'geojson', data: EMPTY },
   route: { type: 'geojson', data: EMPTY },
-  // The daily plan: its planned legs (dashed, under the live route) and numbered stops (above the places).
+  // The daily plan: one line per planned leg (under the live route), a label point per leg and the numbered stops (above the places).
   'plan-route': { type: 'geojson', data: EMPTY },
+  'plan-labels': { type: 'geojson', data: EMPTY },
   'plan-stops': { type: 'geojson', data: EMPTY },
   // Places closer than ~44 px merge into a numbered cluster until street level, so markers never pile up.
-  places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16 },
+  // `dim` (All places next to a day's route) carries over to the clusters, so they step back as well.
+  places: { type: 'geojson', data: EMPTY, cluster: true, clusterRadius: 44, clusterMaxZoom: 16, clusterProperties: { dim: ['any', ['get', 'dim']] } },
 });
 const OVERLAY_IDS = Object.keys(overlaySources());
 
@@ -189,31 +191,58 @@ export function carryOverlays(previous, next) {
   return { ...next, sources };
 }
 
+// A planned leg is 'sel' (selected, or next to the selected stop), 'next' (into the next stop), 'done' (already walked),
+// 'dim' (something else is selected) or plain. Legs may share a street or cross: every leg is its own line with a white
+// outline and arrows in walking order, done and unselected legs fade, and the selected ones are drawn again on top.
+const legState = ['get', 'state'];
+const isSel = ['==', legState, 'sel'];
+const legOpacity = (plain) => ['match', legState, ['dim', 'done'], 0.32, plain];
+const legWidth = (...stops) => ['interpolate', ['exponential', 1.6], ['zoom'], ...stops.flatMap(([zoom, px]) => [zoom, ['case', ['in', legState, ['literal', ['sel', 'next']]], px * 1.25, px]])];
+const round = { 'line-cap': 'round', 'line-join': 'round' };
+const dimmed = ['coalesce', ['get', 'dim'], false];
+const beside = { 'text-variable-anchor': ['top', 'bottom', 'left', 'right'], 'text-radial-offset': 0.9, 'text-justify': 'auto' };
+
 const UNDER_LABELS = [
   { id: 'accuracy', type: 'fill', source: 'accuracy', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.12 } },
   { id: 'accuracy-edge', type: 'line', source: 'accuracy', paint: { 'line-color': C.cobalt, 'line-opacity': 0.35, 'line-width': 1 } },
   { id: 'radius', type: 'fill', source: 'radius', paint: { 'fill-color': C.cobalt, 'fill-opacity': 0.05 } },
   { id: 'radius-edge', type: 'line', source: 'radius', paint: { 'line-color': C.cobalt, 'line-opacity': 0.5, 'line-width': 1.5, 'line-dasharray': [2, 2] } },
-  { id: 'plan-route-line', type: 'line', source: 'plan-route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-opacity': 0.6, 'line-width': width([12, 2.5], [16, 4.5], [19, 7]), 'line-dasharray': [1.2, 1.6] } },
+  { id: 'plan-route-casing', type: 'line', source: 'plan-route', filter: ['!', isSel], layout: round, paint: { 'line-color': '#FFFFFF', 'line-opacity': legOpacity(1), 'line-width': legWidth([12, 6.5], [16, 9.5], [19, 13]) } },
+  { id: 'plan-route-line', type: 'line', source: 'plan-route', filter: ['!', isSel], layout: round, paint: { 'line-color': C.cobalt, 'line-opacity': legOpacity(0.95), 'line-width': legWidth([12, 3.5], [16, 5.5], [19, 8]) } },
+  { id: 'plan-route-sel-casing', type: 'line', source: 'plan-route', filter: isSel, layout: round, paint: { 'line-color': '#FFFFFF', 'line-width': legWidth([12, 6.5], [16, 9.5], [19, 13]) } },
+  { id: 'plan-route-sel-line', type: 'line', source: 'plan-route', filter: isSel, layout: round, paint: { 'line-color': C.cobalt, 'line-width': legWidth([12, 3.5], [16, 5.5], [19, 8]) } },
+  // Direction of travel: arrowheads along every leg, in walking order. The spacing is in pixels, so they thin out as you zoom out.
+  { id: 'plan-route-arrow', type: 'symbol', source: 'plan-route', layout: { 'symbol-placement': 'line', 'symbol-spacing': 90, 'icon-image': 'plan-arrow', 'icon-allow-overlap': true, 'icon-ignore-placement': true }, paint: { 'icon-opacity': legOpacity(1) } },
   { id: 'route-casing', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.ink, 'line-width': width([12, 6], [16, 10], [19, 14]) } },
   { id: 'route-line', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': C.cobalt, 'line-width': width([12, 3], [16, 6], [19, 9]) } },
 ];
 
 const ON_TOP = [
   // Imported places, above everything else. Badge images are added by map.js (one per category).
-  { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': C.ink, 'circle-radius': ['step', ['get', 'point_count'], 15, 10, 18, 50, 21], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
-  { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': 13, 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
-  { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-allow-overlap': true, 'icon-ignore-placement': true } },
+  // Next to a day's route (All places) they are `dim`: smaller and paler, and the clusters turn grey, so nothing
+  // competes with the cobalt numbered stops.
+  { id: 'place-cluster', type: 'circle', source: 'places', filter: ['has', 'point_count'], paint: { 'circle-color': ['case', dimmed, '#8A8378', C.ink], 'circle-radius': ['case', dimmed, 12, ['step', ['get', 'point_count'], 15, 10, 18, 50, 21]], 'circle-opacity': ['case', dimmed, 0.85, 1], 'circle-stroke-color': C.halo, 'circle-stroke-width': 2 } },
+  { id: 'place-cluster-count', type: 'symbol', source: 'places', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': BOLD, 'text-size': ['case', dimmed, 11.5, 13], 'text-allow-overlap': true, 'text-ignore-placement': true }, paint: { 'text-color': C.halo } },
+  { id: 'place-badge', type: 'symbol', source: 'places', filter: ['!', ['has', 'point_count']], layout: { 'icon-image': ['get', 'badge'], 'icon-size': ['case', dimmed, 0.8, 1], 'icon-allow-overlap': true, 'icon-ignore-placement': true }, paint: { 'icon-opacity': ['case', dimmed, 0.8, 1] } },
 
-  // Planned stops: numbered in itinerary order. The next stop is marigold, done and skipped stops fade.
-  { id: 'plan-stop-circle', type: 'circle', source: 'plan-stops', paint: {
-    'circle-color': ['case', ['get', 'next'], C.marigold, ['==', ['get', 'status'], 'done'], C.pine, C.cobalt],
-    'circle-radius': ['case', ['get', 'next'], 16, 13],
-    'circle-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1],
-    'circle-stroke-color': C.ink, 'circle-stroke-width': 2,
-    'circle-stroke-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.45, 1] } },
-  { id: 'plan-stop-num', type: 'symbol', source: 'plan-stops', layout: { 'text-field': ['get', 'n'], 'text-font': BOLD, 'text-size': 13.5, 'text-allow-overlap': true, 'text-ignore-placement': true },
-    paint: { 'text-color': ['case', ['get', 'next'], C.ink, C.halo], 'text-opacity': ['match', ['get', 'status'], ['done', 'skipped'], 0.7, 1] } },
+  // Walking time and distance of each planned leg, beside its midpoint, on whichever side is free. A label that would
+  // collide with another is left out, and none show below street level, except the selected leg's: that layer is
+  // placed first (it is the higher one), so it always shows, at every zoom.
+  { id: 'plan-leg-label', type: 'symbol', source: 'plan-labels', minzoom: 14, filter: ['!', isSel], layout: { 'text-field': ['get', 'label'], 'text-font': BOLD, 'text-size': 12, 'text-padding': 8, ...beside },
+    paint: { 'text-color': C.ink, 'text-halo-color': '#FFFFFF', 'text-halo-width': 2, 'text-opacity': legOpacity(1) } },
+  { id: 'plan-leg-label-sel', type: 'symbol', source: 'plan-labels', filter: isSel, layout: { 'text-field': ['get', 'label'], 'text-font': BOLD, 'text-size': 13.5, 'text-padding': 4, ...beside },
+    paint: { 'text-color': C.cobalt, 'text-halo-color': '#FFFFFF', 'text-halo-width': 2.5 } },
+
+  // Planned stops: cobalt circles numbered in itinerary order, never clustered. Each is one image with its number drawn in
+  // (map.js), so where markers overlap the top one covers the others cleanly; the sort key keeps the next and the selected
+  // stop on top. The next stop is larger with a marigold ring, the selected one larger with a halo, a done stop is green
+  // with a check and a skipped one fades.
+  { id: 'plan-stop-halo', type: 'circle', source: 'plan-stops', filter: ['any', ['get', 'sel'], ['get', 'next']], paint: {
+    'circle-color': ['case', ['get', 'sel'], C.cobalt, C.marigold], 'circle-opacity': ['case', ['get', 'sel'], 0.28, 1],
+    'circle-radius': ['case', ['get', 'sel'], 28, 21], 'circle-stroke-color': C.ink, 'circle-stroke-width': ['case', ['get', 'sel'], 0, 1.5] } },
+  { id: 'plan-stop-num', type: 'symbol', source: 'plan-stops',
+    layout: { 'icon-image': ['get', 'img'], 'icon-size': ['case', ['get', 'sel'], 1.3, ['get', 'next'], 1.18, 1], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-sort-key': ['get', 'rank'] },
+    paint: { 'icon-opacity': ['case', ['all', ['==', ['get', 'status'], 'skipped'], ['!', ['get', 'sel']]], 0.5, 1] } },
 ];
 
 /** Required attribution for the Classic tiles (shown on the map by map.js). */

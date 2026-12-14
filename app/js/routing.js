@@ -1,18 +1,20 @@
 // Map state 2, "Active walking navigation": requests a walking route, draws it, tracks progress,
 // re-routes when you stray, and detects arrival.
 // Routes come from FOSSGIS routed-foot (OSRM) with FOSSGIS Valhalla as fallback, both keyless.
-// A route is only ever requested for one destination the user asked for, never in bulk.
+// A route is only ever requested for one destination the user asked for, never in bulk, and only from a position
+// in the trip area: from anywhere else the panel says navigation is unavailable and nothing is requested.
 // Terms: https://fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/ (max 1 request per second).
 
 import { on, emit, gps, isVisited } from './store.js';
-import { getCategory, getPlace } from './data.js';
-import { distance, fmtDistance, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from './geo.js';
+import { getCategory, getPlace, inTripArea } from './data.js';
+import { distance, fmtDistance, fmtClock, decodePolyline6, pathProgress, appleMapsUrl, walkMinutes } from './geo.js';
 import { getMapRoot, setRouteLine, setBottomInset, frame } from './map.js';
 import { el, icon, categoryBadge, toggleVisit } from './components.js';
 import { startGps } from './gps.js';
 
 const OSRM = 'https://routing.openstreetmap.de/routed-foot/route/v1/foot/';
 const VALHALLA = 'https://valhalla1.openstreetmap.de/route';
+const OSRM_TABLE = 'https://routing.openstreetmap.de/routed-foot/table/v1/foot/';
 const MIN_GAP_MS = 1100; // between any two requests (service limit: 1 per second)
 const REROUTE_GAP_MS = 15000; // between automatic re-routes
 // Decisions (arrival, re-route) need consecutive agreeing fixes, so one GPS jump never triggers them.
@@ -72,9 +74,26 @@ export async function fetchRoute(from, to) {
   }
 }
 
+/**
+ * Walking seconds and metres between every pair of { lat, lng } points, in one request (the route optimizer in plan.js).
+ * When the service cannot answer, the figures are straight-line estimates and `estimated` is true.
+ */
+export async function fetchMatrix(points) {
+  try {
+    const data = await request(`${OSRM_TABLE}${points.map((p) => `${p.lng},${p.lat}`).join(';')}?annotations=duration,distance`);
+    const ok = (m) => Array.isArray(m) && m.length === points.length && m.every((row) => row.every(Number.isFinite));
+    if (data.code !== 'Ok' || !ok(data.durations) || !ok(data.distances)) throw new Error(`table: ${data.code ?? 'incomplete'}`);
+    return { seconds: data.durations, metres: data.distances, estimated: false };
+  } catch (err) {
+    console.warn('Walking table failed, using straight-line estimates:', err.message);
+    const straight = points.map((a) => points.map((b) => distance(a, b)));
+    return { seconds: straight.map((row) => row.map((m) => (m ? walkMinutes(m) * 60 : 0))), metres: straight.map((row) => row.map((m) => m * 1.25)), estimated: true };
+  }
+}
+
 // ---------- Active route ----------
 
-// { place, stopId?, status: 'locating' | 'loading' | 'ok' | 'error' | 'arrived', coords, metres, seconds, pathLength,
+// { place, stopId?, status: 'locating' | 'loading' | 'ok' | 'error' | 'far' | 'arrived', coords, metres, seconds, pathLength,
 //   requestedAt, busy, rerouting, rerouteFailed, offCount, nearCount }
 // `place` may be a pseudo-place (the accommodation, see stay.js); `stopId` ties the walk to a planned stop.
 let route = null;
@@ -139,9 +158,17 @@ function renderPanel() {
         el('span', { class: 'big num' }, live.minutes, el('small', {}, 'min')),
         el('span', { class: 'rest' }, el('span', {}, live.metres, ' left'), el('span', {}, 'arrive ', live.arrival))),
       el('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Route progress' }, live.bar),
-      maps,
+      el('div', { class: 'route__links' }, maps,
+        // A planned stop can be skipped on the way; it stays in the plan (plan.js listens).
+        route.stopId ? el('button', { class: 'text-link', type: 'button', onclick: () => emit('stop-skip', route.stopId) }, el('span', { html: icon('skip', 'i i--sm') }), 'Skip stop') : ''),
       live.note);
     updateNote();
+  } else if (status === 'far') {
+    // Planning from home: the itinerary stays a preview, and no route across countries is ever requested.
+    panel.replaceChildren(
+      header('Route to'),
+      el('div', { class: 'route__status' }, el('b', {}, 'Outside the trip area'),
+        el('span', {}, 'You are currently outside the trip area. You can preview your planned itinerary, but walking navigation is unavailable.')));
   } else {
     const message = {
       locating: ['Finding your location…', 'Allow location if your phone asks.'],
@@ -169,7 +196,7 @@ function renderWalkbar() {
   walkbar.replaceChildren(
     el('span', { html: icon(arrived ? 'flag' : 'walk') }),
     el('span', { class: 'grow' }, `${arrived ? 'Arrived at' : 'Walking to'} ${route.place.name}`),
-    route.status === 'ok' && el('b', { class: 'num' }, `${remaining().minutes} min`),
+    route.status === 'ok' ? el('b', { class: 'num' }, `${remaining().minutes} min`) : '',
     el('span', { html: icon('chev') }));
 }
 
@@ -186,6 +213,13 @@ function updateNote() {
   const text = route.rerouting ? 'Rerouting…' : route.rerouteFailed ? `Rerouting unavailable${navigator.onLine ? '' : ' · offline'} · showing the last route` : '';
   live.note.textContent = text;
   live.note.hidden = !text;
+}
+
+/** The first position is known: route from it, unless it is nowhere near the trip. */
+function begin() {
+  if (inTripArea(gps.position)) return calculate();
+  route.status = 'far';
+  changed();
 }
 
 async function calculate() {
@@ -231,7 +265,7 @@ async function calculate() {
 export function walkTo(place, { stopId = null } = {}) {
   setRouteLine(null);
   route = { place, stopId, status: 'locating', offCount: 0, nearCount: 0 };
-  if (gps.position) calculate();
+  if (gps.position) begin();
   else {
     changed();
     startGps();
@@ -250,8 +284,9 @@ export function endRoute(reason = 'cancel') {
 function onGps() {
   if (!route) return;
   const pos = gps.position;
-  if (route.status === 'locating') {
-    if (pos) calculate();
+  if (route.status === 'locating' || route.status === 'far') {
+    if (pos && route.status === 'far') return inTripArea(pos) && calculate(); // arrived in the trip area with the panel open
+    if (pos) begin();
     else if (gps.error === 'denied') {
       route.status = 'error';
       changed();

@@ -8,7 +8,7 @@
 <pre id="out">running…</pre>
 <script type="module">
   // Checks for the pure logic in js/geo.js and js/hours.js (opening hours and event times). Open this page through the local server.
-  import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl } from '../js/geo.js';
+  import { distance, fmtDistance, fmtDuration, walkMinutes, fmtClock, decodePolyline6, pathProgress, appleMapsUrl, pathMidpoint, tourCost, optimizeOrder } from '../js/geo.js';
   import { parseHours, hoursStatus, warsawNow, hoursSummary, eventWindow, eventState, eventTime, promoTiming, dayMonth } from '../js/hours.js';
   import { mapStyle, flatStreets, withOverlays, carryOverlays } from '../js/map-style.js';
 
@@ -49,6 +49,21 @@
   check('GPS drift stays under the 40 m threshold', drift.off < 40);
   check('past the end: nothing remaining', pathProgress({ lat: 50.072, lng: 19.9373 }, path).remaining === 0);
   check('single-point path', near(pathProgress(rynek, [[wawel.lat, wawel.lng]]).off, 867, 10));
+
+  check('pathMidpoint: halfway along the path', near(pathMidpoint(path)[0], 50.0662, 1e-4) && pathMidpoint([[50, 20]]).join() === '50,20');
+
+  // Route optimizer (Optimize route in js/plan.js). Five stops on a line, visited in a zigzag; points 5 and 6 are the start and end.
+  const xs = [4, 1, 3, 0, 2, -1, 5];
+  const line = xs.map((a) => xs.map((b) => Math.abs(a - b)));
+  const zigzag = [0, 1, 2, 3, 4];
+  const best = optimizeOrder(line, zigzag, { start: 5, end: 6 });
+  check('optimizer: finds the straight walk', best.join() === '3,1,4,2,0' && tourCost(line, best, 5, 6) === 6 && tourCost(line, zigzag, 5, 6) === 18);
+  check('optimizer: keeps every stop exactly once', [...best].sort().join() === '0,1,2,3,4');
+  const pinned = optimizeOrder(line, zigzag, { start: 5, end: 6, locked: [0] });
+  check('optimizer: a locked stop keeps its position', pinned[0] === 0 && tourCost(line, pinned, 5, 6) <= tourCost(line, zigzag, 5, 6));
+  check('optimizer: an order that is already best is returned unchanged', optimizeOrder(line, best, { start: 5, end: 6 }).join() === best.join());
+  check('optimizer: works without a fixed start or end', tourCost(line, optimizeOrder(line, zigzag), null, null) === 4);
+  check('optimizer: everything locked changes nothing', optimizeOrder(line, zigzag, { locked: [0, 1, 2, 3, 4] }).join() === zigzag.join());
 
   check('Apple Maps link', appleMapsUrl(wawel) === 'https://maps.apple.com/directions?destination=50.054,19.9354&mode=walking');
 
@@ -114,6 +129,7 @@
   check('Streets v4: food POI icons hidden, no camera, no tile-less source', !streets.layers.some((l) => l.id === 'Food') && !('center' in streets) && !('zoom' in streets) && Object.keys(streets.sources).join() === 'maptiler_planet_v4');
   const ids = withOverlays(streets).layers.map((l) => l.id);
   check('overlays: route under the first label, markers on top', ids.indexOf('route-line') < ids.indexOf('Pathway labels') && ids.at(-1) === 'plan-stop-num');
+  check('overlays: planned legs under the live route, their labels under the stops', ids.indexOf('plan-route-arrow') < ids.indexOf('route-casing') && ids.indexOf('plan-leg-label-sel') < ids.indexOf('plan-stop-num'));
   const classic = mapStyle();
   const live = JSON.parse(JSON.stringify(classic));
   live.sources.places.data = { type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'Point', coordinates: [19.9, 50] }, properties: {} }] };

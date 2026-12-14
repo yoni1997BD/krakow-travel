@@ -7,12 +7,12 @@ import { el, icon, toast } from './components.js';
 import { screen as mapScreen, setDestination, setBottomInset, getMapRoot, centerOnMe, addMapTool, layersButton } from './map.js';
 import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from './sheet.js';
 import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
-import { initPlan, activePlanDay, setPlanPanelVisible, planButton } from './plan.js';
-import { stayButton } from './stay.js';
+import { initPlan, activePlanDay, setPlanPanelVisible, planButton, fitDayOnce } from './plan.js';
+import { stayButton, openStay } from './stay.js';
 import { filterButton } from './filters.js';
 import home from './screens/home.js';
 import nearby from './screens/nearby.js';
-import plan from './screens/plan.js';
+import plan, { timeline } from './screens/plan.js';
 import saved from './screens/saved.js';
 import search from './screens/search.js';
 
@@ -45,15 +45,17 @@ function show(id) {
   next.render?.();
   if (entering && browsing) {
     syncMap();
-    if (!activePlanDay()) centerOnMe(); // a day on the map frames its itinerary instead (plan.js)
+    if (activePlanDay()) fitDayOnce(); // a day on the map frames its itinerary, never the GPS position (plan.js)
+    else centerOnMe();
   }
 }
 
 /**
  * The map has three states. "place": a selected place with its sheet. "walk": active navigation.
- * "plan": a day's itinerary on the map with its panel (only when neither of the first two applies).
+ * "plan": a day's itinerary on the map with its sheet (only when neither of the first two applies).
  * A place sheet may sit on top of a walk to somewhere else; closing it returns to the walk.
- * The day's numbered stops and legs stay drawn in every state; filters never touch them or the destination.
+ * The day's route and numbered stops stay drawn in every state, and so does the home marker; filters never
+ * touch them or the destination.
  */
 function syncMap() {
   const place = selectedPlace();
@@ -88,7 +90,7 @@ async function boot() {
   }
   initSheet();
   initRouting();
-  initPlan();
+  initPlan(timeline);
   // Map toolbar, bottom-up above Locate and Compass: Filter, Plan, Stay, Layers.
   addMapTool(filterButton());
   addMapTool(planButton());
@@ -98,6 +100,8 @@ async function boot() {
   window.addEventListener('hashchange', () => show(location.hash.slice(1)));
   on('go', show);
   on('change', () => current !== mapScreen && current.render?.());
+  on('plan-legs', () => current === plan && plan.render()); // a walking leg arrived: its row and the day's totals (plan.js holds it back during a drag)
+  on('open-stay', openStay); // the home marker
   on('open-place', (place) => {
     // Opening the place you are already walking to just returns to the walk.
     if (getRoute()?.place.id === place.id) closePlace();

@@ -247,6 +247,13 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 .me__dot { position: absolute; inset: 0; background: var(--cobalt); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink), 0 2px 6px rgb(31 29 27 / 0.3); }
 .me__cone { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: conic-gradient(from -32deg, rgb(47 69 216 / 0.42) 0 64deg, transparent 64deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%); mask: radial-gradient(circle, #000 25%, transparent 68%); }
 
+/* Home (the stay): always on the map, pine green, never numbered or clustered. */
+.home-pin { width: 44px; height: 44px; display: grid; place-items: center; background: var(--pine); color: #fff; border: var(--b-strong); border-radius: 15px; box-shadow: var(--shadow-sm); cursor: pointer; }
+.home-pin .i { width: 23px; height: 23px; stroke-width: 2.2; }
+/* A day's custom start (ink) or finish (marigold flag). */
+.end-pin { width: 40px; height: 40px; display: grid; place-items: center; background: var(--ink); color: #fff; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink); cursor: pointer; }
+.end-pin--finish { background: var(--marigold); color: var(--ink); }
+
 /* Destination pin: MapLibre positions .pin-anchor, the pin hangs above that point. */
 .pin-anchor { width: 0; height: 0; }
 .pin { position: absolute; left: -27px; bottom: 0; width: 54px; height: 66px; transform-origin: 50% 100%; transition: transform 240ms var(--ease-out), opacity 200ms ease; }
@@ -390,6 +397,33 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 
 /* ---------- Map state 3: the daily plan (js/plan.js). Shares the route panel's frame. ---------- */
 
+.plan-panel { gap: 10px; padding: 8px 16px 14px; touch-action: none; }
+.plan-panel > .grabber { margin-bottom: -2px; padding: 8px 60px; box-sizing: content-box; background-clip: content-box; cursor: grab; }
+.plan-panel__fit { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: var(--b-soft); border-radius: 50%; color: var(--cobalt); transition: transform 160ms var(--ease-out); }
+.plan-panel__fit:active { transform: scale(0.94); }
+.plan-panel__stats { margin-top: -6px; color: var(--muted); font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.plan-panel__pick { width: 100%; min-height: 44px; text-align: left; }
+.plan-panel__next .route__to span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-panel__next .stop__n.is-done { background: var(--pine); }
+.plan-panel__actions { grid-auto-flow: row; grid-template-columns: 1fr auto; }
+.plan-panel__actions:has(> :nth-child(3)) { grid-template-columns: 1fr auto auto; }
+.btn--icon { width: 48px; padding: 0; }
+.plan-panel__leg { color: var(--cobalt); font: 800 26px/1 var(--display); }
+/* The stops before and after the selected one, with the walk to each. */
+.plan-nbs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.plan-nb { min-width: 0; min-height: 46px; display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--paper); border-radius: 13px; color: var(--ink-2); text-align: left; }
+.plan-nb--next { flex-direction: row-reverse; text-align: right; }
+.plan-nb__text { flex: 1; min-width: 0; display: grid; }
+.plan-nb__text b { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plan-nb__text small { color: var(--muted); font-size: 12.5px; }
+.plan-nb.is-empty { justify-content: center; color: var(--muted); font-size: 13px; }
+/* The timeline inside the sheet: its height is the sheet's detent (js/plan.js). It scrolls by itself, never the map. */
+.plan-panel__list { margin: 0 -8px -6px; padding: 0 8px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; transition: height 320ms var(--ease-drawer); }
+.plan-panel__list > .list { padding: 2px 0 8px; }
+/* Route only | All places, top centre of the map while a day is on it. */
+.plan-view { position: absolute; top: calc(var(--top) + 2px); left: 50%; z-index: 3; width: max-content; transform: translateX(-50%); box-shadow: var(--shadow-sm); }
+.plan-view button { flex: none; padding: 0 16px; font-size: 14.5px; }
+html[data-map="plan"] .map-notice { top: calc(var(--top) + 64px); }
 .plan-panel__icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--marigold-tint); color: var(--ink); border: var(--b-soft); border-radius: var(--r-badge); }
 .plan-panel__day { text-align: left; min-height: 44px; }
 .plan-panel__day b { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; }
@@ -404,9 +438,18 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 .chip[aria-pressed="true"] .chip__count { background: var(--marigold); color: var(--ink); }
 .plan-sum { padding: 14px 16px 16px; display: grid; gap: 12px; background: var(--surface); border: var(--b-strong); border-radius: var(--r-card); box-shadow: var(--shadow); }
 .plan-sum .facts { padding: 0 0 12px; border-top: 0; border-bottom: 1.5px solid var(--line); }
-.plan-sum__actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-.plan-sum__actions .btn:only-child { grid-column: 1 / -1; }
+/* Start Exploring across the card, View route and Optimize route side by side under it. */
+.plan-sum__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.plan-sum__actions .btn { min-width: 0; padding: 0 10px; }
+.plan-sum__actions .btn--primary { grid-column: 1 / -1; }
+.plan-sum__undo { margin: -8px 0 -10px; justify-self: start; }
 .list--plan { gap: 6px; }
+/* Where the day starts and ends: dashed, so they read as settings rather than stops. */
+.plan-end { width: 100%; min-height: 60px; padding: 8px 12px; gap: 12px; border-style: dashed; text-align: left; }
+.plan-end__icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--ink); color: #fff; border-radius: 13px; }
+.plan-end.is-home .plan-end__icon { background: var(--pine); }
+.plan-end__go { flex: none; color: var(--muted); }
+.plan-end .item__name { font-size: 16.5px; }
 .stop { flex-wrap: wrap; }
 .stop .item__main { min-height: 64px; padding: 10px 0 8px 12px; gap: 10px; }
 .stop__n { flex: none; width: 30px; height: 30px; display: grid; place-items: center; background: var(--cobalt); color: #fff; border: 1.5px solid var(--ink); border-radius: 50%; font: 800 14px/1 var(--display); }
@@ -428,6 +471,17 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 .stop__btn[aria-pressed="true"] { background: var(--pine-tint); color: var(--pine); }
 .leg { display: flex; align-items: center; gap: 8px; padding: 2px 0 2px 24px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
 .leg .i { color: var(--cobalt); }
+/* The compact timeline in the map sheet: a row selects its stop, a leg its segment. */
+.list--compact { gap: 4px; }
+.list--compact .stop .item__main { min-height: 52px; padding: 6px 0 6px 10px; }
+.list--compact .stop__drag { height: 52px; }
+.list--compact .item__name { font-size: 16px; }
+.list--compact .plan-end { min-height: 52px; padding-block: 6px; }
+.list--compact .plan-end__icon { width: 32px; height: 32px; border-radius: 10px; }
+.list--compact .plan-end__icon .i { width: 18px; height: 18px; }
+.list--compact .leg { width: 100%; min-height: 44px; border-radius: 10px; text-align: left; }
+.stop.is-selected { background: var(--cobalt-tint); border-color: var(--cobalt); }
+.leg[aria-pressed="true"] { background: var(--cobalt-tint); color: var(--cobalt); }
 .add-stop { align-self: flex-start; margin-top: -8px; }
 
 /* ---------- Bottom sheet dialogs: filters, day picker, Stay setup (sheetDialog in js/components.js) ---------- */
@@ -442,6 +496,9 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 .fsheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px var(--gutter) 16px; display: grid; gap: 14px; align-content: start; }
 .fsheet__foot { flex: none; display: flex; gap: 10px; padding: 12px var(--gutter) 8px; border-top: 1.5px solid var(--line); }
 .fsheet__foot .btn--primary { flex: 1; min-height: 54px; }
+/* Two long labels (Optimize route): they stack, each across the sheet. */
+.fsheet__foot:has(.btn--wide) { flex-wrap: wrap; }
+.fsheet__foot .btn--wide { flex: 1 1 100%; }
 .day-grid { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Filters */
@@ -456,6 +513,73 @@ html[data-map="place"] .round--tool:not(.round--layers) { display: none; }
 .form__row--inline { display: flex; align-items: center; gap: 10px; }
 .form__row--inline .hint { flex: none; }
 .form__row--inline .segment { flex: 1; }
+
+/* The home marker's sheet */
+.stay-sheet { display: grid; gap: 10px; }
+.stay-sheet__addr { color: var(--ink-2); font-size: 16px; }
+.stay-sheet__row { display: flex; justify-content: space-between; gap: 12px; padding-top: 10px; border-top: 1.5px solid var(--line); font-size: 15px; }
+.stay-sheet__row span { color: var(--muted); }
+.stay-sheet__row b { text-align: right; }
+.stay-sheet__links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.stay-sheet__links .btn { flex: 1 1 auto; }
+
+/* Flights and boarding passes (js/flights.js) */
+.flights { display: grid; gap: 14px; }
+.flights__booking { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--paper); border-radius: 14px; }
+.flights__booking > span { flex: 1; display: grid; }
+.flights__booking small { color: var(--muted); font-size: 13px; font-weight: 600; }
+.flights__booking b { font: 800 22px/1.1 var(--display); letter-spacing: 0.04em; }
+.flight { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: var(--b-soft); border-radius: var(--r-item); }
+.flight.is-past { opacity: 0.6; }
+.flight__head { display: flex; align-items: center; gap: 8px; }
+.flight__day { font: 700 17px/1.1 var(--display); }
+.flight__route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.flight__route > div:not(.flight__line) { display: grid; }
+.flight__route > div:last-child { text-align: right; }
+.flight__route b { font: 800 30px/1 var(--display); }
+.flight__route span { font-weight: 700; }
+.flight__route small { color: var(--muted); font-size: 13px; }
+.flight__line { display: grid; justify-items: center; gap: 2px; color: var(--cobalt); border-bottom: 2px dashed var(--line); padding-bottom: 4px; }
+.flight__line .i { transform: rotate(90deg); }
+.flight__line small { color: var(--muted); font-size: 12.5px; }
+.flight__meta { color: var(--ink-2); font-size: 14.5px; }
+.flight__pax, .flight__steps ol { margin: 0; padding-left: 0; list-style: none; }
+.flight__pax { display: grid; gap: 6px; padding-top: 8px; border-top: 1.5px solid var(--line); }
+.flight__pax li { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+.flight__pax li > span:first-child { display: grid; }
+.flight__pax small { color: var(--muted); font-size: 13px; }
+.flight__seat { flex: none; font-weight: 700; color: var(--cobalt); }
+.flight__seat.is-unset { color: var(--muted); font-weight: 600; }
+.flight__steps summary { min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
+.flight__steps summary::after { content: "▾"; color: var(--muted); }
+.flight__steps[open] summary::after { content: "▴"; }
+.flight__steps ol { display: grid; gap: 4px; font-size: 14.5px; }
+.flight__steps li { display: flex; gap: 12px; }
+.flight__steps li b { width: 44px; }
+.flight__passes { display: grid; gap: 8px; }
+.pass { display: flex; align-items: center; gap: 8px; }
+.pass__view { flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--cobalt-tint); border: var(--b-soft); border-radius: var(--r-btn); text-align: left; }
+.pass__view > span:last-child { display: grid; min-width: 0; }
+.pass__view b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pass__view small { color: var(--ink-2); font-size: 13px; }
+.pass__icon { flex: none; min-width: 48px; height: 48px; display: grid; place-items: center; padding: 0 8px; background: var(--surface); border: var(--b-soft); border-radius: var(--r-btn); font-size: 14px; font-weight: 700; }
+.pass__icon--remove { min-width: 44px; height: 44px; border-color: var(--line); color: var(--tomato); }
+
+/* Optimize route: current against optimized */
+.optimize { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.optimize h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 800 17px/1.1 var(--display); }
+.optimize h3 small { color: var(--muted); font: 500 12.5px/1.2 var(--text); text-align: right; }
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+.compare th, .compare td { padding: 9px 4px; border-bottom: 1.5px solid var(--line); text-align: right; }
+.compare thead th { color: var(--muted); font-size: 13px; font-weight: 600; }
+.compare th[scope="row"] { color: var(--muted); font-weight: 600; text-align: left; }
+.compare tbody td { font-weight: 700; }
+.compare tbody td:last-child { color: var(--cobalt); }
+.optimize__saving { padding: 11px 14px; background: var(--paper); border-radius: 14px; font-weight: 700; }
+.optimize__saving.is-better { background: var(--pine-tint); color: var(--pine); }
+.optimize__order { margin: 0; padding-left: 26px; columns: 2; column-gap: 34px; list-style: decimal; color: var(--muted); font-size: 13.5px; }
+.optimize__order li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.optimize__order .is-moved { color: var(--ink); font-weight: 700; }
 
 /* Stay setup */
 .form { display: grid; gap: 12px; }

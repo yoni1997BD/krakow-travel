@@ -7,6 +7,7 @@ import { distance, walkMinutes } from '../geo.js';
 import { el, icon, categoryBadge, placeItem, placeMeta, sortPlaces, setCategory } from '../components.js';
 import { startGps } from '../gps.js';
 import { openSearch } from './search.js';
+import { openFlights, nextFlight, flightLine } from '../flights.js';
 
 const DAY_MS = 86400000;
 const go = (screenId) => emit('go', screenId);
@@ -71,6 +72,7 @@ function render() {
   const chip = tripChip(trip);
   const recent = getRecent().map(getPlace).filter(Boolean).slice(0, 3);
   const upcoming = getEvents().filter((e) => eventState(e) !== 'ended').length;
+  const flight = nextFlight();
   lastKey = viewKey();
 
   root.replaceChildren(...[
@@ -81,6 +83,12 @@ function render() {
     el('h1', { class: 'hero' }, `${trip.name},`, el('br'), el('span', {}, "what's the plan?")),
 
     nowCard(places),
+
+    el('button', { class: 'tile tile--wide', type: 'button', onclick: openFlights },
+      el('span', { class: 'badge', style: '--c:var(--cobalt-tint)', html: icon('plane') }),
+      el('span', {}, el('b', {}, 'Flights & boarding passes'),
+        el('span', { class: 'tile__count num' }, flight ? flightLine(flight) : 'Import your flights file')),
+      el('span', { class: 'tile__chev', html: icon('chev', 'i i--sm') })),
 
     el('button', { class: 'searchbar', type: 'button', onclick: () => openSearch({ focus: true }) },
       el('span', { html: icon('search') }), 'Search places, dishes, streets'),

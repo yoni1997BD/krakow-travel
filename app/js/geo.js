@@ -80,6 +80,90 @@ export function pathProgress(pos, coords) {
   return best;
 }
 
+/** The point halfway along a path of [lat, lng] pairs (where a leg's distance label sits), as [lat, lng]. */
+export function pathMidpoint(coords) {
+  const lengths = coords.slice(1).map(([lat, lng], i) => distance({ lat: coords[i][0], lng: coords[i][1] }, { lat, lng }));
+  let left = lengths.reduce((sum, m) => sum + m, 0) / 2;
+  for (let i = 0; i < lengths.length; i++) {
+    if (left <= lengths[i]) {
+      const t = lengths[i] ? left / lengths[i] : 0;
+      return [coords[i][0] + (coords[i + 1][0] - coords[i][0]) * t, coords[i][1] + (coords[i + 1][1] - coords[i][1]) * t];
+    }
+    left -= lengths[i];
+  }
+  return coords[coords.length - 1];
+}
+
+/** Cost of visiting `order` (indexes into `cost`) from the fixed `start` to the fixed `end`; either may be null. */
+export function tourCost(cost, order, start = null, end = null) {
+  let sum = 0;
+  let prev = start;
+  for (const i of order) {
+    if (prev != null) sum += cost[prev][i];
+    prev = i;
+  }
+  return end != null && prev != null ? sum + cost[prev][end] : sum;
+}
+
+/**
+ * Reorders the stops of a day's walk to shorten it. `cost[i][j]` is the walk from point i to point j (seconds or metres),
+ * `order` the current sequence of point indexes, `start` / `end` the fixed first and last point (null: none), and `locked`
+ * the positions in `order` that keep their stop. Returns a new order with the same stops, never worse than the given one.
+ * ponytail: a nearest-neighbour seed plus swap / move / reverse local search. It is not guaranteed optimal; for a day of
+ * up to ~20 stops it lands on or next to the best order in milliseconds. Use an exact search only if that ever shows.
+ */
+export function optimizeOrder(cost, order, { start = null, end = null, locked = [] } = {}) {
+  const slots = order.map((_, pos) => pos).filter((pos) => !locked.includes(pos)); // the positions that may change
+  const build = (items) => { const seq = [...order]; slots.forEach((pos, k) => { seq[pos] = items[k]; }); return seq; };
+  const total = (items) => tourCost(cost, build(items), start, end);
+
+  function improve(items) {
+    let best = total(items);
+    for (let better = true; better;) {
+      better = false;
+      for (let a = 0; a < items.length; a++) {
+        for (let b = 0; b < items.length; b++) {
+          if (a === b) continue;
+          const moved = [...items];
+          moved.splice(b, 0, moved.splice(a, 1)[0]);
+          const candidates = [moved];
+          if (a < b) {
+            const swapped = [...items];
+            [swapped[a], swapped[b]] = [swapped[b], swapped[a]];
+            candidates.push(swapped, [...items.slice(0, a), ...items.slice(a, b + 1).reverse(), ...items.slice(b + 1)]);
+          }
+          for (const candidate of candidates) {
+            const c = total(candidate);
+            if (c < best - 1e-9) {
+              best = c;
+              items = candidate;
+              better = true;
+            }
+          }
+        }
+      }
+    }
+    return { items, cost: best };
+  }
+
+  // Seed 2: from each point, go to the nearest free stop not used yet.
+  const greedy = [];
+  const left = new Set(slots.map((pos) => order[pos]));
+  let prev = start;
+  order.forEach((stop, pos) => {
+    if (!slots.includes(pos)) { prev = stop; return; }
+    const pick = [...left].reduce((x, y) => (prev != null && cost[prev][y] < cost[prev][x] ? y : x));
+    left.delete(pick);
+    greedy.push(pick);
+    prev = pick;
+  });
+
+  const current = slots.map((pos) => order[pos]);
+  const results = [improve(current), improve(greedy)];
+  const winner = results[1].cost < results[0].cost - 1e-9 ? results[1] : results[0];
+  return winner.cost < total(current) - 1e-9 ? build(winner.items) : [...order];
+}
+
 /** Walking directions in Apple Maps (opens the Maps app on iPhone, the website elsewhere). */
 export const appleMapsUrl = (place) =>
   `https://maps.apple.com/directions?destination=${place.lat},${place.lng}&mode=walking`;

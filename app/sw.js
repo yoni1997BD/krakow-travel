@@ -22,6 +22,9 @@ const PHOTOS = 'photos-v1';
 const PHOTO_LIMIT = 300;
 const EXTRAS = 'extras-v1';
 const EXTRAS_LIMIT = 80;
+// Boarding passes imported on the phone (js/flights.js). Written and read only by the page, never fetched;
+// listed here so a deploy never deletes them.
+const FLIGHT_DOCS = 'flight-docs';
 
 // Everything needed for a first offline launch. Files missing from this list are still
 // cached the first time they are used, so forgetting one only affects the very first offline run.
@@ -46,6 +49,7 @@ const PRECACHE = [
   'js/hours.js',
   'js/plan.js',
   'js/stay.js',
+  'js/flights.js',
   'js/filters.js',
   'js/screens/home.js',
   'js/screens/nearby.js',
@@ -82,7 +86,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => ![SHELL, TILES, PHOTOS, EXTRAS].includes(k)).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => ![SHELL, TILES, PHOTOS, EXTRAS, FLIGHT_DOCS].includes(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()));
 });
 

@@ -15,14 +15,17 @@
    "subcategories": [
      {"id": "steak", "label": "Steaks & Meat", "one": "Steakhouse"},
      {"id": "sushi", "label": "Sushi", "one": "Sushi restaurant"},
-     {"id": "italian", "label": "Italian", "one": "Italian restaurant"}
+     {"id": "italian", "label": "Italian", "one": "Italian restaurant"},
+     {"id": "polish", "label": "Polish", "one": "Polish restaurant"},
+     {"id": "asian", "label": "Asian", "one": "Asian restaurant"}
    ]},
   {"id": "attraction", "label": "Attractions & Sightseeing", "one": "Attraction", "icon": "sight", "color": "#8FA3FA", "itemsTitle": "What to look for", "highlightsTitle": "Highlights", "addressOptional": true,
    "subcategories": [
      {"id": "scenic", "label": "Beautiful Places", "one": "Beautiful place", "highlightsTitle": "What to see"},
      {"id": "museum", "label": "Museums", "one": "Museum"},
      {"id": "experience", "label": "Attractions & Experiences", "one": "Experience", "highlightsTitle": "What to do"},
-     {"id": "photo", "label": "Photography Spots", "one": "Photo spot", "highlightsTitle": "Photography tips"}
+     {"id": "photo", "label": "Photography Spots", "one": "Photo spot", "highlightsTitle": "Photography tips"},
+     {"id": "church", "label": "Churches", "one": "Church", "highlightsTitle": "What to see"}
    ]},
   {"id": "christmas", "label": "Christmas", "one": "Christmas", "icon": "tree", "color": "#8DD3B0", "itemsTitle": "What to look for", "highlightsTitle": "Highlights", "addressOptional": true,
    "subcategories": [

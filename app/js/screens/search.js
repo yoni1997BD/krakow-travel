@@ -28,6 +28,7 @@ let lastPosition = null;
 let pick = null; // picker mode (the Plan tab adds stops): { fn(place), label }
 let titleEl;
 let pickBar;
+let pickText;
 let viewRow;
 let dayRow;
 let view = 'places'; // or 'events'
@@ -138,7 +139,8 @@ function mount(node) {
   list = el('div', { class: 'list' });
   titleEl = el('h1', { class: 'title' }, 'Search');
   // Picker mode: tap a row (or its +) to add the place; Done returns to the Plan tab.
-  pickBar = el('div', { class: 'banner', hidden: true }, 'Tap a place to add it to the day.',
+  pickText = el('span');
+  pickBar = el('div', { class: 'banner', hidden: true }, pickText,
     el('button', { class: 'btn btn--small', type: 'button', onclick: () => { pick = null; emit('go', 'plan'); } }, 'Done'));
   root.append(el('div', { class: 'title-row' }, titleEl, count), pickBar, form, catRow, subRow, viewRow, dayRow, list);
 
@@ -151,15 +153,16 @@ function mount(node) {
 
 /**
  * Opens Search fresh, optionally on one category. `focus` brings up the keyboard, so call it inside the tap.
- * With `pick(place)` the screen is a picker (used by the Plan tab) titled `pickLabel`; rows call pick instead of opening the place.
+ * With `pick(place)` the screen is a picker (used by the Plan tab) titled `pickLabel` and explained by `pickHint`; rows call pick instead of opening the place.
  */
-export function openSearch({ category = '', focus = false, pick: fn = null, pickLabel = '', events = false } = {}) {
+export function openSearch({ category = '', focus = false, pick: fn = null, pickLabel = '', pickHint = 'Tap a place to add it to the day.', events = false } = {}) {
   input.value = '';
   cat = category;
   sub = '';
   view = events ? 'events' : 'places';
   day = events && tripDays().includes(warsawToday()) ? warsawToday() : '';
   pick = fn ? { fn, label: pickLabel } : null;
+  pickText.textContent = pickHint;
   emit('go', 'search');
   if (focus) input.focus();
 }

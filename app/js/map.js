@@ -1,5 +1,6 @@
-// The map view: a flat 2D MapLibre map (it rotates, it never tilts) with the user's position,
-// the imported places (clustered when close together), one destination pin and one walking route.
+// The map view: a flat 2D MapLibre map (it rotates, it never tilts) with the user's position, the home marker
+// (the stay), the imported places (clustered when close together), one destination pin, one walking route and,
+// while a day's plan is on the map, its route, numbered stops and nothing else unless All places is on.
 // sheet.js and routing.js put their panels on top of it and tell it what to show.
 // The base map underneath is Classic or Detailed Streets (basemap.js); switching it keeps everything else.
 
@@ -12,6 +13,7 @@ import { carryOverlays } from './map-style.js';
 import { BASEMAPS, basemapStyle, openBasemaps, isMapTilerError, redact } from './basemap.js';
 import { startGps } from './gps.js';
 import { placeVisible, getFilters } from './filters.js';
+import { stayPlace } from './stay.js';
 
 const LOW_ACCURACY_M = 100;
 const FRAME_BOTH_WITHIN_M = 15000; // further apart than this, the map shows the place only
@@ -33,7 +35,11 @@ let loaded = false;
 let meMarker = null;
 let destMarker = null;
 let destination = null;
-let planOverlay = null; // { stops: [{ n, id, placeId, status, next, lat, lng }], legs: [[[lat, lng], ...]] } from plan.js
+// From plan.js: { allPlaces, stops: [{ n, id, placeId, status, next, sel, lat, lng }],
+//   legs: [{ key, coords: [[lat, lng], ...], mid: [lat, lng], label, state }], ends: [{ kind: 'start' | 'finish', name, placeId, lat, lng }] }
+let planOverlay = null;
+let stayMarker = null;
+let endMarkers = [];
 let bottomInset = 0;
 let following = false;
 let frameOnFirstFix = null;
@@ -63,6 +69,7 @@ function mount(node) {
   on('gps', onGps);
   on('heading', updateHeading);
   on('change', () => destination && setDestination(destination)); // favorite badge on the pin, saved/visited filters
+  on('change', () => ready.then(showStay)); // the stay was set up, moved or removed
   on('filters', () => ready.then(() => { showPlaces(); updateRadius(); }));
   window.addEventListener('online', updateNotice);
   window.addEventListener('offline', updateNotice);
@@ -97,7 +104,9 @@ function createMap() {
   if (isDev) window.krakowMap = map; // for the browser tests only (?dev)
   map.once('load', async () => {
     loaded = true;
-    await addPlaces();
+    await Promise.all([addPlaces(), document.fonts.load(STOP_FONT).catch(() => {})]); // the stop numbers are drawn with the display font
+    addArrow();
+    showStay();
     resolveReady();
     onGps();
   });
@@ -208,20 +217,101 @@ async function addPlaces() {
 
 /**
  * The imported places that pass the map filters, except the current destination (its big pin replaces the marker)
- * and the active day's planned stops (they have numbered markers). Filters never touch those two.
+ * and the active day's planned stops and end points (they have their own markers). Filters never touch those.
+ * While a day's plan is on the map only its route shows (Route only); with All places the other places come back
+ * dimmed, so the numbered stops stay the most prominent thing on the map.
  */
 function showPlaces() {
   filteredAt = gps.position;
-  const hidden = new Set([destination?.id, ...(planOverlay?.stops.map((s) => s.placeId) ?? [])]);
+  const plan = planOverlay;
+  const hidden = new Set([destination?.id, ...(plan ? [...plan.stops, ...plan.ends].map((s) => s.placeId) : [])]);
   map.getSource('places').setData({
     type: 'FeatureCollection',
-    features: getPlaces().filter((p) => !hidden.has(p.id) && placeVisible(p)).map((p) => ({
+    features: plan && !plan.allPlaces ? [] : getPlaces().filter((p) => !hidden.has(p.id) && placeVisible(p)).map((p) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: lngLat(p) },
-      properties: { id: p.id, badge: `badge-${getCategory(p.category).id}` },
+      properties: { id: p.id, badge: `badge-${getCategory(p.category).id}`, dim: Boolean(plan) },
     })),
   });
 }
+
+// ---------- The home marker (the stay) ----------
+
+/** Always on the map once the stay is set up: never filtered, clustered or numbered. Walking home shows the big pin instead. */
+function showStay() {
+  const stay = stayPlace();
+  if (!stay || destination?.id === stay.id) {
+    stayMarker?.remove();
+    stayMarker = null;
+    return;
+  }
+  if (!stayMarker) {
+    const pin = el('button', { class: 'home-pin', type: 'button', html: icon('home'), onclick: (e) => { e.stopPropagation(); emit('open-stay'); } });
+    stayMarker = new maplibregl.Marker({ element: pin }).setLngLat(lngLat(stay)).addTo(map);
+  }
+  stayMarker.getElement().setAttribute('aria-label', `${stay.name}: your stay`);
+  stayMarker.setLngLat(lngLat(stay));
+}
+
+// ---------- The daily plan on the map ----------
+
+const STOP_PX = 30; // a numbered stop's marker, before the next / selected stop is scaled up
+const STOP_FONT = '800 15px "Baloo 2"';
+
+/** Draws an image for the map once and keeps its pixels, so a base map switch can add it again (styleimagemissing). */
+function drawImage(id, px, draw) {
+  if (!badges.has(id)) {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = px * BADGE_RATIO;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(BADGE_RATIO, BADGE_RATIO);
+    ctx.lineJoin = ctx.lineCap = 'round';
+    draw(ctx);
+    badges.set(id, ctx.getImageData(0, 0, canvas.width, canvas.height));
+  }
+  if (!map.hasImage(id)) map.addImage(id, badges.get(id), { pixelRatio: BADGE_RATIO });
+  return id;
+}
+
+/** A planned stop's marker: a cobalt circle with its number in white, or the green check of a done stop. */
+const stopImage = (n, done) => drawImage(done ? 'stop-done' : `stop-${n}`, STOP_PX, (ctx) => {
+  const c = STOP_PX / 2;
+  ctx.beginPath();
+  ctx.arc(c, c, c - 2, 0, 2 * Math.PI);
+  ctx.fillStyle = done ? '#1F7A57' : '#2F45D8';
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#1F1D1B';
+  ctx.stroke();
+  if (done) {
+    ctx.beginPath();
+    ctx.moveTo(c - 5.5, c + 0.5);
+    ctx.lineTo(c - 1.5, c + 4.5);
+    ctx.lineTo(c + 5.5, c - 4);
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = '#fff';
+    return ctx.stroke();
+  }
+  ctx.font = `${n > 9 ? STOP_FONT.replace('15px', '13.5px') : STOP_FONT}, system-ui, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
+  ctx.fillText(String(n), c, c + 1);
+});
+
+/** The arrowhead repeated along the planned legs. It points along the line, which runs in walking order. */
+const addArrow = () => drawImage('plan-arrow', 13, (ctx) => {
+  ctx.beginPath();
+  ctx.moveTo(3.5, 2.5);
+  ctx.lineTo(10.5, 6.5);
+  ctx.lineTo(3.5, 10.5);
+  ctx.closePath();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = '#fff';
+  ctx.stroke();
+  ctx.fillStyle = '#1F1D1B';
+  ctx.fill();
+});
 
 /** The distance filter's circle around you (straight-line radius, so it is drawn as one). */
 function updateRadius() {
@@ -229,33 +319,75 @@ function updateRadius() {
   map.getSource('radius').setData(radius && gps.position ? circlePolygon({ ...gps.position, accuracy: radius }) : EMPTY);
 }
 
-/** Numbered stop markers and the dashed planned legs. The stop being walked to shows as the big pin instead. */
+const collection = (features) => ({ type: 'FeatureCollection', features });
+
+/**
+ * The day's numbered stops, one line per planned leg with its label, and the markers of a custom start or finish.
+ * The stop being walked to shows as the big pin instead. Everything is replaced as a whole, so nothing from the
+ * previous day or order can stay behind.
+ */
 function refreshPlan() {
-  const stops = (planOverlay?.stops ?? []).filter((s) => s.placeId !== destination?.id);
-  map.getSource('plan-stops').setData({
-    type: 'FeatureCollection',
-    features: stops.map((s) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [s.lng, s.lat] }, properties: { n: String(s.n), placeId: s.placeId, status: s.status, next: s.next } })),
+  const plan = planOverlay;
+  const stops = (plan?.stops ?? []).filter((s) => s.placeId !== destination?.id);
+  const rank = (s) => (s.sel ? 3000 : s.next ? 2000 : s.status === 'pending' || s.status === 'arrived' ? 1000 : 0) - s.n; // drawn last = on top
+  map.getSource('plan-stops').setData(collection(stops.map((s) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
+    properties: { id: s.id, placeId: s.placeId, status: s.status, next: s.next, sel: s.sel, img: stopImage(s.n, s.status === 'done'), rank: rank(s) },
+  }))));
+  const legs = plan?.legs ?? [];
+  map.getSource('plan-route').setData(collection(legs.map((leg) => ({
+    type: 'Feature',
+    geometry: { type: 'LineString', coordinates: leg.coords.map(([lat, lng]) => [lng, lat]) },
+    properties: { key: leg.key, state: leg.state },
+  }))));
+  map.getSource('plan-labels').setData(collection(legs.map((leg) => ({
+    type: 'Feature',
+    geometry: { type: 'Point', coordinates: [leg.mid[1], leg.mid[0]] },
+    properties: { key: leg.key, state: leg.state, label: leg.label },
+  }))));
+  for (const marker of endMarkers) marker.remove();
+  endMarkers = (plan?.ends ?? []).filter((e) => e.placeId !== destination?.id).map((e) => {
+    const finish = e.kind === 'finish';
+    const pin = el('button', { class: `end-pin${finish ? ' end-pin--finish' : ''}`, type: 'button', 'aria-label': `${finish ? 'Finish' : 'Start'}: ${e.name}`, html: icon(finish ? 'flag' : 'walk', 'i i--sm'),
+      onclick: (ev) => { ev.stopPropagation(); emit('open-place', getPlace(e.placeId)); } });
+    return new maplibregl.Marker({ element: pin }).setLngLat([e.lng, e.lat]).addTo(map);
   });
-  const legs = planOverlay?.legs ?? [];
-  map.getSource('plan-route').setData(legs.length
-    ? { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: legs.map((leg) => leg.map(([lat, lng]) => [lng, lat])) } }
-    : EMPTY);
 }
 
-/** A tap within 22 px of a marker counts (44 px target). A cluster zooms in; a place or planned stop opens its sheet. */
+/**
+ * A tap within 22 px of a marker counts (44 px target). Planned stops come first: one is selected (plan.js);
+ * a pile of overlapping stops zooms in until they separate, and at street level, where zooming no longer helps,
+ * plan.js lists them. A cluster zooms in and a place opens its sheet. Otherwise a tap on a planned leg selects it,
+ * and a tap on the empty map clears the selection.
+ * ponytail: piles are resolved by zooming in or by the list; spread overlapping markers apart on screen
+ * (with connector lines) if piles at street level turn out to be common.
+ */
 function onMapTap(e) {
   const { x, y } = e.point;
-  const hits = map.queryRenderedFeatures([[x - 22, y - 22], [x + 22, y + 22]], { layers: ['plan-stop-circle', 'place-cluster', 'place-badge'] });
-  if (!hits.length) return;
-  const at = (f) => map.project(f.geometry.coordinates);
-  const hit = hits.reduce((best, f) => (at(f).dist(e.point) < at(best).dist(e.point) ? f : best));
-  if (hit.properties.cluster) {
-    map.getSource('places').getClusterExpansionZoom(hit.properties.cluster_id)
-      .then((zoom) => map.easeTo({ center: hit.geometry.coordinates, zoom: zoom + 0.5, offset: cameraOffset() }));
-  } else {
-    const place = getPlace(hit.properties.placeId ?? hit.properties.id);
-    if (place) emit('open-place', place);
+  const around = (r) => [[x - r, y - r], [x + r, y + r]];
+  const stops = new Map(map.queryRenderedFeatures(around(22), { layers: ['plan-stop-num'] }).map((f) => [f.properties.id, f]));
+  if (stops.size > 1) {
+    const bounds = [...stops.values()].reduce((b, f) => b.extend(f.geometry.coordinates), new maplibregl.LngLatBounds());
+    const spread = bounds.getSouthWest().distanceTo(bounds.getNorthEast());
+    if (map.getZoom() < 17.5 && spread > 12) return map.fitBounds(bounds, { padding: cameraPadding(), bearing: map.getBearing(), maxZoom: 18.5, duration: 500 });
+    return emit('plan-tap', { pile: [...stops.keys()] });
   }
+  if (stops.size) return emit('plan-tap', { stop: [...stops.keys()][0] });
+
+  const hits = map.queryRenderedFeatures(around(22), { layers: ['place-cluster', 'place-badge'] });
+  if (hits.length) {
+    const at = (f) => map.project(f.geometry.coordinates);
+    const hit = hits.reduce((best, f) => (at(f).dist(e.point) < at(best).dist(e.point) ? f : best));
+    if (hit.properties.cluster) {
+      return map.getSource('places').getClusterExpansionZoom(hit.properties.cluster_id)
+        .then((zoom) => map.easeTo({ center: hit.geometry.coordinates, zoom: zoom + 0.5, offset: cameraOffset() }));
+    }
+    const place = getPlace(hit.properties.id);
+    return place && emit('open-place', place);
+  }
+  const legs = map.queryRenderedFeatures(around(12), { layers: ['plan-route-sel-line', 'plan-route-line'] });
+  emit('plan-tap', legs.length ? { leg: legs[0].properties.key } : null);
 }
 
 // ---------- Position marker ----------
@@ -316,8 +448,9 @@ function updateNotice() {
 
 // ---------- Camera ----------
 
+/** Room kept clear when framing: the status bar (and, with a day on the map, the Route only / All places switch), the bottom panel and the toolbar on the right. */
 function cameraPadding() {
-  return { top: probe.offsetHeight + 56, bottom: bottomInset + 36, left: 48, right: 48 };
+  return { top: probe.offsetHeight + (planOverlay ? 112 : 56), bottom: bottomInset + 36, left: 44, right: 76 };
 }
 
 /** Centre-only moves use an offset, never `padding`: MapLibre keeps easeTo padding on the map and
@@ -362,6 +495,16 @@ export function frame(points, { animate = true } = {}) {
   });
 }
 
+/** Brings a point into the part of the map that no panel covers, without changing the zoom. Does nothing if it is already there. */
+export function reveal(point) {
+  ready.then(() => {
+    const at = map.project(lngLat(point));
+    const pad = cameraPadding();
+    const inView = at.x > pad.left && at.x < mapEl.clientWidth - pad.right && at.y > pad.top && at.y < mapEl.clientHeight - pad.bottom;
+    if (!inView) map.easeTo({ center: lngLat(point), duration: 500, offset: cameraOffset() });
+  });
+}
+
 /** Shows a place together with the user's position (when it is known and reasonably close). */
 export function framePlace(place, options) {
   const both = () => gps.position && distance(gps.position, place) < FRAME_BOTH_WITHIN_M;
@@ -386,6 +529,7 @@ export function setDestination(place) {
     destMarker = null;
     showPlaces();
     refreshPlan();
+    showStay();
     if (!destination) return;
     const pin = el('div', { class: 'pin-anchor' },
       el('div', { class: `pin${isFav(destination.id) ? ' is-fav' : ''}` },
@@ -395,7 +539,7 @@ export function setDestination(place) {
   });
 }
 
-/** Shows a day's plan (numbered stops and the planned legs between them) or clears it with null. See plan.js. */
+/** Shows a day's plan (its route, numbered stops and end points; other places only with `allPlaces`) or clears it with null. See plan.js. */
 export function setPlanOverlay(data) {
   planOverlay = data;
   ready.then(() => {
