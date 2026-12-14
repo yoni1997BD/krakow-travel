@@ -9,6 +9,7 @@ import { initSheet, openPlace, closePlace, selectedPlace, setSheetVisible } from
 import { initRouting, walkTo, getRoute, setPanelAllowed } from './routing.js';
 import { initPlan, activePlanDay, setPlanPanelVisible, planButton, fitDayOnce } from './plan.js';
 import { stayButton, openStay } from './stay.js';
+import { syncFlights } from './flights.js';
 import { filterButton } from './filters.js';
 import home from './screens/home.js';
 import nearby from './screens/nearby.js';
@@ -129,6 +130,7 @@ async function boot() {
   if (!loaded) toast("Some data couldn't be loaded. Check your connection and reopen the app.");
 
   navigator.storage?.persist?.(); // ask the browser not to evict favorites when storage runs low
+  syncFlights(); // a newer sealed flights file (new boarding passes) arrives without asking, once unlocked
   registerServiceWorker();
 }
 

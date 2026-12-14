@@ -525,6 +525,7 @@ html[data-map="plan"] .map-notice { top: calc(var(--top) + 64px); }
 
 /* Flights and boarding passes (js/flights.js) */
 .flights { display: grid; gap: 14px; }
+.field--code { font: 700 20px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
 .flights__booking { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--paper); border-radius: 14px; }
 .flights__booking > span { flex: 1; display: grid; }
 .flights__booking small { color: var(--muted); font-size: 13px; font-weight: 600; }

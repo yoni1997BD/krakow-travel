@@ -22,8 +22,8 @@ const PHOTOS = 'photos-v1';
 const PHOTO_LIMIT = 300;
 const EXTRAS = 'extras-v1';
 const EXTRAS_LIMIT = 80;
-// Boarding passes imported on the phone (js/flights.js). Written and read only by the page, never fetched;
-// listed here so a deploy never deletes them.
+// Boarding passes unlocked on the phone (js/flights.js). Written and read only by the page, never fetched;
+// listed here so a deploy never deletes them. (data/flights.enc itself is encrypted and cached like any app file.)
 const FLIGHT_DOCS = 'flight-docs';
 
 // Everything needed for a first offline launch. Files missing from this list are still

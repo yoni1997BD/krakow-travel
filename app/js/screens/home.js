@@ -87,7 +87,7 @@ function render() {
     el('button', { class: 'tile tile--wide', type: 'button', onclick: openFlights },
       el('span', { class: 'badge', style: '--c:var(--cobalt-tint)', html: icon('plane') }),
       el('span', {}, el('b', {}, 'Flights & boarding passes'),
-        el('span', { class: 'tile__count num' }, flight ? flightLine(flight) : 'Import your flights file')),
+        el('span', { class: 'tile__count num' }, flight ? flightLine(flight) : 'Enter your trip code once to unlock')),
       el('span', { class: 'tile__chev', html: icon('chev', 'i i--sm') })),
 
     el('button', { class: 'searchbar', type: 'button', onclick: () => openSearch({ focus: true }) },

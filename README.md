@@ -84,10 +84,12 @@ There is no explore mode: the map shows only places imported into the app, never
 
 **Flights & boarding passes** on Home (`js/flights.js`) shows the booking code (copy, link to manage the booking), each flight (times, route, terminal, gate closing, the airport timeline, passengers with seat and bags) and its boarding passes: tap one to see it full screen (swipe between passengers), **Save** opens the phone's share sheet (Save to Files, AirDrop) or downloads the original PDF.
 
-**Nothing of it is in this repository or the deployed files**, because boarding passes carry passport numbers and the booking code. The details are a preference (`flights` in `krakow-travel:v1`); the files are in Cache Storage `flight-docs`, which `sw.js` keeps across deploys. They get onto the phone in two ways:
+**The repository and the site hold them only encrypted**, because boarding passes carry passport numbers and the booking code. `data/flights.enc` is the flights file (format at the top of `js/flights.js`: flight details plus each boarding pass as the original PDF and a PNG preview) sealed with a trip code: AES-256-GCM, key from PBKDF2-SHA256 with 600 000 rounds and a random 60-bit code. Without the code it is unreadable.
 
-- **Import a flights file** (`krakow-flights.json`, format at the top of `js/flights.js`): flight details plus each boarding pass as the original PDF and a PNG preview of the pass. It is built on the computer outside the repo and sent to the phone once. Importing again replaces flights and passes with the same id and keeps the rest.
-- **Add boarding pass (PDF or photo)** under a flight, on the phone. Photos open in the viewer; a PDF without a preview opens in the browser.
+- **On the phone, once:** Flights asks for the trip code, decrypts and keeps everything locally: details in a preference (`flights` in `krakow-travel:v1`), files in Cache Storage `flight-docs`, which `sw.js` keeps across deploys. From then on it opens straight away, offline too.
+- **Updates (e.g. the return boarding passes):** rebuild the flights file outside the repo, seal it with the same code (`python content/tools/seal_flights.py <krakow-flights.json> --code <code>`), commit `app/data/flights.enc` and deploy. The phone keeps the code and imports a newer sealed file by itself at launch (`syncFlights`). A new code (`seal_flights.py` without `--code`) means typing it again.
+- **Add boarding pass (PDF or photo)** under a flight adds one on the phone only. Photos open in the viewer; a PDF without a preview opens in the browser.
+- The flights file and the code never go into the repository.
 
 **Remove** (✕ on a pass, or **Remove flights from this phone**) needs a second tap.
 
