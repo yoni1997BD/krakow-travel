@@ -11,6 +11,7 @@
 import { on, emit, gps, getPlan, updatePlan, getPref, setPref, isVisited, toggleVisited } from './store.js';
 import { getPlace, getTrip, inTripArea } from './data.js';
 import { distance, fmtDistance, fmtDuration, walkMinutes, pathMidpoint, optimizeOrder, tourCost } from './geo.js';
+import { thumbUrl, photoUrl } from './gallery.js';
 import { el, icon, toast, sheetDialog, toolButton, kindLabel } from './components.js';
 import { fetchRoute, fetchMatrix, walkTo, getRoute, endRoute } from './routing.js';
 import { getMapRoot, setPlanOverlay, setBottomInset, frame, reveal } from './map.js';
@@ -116,10 +117,14 @@ export const nextStop = (date) => getStops(date).find((s) => (s.status === 'pend
 
 // ---------- Where a day starts and ends (each day has its own setting) ----------
 
-/** { start: 'home' | 'gps' | 'first' | 'place:<id>', end: 'home' | 'last' | 'place:<id>', undo }. Home is the default for both. */
+/**
+ * { start: 'home' | 'gps' | 'first' | 'place:<id>', end: 'home' | 'last' | 'place:<id>', undo, itin, taxi }. Home is the
+ * default for both. `itin` is the romantic itinerary the day was loaded from (itineraries.js); `taxi` means that route
+ * ends at its last stop and recommends a taxi home, so the day's walk stops there.
+ */
 export function dayOpts(date) {
   const o = getPlan().opts[date] ?? {};
-  return { start: o.start ?? 'home', end: o.end ?? 'home', undo: o.undo ?? null };
+  return { start: o.start ?? 'home', end: o.end ?? 'home', undo: o.undo ?? null, itin: o.itin ?? null, taxi: Boolean(o.taxi) };
 }
 
 export const setDayOpt = (date, key, value) => updatePlan((p) => { (p.opts[date] ??= {})[key] = value; });
@@ -200,16 +205,30 @@ export function legsOf(date) {
     const b = points[i];
     if (at4(a) === at4(b)) continue; // the same spot twice in a row: no walk
     const key = `${at4(a)}>${at4(b)}`;
-    const route = cache[key] ?? null;
+    const ride = b.stop?.ride ?? null; // reached by tram (an itinerary says how): no walk, so no route, line or walking time
+    const route = ride ? null : cache[key] ?? null;
     const straight = distance(a, b);
-    legs.push({ a, b, from: a.stop ?? null, to: b.stop ?? null, key, route, failed: failed.has(key), exact: Boolean(route),
-      metres: route ? route.metres : straight * 1.25, seconds: route ? route.seconds : walkMinutes(straight) * 60 });
+    legs.push({ a, b, from: a.stop ?? null, to: b.stop ?? null, key, route, ride, failed: !ride && failed.has(key), exact: Boolean(route || ride),
+      metres: ride ? 0 : route ? route.metres : straight * 1.25, seconds: ride ? 0 : route ? route.seconds : walkMinutes(straight) * 60 });
   }
   return legs;
 }
 
-/** "8 min · 600 m", with "≈" while it is still an estimate. */
-export const legText = (leg) => `${leg.exact ? '' : '≈ '}${fmtDuration(leg.seconds)} · ${fmtDistance(leg.metres)}`;
+/** "8 min · 600 m", with "≈" while it is still an estimate; a tram leg says how to ride it instead. */
+export const legText = (leg) => (leg.ride ? leg.ride : `${leg.exact ? '' : '≈ '}${fmtDuration(leg.seconds)} · ${fmtDistance(leg.metres)}`);
+
+/**
+ * Walking routes known in advance (an itinerary ships its stop-to-stop routes, checked against two routing services):
+ * `[{ a, b, coords, metres, seconds }]` with `a` / `b` as { id, lat, lng }. They go into the same cache a requested
+ * leg would, so they are never requested again; a leg whose place has moved since gets a different key and is
+ * requested as usual.
+ */
+export function seedLegs(entries) {
+  const now = Date.now();
+  for (const { a, b, coords, metres, seconds } of entries) cache[`${at4(a)}>${at4(b)}`] = { coords, metres, seconds, at: now };
+  saveLegs();
+  legsChanged();
+}
 
 /** Tells the plan's views that a leg arrived. While a stop is being dragged the lists must not be rebuilt under the finger: the drag's release redraws them. */
 const legsChanged = () => { if (!document.querySelector('.is-reordering')) emit('plan-legs'); };
@@ -232,7 +251,7 @@ async function runLegs(date) {
   running.add(date);
   try {
     for (;;) {
-      const leg = legsOf(date).find((l) => !l.route && !l.failed && !pending.has(l.key));
+      const leg = legsOf(date).find((l) => !l.route && !l.ride && !l.failed && !pending.has(l.key));
       if (!leg) break;
       pending.add(leg.key);
       try {
@@ -263,6 +282,7 @@ export function dayTotals(date) {
     seconds: legs.reduce((sum, leg) => sum + leg.seconds, 0),
     complete: legs.every((leg) => leg.exact),
     returnsHome: legs.length > 0 && endpoint(date, 'end')?.kind === 'home',
+    taxi: legs.length > 0 && dayOpts(date).taxi && dayOpts(date).end === 'last',
   };
 }
 
@@ -343,7 +363,7 @@ function refreshOverlay() {
     allPlaces,
     stops: stops.map((s, i) => {
       const p = getPlace(s.placeId);
-      return p && { n: i + 1, id: s.id, placeId: s.placeId, status: s.status, next: s === next, sel: selected?.stop === s.id, lat: p.lat, lng: p.lng };
+      return p && { n: i + 1, id: s.id, placeId: s.placeId, status: s.status, optional: Boolean(s.optional), next: s === next, sel: selected?.stop === s.id, lat: p.lat, lng: p.lng };
     }).filter(Boolean),
     // Only real routes are drawn: a leg that is still loading or failed has no line (the timeline says so).
     legs: legs.filter((leg) => leg.route).map((leg) => ({ key: leg.key, coords: leg.route.coords, mid: pathMidpoint(leg.route.coords), label: legText(leg), state: state(leg) })),
@@ -360,8 +380,21 @@ export function navigateTo(stop) {
   const place = getPlace(stop.placeId);
   if (!place) return;
   emit('go', 'map'); // first, so the route panel is measured on a visible map
+  // A stop reached by tram: public transport directions in Apple Maps; arriving there still marks it (onGps).
+  if (stop.ride) {
+    toast(stop.ride);
+    return void window.open(transitUrl(place), '_blank', 'noopener');
+  }
   walkTo(place, { stopId: stop.id });
 }
+
+/** Apple Maps directions from where you are, by public transport or by car (a taxi home). */
+export const transitUrl = (p) => `https://maps.apple.com/directions?destination=${p.lat},${p.lng}&mode=transit`;
+export const driveUrl = (p) => `https://maps.apple.com/directions?destination=${p.lat},${p.lng}&mode=driving`;
+
+// The romantic itinerary a day was loaded from, as "Route 20 · Its name" for the sheet's header (registered by itineraries.js, which imports this module).
+let itinLabel = () => null;
+export const setItinLabel = (fn) => { itinLabel = fn; };
 
 /** A sheet with one chip per trip day; resolves to the chosen day or null. */
 export function askDay(selectedDay) {
@@ -398,7 +431,10 @@ function afterStop(date, id) {
   const end = endPlace(date);
   if (next) navigateTo(next);
   else if (end) walkTo(end); // the day's last leg: back home, or to its custom finish
-  else endRoute('done');
+  else {
+    endRoute('done');
+    if (dayOpts(date).taxi) toast('Day complete · a taxi home is recommended from here');
+  }
 }
 
 export function completeStop(id) {
@@ -538,16 +574,21 @@ function stopCard(date, stops, legs, stop) {
     el('span', { html: icon(forward ? 'chev' : 'back', 'i i--xs') }),
     el('span', { class: 'plan-nb__text' }, el('b', {}, other.name), el('small', { class: 'num' }, legText(leg))));
   };
+  const cover = photoUrl(place?.photos[0]?.src);
   return [
     el('div', { class: 'plan-panel__next' },
-      el('span', { class: `stop__n num${stop.status === 'done' ? ' is-done' : ''}` }, stop.status === 'done' ? el('span', { html: icon('check', 'i i--xs') }) : String(index + 1)),
+      el('span', { class: `stop__n num${stop.status === 'done' ? ' is-done' : ''}${stop.optional ? ' is-optional' : ''}` }, stop.status === 'done' ? el('span', { html: icon('check', 'i i--xs') }) : String(index + 1)),
       el('span', { class: 'route__to' },
-        el('span', {}, [`Stop ${index + 1} of ${stops.length}`, place ? kindLabel(place) : null, stop.time && `planned ${stop.time}`, stop.status !== 'pending' && stop.status].filter(Boolean).join(' · ')),
+        el('span', {}, [`Stop ${index + 1} of ${stops.length}`, stop.optional && 'optional', stop.time && `arrive ${stop.time}`, stop.status !== 'pending' && stop.status].filter(Boolean).join(' · ')),
         el('b', {}, place?.name ?? 'Place no longer in the app')),
       el('button', { class: 'close', type: 'button', 'aria-label': 'Clear selection', onclick: () => select(null), html: icon('close', 'i i--sm') })),
+    place && el('button', { class: 'plan-stop-info', type: 'button', 'aria-label': `${place.name}: details and photos`, onclick: () => emit('open-place', place) },
+      cover && el('img', { src: thumbUrl(cover), alt: '', width: 72, height: 54, loading: 'lazy', decoding: 'async', onerror: (e) => e.target.remove() }),
+      el('span', {}, el('small', {}, kindLabel(place)), place.desc && el('span', { class: 'plan-stop-info__desc' }, place.desc))),
+    stop.ride && el('p', { class: 'plan-ride' }, el('span', { html: icon('route', 'i i--sm') }), stop.ride),
     el('div', { class: 'plan-nbs' }, neighbour(legs.find((l) => l.to === stop), false), neighbour(legs.find((l) => l.from === stop), true)),
     el('div', { class: 'route__actions plan-panel__actions' },
-      place && el('button', { class: 'btn btn--primary', type: 'button', onclick: () => navigateTo(stop) }, el('span', { html: icon('walk') }), 'Walk there'),
+      place && el('button', { class: 'btn btn--primary', type: 'button', onclick: () => navigateTo(stop) }, el('span', { html: icon(stop.ride ? 'route' : 'walk') }), stop.ride ? 'Directions' : 'Walk there'),
       place && el('button', { class: 'btn', type: 'button', onclick: () => emit('open-place', place) }, 'Details'),
       el('button', { class: 'btn btn--icon', type: 'button', 'aria-label': 'Remove from plan', onclick: () => removeWithUndo(date, stop), html: icon('close', 'i i--sm') })),
   ];
@@ -575,11 +616,14 @@ function dayCard(date, stops, legs, next) {
   const done = stops.filter((s) => s.status === 'done').length;
   if (!next) {
     const end = endPlace(date);
+    const home = dayOpts(date).taxi && stayPlace();
     return [el('div', { class: 'arrived' },
       el('span', { class: 'kicker' }, el('span', { html: icon('flag', 'i i--sm') }), 'Day complete'),
-      el('h3', {}, `${done} of ${stopCount(stops.length)} done`)),
+      el('h3', {}, `${done} of ${stopCount(stops.length)} done`),
+      home && el('p', { class: 'hint' }, 'This route ends here: a taxi home is recommended.')),
     el('div', { class: 'route__actions' },
       end && el('button', { class: 'btn btn--primary', type: 'button', onclick: () => emit('walk', end) }, el('span', { html: icon('walk') }), end.id === 'stay' ? 'Walk home' : `Walk to ${end.name}`),
+      home && el('a', { class: 'btn btn--primary', href: driveUrl(home), target: '_blank', rel: 'noopener' }, el('span', { html: icon('ext', 'i i--sm') }), 'Taxi home'),
       openPlan)];
   }
   const place = getPlace(next.placeId);
@@ -591,13 +635,14 @@ function dayCard(date, stops, legs, next) {
     el('button', { class: 'plan-panel__next plan-panel__pick', type: 'button', onclick: () => select({ stop: next.id }, { show: true }) },
       el('span', { class: 'stop__n is-next num' }, String(stops.indexOf(next) + 1)),
       el('span', { class: 'route__to' },
-        el('span', {}, arrived ? 'You are at' : started ? `Next stop · ${done} of ${stops.length} done` : from),
+        el('span', {}, [arrived ? 'You are at' : started ? `Next stop · ${done} of ${stops.length} done` : from, !arrived && next.time && `arrive ${next.time}`].filter(Boolean).join(' · ')),
         el('b', {}, place.name)),
-      leg && !arrived && el('span', { class: 'plan-panel__dist num' }, `${leg.exact ? '' : '≈ '}${fmtDuration(leg.seconds)}`, el('small', {}, fmtDistance(leg.metres)))),
+      leg && !arrived && !leg.ride && el('span', { class: 'plan-panel__dist num' }, `${leg.exact ? '' : '≈ '}${fmtDuration(leg.seconds)}`, el('small', {}, fmtDistance(leg.metres)))),
+    leg?.ride && !arrived && el('p', { class: 'plan-ride' }, el('span', { html: icon('route', 'i i--sm') }), leg.ride),
     el('div', { class: 'route__actions plan-panel__actions' },
       arrived
         ? el('button', { class: 'btn btn--primary', type: 'button', onclick: () => completeStop(next.id) }, el('span', { html: icon('check') }), 'Complete stop')
-        : el('button', { class: 'btn btn--primary', type: 'button', onclick: () => navigateTo(next) }, el('span', { html: icon('walk') }), started ? 'Walk to next stop' : 'Start Exploring'),
+        : el('button', { class: 'btn btn--primary', type: 'button', onclick: () => navigateTo(next) }, el('span', { html: icon(next.ride ? 'route' : 'walk') }), next.ride ? 'Directions' : started ? 'Walk to next stop' : 'Start Exploring'),
       arrived
         ? el('button', { class: 'btn', type: 'button', onclick: () => skipStop(next.id) }, 'Skip')
         : el('button', { class: 'btn', type: 'button', onclick: () => openOptimize(date) }, el('span', { html: icon('swap', 'i i--sm') }), 'Optimize')),
@@ -617,7 +662,8 @@ function renderPanel() {
   const totals = dayTotals(date);
   const stop = stops.find((s) => s.id === selected?.stop);
   const leg = legs.find((l) => l.key === selected?.leg);
-  const stats = [stopCount(stops.length), legs.length && `${totals.complete ? '' : '≈ '}${fmtDistance(totals.metres)}`, legs.length && `${fmtDuration(totals.seconds)} walk`, totals.returnsHome && 'returns home'].filter(Boolean).join(' · ');
+  const stats = [stopCount(stops.length), legs.length && `${totals.complete ? '' : '≈ '}${fmtDistance(totals.metres)}`, legs.length && `${fmtDuration(totals.seconds)} walk`, totals.returnsHome && 'returns home', totals.taxi && 'taxi home'].filter(Boolean).join(' · ');
+  const itin = itinLabel(dayOpts(date).itin);
   const scroll = panel.querySelector('.plan-panel__list')?.scrollTop ?? 0;
   const list = el('div', { class: 'plan-panel__list', style: `height:${listH}px` }, stops.length ? timeline(date, { compact: true }) : null);
 
@@ -625,12 +671,12 @@ function renderPanel() {
     el('span', { class: 'grabber', role: 'button', tabindex: '0', 'aria-label': listH ? 'Hide the itinerary' : 'Show the itinerary', 'aria-expanded': String(listH > 0), onkeydown: (e) => (e.key === 'Enter' || e.key === ' ') && setListH(listH ? 0 : detents()[1]) }),
     el('div', { class: 'route__top' },
       el('button', { class: 'route__to plan-panel__day', type: 'button', onclick: () => askDay(date).then((d) => d && setPlanDay(d)) },
-        el('span', {}, 'Daily Plan'),
-        el('b', {}, midDay(date), el('span', { html: icon('chev', 'i i--xs') }))),
+        el('span', {}, itin ? midDay(date) : 'Daily Plan'),
+        el('b', {}, itin ?? midDay(date), el('span', { html: icon('chev', 'i i--xs') }))),
       el('button', { class: 'plan-panel__fit', type: 'button', 'aria-label': 'Fit route', onclick: () => fitDay(date), html: icon('fit') }),
       el('button', { class: 'end', type: 'button', onclick: () => setPlanDay(null) }, 'Exit')),
     el('p', { class: 'plan-panel__stats num' }, stats),
-    ...(stop ? stopCard(date, stops, legs, stop) : leg ? legCard(legs, leg) : dayCard(date, stops, legs, nextStop(date))),
+    ...(stop ? stopCard(date, stops, legs, stop) : leg ? legCard(legs, leg) : dayCard(date, stops, legs, nextStop(date))).filter(Boolean),
     list);
   list.scrollTop = scroll;
   measure();

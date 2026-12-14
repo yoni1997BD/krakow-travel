@@ -8,6 +8,8 @@ import { el, icon, categoryBadge, placeItem, placeMeta, sortPlaces, setCategory 
 import { startGps } from '../gps.js';
 import { openSearch } from './search.js';
 import { openFlights, nextFlight, flightLine } from '../flights.js';
+import { loadItineraries, itineraryData, getItinerary, getItineraries, activeDay } from '../itineraries.js';
+import { openRoutes, routeCard } from './routes.js';
 
 const DAY_MS = 86400000;
 const go = (screenId) => emit('go', screenId);
@@ -57,6 +59,30 @@ function nowCard(places) {
     `${walkMinutes(distance(gps.position, nearest))} min away`);
 }
 
+/**
+ * Romantic Winter Itineraries: a route already on the plan first, then the recommended route and the bad-weather
+ * alternative, and the way to all 20. Nothing shows until the itineraries file has loaded (it loads with Home).
+ */
+function itinerarySection() {
+  const data = itineraryData();
+  if (!data) {
+    loadItineraries().then((d) => d && !root.hidden && render());
+    return [];
+  }
+  const planned = getItineraries().filter((it) => activeDay(it.id));
+  const featured = [...new Set([...planned.map((it) => it.id), data.recommended, data.badWeather])].map(getItinerary).filter(Boolean);
+  return [
+    el('div', { class: 'section-head' }, el('h2', {}, 'Romantic Winter Itineraries'),
+      el('button', { class: 'text-link', type: 'button', onclick: () => openRoutes() }, `All ${getItineraries().length}`)),
+    el('div', { class: 'rlist rlist--home' }, featured.map((it) => routeCard(it, { compact: true }))),
+    el('button', { class: 'tile tile--wide', type: 'button', onclick: () => openRoutes() },
+      el('span', { class: 'badge', style: '--c:var(--marigold-tint)', html: icon('route') }),
+      el('span', {}, el('b', {}, `See all ${getItineraries().length} itineraries`),
+        el('span', { class: 'tile__count' }, 'Old Town, Wawel, Kazimierz, the river · each with its route on the map')),
+      el('span', { class: 'tile__chev', html: icon('chev', 'i i--sm') })),
+  ];
+}
+
 let root;
 let lastKey = '';
 
@@ -89,6 +115,8 @@ function render() {
       el('span', {}, el('b', {}, 'Flights & boarding passes'),
         el('span', { class: 'tile__count num' }, flight ? flightLine(flight) : 'Enter your trip code once to unlock')),
       el('span', { class: 'tile__chev', html: icon('chev', 'i i--sm') })),
+
+    ...itinerarySection(),
 
     el('button', { class: 'searchbar', type: 'button', onclick: () => openSearch({ focus: true }) },
       el('span', { html: icon('search') }), 'Search places, dishes, streets'),

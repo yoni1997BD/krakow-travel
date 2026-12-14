@@ -1,6 +1,6 @@
 // Boot, navigation and wiring between modules.
 
-import { on } from './store.js';
+import { on, emit } from './store.js';
 import { loadData, getTrip, getPlace } from './data.js';
 import { showWelcome } from './welcome.js';
 import { el, icon, toast } from './components.js';
@@ -16,12 +16,14 @@ import nearby from './screens/nearby.js';
 import plan, { timeline } from './screens/plan.js';
 import saved from './screens/saved.js';
 import search from './screens/search.js';
+import routes from './screens/routes.js';
+import { loadItineraries } from './itineraries.js';
 
 // Screen registry. To add a screen: create js/screens/<name>.js exporting
 // { id, label, icon, tab: true, mount?(root), render?() } and list it here. Nothing else changes.
 // Without `tab` a screen has no nav tab; `under: '<tab id>'` keeps that tab highlighted (Search sits under Home).
 // The Map tab opens a plain live map centred on you; selecting a place or starting a walk also opens it.
-const screens = [home, nearby, plan, saved, mapScreen, search];
+const screens = [home, nearby, plan, saved, mapScreen, search, routes];
 
 let current = null;
 let lastTab = home; // where closing the map returns to
@@ -126,6 +128,7 @@ async function boot() {
 
   show(location.hash.slice(1));
   syncMap();
+  loadItineraries().then((d) => d && emit('plan-legs')); // small; names the routes on Home, the Plan tab and the map sheet
   showWelcome(getTrip()); // over the first screen, once a day; walks never survive a relaunch, so none is interrupted
   if (!loaded) toast("Some data couldn't be loaded. Check your connection and reopen the app.");
 

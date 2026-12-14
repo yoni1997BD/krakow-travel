@@ -11887,8 +11887,8 @@
       "attraction/photo",
       "christmas/gem"
     ],
-    "lat": 50.04422,
-    "lng": 19.94921,
+    "lat": 50.0380822,
+    "lng": 19.958435,
     "desc": "A quieter district across the river: a striking neo-Gothic church, a park in a former quarry, the smallest church in Kraków and a prehistoric mound with a free 360° panorama.",
     "links": {
       "googleMaps": "https://www.google.com/maps/search/?api=1&query=50.04422,19.94921",
@@ -19734,6 +19734,2172 @@
         "caption": "A negroni with an orange twist on a dark wooden bar",
         "sourceUrl": "https://www.instagram.com/pergamin_2.0_skybar/p/DZesh5mtvpb/",
         "hash": "08b74513cb887bc5"
+      }
+    ]
+  },
+  {
+    "id": "rynek-glowny",
+    "name": "Rynek Główny",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "christmas/seasonal",
+      "attraction/photo"
+    ],
+    "address": "Rynek Główny, Kraków",
+    "lat": 50.0614663,
+    "lng": 19.9379902,
+    "desc": "Kraków's great market square, this December crowned by a natural spruce about 15 m tall in gold, silver and blue, with a light star and a falling-snow effect that shifts from warm to cool white. With St Mary's towers behind it, it is the trip's classic festive photo.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "2026 Christmas tree",
+        "type": "highlight",
+        "desc": "A 15 m spruce in gold, silver and blue with a light star; lit until the end of January 2027."
+      },
+      {
+        "name": "Photo spot",
+        "type": "highlight",
+        "desc": "Frame the tree with the towers of St Mary's Basilica behind it."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: the tree was lit in early December (no official ceremony this year) and stays until the end of January 2027. Best after dark, 16:00–20:00.",
+    "sources": [
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/swiateczne-iluminacje-w-krakowie-2026-gotyckie-dekoracje-i-15-metrowa-choinka/"
+      },
+      {
+        "label": "tylkoMałopolska",
+        "url": "https://tylkomalopolska.pl/krakow-rozblysnie-gotycka-iluminacja-zloto-i-blekit-na-ulicach-do-konca-stycznia"
+      },
+      {
+        "label": "Kurier Krakowski",
+        "url": "https://kk24.info/krakow-szykuje-swiateczna-metamorfoze-na-rynku-glownym-stanal-15-metrowy-swierk/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/rynek-glowny/01-adf2c017.webp",
+        "credit": "Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Rynek Christmas tree in the evening · Winter evening · December 2023",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Choinka_na_Rynku_w_Krakowie_wieczorem,_20231206_1719_2722.jpg",
+        "hash": "adf2c01724a0df3a"
+      }
+    ]
+  },
+  {
+    "id": "plac-wszystkich-swietych",
+    "name": "Plac Wszystkich Świętych",
+    "category": "christmas",
+    "subcategory": "seasonal",
+    "also": [
+      "christmas/gem",
+      "attraction/scenic"
+    ],
+    "address": "Plac Wszystkich Świętych, Kraków",
+    "lat": 50.05913,
+    "lng": 19.93738,
+    "desc": "A small square between the Franciscan and Dominican churches, with a decorated city Christmas tree in front of the town hall palace, Pałac Wielopolskich. The Grodzka lights, the tree and a navy-and-silver szopka meet here, steps from the glowing windows of the Wyspiański Pavilion.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "2026 Christmas tree",
+        "type": "highlight",
+        "desc": "One of the city's five decorated trees this year, in front of Pałac Wielopolskich."
+      },
+      {
+        "name": "Szopka by Marzena Dłużniewska",
+        "type": "highlight",
+        "desc": "A 2025 szopka in navy and silver, with figures in LOT uniforms, on the Grodzka side; on view until 28 Feb 2027."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: the tree (krakow.pl, 2 Dec) and szopka no. 6 of the Wokół Szopki trail. Trams run along the square; cross with care.",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/aktualnosci/348481,29,komunikat,krakow_w_swiatecznym_klimacie__choinka_na_rynku_glownym_rozswietlona.html"
+      },
+      {
+        "label": "KBF / Muzeum Krakowa",
+        "url": "https://kbf.krakow.pl/wp-content/uploads/2026/12/spacerownik_2026_27_.pdf"
+      },
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/swiateczne-iluminacje-w-krakowie-2026-gotyckie-dekoracje-i-15-metrowa-choinka/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-wszystkich-swietych/01-93b96753.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Winter · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plac_Wszystkich_%C5%9Awi%C4%99tych_w_Krakowie_01.jpg",
+        "hash": "93b96753f9b0e840"
+      }
+    ]
+  },
+  {
+    "id": "palac-pod-baranami",
+    "name": "Pałac Pod Baranami",
+    "category": "attraction",
+    "subcategory": "experience",
+    "also": [
+      "nightlife/romantic"
+    ],
+    "address": "Rynek Główny 27, 31-010 Kraków",
+    "lat": 50.061629,
+    "lng": 19.935022,
+    "desc": "A Renaissance palace on the west side of Rynek Główny, with Gothic touches in its inner courtyard, an art-house cinema and a famous cabaret cellar. A cosy indoor evening right on the Christmas-market square.",
+    "price": "Candlelight concert 165 zł (Zone A; Zones B and C were sold out on 13 Dec 2026)",
+    "links": {
+      "reservation": "https://feverup.com/m/199677/en"
+    },
+    "items": [
+      {
+        "name": "Candlelight: Christmas Classics",
+        "type": "highlight",
+        "desc": "The Metanoia Quartet plays about an hour of carols and Christmas film and pop music by candlelight.",
+        "link": "https://feverup.com/m/199677/en"
+      },
+      {
+        "name": "Kino Pod Baranami",
+        "type": "highlight",
+        "desc": "Studio cinema in the palace since 1969; the gate on the Rynek leads in to it."
+      }
+    ],
+    "notes": "Candlelight concerts on Thu 17 Dec at 18:00 and 20:00 (Fever, checked 13 Dec 2026). Book ahead: doors open 45 min before, no late entry, unnumbered seats within your zone, age 8+.\nThe Piwnica pod Baranami cabaret is in the same palace. Courtyard access not confirmed.",
+    "sources": [
+      {
+        "label": "Fever",
+        "url": "https://feverup.com/m/199677/en"
+      },
+      {
+        "label": "Fever",
+        "url": "https://feverup.com/en/krakow/candlelight"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/palac-pod-baranami/01-0e81424e.webp",
+        "credit": "Shev.vl.vas, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Facade on Rynek Główny · 2022",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w,_Pa%C5%82ac_Pod_Baranami_w_Krakowie.jpg",
+        "hash": "0e81424e8f0487d5"
+      }
+    ]
+  },
+  {
+    "id": "plac-szczepanski",
+    "name": "Plac Szczepański",
+    "category": "christmas",
+    "subcategory": "gem",
+    "also": [
+      "attraction/scenic",
+      "christmas/seasonal"
+    ],
+    "address": "Plac Szczepański, Kraków",
+    "lat": 50.06378,
+    "lng": 19.93553,
+    "desc": "A small, elegant square off the Rynek and the Planty, framed by the Art Nouveau Pałac Sztuki and the Stary Teatr, and one of the city's 2026 illumination sites. Its design-led szopka turns Kraków Art Nouveau landmarks into a nativity scene.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Art Nouveau szopka",
+        "type": "highlight",
+        "desc": "Filip Fotomajczyk's 2019 szopka with the Jesuit church tower, the Dom Pod Globusem turrets, the Singing Frog house and the Pałac Sztuki façade."
+      },
+      {
+        "name": "Pałac Sztuki",
+        "type": "highlight",
+        "desc": "The lit Art Nouveau façade makes a pretty night backdrop."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: szopka no. 32 of the Wokół Szopki trail; the square is on the city's 2026/27 illumination list (design not described). No Christmas market here this year.",
+    "sources": [
+      {
+        "label": "KBF / Muzeum Krakowa",
+        "url": "https://kbf.krakow.pl/wp-content/uploads/2026/12/spacerownik_2026_27_.pdf"
+      },
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/aktualnosci/339488,29,komunikat,swiateczny_krakow_na_kolejne_cztery_sezony.html"
+      },
+      {
+        "label": "Radio ESKA Kraków",
+        "url": "https://krakow.eska.pl/krakow-pokazal-swiateczna-iluminacje-gotyk-przelozony-na-jezyk-swietlny-aa-vv6C-W6RZ-scSc.html"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-szczepanski/01-be611cf3.webp",
+        "credit": "Greg Sykora, CC BY-SA 2.0, via Wikimedia Commons",
+        "caption": "Winter evening · December 2015",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szczepanski_square_in_Cracow_Plac_Szczpea%C5%84ski_w_Krakowie_(23731522621).jpg",
+        "hash": "be611cf332780eb0"
+      }
+    ]
+  },
+  {
+    "id": "bunkier-sztuki",
+    "name": "Bunkier Sztuki",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "plac Szczepański 3a, 31-011 Kraków",
+    "lat": 50.06358,
+    "lng": 19.934446,
+    "desc": "A Brutalist contemporary-art gallery on the edge of the Planty, reopened after renovation, with changing exhibitions and shows from its own print collection. Open until 19:00, it is one of the few Old Town art spaces to duck into after dark.",
+    "hours": "Tue–Sun 11:00–19:00 · Mon closed (undated listings; not confirmed for Dec 2026)",
+    "links": {
+      "website": "https://bunkier.art.pl/"
+    },
+    "notes": "The December 2026 programme and ticket price were not found. Ground floor, right on the Planty path.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/bunkier-sztuki-gallery-of-contemporary-art_33132v"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bunkier-sztuki/01-e7bc4734.webp",
+        "credit": "Adrian Tync, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Winter evening · February 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bunkier_Sztuki_2025.jpg",
+        "hash": "e7bc4734046ce632"
+      }
+    ]
+  },
+  {
+    "id": "plac-mariacki",
+    "name": "Plac Mariacki",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "attraction/photo"
+    ],
+    "address": "Plac Mariacki, 31-042 Kraków",
+    "lat": 50.0614097,
+    "lng": 19.9392107,
+    "desc": "A small square tucked beside St Mary's Basilica, between the Rynek and Mały Rynek, far calmer than the main square and intimate at night. Look up at the floodlit towers and listen for the hourly hejnał; the trumpeter can be seen waving.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Żaczek fountain",
+        "type": "highlight",
+        "desc": "The 1958 student fountain; a coin tossed in is said to bring you back to Kraków."
+      },
+      {
+        "name": "Kościół św. Barbary",
+        "type": "highlight",
+        "desc": "14th-century church with a richly decorated outer chapel."
+      },
+      {
+        "name": "Hejnał",
+        "type": "highlight",
+        "desc": "Heard well here on the hour from the basilica's tower."
+      }
+    ],
+    "notes": "The fountain may be switched off in winter (not verified). St Barbara's interior hours not verified. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "Hello Cracow",
+        "url": "https://www.hellocracow.com/discovering-the-hidden-treasures-of-krakows-old-town"
+      },
+      {
+        "label": "Qeepl blog",
+        "url": "https://qeepl.com/en/blog/top-10-most-beautiful-streets-in-krakow"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-mariacki/01-310e6081.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Plac Mariacki · Winter · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plac_Mariacki_w_Krakowie_01.jpg",
+        "hash": "310e6081040843b5"
+      }
+    ]
+  },
+  {
+    "id": "ulica-sienna",
+    "name": "Ulica Sienna",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "christmas/seasonal"
+    ],
+    "address": "ul. Sienna, Kraków",
+    "lat": 50.06104,
+    "lng": 19.93912,
+    "desc": "A short street running from beside St Mary's Basilica past the Mały Rynek corner to the Planty, hung this winter with the city's gold-and-blue Gothic light installations. The lit way out of the crowded main square.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "2026 Christmas illuminations",
+        "type": "highlight",
+        "desc": "Openwork Gothic designs in gold and blue, inspired by St Mary's and the Veit Stoss altar."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: the lights went on in early December and stay until the end of January 2027. Best after dark, 16:00–20:00. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "tylkoMałopolska",
+        "url": "https://tylkomalopolska.pl/krakow-rozblysnie-gotycka-iluminacja-zloto-i-blekit-na-ulicach-do-konca-stycznia"
+      },
+      {
+        "label": "Kurier Krakowski",
+        "url": "https://kk24.info/krakow-szykuje-swiateczna-metamorfoze-na-rynku-glownym-stanal-15-metrowy-swierk/"
+      },
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/aktualnosci/339488,29,komunikat,swiateczny_krakow_na_kolejne_cztery_sezony.html"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-sienna/01-d05b47ee.webp",
+        "credit": "Enstropia, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Winter · December 2019",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sienna.Krk.jpg",
+        "hash": "d05b47ee81abc9cb"
+      }
+    ]
+  },
+  {
+    "id": "ulica-stolarska",
+    "name": "Ulica Stolarska",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Stolarska, Kraków",
+    "lat": 50.06012,
+    "lng": 19.93911,
+    "desc": "A short, quieter street running from Mały Rynek down to the Dominican church, with historic market stalls set into the wall, consulates and the Dominican monastery. Calmer than Grodzka, with a hidden passage on the way.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Pasaż Bielaka",
+        "type": "highlight",
+        "desc": "A hidden passage through to the Rynek, entered at no. 5."
+      }
+    ],
+    "notes": "Pasaż Bielaka's opening hours not verified. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Eventland",
+        "url": "https://eventland.eu/?p=53039"
+      },
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-stolarska/01-3b901ce6.webp",
+        "credit": "Raf24~commonswiki, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Stolarska in the evening · Evening · November 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stolarska,_KRK.jpg",
+        "hash": "3b901ce6bf723a9f"
+      }
+    ]
+  },
+  {
+    "id": "ulica-bracka",
+    "name": "Ulica Bracka",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "christmas/seasonal"
+    ],
+    "address": "ul. Bracka, Kraków",
+    "lat": 50.06061,
+    "lng": 19.93634,
+    "desc": "A short street leaving the Rynek's south-west corner toward the Franciscan Basilica, mixing palaces and boutiques under the 2026 Gothic light installations. Shorter and calmer than Floriańska or Grodzka.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "2026 Christmas illuminations",
+        "type": "highlight",
+        "desc": "Gold-and-blue openwork Gothic designs hung over the street."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: one of six streets with overhead illuminations, on until the end of January 2027. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "tylkoMałopolska",
+        "url": "https://tylkomalopolska.pl/krakow-rozblysnie-gotycka-iluminacja-zloto-i-blekit-na-ulicach-do-konca-stycznia"
+      },
+      {
+        "label": "Kurier Krakowski",
+        "url": "https://kk24.info/krakow-szykuje-swiateczna-metamorfoze-na-rynku-glownym-stanal-15-metrowy-swierk/"
+      },
+      {
+        "label": "Qeepl blog",
+        "url": "https://qeepl.com/en/blog/top-10-most-beautiful-streets-in-krakow"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-bracka/01-ccd73275.webp",
+        "credit": "Lowdown, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Bracka · Winter · February 2007",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ul._Bracka_w_Krakowie.jpg",
+        "hash": "ccd732754ae7d1cf"
+      }
+    ]
+  },
+  {
+    "id": "podzamcze",
+    "name": "Ulica Podzamcze",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Podzamcze, Kraków",
+    "lat": 50.0555,
+    "lng": 19.93582,
+    "desc": "The street curving around the foot of Wawel hill, where the Planty walk reaches the castle and the cathedral towers and dome rise above the lit walls. A fitting end to an evening walk down Kanonicza.",
+    "price": "Free",
+    "notes": "Traffic on part of the street; follow the Planty path alongside.",
+    "sources": [
+      {
+        "label": "Atlas & Boots",
+        "url": "https://www.atlasandboots.com/travel-blog/krakow-old-town-diy-walking-tour/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/podzamcze/01-a10b4f9e.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Wawel from Podzamcze area · Winter · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wawel_37.jpg",
+        "hash": "a10b4f9e9869ea6a"
+      }
+    ]
+  },
+  {
+    "id": "ulica-swietego-jana",
+    "name": "Ulica Świętego Jana",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. św. Jana, Kraków",
+    "lat": 50.06374,
+    "lng": 19.939,
+    "desc": "A quieter parallel to Floriańska running north from the Rynek towards the Czartoryski Museum and Pijarska, lined with palace façades. The same Royal Route feeling without the crowds.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Torch-snuffers",
+        "type": "highlight",
+        "desc": "Old snuffers for torches still set into the walls."
+      },
+      {
+        "name": "Zaułek Niewiernego Tomasza",
+        "type": "highlight",
+        "desc": "The crooked corner where the street meets św. Tomasza, by the small church of Sts John."
+      }
+    ],
+    "notes": "Not on the 2026 overhead-illumination list. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "Muzeum Krakowa",
+        "url": "https://muzeumkrakowa.pl/plik-do-pobrania/173"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-swietego-jana/01-9a6e0dd5.webp",
+        "credit": "Zygmunt Put Zetpe0202, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Św. Jana looking north · Winter · January 2015",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%99tego_Jana_(St._John)_street_(view_from_S),_Old_Town,_Krak%C3%B3w,_Poland.JPG",
+        "hash": "9a6e0dd56e6fd89d"
+      }
+    ]
+  },
+  {
+    "id": "zaulek-niewiernego-tomasza",
+    "name": "Zaułek Niewiernego Tomasza",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. św. Tomasza / ul. św. Jana, Kraków",
+    "lat": 50.0629156,
+    "lng": 19.9394702,
+    "desc": "A crooked little corner where św. Tomasza meets św. Jana, beside the small church of Sts John the Baptist and John the Evangelist; the city's alleys guide calls it exceptionally atmospheric and a long-time bohemian haunt. A quiet place to stop under a lamp, a minute from Floriańska.",
+    "price": "Free",
+    "notes": "Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/zaulek-niewiernego-tomasza/01-da652767.webp",
+        "credit": "mamik, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "The church on the św. Jana / św. Tomasza corner · 2010",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Jana_Chrzciciela_i_%C5%9Bw._Jana_Ewangelisty_-_fotopolska.eu_(150542).jpg",
+        "hash": "da652767904e455d"
+      }
+    ]
+  },
+  {
+    "id": "muzeum-dominikanow",
+    "name": "Muzeum Dominikanów",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "ul. Stolarska 12, 31-043 Kraków",
+    "lat": 50.0592954,
+    "lng": 19.9394278,
+    "desc": "A museum in the 13th-century Dominican priory, opened in 2022, showing interiors long closed to the public, including Romanesque cellars and the restored Gothic cloisters. Free, quiet and candle-dark: a medieval warm-up one street from the Rynek market.",
+    "hours": "Thu 10:00–16:00 · Fri 10:00–18:00 · Sat 10:00–16:00 · Sun–Wed closed (museum website, checked 14 Dec 2026)",
+    "price": "Free (timed ticket)",
+    "links": {
+      "website": "https://muzeumdominikanow.pl/"
+    },
+    "notes": "Book a free timed ticket online. The museum was closed on 5 Dec 2026; no notice for the trip dates. The cloisters also host concerts and exhibitions.",
+    "sources": [
+      {
+        "label": "Muzeum Dominikanów",
+        "url": "https://muzeumdominikanow.pl/"
+      },
+      {
+        "label": "Karnet / Krakowskie Biuro Festiwalowe",
+        "url": "https://karnet.krakowculture.pl/en/46595-krakow-dominican-museum"
+      },
+      {
+        "label": "Hello Cracow",
+        "url": "https://www.hellocracow.com/discovering-the-hidden-treasures-of-krakows-old-town"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/muzeum-dominikanow/01-f094a6cd.webp",
+        "credit": "Bernard Proszyk, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "The Dominican cloister · 2018",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kru%C5%BCganki_klasztoru_dominikan%C3%B3w_w_Krakowie.jpg",
+        "hash": "f094a6cd14734bbc"
+      }
+    ]
+  },
+  {
+    "id": "ulica-poselska",
+    "name": "Ulica Poselska",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Poselska, Kraków",
+    "lat": 50.05819,
+    "lng": 19.93916,
+    "desc": "More lane than street, following the line of the old wall between the Okół quarter and the chartered town, with Art Nouveau awnings, a cloistered convent and the site of Veit Stoss's house. One of the quietest lanes this close to Grodzka; loop it with Senacka and Kanonicza.",
+    "price": "Free",
+    "notes": "The Archaeological Museum garden at no. 3 is probably closed in winter. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Radio Kraków",
+        "url": "https://www.radiokrakow.pl/audycje/krakow-dla-poczatkujacych-i-zaawansowanych/ulica-poselska"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-poselska/01-c9393ece.webp",
+        "credit": "Guillaume Speurt from Vilnius, CC BY-SA 2.0, via Wikimedia Commons",
+        "caption": "Poselska · Winter · January 2013",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_car_in_Krakow_(8476700550).jpg",
+        "hash": "c9393eced0d059f6"
+      }
+    ]
+  },
+  {
+    "id": "ulica-senacka",
+    "name": "Ulica Senacka",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Senacka, Kraków",
+    "lat": 50.05763,
+    "lng": 19.93723,
+    "desc": "About 200 m of hushed lane in the old Okół quarter beneath Wawel, behind Sts Peter and Paul, with the former courthouse and prison (now the Archaeological Museum), an iron-gated dead end and old canons' houses. Slip in after the Plac św. Marii Magdaleny market, before turning onto Kanonicza.",
+    "price": "Free",
+    "notes": "Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Radio Kraków",
+        "url": "https://www.radiokrakow.pl/audycje/krakow-dla-poczatkujacych-i-zaawansowanych/ulica-senacka"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-senacka/01-cac54980.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Grodzka/Senacka corner · Winter · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grodzka_i_Senacka_Krak%C3%B3w_01.jpg",
+        "hash": "cac549805ebcfcdb"
+      }
+    ]
+  },
+  {
+    "id": "bazylika-sw-floriana",
+    "name": "Bazylika św. Floriana",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "ul. Warszawska 1b, 31-155 Kraków",
+    "lat": 50.0675425,
+    "lng": 19.9432689,
+    "desc": "The church on Kleparz's old market square holds a painting of St Valentine, patron of lovers, which is why Muzeum Krakowa's romantic route starts here. A natural first stop for a romantic day.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Painting of St Valentine",
+        "type": "highlight",
+        "desc": "The patron of lovers (and of epileptics); its exact place inside is not stated."
+      }
+    ],
+    "notes": "An active church: keep quiet during Mass. Open roughly 6:00–19:15 (earlier research, not confirmed for 2026).",
+    "sources": [
+      {
+        "label": "Muzeum Krakowa",
+        "url": "https://muzeumkrakowa.pl/plik-do-pobrania/173"
+      }
+    ]
+  },
+  {
+    "id": "plac-matejki",
+    "name": "Plac Jana Matejki",
+    "category": "christmas",
+    "subcategory": "gem",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "Plac Jana Matejki, Kraków",
+    "lat": 50.06662,
+    "lng": 19.9421,
+    "desc": "The old Kleparz market square, with St Florian's church at its corner and the Grunwald monument, and this winter one of the liveliest szopki on the city trail. A playful start before walking through the Barbakan and the Florian Gate into the lit Old Town.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Szopka by Rafał Bulanda",
+        "type": "highlight",
+        "desc": "A three-storey, five-tower szopka (2017) with LED lights and a rotating stage where the Magi circle the Holy Family and figures dance against mirrors."
+      },
+      {
+        "name": "Bazylika św. Floriana",
+        "type": "highlight",
+        "desc": "At the square's corner, with a painting of St Valentine."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: szopka no. 26 of the Wokół Szopki trail. No other 2026 decorations found for the square.",
+    "sources": [
+      {
+        "label": "KBF / Muzeum Krakowa",
+        "url": "https://kbf.krakow.pl/wp-content/uploads/2026/12/spacerownik_2026_27_.pdf"
+      },
+      {
+        "label": "Muzeum Krakowa",
+        "url": "https://muzeumkrakowa.pl/plik-do-pobrania/173"
+      },
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-matejki/01-67dfc042.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Plac Matejki · Winter evening · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plac_Jana_Matejki_Krak%C3%B3w_02.jpg",
+        "hash": "67dfc0421a804e77"
+      }
+    ]
+  },
+  {
+    "id": "stary-kleparz",
+    "name": "Rynek Kleparski",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "Rynek Kleparski 20, Kraków",
+    "lat": 50.0673844,
+    "lng": 19.9410863,
+    "desc": "Stary Kleparz, Kraków's oldest continuously working market, just north of the Barbakan, with covered rows of fruit, cheeses, smoked meats, herbs, flowers and spices. On a weekday morning it is busy with locals: a lovely slow start to the day.",
+    "hours": "Mon–Fri 6:00–18:00 · Sat 6:00–15:00 (Visit Krakow, undated; not confirmed for Dec 2026)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Winter flowers",
+        "type": "product"
+      },
+      {
+        "name": "Cheeses and smoked meats",
+        "type": "product"
+      },
+      {
+        "name": "Dried fruit, herbs and spices",
+        "type": "product"
+      }
+    ],
+    "notes": "Mostly a food market: come for the atmosphere rather than gifts.",
+    "sources": [
+      {
+        "label": "Visit Krakow",
+        "url": "https://visitkrakow.com/shopping-in-krakow"
+      },
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/instcbi/306312/inst/144483/2751/Stary-Kleparz.html"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/stary-kleparz/01-1f933a4a.webp",
+        "credit": "Zygmunt Put Zetpe0202, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Rynek Kleparski · 2011",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kleparski_Market_Square,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "1f933a4a15e639ec"
+      }
+    ]
+  },
+  {
+    "id": "kamienica-z-minaretem",
+    "name": "Kamienica z minaretem",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "ul. Długa 31, 31-147 Kraków",
+    "lat": 50.0696351,
+    "lng": 19.9376978,
+    "desc": "A Kleparz tenement whose roof carries a small minaret with a crescent, added in 1910 for Teodor Rayski, a January Uprising émigré who served in the Ottoman army and came home a Muslim. Locals say he built it for an Egyptian wife, a love story the Krakow Post suggests is probably invented.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Minaret",
+        "type": "highlight",
+        "desc": "Best seen from the opposite pavement on Długa."
+      },
+      {
+        "name": "Plaque to Ludomił Rayski",
+        "type": "highlight",
+        "desc": "On the façade, honouring Teodor's son, the aviator."
+      }
+    ],
+    "notes": "A private residential building: exterior only. On the corner of ul. Pędzichów.",
+    "sources": [
+      {
+        "label": "Krakow Post",
+        "url": "https://www.krakowpost.com/?p=936"
+      },
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kamienica-z-minaretem/01-a17ff2a9.webp",
+        "credit": "Jeremiah Z. Cockroach, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Facade with the minaret · 2026",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Turkish_(Under_the_Minaret)_House,_31_D%C5%82uga_Street,_Kleparz,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "a17ff2a9a9d91725"
+      }
+    ]
+  },
+  {
+    "id": "dom-pod-globusem",
+    "name": "Dom Pod Globusem",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Długa 1, 31-147 Kraków",
+    "lat": 50.066463,
+    "lng": 19.9392177,
+    "desc": "An early-modernist brick building (1904–06) whose corner clock tower is crowned by an openwork metal globe, glowing above the street on the walk into the Old Town. The ground floor is the Księgarnia Pod Globusem bookshop.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Globe tower",
+        "type": "highlight",
+        "desc": "The openwork globe on the corner clock tower, at the corner of Basztowa."
+      },
+      {
+        "name": "Entrance hall and staircase",
+        "type": "highlight",
+        "desc": "Stucco and stained glass with trade and industry symbols; visible only if the door is open."
+      },
+      {
+        "name": "Sala Mehofferowska",
+        "type": "highlight",
+        "desc": "First-floor room designed as a whole by Józef Mehoffer; not regularly open to walk-in visitors."
+      }
+    ],
+    "notes": "Exterior always visible. Bookshop hours not found. Do not enter the offices.",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/instcbi/15666/inst/84832/921/Dom-Pod-Globusem.html"
+      },
+      {
+        "label": "Hello Cracow",
+        "url": "https://www.hellocracow.com/discovering-the-hidden-treasures-of-krakows-old-town"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/dom-pod-globusem/01-11446f9f.webp",
+        "credit": "Ludvig14, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Exterior · January 2014",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_HouseUnder_the_Globe_C12.jpg",
+        "hash": "11446f9f981b3930"
+      }
+    ]
+  },
+  {
+    "id": "teatr-slowackiego",
+    "name": "Teatr im. Juliusza Słowackiego",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "pl. św. Ducha 1, 31-023 Kraków",
+    "lat": 50.0639468,
+    "lng": 19.9430659,
+    "desc": "The ornate 'wedding-cake' theatre is crowned by Tadeusz and Zosia, the young lovers of Mickiewicz's Pan Tadeusz. Spotting them under the evening floodlights is a two-minute delight.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Tadeusz and Zosia",
+        "type": "highlight",
+        "desc": "The two figures crowning the façade."
+      },
+      {
+        "name": "Old power station",
+        "type": "highlight",
+        "desc": "The chimneyed former theatre power station behind it, one of Kraków's first, now the Miniatura stage."
+      }
+    ],
+    "notes": "Exterior always visible. The szopka on Plac Świętego Ducha stands in front.",
+    "sources": [
+      {
+        "label": "Muzeum Krakowa",
+        "url": "https://muzeumkrakowa.pl/plik-do-pobrania/173"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/teatr-slowackiego/01-b2ae570d.webp",
+        "credit": "Jar.ciurus, CC BY-SA 3.0 pl, via Wikimedia Commons",
+        "caption": "Winter evening · December 2013",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow-Teatr_Slowackiego.jpg",
+        "hash": "b2ae570dce2d1bce"
+      }
+    ]
+  },
+  {
+    "id": "szopka-plac-swietego-ducha",
+    "name": "Szopka na Placu Świętego Ducha",
+    "category": "christmas",
+    "subcategory": "gem",
+    "also": [
+      "attraction/photo"
+    ],
+    "address": "Plac Świętego Ducha, Kraków",
+    "lat": 50.06344,
+    "lng": 19.94216,
+    "desc": "A two-sided szopka by Paweł Nawała (2016), with towers modelled on St Mary's and the Sigismund Chapel, glowing in front of the gilded Słowacki Theatre. A five-minute detour that looks best at night.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Szopka by Paweł Nawała",
+        "type": "highlight",
+        "desc": "Two-sided, with towers after St Mary's and the Sigismund Chapel."
+      },
+      {
+        "name": "Dariusz Czyż's 2026 szopka",
+        "type": "highlight",
+        "desc": "Next door on Skwer Andrzeja Wajdy: a dragon emerging from a waste-to-energy plant on one side, the Florian Gate walls on the other."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: szopki no. 24 and 23 of the Wokół Szopki trail.",
+    "sources": [
+      {
+        "label": "KBF / Muzeum Krakowa",
+        "url": "https://kbf.krakow.pl/wp-content/uploads/2026/12/spacerownik_2026_27_.pdf"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/szopka-plac-swietego-ducha/01-f424ebe5.webp",
+        "credit": "Zygmunt Put, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "The square · 2020",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%9Awi%C4%99tego_Ducha_(Holy_Spirit)_square,_view_from_E,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "f424ebe5eb731ed0"
+      }
+    ]
+  },
+  {
+    "id": "bulwar-podolski",
+    "name": "Bulwar Podolski",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "attraction/photo"
+    ],
+    "address": "Bulwar Podolski, Kraków",
+    "lat": 50.04689,
+    "lng": 19.94999,
+    "desc": "The grassy Podgórze-side promenade past the Bernatek footbridge, Most Piłsudskiego and the Cricoteka. Looking west you get the whole of Wawel hill and the Old Town spires in one frame; the city's own brochure calls this bank the place for sunsets.",
+    "price": "Free",
+    "notes": "Wind off the river makes it feel colder than the Old Town. Lower paths and steps can be muddy or icy.",
+    "sources": [
+      {
+        "label": "Wikipedia",
+        "url": "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"
+      },
+      {
+        "label": "Urząd Miasta Krakowa",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "Nomado",
+        "url": "https://www.nomadotravel.app/en/attractions/vistula-riverbank"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bulwar-podolski/01-8e81270e.webp",
+        "credit": "Mateusz Giełczyński, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Bulwar Podolski with the Bernatek footbridge · 2013",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nadwi%C5%9Bla%C5%84ska,_Bulwar_Podolski_i_K%C5%82adka_Ojca_Bernatka.jpg",
+        "hash": "8e81270edfeb0b99"
+      }
+    ]
+  },
+  {
+    "id": "kladka-kazimierz-ludwinow",
+    "name": "Kładka Kazimierz–Ludwinów",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "attraction/photo"
+    ],
+    "address": "Bulwar Inflancki – Bulwar Wołyński, Kraków",
+    "lat": 50.04535,
+    "lng": 19.93876,
+    "desc": "Kraków's newest river crossing, opened on 4 Oct 2026: a 130 m steel footbridge on two arches whose raised middle works as a viewing deck over the winding Vistula, Kazimierz, Skałka and Wawel. Watch the sunset fade and the city lights come on from up here.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Viewing deck",
+        "type": "highlight",
+        "desc": "The raised middle section, reached by stairs, with Wawel in view."
+      }
+    ],
+    "notes": "Stairs to the top of the deck and no lifts; the main crossing is step-free. Steel decks and stairs may be icy after snow. The Ludwinów end faces a brightly lit amusement complex.",
+    "sources": [
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/kladka-kazimierz-ludwinow-zostanie-otwarta-4-pazdziernika-znamy-godzine-inauguracji/"
+      },
+      {
+        "label": "Głos24",
+        "url": "https://glos24.pl/kladka-kazimierz-ludwinow-wreszcie-otwarta-czy-krakow-ja-pokocha"
+      },
+      {
+        "label": "HaloKraków",
+        "url": "https://www.halokrakow.pl/nowa-kladka-laczy-kazimierz-z-ludwinowem-bulwar-inflancki-znow-otwarty/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kladka-kazimierz-ludwinow/01-fd3ef0c0.webp",
+        "credit": "Sdkb, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Evening · 2026",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kazimierz%E2%80%93Ludwin%C3%B3w_footbridge_at_night.jpg",
+        "hash": "fd3ef0c084ede23a"
+      }
+    ]
+  },
+  {
+    "id": "bulwar-inflancki",
+    "name": "Bulwar Inflancki",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "Bulwar Inflancki, Kraków",
+    "lat": 50.04546,
+    "lng": 19.94247,
+    "desc": "The Kazimierz-bank promenade below Skałka's towers, on two levels split by a historic wall, between Most Grunwaldzki and Most Piłsudskiego. It links the two footbridges and the lit Wawel stretch in one flat riverside walk.",
+    "price": "Free",
+    "notes": "The lower level reopened on 26 Jun 2026 and the new Kazimierz–Ludwinów footbridge lands here. Some finishing works may remain.",
+    "sources": [
+      {
+        "label": "HaloKraków",
+        "url": "https://www.halokrakow.pl/nowa-kladka-laczy-kazimierz-z-ludwinowem-bulwar-inflancki-znow-otwarty/"
+      },
+      {
+        "label": "Wikipedia",
+        "url": "https://pl.wikipedia.org/wiki/Bulwary_wiślane_w_Krakowie"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bulwar-inflancki/01-0a8e8db2.webp",
+        "credit": "MocZdjec, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Skałka above the riverbank in January snow · Winter",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Ska%C5%82ka_Zim%C4%85_przy_mo%C5%9Bcie_Grunwaldzkim_(stycze%C5%84_2005)_-_panoramio.jpg",
+        "hash": "0a8e8db2e508502c"
+      }
+    ]
+  },
+  {
+    "id": "most-pilsudskiego",
+    "name": "Most Piłsudskiego",
+    "category": "attraction",
+    "subcategory": "photo",
+    "also": [
+      "christmas/seasonal",
+      "attraction/scenic"
+    ],
+    "address": "Most Piłsudskiego, Kraków",
+    "lat": 50.04545,
+    "lng": 19.94501,
+    "desc": "Kraków's oldest surviving Vistula bridge (1933), a riveted steel arch whose trusses glow with white LEDs, and this December with its own Christmas illumination over the footway. The lit arches reflected in the river are the classic after-dark frame between Kazimierz and Podgórze.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Photo spot",
+        "type": "highlight",
+        "desc": "Best viewed from Bulwar Podolski or the Bernatek footbridge rather than from the bridge itself."
+      },
+      {
+        "name": "2026 Christmas illumination",
+        "type": "highlight",
+        "desc": "Lighting traces the arches, with a decoration hung over the footway; on until the end of January 2027."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026 (krakow.pl, Kraków Portal, LoveKraków). Exposed to wind; pavements may be icy. Trams cross it.",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/aktualnosci/348481,29,komunikat,krakow_w_swiatecznym_klimacie__choinka_na_rynku_glownym_rozswietlona.html"
+      },
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/swiateczne-iluminacje-w-krakowie-2026-gotyckie-dekoracje-i-15-metrowa-choinka/"
+      },
+      {
+        "label": "LoveKraków",
+        "url": "https://lovekrakow.pl/krakow-rozblysnal-na-swieta-nowe-iluminacje-dwa-jarmarki-i-mnostwo-powodow-do-spacerow"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/most-pilsudskiego/01-d3fc70dd.webp",
+        "credit": "Mateusz Giełczyński, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Winter · January 2016",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pi%C5%82sudski_Bridge_in_Krak%C3%B3w_by_winter,_2016.jpg",
+        "hash": "d3fc70dd57339640"
+      }
+    ]
+  },
+  {
+    "id": "ulica-szeroka",
+    "name": "Ulica Szeroka",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Szeroka, Kraków",
+    "lat": 50.05283,
+    "lng": 19.94816,
+    "desc": "The broad, square-like heart of Jewish Kazimierz, lined with low tenements and synagogues, with the Old Synagogue at its end. Once the tour groups leave it turns calm and lamplit, sometimes with klezmer drifting from the restaurants.",
+    "price": "Free",
+    "notes": "Usually entered from ul. Miodowa along the Remuh cemetery wall. Hanukkah 2026 ended on 12 Dec. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "Eventland",
+        "url": "https://eventland.eu/?p=53039"
+      },
+      {
+        "label": "Qeepl blog",
+        "url": "https://qeepl.com/en/blog/top-10-most-beautiful-streets-in-krakow"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-szeroka/01-93bec2a3.webp",
+        "credit": "Zygmunt Put Zetpe0202, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Szeroka · Winter",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szeroka_street,_Kazimierz,_Krakow,_Poland.jpg",
+        "hash": "93bec2a380d31e4f"
+      }
+    ]
+  },
+  {
+    "id": "ulica-jozefa",
+    "name": "Ulica Józefa",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "also": [
+      "shopping/unique"
+    ],
+    "address": "ul. Józefa, Kraków",
+    "lat": 50.0511,
+    "lng": 19.94661,
+    "desc": "Kazimierz's artistic street of mostly unrenovated tenements, with small galleries, antique and vintage shops and concept stores on the ground floors; In Your Pocket calls its western end 'Design Row'. Window-shopping here as the shopfronts glow after dark is the Kazimierz gift hunt.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Kazimierz Historical Murals",
+        "type": "highlight",
+        "desc": "At the Kupa corner (Józefa 17): Emperor Józef II, Helena Rubinstein, Esterka and King Kazimierz the Great."
+      },
+      {
+        "name": "High Synagogue",
+        "type": "highlight",
+        "desc": "At no. 38."
+      },
+      {
+        "name": "Unikke Design & Friends",
+        "type": "highlight",
+        "desc": "Jewellery by young Polish designers at no. 6."
+      }
+    ],
+    "notes": "Narrow pavements. Shop hours vary and were not confirmed for December. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/ul-jozefa"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/articles/polish-design-the-top-local-design-shops-in-krakow"
+      },
+      {
+        "label": "Urząd Miasta Krakowa",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-jozefa/01-72ab768f.webp",
+        "credit": "Igor123121, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Winter · February 2024",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:UlicaJ%C3%B3zefa-WidokNaWsch%C3%B3d-POL,_Krak%C3%B3w.jpg",
+        "hash": "72ab768f6112cda7"
+      }
+    ]
+  },
+  {
+    "id": "unikke-design",
+    "name": "Unikke Design & Friends",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Józefa 6, Kraków",
+    "lat": 50.05051,
+    "lng": 19.94338,
+    "desc": "A small gallery shop of jewellery by Kraków designer Olga Guzik, who combines natural stones with 3D printing, alongside seven or eight other young Polish designers. A one-off piece from Kazimierz's 'Design Row' makes a very personal keepsake.",
+    "hours": "Mon–Fri 12:00–19:00 (weekend hours not listed; undated In Your Pocket listing)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Olga Guzik jewellery",
+        "type": "product",
+        "desc": "Natural stones combined with 3D printing."
+      }
+    ],
+    "notes": "Opens at noon. Hours not confirmed for Dec 2026.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://inyourpocket.com/krakow/unikke-design-friends_161361v"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/unikke-design-friends"
+      }
+    ]
+  },
+  {
+    "id": "chorazy-kapelusze",
+    "name": "Pracownia Kapeluszy i Czapek Chorąży",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Krakowska 35, 31-062 Kraków",
+    "lat": 50.0483167,
+    "lng": 19.9431605,
+    "desc": "The tiny courtyard workshop of Józef Chorąży, who calls himself Kraków's last cap maker. He makes and fits caps and hats on the spot with century-old tools, wooden head blocks and an old Łucznik sewing machine, and sews his name into each one.",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Handmade cap or beret",
+        "type": "product",
+        "desc": "Fitted on the spot: a warm winter keepsake."
+      }
+    ],
+    "notes": "In the courtyard (no. 35/35A). The owner doesn't speak English, so a translation app helps. In Your Pocket lists 10:00–18:00 (days not given); not confirmed for Dec 2026.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/chorazy-caps-hats"
+      },
+      {
+        "label": "Krowoderska.pl",
+        "url": "https://krowoderska.pl/?p=36450"
+      },
+      {
+        "label": "Vanupied",
+        "url": "https://www.vanupied.com/cracovie/shopping-cracovie/7-magasins-cools-et-insolites-a-cracovie.html"
+      }
+    ]
+  },
+  {
+    "id": "plac-nowy",
+    "name": "Plac Nowy",
+    "category": "shopping",
+    "subcategory": "unique",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "Plac Nowy, Kraków",
+    "lat": 50.05174,
+    "lng": 19.94462,
+    "desc": "Kazimierz's old market square around the round 1900 market hall, the Okrąglak, where a modest weekday flea market sells antiques, books, collectibles and vinyl. After the stalls close it becomes the buzzing heart of Kazimierz nightlife.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Weekday flea market",
+        "type": "product",
+        "desc": "Old postcards, records, books and trinkets; keep expectations modest."
+      },
+      {
+        "name": "Saturday antiques fair",
+        "type": "product",
+        "desc": "The big market day; Sunday is the clothing market."
+      }
+    ],
+    "notes": "Weekday stalls trade roughly from 9:00 to mid-afternoon (no 2026 source).",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/wybrane_teksty/264429,1897,komunikat,plac_nowy_historia_placu_historia_targowiska.html"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/plac-nowy_50382v"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-nowy/01-ee46d41f.webp",
+        "credit": "Mach240390, CC BY 4.0, via Wikimedia Commons",
+        "caption": "East side of Plac Nowy on ul. Estery · 2020",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:PlacNowy-UlicaEstery-PierzejaWschodnia-POL,_Krak%C3%B3w.jpg",
+        "hash": "ee46d41ff3696439"
+      }
+    ]
+  },
+  {
+    "id": "rynek-podgorski",
+    "name": "Rynek Podgórski",
+    "category": "christmas",
+    "subcategory": "seasonal",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "Rynek Podgórski, Kraków",
+    "lat": 50.04421,
+    "lng": 19.9492,
+    "desc": "Podgórze's intimate triangular square, framed by tenements and closed by the neo-Gothic St Joseph's church against the Krzemionki rocks, with one of the city's five decorated Christmas trees this year. A quiet, local-feeling end to a walk over the lit Most Piłsudskiego.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "2026 Christmas tree",
+        "type": "highlight",
+        "desc": "With St Joseph's lit façade behind it; lights until the end of January 2027."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026 (krakow.pl, Kraków Portal, LoveKraków). The square's craft fairs ended on 13 Dec. Trams cross the square.",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/aktualnosci/348481,29,komunikat,krakow_w_swiatecznym_klimacie__choinka_na_rynku_glownym_rozswietlona.html"
+      },
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/swiateczne-iluminacje-w-krakowie-2026-gotyckie-dekoracje-i-15-metrowa-choinka/"
+      },
+      {
+        "label": "LoveKraków",
+        "url": "https://lovekrakow.pl/krakow-rozblysnal-na-swieta-nowe-iluminacje-dwa-jarmarki-i-mnostwo-powodow-do-spacerow"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/rynek-podgorski/01-0f22e929.webp",
+        "credit": "Robert von Oliva, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "St Joseph's church on the square · Winter · December 2021",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._J%C3%B3zefa_w_Krakowie_(Podg%C3%B3rze).jpg",
+        "hash": "0f22e92905084350"
+      }
+    ]
+  },
+  {
+    "id": "ulica-lewkowa",
+    "name": "Ulica Lewkowa",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Lewkowa, Kraków",
+    "lat": 50.0524389,
+    "lng": 19.9478442,
+    "desc": "A short lane squeezed between the high Remuh cemetery wall and the backs of the Szeroka tenements, which seems lost in time; the city noise does not reach it. A few steps from busy Szeroka, it is a private moment for two in the dim evening light.",
+    "price": "Free",
+    "notes": "Probably poorly lit: better at dusk than late at night. Cobbles can be slippery when icy.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ulica-lewkowa/01-e8a9ef2d.webp",
+        "credit": "Andrzej Otrębski, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "The lane · 2024",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krakow_Lewkowa.jpg",
+        "hash": "e8a9ef2d0f0a327e"
+      }
+    ]
+  },
+  {
+    "id": "moje-szachy",
+    "name": "Moje Szachy",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. św. Benedykta 3, Kraków",
+    "lat": 50.0447803,
+    "lng": 19.9540451,
+    "desc": "The workshop and shop of craftsman Łukasz Wiciarz, who hand-carves chess sets, sculptures and bas-reliefs from wood; you can often watch him at work. On the cobbled lane climbing towards St Benedict's church and Kopiec Krakusa.",
+    "hours": "Mon–Fri 9:00–18:00 (Saturday hours differ by source)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Hand-carved chess set",
+        "type": "product",
+        "desc": "A gift for long winter evenings together."
+      }
+    ],
+    "notes": "A working studio. Hours from an In Your Pocket listing (April 2026).",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/moje-szachy"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/moje-szachy/01-2594844d.webp",
+        "credit": "Mach240390, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Ul. Św. Benedykta looking north · 2024",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ulica%C5%9Aw.Benedykta-WidokNaP%C3%B3%C5%82noc-Podg%C3%B3rze-POL,_Krak%C3%B3w.jpg",
+        "hash": "2594844d32d806eb"
+      }
+    ]
+  },
+  {
+    "id": "park-bednarskiego",
+    "name": "Park Bednarskiego",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "lat": 50.04176,
+    "lng": 19.9495,
+    "desc": "A hilly park laid out in a former limestone quarry, among the earliest reclaimed post-industrial sites in Europe, with cliffs, big old trees and many tame red squirrels. From the gazebo you look out over Podgórze's roofs, just behind St Joseph's.",
+    "price": "Free",
+    "notes": "Between ul. Parkowa, ul. Rękawka and ul. Zamoyskiego. Stairways and slopes may be icy.",
+    "sources": [
+      {
+        "label": "krakow.pl",
+        "url": "https://krakow.pl/instcbi/1177/inst/11247/861/SPACER-5-Podgorze.html"
+      },
+      {
+        "label": "Lonely Planet",
+        "url": "https://www.lonelyplanet.com/points-of-interest/bednarski-park/1601820"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/park-bednarskiego/01-de095bbf.webp",
+        "credit": "Jakub Hałun, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Red squirrel in the park · Winter · January 2026",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wiewi%C3%B3rka_w_Parku_Bednarskiego_w_Krakowie,_20260104_0850_4884.jpg",
+        "hash": "de095bbfe29b7364"
+      }
+    ]
+  },
+  {
+    "id": "wzgorze-lasoty",
+    "name": "Wzgórze Lasoty",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "lat": 50.0418538,
+    "lng": 19.9591054,
+    "desc": "The quiet ridge of Krzemionki east of Park Bednarskiego, with villa-lined lanes and a wild meadow around tiny St Benedict's church and the old Fort Benedykt. In winter, with the leaves gone, it opens views over Podgórze, Kazimierz and the Old Town.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Kościół św. Benedykta",
+        "type": "highlight",
+        "desc": "Tiny church in the meadow; the interior opens only on 21 Mar and 24 Dec."
+      },
+      {
+        "name": "Winter panorama",
+        "type": "highlight",
+        "desc": "Bare trees open views over Podgórze, Kazimierz and the Old Town."
+      }
+    ],
+    "notes": "Reached by ul. Parkowa, Plac Lasoty and ul. Stawarza. Go in daylight: the woodland trails feel slightly foreboding. Unpaved paths, likely muddy or icy.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/lasota-hill_150473v"
+      },
+      {
+        "label": "Urząd Miasta Krakowa",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ]
+  },
+  {
+    "id": "ulica-rekawka",
+    "name": "Ulica Rękawka",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Rękawka, Kraków",
+    "lat": 50.04384,
+    "lng": 19.95469,
+    "desc": "A picturesque, crooked little street below Wzgórze Lasoty that the city brochure recommends as the way back to Rynek Podgórski. From it, trails climb to the meadow around St Benedict's church and a ridge with city views.",
+    "price": "Free",
+    "notes": "Trails up the hill are unpaved; expect mud or ice.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/lasota-hill_150473v"
+      }
+    ]
+  },
+  {
+    "id": "mural-robot-lema",
+    "name": "Mural „Pomyśl: Literatura!”",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "ul. Józefińska 24, 30-529 Kraków",
+    "lat": 50.0456523,
+    "lng": 19.9526546,
+    "desc": "A large literary mural by Filip Kuźniarz (Conrad Festival, 2012) of a robot from Daniel Mróz's illustrations for Stanisław Lem's books, with a Lem quotation. A playful photo stop one street past the Bernatek footbridge, on the way to Rynek Podgórski.",
+    "price": "Free",
+    "notes": "On the corner of ul. Krakusa. Current condition not verified.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/lems-robot_120354v"
+      },
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/lems-robot-mural"
+      }
+    ]
+  },
+  {
+    "id": "krakowski-antykwariat-naukowy",
+    "name": "Krakowski Antykwariat Naukowy",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Sławkowska 19, Kraków",
+    "lat": 50.0647249,
+    "lng": 19.9385532,
+    "desc": "A classic old Kraków antiquarian bookshop, trading since 1946, with old prints, maps, engravings, manuscripts, postcards, letters and books. You ring the bell and climb the stairs of a historic townhouse into another century.",
+    "hours": "Mon–Fri 10:00–18:00 · Sat 10:00–14:00 (undated In Your Pocket listing)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Old print of Kraków",
+        "type": "product",
+        "desc": "A timeless shared gift."
+      },
+      {
+        "name": "Old maps and postcards",
+        "type": "product"
+      }
+    ],
+    "notes": "First floor: ring the bell at the street door. Hours not confirmed for Dec 2026.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://inyourpocket.com/poland/krakow/venues/krakowski-antykwariat-naukowy"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/krakowski-antykwariat-naukowy/01-b854025f.webp",
+        "credit": "Igor123121, CC BY 4.0, via Wikimedia Commons",
+        "caption": "The townhouse at Sławkowska 19 · 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_ul._S%C5%82awkowska_19,_Krak%C3%B3w,_1.jpg",
+        "hash": "b854025f7ded67bc"
+      }
+    ]
+  },
+  {
+    "id": "dekor-art",
+    "name": "Dekor Art",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Sławkowska 11, Kraków",
+    "lat": 50.0639227,
+    "lng": 19.9378984,
+    "desc": "Colourful hand-painted Bolesławiec tableware with folk motifs at bargain prices, in two shops side by side on quiet Sławkowska.",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Bolesławiec tableware",
+        "type": "product",
+        "desc": "Hand-painted folk-motif pieces for a shared kitchen."
+      }
+    ],
+    "notes": "Second shop at Sławkowska 9. In Your Pocket lists 10:00–19:00 (days not given); a 2026 visitor comment says it is still trading.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/dekor-art"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/dekor-art/01-b3c9e381.webp",
+        "credit": "Igor123121, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Sławkowska street towards the Rynek · 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C5%82awkowska_street,_view_to_S,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "b3c9e3812611720a"
+      }
+    ]
+  },
+  {
+    "id": "made-in-krakow",
+    "name": "Made in Krakow",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "Plac Mariacki 3, 31-042 Kraków",
+    "lat": 50.0618821,
+    "lng": 19.9400933,
+    "desc": "Photographer Przemek Czaja's small gallery-shop on the quiet square behind St Mary's, selling his atmospheric Kraków prints, calendars, puzzles, postcards, carved wooden chess sets and blank books. The owner is usually there to chat.",
+    "hours": "Daily 11:00–20:00 (undated In Your Pocket listing)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Print of Kraków in snow",
+        "type": "product",
+        "desc": "A souvenir of the city you walked together."
+      }
+    ],
+    "notes": "Ground floor of Kamienica Hipolitów. Hours not confirmed for Dec 2026.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/made-in-krakow-przemek-czaja-gallery-shop"
+      }
+    ]
+  },
+  {
+    "id": "world-of-amber-grodzka",
+    "name": "World of Amber",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Grodzka 38, Kraków",
+    "lat": 50.0583596,
+    "lng": 19.9381616,
+    "desc": "A showcase amber shop on the Royal Route, with everything from rings and pendants to amber dragons and chess sets. Baltic amber glows warm under the shop lights on a dark December afternoon.",
+    "hours": "Daily 10:00–20:00 (Visit Krakow; not confirmed for Dec 2026)",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Amber jewellery",
+        "type": "product",
+        "desc": "Rings and pendants: a classic Kraków love token."
+      }
+    ],
+    "notes": "Listed by Visit Krakow as World of Amber – Jubiler Schubert. A second shop is at ul. Floriańska 22.",
+    "sources": [
+      {
+        "label": "Visit Krakow",
+        "url": "https://visitkrakow.com/shopping-in-krakow"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/poland/krakow/venues/world-of-amber"
+      }
+    ]
+  },
+  {
+    "id": "kobalt-pottery",
+    "name": "Kobalt Pottery & More",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Grodzka 62, Kraków",
+    "lat": 50.0552314,
+    "lng": 19.9384705,
+    "desc": "A modern shop selling only hand-stamped Bolesławiec stoneware, the blue-dot pottery, in the Carmelite nuns' townhouse at the Wawel end of Grodzka.",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Matching Bolesławiec mugs",
+        "type": "product",
+        "desc": "For your first winter mornings back home."
+      }
+    ],
+    "notes": "In Your Pocket lists 10:00–20:00 (days not given; undated listing).",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://inyourpocket.com/poland/krakow/venues/kobalt-pottery-more"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kobalt-pottery/01-edb5b496.webp",
+        "credit": "Lesnydzban, CC BY 4.0, via Wikimedia Commons",
+        "caption": "The townhouse at Grodzka 62 · 2026",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kamienica_przy_ul._Grodzkiej_62_w_Krakowie.jpg",
+        "hash": "edb5b4963f5adcbe"
+      }
+    ]
+  },
+  {
+    "id": "ogrod-botaniczny-uj",
+    "name": "Ogród Botaniczny UJ",
+    "category": "attraction",
+    "subcategory": "experience",
+    "address": "ul. Kopernika 27, 31-501 Kraków",
+    "lat": 50.063652,
+    "lng": 19.955271,
+    "desc": "Poland's oldest botanical garden (1783), now open all year, with heated glasshouses of palms, water lilies, begonias and Mediterranean plants. A humid, green tropical room on a frosty morning and a gentle start to the day.",
+    "hours": "Daily 9:00–15:00 · Dec 24–26 closed · Dec 31 closed (ticket office until 14:15; glasshouses 10:00–14:45, closed Mon)",
+    "price": "22 zł normal / 12 zł reduced",
+    "links": {
+      "website": "https://ogrod.uj.edu.pl/english"
+    },
+    "items": [
+      {
+        "name": "Tropical glasshouses",
+        "type": "highlight",
+        "desc": "Palms, water lilies and begonias in the warmth."
+      },
+      {
+        "name": "Jubilee Greenhouse",
+        "type": "highlight",
+        "desc": "Reopened on 8 Dec after winter preparation."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: reduced winter hours from 2 Nov (official site). The Winter Garden section of the Victoria Greenhouse is closed until May 2027. Garden paths may be icy.",
+    "sources": [
+      {
+        "label": "Ogród Botaniczny UJ",
+        "url": "https://ogrod.uj.edu.pl/english"
+      },
+      {
+        "label": "Radio Kraków",
+        "url": "https://radiokrakow.pl/audycje/sniezne-spacery-i-swiat-tropikow-dlaczego-warto-odwiedzic-krakowski-ogrod-botaniczny-zima"
+      },
+      {
+        "label": "Ryo",
+        "url": "https://ryo.co/en/articles/poland/krakow/visit-krakow-couples/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/ogrod-botaniczny-uj/01-e1f141ae.webp",
+        "credit": "Raphael17, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Victoria greenhouse · November 2012",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ogr%C3%B3d_Botaniczny_UJ_001.JPG",
+        "hash": "e1f141ae95f15ba1"
+      }
+    ]
+  },
+  {
+    "id": "pasaz-13",
+    "name": "Pasaż 13",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "Rynek Główny 13, 31-042 Kraków",
+    "lat": 50.0602586,
+    "lng": 19.9378307,
+    "desc": "A historic Rynek townhouse turned into a small luxury arcade in 2005, with designer fashion, Polish designers, an Italian delicatessen and a wine shop around the old interior and down in the cellars. A warm, elegant indoor detour straight off the Christmas market.",
+    "price": "Free to browse",
+    "items": [
+      {
+        "name": "Likus Concept",
+        "type": "product",
+        "desc": "Designer fashion."
+      },
+      {
+        "name": "Italian delicatessen and wine shop",
+        "type": "product"
+      }
+    ],
+    "notes": "In Your Pocket lists 11:00–21:00 (days not given; undated listing). Shop hours may differ by tenant.",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/shopping/shoppingmalls/Pasaz-13_19816v"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pasaz-13/01-f48a0eeb.webp",
+        "credit": "Aneta Lazurek, CC BY-SA 3.0 pl, via Wikimedia Commons",
+        "caption": "Rynek frontage · 2012",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Rynek_G%C5%82%C3%B3wny_12_Pasa%C5%BC_13_Kamienica_Fontanowska_AL01.JPG",
+        "hash": "f48a0eeb0ab167b3"
+      }
+    ]
+  },
+  {
+    "id": "bazylika-franciszkanow",
+    "name": "Bazylika św. Franciszka z Asyżu",
+    "category": "attraction",
+    "subcategory": "church",
+    "address": "pl. Wszystkich Świętych 5, 31-004 Kraków",
+    "lat": 50.0592195,
+    "lng": 19.9360921,
+    "desc": "A 13th-century basilica whose Art Nouveau interior by Stanisław Wyspiański should not be missed, above all the multicoloured stained-glass window above the organ. Free to enter and a warm stop off lit Bracka and Grodzka.",
+    "hours": "Mon–Sat 10:00–16:00 · Sun 13:15–16:00 (sightseeing; church open Mon–Sat 5:45–19:45, Sun 6:15–20:00)",
+    "price": "Free",
+    "links": {
+      "website": "https://franciszkanska.pl/"
+    },
+    "items": [
+      {
+        "name": "Wyspiański stained glass",
+        "type": "highlight",
+        "desc": "The multicoloured Art Nouveau window above the organ."
+      },
+      {
+        "name": "Replica of the Shroud of Turin",
+        "type": "highlight",
+        "desc": "On display in the basilica."
+      }
+    ],
+    "notes": "No sightseeing during Mass (weekdays in the basilica at 16:30, 18:00 and 19:00). One window is screened off for restoration.",
+    "sources": [
+      {
+        "label": "Bazylika Franciszkanów",
+        "url": "https://franciszkanska.pl/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/bazylika-franciszkanow/01-40f9c36d.webp",
+        "credit": "DIMSFIKAS, CC BY-SA 3.0, via Wikimedia Commons",
+        "caption": "Photo · 2010",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:God_the_Creator_by_Wyspianski,_Franciscan_Church,_Krakow.JPG",
+        "hash": "40f9c36d0d32f96f"
+      }
+    ]
+  },
+  {
+    "id": "pawilon-wyspianskiego",
+    "name": "Pawilon Wyspiańskiego",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "plac Wszystkich Świętych 2, Kraków",
+    "lat": 50.0587494,
+    "lng": 19.9374137,
+    "desc": "A glass pavilion showing three large stained-glass windows made from Wyspiański's unrealised designs for Wawel Cathedral: Henryk Pobożny, Kazimierz Wielki and St Stanisław. Come after dark, when they glow far better from the street than from the cramped corridor inside.",
+    "price": "Free",
+    "notes": "Windows visible from the square at any time. Interior hours not confirmed (In Your Pocket lists 9:00–19:00, undated).",
+    "sources": [
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/wyspianski-pavillion_131293v"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pawilon-wyspianskiego/01-5c237055.webp",
+        "credit": "Wiking2007, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Evening · 2007",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wyspianski_Pavilion_Krakow_IMG_1034-_fot_K_Ingarden_01.jpg",
+        "hash": "5c237055c37706ca"
+      }
+    ]
+  },
+  {
+    "id": "apteka-pod-opatrznoscia",
+    "name": "Apteka Pod Opatrznością",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Karmelicka 23, Kraków",
+    "lat": 50.0658977,
+    "lng": 19.930465,
+    "desc": "A working pharmacy founded in 1907, the only one in Kraków to keep its Art Nouveau fittings, with carefully restored period furniture and the original Secession floor. Open around the clock, it is a lit stop on an evening walk along Karmelicka.",
+    "hours": "Daily 0:00–24:00 (24-hour pharmacy)",
+    "price": "Free",
+    "notes": "Now an Apteka Dr.Max. A working pharmacy: look discreetly and don't photograph customers.",
+    "sources": [
+      {
+        "label": "Monika Urbanik, Muzeum Farmacji UJ",
+        "url": "https://ejournals.eu/en/journal_article_files/full_text/018eced8-ff97-7189-ab97-9e557b90b512/download"
+      },
+      {
+        "label": "Visit Krakow",
+        "url": "https://visitkrakow.com/shopping-in-krakow"
+      }
+    ]
+  },
+  {
+    "id": "szopka-park-strzelecki",
+    "name": "Szopka w Parku Strzeleckim",
+    "category": "christmas",
+    "subcategory": "gem",
+    "also": [
+      "attraction/scenic"
+    ],
+    "address": "Park Strzelecki, Kraków",
+    "lat": 50.06595,
+    "lng": 19.94997,
+    "desc": "A large two-storey, three-tower szopka by Paweł Nawała (2019), with stained-glass windows, a dancing Lajkonik and a Nativity with the Magi, in the small historic garden just off ul. Lubicz. A hushed winter garden with a glowing szopka.",
+    "price": "Free",
+    "notes": "Confirmed for Dec 2026: szopka no. 21 of the Wokół Szopki trail. Garden gate hours not verified.",
+    "sources": [
+      {
+        "label": "KBF / Muzeum Krakowa",
+        "url": "https://kbf.krakow.pl/wp-content/uploads/2026/12/spacerownik_2026_27_.pdf"
+      }
+    ]
+  },
+  {
+    "id": "galicyjski-kiermasz-adwentowy",
+    "name": "Galicyjski Kiermasz Adwentowy",
+    "category": "christmas",
+    "subcategory": "market",
+    "address": "Plac Jana Nowaka-Jeziorańskiego, Kraków",
+    "lat": 50.06543,
+    "lng": 19.94661,
+    "desc": "A small Christmas village of wooden huts on the station square in front of Galeria Krakowska, now in its 14th edition, with regional crafts, ornaments, cheeses, gingerbread and a carousel. An easy festive stop on the way to or from the station.",
+    "hours": "Dec 1–23 10:00–20:00 (runs 28 Nov – 23 Dec; Kraków Portal says until 22:00)",
+    "price": "Free entry",
+    "items": [
+      {
+        "name": "Regional crafts and ornaments",
+        "type": "product"
+      },
+      {
+        "name": "Cheeses and gingerbread",
+        "type": "product"
+      },
+      {
+        "name": "Carousel",
+        "type": "highlight",
+        "desc": "On the square with the huts."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: 28 Nov – 23 Dec. Sources disagree on the closing time, so arrive before 20:00. A rink was announced but is not confirmed. A busy transport hub, more practical than picturesque.",
+    "sources": [
+      {
+        "label": "Kraków Portal",
+        "url": "https://krakowportal.pl/jarmarki-swiateczne-w-krakowie-2026-gdzie-i-kiedy-sie-odbywaja/"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/galician-advent-fair_9185e"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/galicyjski-kiermasz-adwentowy/01-bb831972.webp",
+        "credit": "Igor123121, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Winter · December 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jan_Nowak-Jeziora%C5%84ski_Square,_2025._Krak%C3%B3w._Poland.jpg",
+        "hash": "bb83197246b5af04"
+      }
+    ]
+  },
+  {
+    "id": "park-szymborskiej",
+    "name": "Park Szymborskiej",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "ul. Karmelicka / ul. Dolnych Młynów, 31-131 Kraków",
+    "lat": 50.065279,
+    "lng": 19.9288937,
+    "desc": "A pocket park opened in 2023 inside a block of 19th-century tenements, with a small orchard, a cascading stream, umbrellas (the poet famously lost hers) and word installations you can arrange into sentences. Reading 'Nic dwa razy' together on the big mural is a perfect quiet moment.",
+    "hours": "Daily 8:00–22:00 (gates locked at night; undated listing)",
+    "price": "Free",
+    "items": [
+      {
+        "name": "'Nic dwa razy' mural",
+        "type": "highlight",
+        "desc": "Szymborska's poem covering the wall at Karmelicka 28."
+      },
+      {
+        "name": "Word installations",
+        "type": "highlight",
+        "desc": "Words you can arrange into your own sentences."
+      },
+      {
+        "name": "'Możliwości' letters",
+        "type": "highlight",
+        "desc": "Steel letters with lines of her poem."
+      }
+    ],
+    "notes": "Five entrance gates, behind the Wojewódzka Biblioteka Publiczna. The stream may be drained in winter.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "In Your Pocket",
+        "url": "https://www.inyourpocket.com/krakow/szymborska-park_171407v"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/park-szymborskiej/01-bb64cc34.webp",
+        "credit": "Mach240390, CC BY 4.0, via Wikimedia Commons",
+        "caption": "The wall composition · 2023",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:ParkIm.Wis%C5%82awySzymborskiej-Kompozycja%C5%9Acienna-Piasek-POL,_Krak%C3%B3w.jpg",
+        "hash": "bb64cc34c636243a"
+      }
+    ]
+  },
+  {
+    "id": "kamienica-pod-pajakiem",
+    "name": "Kamienica Pod Pająkiem",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "ul. Karmelicka 35, 31-131 Kraków",
+    "lat": 50.0667914,
+    "lng": 19.9294533,
+    "desc": "Teodor Talowski's 1889 red-brick, castle-like house, with deliberately 'crumbling' bricks, an iron ball stuck in the wall and a metal spider hanging over a sundial in the gable. A whimsical storybook façade, best seen from across the street.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Spider and sundial",
+        "type": "highlight",
+        "desc": "In the gable; look from the opposite side of the street."
+      }
+    ],
+    "notes": "Residential: exterior only. On the corner of ul. Batorego.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kamienica-pod-pajakiem/01-bf8612a2.webp",
+        "credit": "Igor123121, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Facade · 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pod_Paj%C4%85kiem_(Under_the_Spider)_tenement_house,_1889_design._Teodor_Talowski,_35_Karmelicka_Street,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "bf8612a26bb44199"
+      }
+    ]
+  },
+  {
+    "id": "antykwariat-abecadlo",
+    "name": "Antykwariat Abecadło",
+    "category": "shopping",
+    "subcategory": "unique",
+    "address": "ul. Tadeusza Kościuszki 18/U3, 30-105 Kraków",
+    "lat": 50.0542118,
+    "lng": 19.9253822,
+    "desc": "A second-hand and antiquarian bookshop inside the former 'Pod Aniołem Stróżem' pharmacy of 1899, whose restored 1890s cabinets now hold books, maps, posters and records instead of medicines. One of the most atmospheric shop interiors in Kraków.",
+    "hours": "Mon–Fri 10:00–18:00 · Sat–Sun closed",
+    "price": "Free to browse",
+    "links": {
+      "website": "https://www.abecadlo.org"
+    },
+    "items": [
+      {
+        "name": "Old books, maps, posters and records",
+        "type": "product"
+      },
+      {
+        "name": "Pharmacy cabinets",
+        "type": "highlight",
+        "desc": "The 1890s cabinets, saved and restored, now full of books."
+      }
+    ],
+    "notes": "Confirmed for Dec 2026: a big sale (Wielki Kiermasz) of old prints, books, albums, drawings, woodcuts and illustrations runs 9–23 Dec (official site, 10 Dec). It also hosts literary evenings.",
+    "sources": [
+      {
+        "label": "Antykwariat Abecadło",
+        "url": "https://www.abecadlo.org/aktualnosci/"
+      },
+      {
+        "label": "Travel Between the Pages",
+        "url": "https://travelbetweenthepages.com/2024/11/17/bookstore-tourism-4"
+      }
+    ]
+  },
+  {
+    "id": "pomnik-psa-dzoka",
+    "name": "Pomnik psa Dżoka",
+    "category": "attraction",
+    "subcategory": "photo",
+    "address": "Bulwar Czerwieński, Kraków",
+    "lat": 50.0512801,
+    "lng": 19.9348964,
+    "desc": "Bronisław Chromy's small sculpture (2001) of a dog sitting in a pair of open hands, on the riverside below Wawel. It remembers Dżok, who waited a year at Rondo Grunwaldzkie for his owner who had died there, fed by Kraków residents: a tender pause on a blue-hour stroll.",
+    "price": "Free",
+    "notes": "By ul. Smocza, near Most Grunwaldzki. The riverside path can be icy and dark.",
+    "sources": [
+      {
+        "label": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/D%C5%BCok_Monument"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/pomnik-psa-dzoka/01-2acef124.webp",
+        "credit": "Igor123121, CC BY-SA 4.0, via Wikimedia Commons",
+        "caption": "Photo",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C5%BCok_Dog_monument,_2001_design._Bronis%C5%82aw_Chromy,_Czerwie%C5%84ski_boulevard,_Stradom,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "2acef124eee37dd0"
+      }
+    ]
+  },
+  {
+    "id": "plac-dominikanski",
+    "name": "Plac Dominikański",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "address": "Plac Dominikański, Kraków",
+    "lat": 50.0592,
+    "lng": 19.93834,
+    "desc": "The small square in front of the Gothic brick Dominican basilica, where Stolarska ends and lower Grodzka begins. A short pause between the lit streets and the Christmas tree on Plac Wszystkich Świętych.",
+    "price": "Free",
+    "notes": "A tram line runs along the edge. No 2026 decorations found for the square itself.",
+    "sources": [
+      {
+        "label": "Urząd Miasta Krakowa, Wydział ds. Turystyki",
+        "url": "https://krakow.pl/zalacznik/489134"
+      },
+      {
+        "label": "Eventland",
+        "url": "https://eventland.eu/?p=53039"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/plac-dominikanski/01-63472e80.webp",
+        "credit": "Аимаина хикари, CC0, via Wikimedia Commons",
+        "caption": "Winter · December 2017",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plac_Dominika%C5%84ski_w_Krakowie_01.jpg",
+        "hash": "63472e80c658544d"
+      }
+    ]
+  },
+  {
+    "id": "kamienica-szolayskich",
+    "name": "Kamienica Szołayskich",
+    "category": "attraction",
+    "subcategory": "museum",
+    "address": "plac Szczepański 9, 31-011 Kraków",
+    "lat": 50.063349,
+    "lng": 19.935964,
+    "desc": "A National Museum branch on plac Szczepański with design and architecture galleries and short, playful temporary shows. An easy 30–40 minute warm-up a minute from the Rynek.",
+    "hours": "Tue 10:00–18:00 · Wed–Sun 10:00–16:00 · Mon closed (last entry 20 min before closing)",
+    "price": "18 zł normal / 14 zł reduced",
+    "links": {
+      "website": "https://mnk.pl/en/branches/mnk-szolayscy/"
+    },
+    "items": [
+      {
+        "name": "Picasso and the Pikasiaks",
+        "type": "highlight",
+        "desc": "Modern ceramics; until 7 Feb 2027."
+      },
+      {
+        "name": "Moda Polska",
+        "type": "highlight",
+        "desc": "The Polish state fashion house; until 13 Jun 2027."
+      }
+    ],
+    "notes": "Tuesday: free entry to the permanent exhibitions (museum website). Bunkier Sztuki and Pałac Sztuki are on the same square.",
+    "sources": [
+      {
+        "label": "Muzeum Narodowe w Krakowie",
+        "url": "https://mnk.pl/en/branches/mnk-szolayscy/"
+      },
+      {
+        "label": "Muzeum Narodowe w Krakowie",
+        "url": "https://mnk.pl/en/branches/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/kamienica-szolayskich/01-87324e5e.webp",
+        "credit": "Igor123121, CC BY 4.0, via Wikimedia Commons",
+        "caption": "Facade on plac Szczepański · 2025",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szolayski_House,_9_Szczepanski_square,_Old_Town,_Krak%C3%B3w,_Poland.jpg",
+        "hash": "87324e5e53c100b3"
+      }
+    ]
+  },
+  {
+    "id": "planty-ogrod-wawel",
+    "name": "Planty – Ogród Wawel",
+    "category": "attraction",
+    "subcategory": "scenic",
+    "lat": 50.0559599,
+    "lng": 19.9350747,
+    "desc": "The southern stretch of the Planty under Wawel, where weeping beeches form a theatrical 'curtain'; Muzeum Krakowa's garden route calls it one of the Planty's most romantic and mysterious corners. Hunt for the three stone owls carved by Bronisław Chromy.",
+    "price": "Free",
+    "items": [
+      {
+        "name": "Chromy's owls",
+        "type": "highlight",
+        "desc": "Three stone owls carved in 1959 by the sculptor of the Wawel dragon."
+      },
+      {
+        "name": "Willa Mały Wawel",
+        "type": "highlight",
+        "desc": "Neo-Renaissance villa at Podzamcze 10, with a loggia and tower echoing the castle."
+      },
+      {
+        "name": "Grażyna and Litawor monument",
+        "type": "highlight",
+        "desc": "Among benches dedicated to Kraków writers."
+      }
+    ],
+    "notes": "From ul. Franciszkańska to ul. Podzamcze. The seminary garden behind Podzamcze 8 is said to be opened by the seminarians; winter access unverified. Paths may be icy.",
+    "sources": [
+      {
+        "label": "Muzeum Krakowa",
+        "url": "https://muzeumkrakowa.pl/plik-do-pobrania/186"
+      },
+      {
+        "label": "Polska Akademia Umiejętności, Rocznik 2017",
+        "url": "https://pau.krakow.pl/Rocznik_PAU/2017/Rocznik_2017_zmarli_Chromy.pdf"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/planty-ogrod-wawel/01-db3248d7.webp",
+        "credit": "Mach240390, CC BY 3.0, via Wikimedia Commons",
+        "caption": "Chromy's owls after renovation · Winter · February 2016",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sowy-Rze%C5%BAbyBronis%C5%82awaChromego-Planty-POL,_Krak%C3%B3w.jpg",
+        "hash": "db3248d72a5c6c5c"
       }
     ]
   }

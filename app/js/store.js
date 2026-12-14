@@ -31,23 +31,33 @@ function load() {
 // position when the route is optimized. `opts` holds each day's own settings (plan.js): where it starts ('home' | 'gps' |
 // 'first' | 'place:<id>') and ends ('home' | 'last' | 'place:<id>'), and the stop order from before an optimization.
 // Plans saved before `opts` and `locked` existed load unchanged and get the defaults.
+// A day loaded from a romantic itinerary (itineraries.js) also has `opts.itin` (its id, e.g. "R20") and, when the route
+// ends with a taxi home, `opts.taxi`; its stops may be `optional` and may carry `ride` (reached by tram, not on foot).
+// `stash` keeps stop lists that were swapped out: an itinerary's own progress under its id, a day's own stops under
+// "day:<date>", so switching itineraries or removing one never loses anything.
 export const STOP_STATUSES = ['pending', 'arrived', 'done', 'skipped'];
 const isDate = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date);
 const pointOpt = (v, fixed) => (typeof v === 'string' && (fixed.includes(v) || /^place:./.test(v)) ? v : undefined);
+const stopsOf = (stops) => (Array.isArray(stops) ? stops : [])
+  .filter((s) => s && typeof s.id === 'string' && typeof s.placeId === 'string')
+  .map((s) => ({ id: s.id, placeId: s.placeId, time: typeof s.time === 'string' ? s.time : null, status: STOP_STATUSES.includes(s.status) ? s.status : 'pending',
+    ...(s.locked === true && { locked: true }), ...(s.optional === true && { optional: true }), ...(typeof s.ride === 'string' && s.ride && { ride: s.ride.slice(0, 160) }) }));
 function planOf(saved) {
   const days = {};
   for (const [date, stops] of Object.entries(saved?.days ?? {})) {
-    if (!isDate(date) || !Array.isArray(stops)) continue;
-    days[date] = stops
-      .filter((s) => s && typeof s.id === 'string' && typeof s.placeId === 'string')
-      .map((s) => ({ id: s.id, placeId: s.placeId, time: typeof s.time === 'string' ? s.time : null, status: STOP_STATUSES.includes(s.status) ? s.status : 'pending', ...(s.locked === true && { locked: true }) }));
+    if (isDate(date) && Array.isArray(stops)) days[date] = stopsOf(stops);
   }
   const opts = {};
   for (const [date, o] of Object.entries(saved?.opts ?? {})) {
     if (!isDate(date) || !o || typeof o !== 'object') continue;
-    opts[date] = { start: pointOpt(o.start, ['home', 'gps', 'first']), end: pointOpt(o.end, ['home', 'last']), undo: Array.isArray(o.undo) ? o.undo.filter((id) => typeof id === 'string') : undefined };
+    opts[date] = { start: pointOpt(o.start, ['home', 'gps', 'first']), end: pointOpt(o.end, ['home', 'last']), undo: Array.isArray(o.undo) ? o.undo.filter((id) => typeof id === 'string') : undefined,
+      ...(typeof o.itin === 'string' && /^R\d{2}$/.test(o.itin) && { itin: o.itin }), ...(o.taxi === true && { taxi: true }) };
   }
-  return { days, opts };
+  const stash = {};
+  for (const [key, stops] of Object.entries(saved?.stash ?? {})) {
+    if (/^(R\d{2}|day:\d{4}-\d{2}-\d{2})$/.test(key) && Array.isArray(stops)) stash[key] = stopsOf(stops);
+  }
+  return { days, opts, stash };
 }
 
 const state = load();

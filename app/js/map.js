@@ -35,7 +35,7 @@ let loaded = false;
 let meMarker = null;
 let destMarker = null;
 let destination = null;
-// From plan.js: { allPlaces, stops: [{ n, id, placeId, status, next, sel, lat, lng }],
+// From plan.js: { allPlaces, stops: [{ n, id, placeId, status, optional, next, sel, lat, lng }],
 //   legs: [{ key, coords: [[lat, lng], ...], mid: [lat, lng], label, state }], ends: [{ kind: 'start' | 'finish', name, placeId, lat, lng }] }
 let planOverlay = null;
 let stayMarker = null;
@@ -273,16 +273,21 @@ function drawImage(id, px, draw) {
   return id;
 }
 
-/** A planned stop's marker: a cobalt circle with its number in white, or the green check of a done stop. */
-const stopImage = (n, done) => drawImage(done ? 'stop-done' : `stop-${n}`, STOP_PX, (ctx) => {
+/**
+ * A planned stop's marker: a cobalt circle with its number in white, or the green check of a done stop. An optional
+ * stop (itineraries) is white with a cobalt number and a dashed ring, so it never reads as a must-see.
+ */
+const stopImage = (n, done, optional = false) => drawImage(done ? 'stop-done' : `stop-${optional ? 'o' : ''}${n}`, STOP_PX, (ctx) => {
   const c = STOP_PX / 2;
   ctx.beginPath();
   ctx.arc(c, c, c - 2, 0, 2 * Math.PI);
-  ctx.fillStyle = done ? '#1F7A57' : '#2F45D8';
+  ctx.fillStyle = done ? '#1F7A57' : optional ? '#FFFFFF' : '#2F45D8';
   ctx.fill();
   ctx.lineWidth = 2;
-  ctx.strokeStyle = '#1F1D1B';
+  ctx.strokeStyle = optional && !done ? '#2F45D8' : '#1F1D1B';
+  if (optional && !done) ctx.setLineDash([3.2, 2.4]);
   ctx.stroke();
+  ctx.setLineDash([]);
   if (done) {
     ctx.beginPath();
     ctx.moveTo(c - 5.5, c + 0.5);
@@ -295,7 +300,7 @@ const stopImage = (n, done) => drawImage(done ? 'stop-done' : `stop-${n}`, STOP_
   ctx.font = `${n > 9 ? STOP_FONT.replace('15px', '13.5px') : STOP_FONT}, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = optional ? '#2F45D8' : '#fff';
   ctx.fillText(String(n), c, c + 1);
 });
 
@@ -333,7 +338,7 @@ function refreshPlan() {
   map.getSource('plan-stops').setData(collection(stops.map((s) => ({
     type: 'Feature',
     geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
-    properties: { id: s.id, placeId: s.placeId, status: s.status, next: s.next, sel: s.sel, img: stopImage(s.n, s.status === 'done'), rank: rank(s) },
+    properties: { id: s.id, placeId: s.placeId, status: s.status, next: s.next, sel: s.sel, img: stopImage(s.n, s.status === 'done', s.optional), rank: rank(s) },
   }))));
   const legs = plan?.legs ?? [];
   map.getSource('plan-route').setData(collection(legs.map((leg) => ({

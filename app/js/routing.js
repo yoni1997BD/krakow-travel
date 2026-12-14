@@ -1,6 +1,6 @@
 // Map state 2, "Active walking navigation": requests a walking route, draws it, tracks progress,
 // re-routes when you stray, and detects arrival.
-// Routes come from FOSSGIS routed-foot (OSRM) with FOSSGIS Valhalla as fallback, both keyless.
+// Routes come from FOSSGIS routed-foot (OSRM) with FOSSGIS Valhalla as fallback, both keyless (routed-car only for a taxi estimate).
 // A route is only ever requested for one destination the user asked for, never in bulk, and only from a position
 // in the trip area: from anywhere else the panel says navigation is unavailable and nothing is requested.
 // Terms: https://fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/ (max 1 request per second).
@@ -72,6 +72,16 @@ export async function fetchRoute(from, to) {
     console.warn('routed-foot failed, trying Valhalla:', err.message);
     return valhallaRoute(from, to);
   }
+}
+
+const OSRM_CAR = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
+
+/** A car route's length and time (the taxi home at the end of some itineraries): { metres, seconds }. */
+export async function fetchDrive(from, to) {
+  const data = await request(`${OSRM_CAR}${from.lng},${from.lat};${to.lng},${to.lat}?overview=false`);
+  const route = data.routes?.[0];
+  if (data.code !== 'Ok' || !route) throw new Error(`routed-car: ${data.code ?? 'no route'}`);
+  return { metres: route.distance, seconds: route.duration };
 }
 
 /**

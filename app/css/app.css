@@ -808,3 +808,94 @@ html[data-screen="map"] .toast.is-on { transform: none; }
 .basemap__tick .i { width: 16px; height: 16px; stroke-width: 3; }
 .basemap[aria-pressed="true"] .basemap__tick { display: grid; }
 .basemaps-wrap { display: grid; gap: 12px; }
+
+/* ---------- Romantic Winter Itineraries (screens/routes.js, Home) ---------- */
+
+.backbar { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -6px 0 -10px -6px; padding: 0 10px 0 4px; border-radius: 12px; color: var(--ink-2); font-weight: 700; font-size: 15.5px; }
+.backbar:active { background: var(--line); }
+.kicker { color: var(--muted); font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; }
+
+.rlist { display: grid; gap: 14px; }
+.rcard { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 10px; text-align: left; background: var(--surface); border: var(--b-soft); border-radius: var(--r-card); transition: transform 160ms var(--ease-out); }
+.rcard:active { transform: scale(0.98); }
+.rcard__img { position: relative; align-self: stretch; min-height: 112px; overflow: hidden; background: var(--line); border-radius: 13px; }
+.rcard__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rcard__n { position: absolute; left: 6px; top: 6px; min-width: 30px; height: 30px; padding: 0 6px; display: grid; place-items: center; background: var(--cobalt); color: #fff; border: 1.5px solid var(--ink); border-radius: 999px; font: 800 15px/1 var(--display); }
+.rcard__body { min-width: 0; display: grid; align-content: start; gap: 4px; }
+.rcard__tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.rcard__tags:empty { display: none; }
+.rcard__name { font: 800 19px/1.1 var(--display); }
+.rcard__short { color: var(--ink-2); font-size: 14px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.rcard__facts { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.rcard__score { color: var(--cobalt); font-weight: 800; }
+.rlist--home .rcard { grid-template-columns: 96px minmax(0, 1fr); }
+.rlist--home .rcard__img { min-height: 96px; }
+
+.rtag { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 999px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+.rtag .i { fill: var(--ink); }
+.rtag--best { background: var(--marigold); border-color: var(--ink); color: var(--ink); }
+.rtag--rain { background: var(--cobalt-tint); border-color: var(--cobalt); color: var(--cobalt); }
+.rtag--on { background: var(--pine-tint); border-color: var(--pine); color: var(--pine); }
+.rtag--score { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+
+.rhero { position: relative; margin: 0 calc(-1 * var(--gutter)); aspect-ratio: 16 / 10; max-height: 300px; overflow: hidden; background: var(--line); }
+.rhero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rhero__n { position: absolute; left: var(--gutter); bottom: -2px; min-width: 52px; height: 52px; padding: 0 10px; display: grid; place-items: center; background: var(--cobalt); color: #fff; border: var(--b-strong); border-radius: 16px 16px 0 0; font: 800 26px/1 var(--display); }
+.rhead { display: grid; gap: 6px; margin-top: -8px; }
+.rlead { font-size: 17px; line-height: 1.4; color: var(--ink); }
+.callout { padding: 14px 16px; background: var(--marigold-tint); border: var(--b-soft); border-radius: 16px; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.callout b { color: var(--ink); }
+.callout--rain { background: var(--cobalt-tint); }
+.rfacts { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 12px; }
+.rfacts div:nth-child(3) { padding-left: 0; border-left: 0; }
+.rfacts b { font-size: 19px; }
+.rday { display: grid; gap: 8px; }
+.ractions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ractions .btn { padding: 0 10px; }
+.rhigh { display: grid; gap: 6px; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+.rhigh li::marker { color: var(--marigold); }
+
+.rsched { display: grid; gap: 0; }
+.rrow { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 10px; padding: 12px 0; border-top: 1.5px solid var(--line); }
+.rrow__t { padding-top: 3px; font: 800 15px/1.2 var(--display); color: var(--ink); }
+.rrow__body { min-width: 0; display: grid; gap: 6px; }
+.rrow__head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rrow__head b { font: 800 17px/1.15 var(--display); }
+.rrow__n { flex: none; width: 26px; height: 26px; display: grid; place-items: center; background: var(--cobalt); color: #fff; border: 1.5px solid var(--ink); border-radius: 50%; font: 800 13px/1 var(--display); }
+.rrow.is-optional .rrow__n { background: var(--surface); color: var(--cobalt); border: 1.5px dashed var(--cobalt); }
+.rrow__text { color: var(--ink-2); font-size: 14.5px; line-height: 1.4; }
+.rrow__via { display: inline-flex; align-items: center; gap: 6px; color: var(--cobalt); font-size: 13.5px; font-weight: 600; }
+.rrow__places { display: flex; flex-wrap: wrap; gap: 6px; }
+.rplace { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 6px 0 10px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; font-size: 13.5px; font-weight: 600; text-align: left; }
+.rplace .num { color: var(--muted); }
+.rplace:active { background: var(--cobalt-tint); }
+.rrow--meal .rrow__t { color: var(--muted); }
+.rrow--meal .rrow__body { gap: 2px; color: var(--muted); font-size: 14px; }
+.rrow--meal .rrow__body b { color: var(--ink-2); font-size: 14.5px; }
+.rrow--end .rrow__body { gap: 3px; font-size: 14.5px; color: var(--ink-2); }
+.rrow--end .rrow__body b { font: 800 17px/1.15 var(--display); color: var(--ink); }
+.rwalk { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.rwalk .i { color: var(--cobalt); }
+.rbars { display: grid; gap: 8px; }
+.rbar { display: grid; grid-template-columns: minmax(0, 1fr) 90px 44px; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
+.rbar__track { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.rbar__track i { display: block; height: 100%; background: var(--cobalt); border-radius: 4px; }
+.rbar b { text-align: right; font-size: 13.5px; }
+
+/* The plan, when it holds an itinerary */
+.banner--route { flex-wrap: wrap; background: var(--marigold-tint); }
+.banner--route > span { flex: 1 1 100%; }
+.banner--route .btn { margin-left: 0; }
+.plan-stop-info { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px; text-align: left; background: var(--paper); border-radius: 13px; }
+.plan-stop-info img { flex: none; width: 72px; height: 54px; object-fit: cover; border-radius: 9px; }
+.plan-stop-info > span { min-width: 0; display: grid; gap: 1px; }
+.plan-stop-info small { color: var(--muted); font-size: 12.5px; font-weight: 700; }
+.plan-stop-info__desc { font-size: 13.5px; line-height: 1.3; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.plan-ride { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--cobalt-tint); border-radius: 12px; color: var(--cobalt); font-size: 13px; line-height: 1.3; font-weight: 600; }
+/* In the map sheet the note stays two lines at most, so the sheet keeps clear of the route (the timeline has the full text). */
+.plan-panel .plan-ride { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.plan-panel .plan-ride .i { display: none; }
+.leg--ride { color: var(--cobalt); }
+.stop.is-optional .stop__n, .stop__n.is-optional { background: var(--surface); color: var(--cobalt); border: 1.5px dashed var(--cobalt); }
+.stop.is-optional.is-next .stop__n { background: var(--marigold); color: var(--ink); border-style: solid; border-color: var(--ink); }
+.stop.is-optional.is-done .stop__n { background: var(--pine); color: #fff; border: 1.5px solid var(--ink); }

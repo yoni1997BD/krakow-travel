@@ -137,5 +137,10 @@ export const loadMenu = (key) => lazy(`data/menus/${encodeURIComponent(key)}.jso
 /** The store directory of a shopping centre with `shops` (data/shops/<place id>.json, content/SCHEMA.md). */
 export const loadShops = (id) => lazy(`data/shops/${encodeURIComponent(id)}.json`);
 
+/** The romantic winter itineraries (data/itineraries.json, itineraries.js): loaded when Home first shows them. */
+export const loadItineraryData = () => lazy('data/itineraries.json');
+/** Their stop-to-stop walking routes (data/itinerary-routes.json): loaded when an itinerary is opened. */
+export const loadItineraryRoutes = () => lazy('data/itinerary-routes.json');
+
 /** Visitor information for a place with `"visit": true`, from data/visit.json; null if it has none. */
 export const loadVisit = (id) => lazy(isDev ? 'dev/test-visit.json' : 'data/visit.json').then((v) => v?.places?.[id] ?? null);

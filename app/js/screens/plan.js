@@ -12,6 +12,8 @@ import { tripDays, dayLabel, defaultDay, getStops, addStop, removeWithUndo, move
   dayOpts, setDayOpt, endpoint, select, selectedStop, selectedLeg, openOptimize, undoOptimize } from '../plan.js';
 import { getStay, setupStay, openStay } from '../stay.js';
 import { startGps } from '../gps.js';
+import { getItinerary, routeTitle, removeItinerary } from '../itineraries.js';
+import { openRoutes } from './routes.js';
 
 let root;
 
@@ -26,6 +28,7 @@ const iconButton = (name, label, onclick, { disabled = false, pressed = null } =
 
 /** One walking segment: the real route once it is known, an estimate (said so) while it isn't. In the map sheet a tap selects it on the map. */
 function legRow(leg, compact) {
+  if (leg.ride) return el('div', { class: 'leg leg--ride' }, el('span', { html: icon('route', 'i i--sm') }), leg.ride);
   const text = leg.exact ? `${fmtDistance(leg.metres)} · ${fmtDuration(leg.seconds)} walk`
     : leg.failed ? `≈ ${fmtDistance(leg.metres)} · walking route unavailable`
     : 'Calculating walking route…';
@@ -43,6 +46,7 @@ function endRow(date, which) {
   const [iconName, title, note] = value === 'home' ? ['home', point?.name ?? 'Home', point ? (isStart ? 'Start · home' : 'Return home') : 'Set up your stay to plan from home']
     : value === 'gps' ? ['locate', 'My current location', point ? 'Start' : gps.position ? 'Outside the trip area · planned from the first stop' : 'Start · waiting for your location']
     : value === 'first' ? ['walk', 'Starts at the first stop', 'No walk from home']
+    : value === 'last' && !isStart && dayOpts(date).taxi ? ['flag', 'Taxi home from the last stop', 'Recommended by this route · not part of the walk']
     : value === 'last' ? ['flag', 'Ends at the last stop', 'No walk back']
     : [isStart ? 'walk' : 'flag', point?.name ?? 'Place no longer in the app', isStart ? 'Start' : 'Finish'];
   return el('button', { class: `item plan-end plan-end--${which}${point?.kind === 'home' ? ' is-home' : ''}`, type: 'button', 'aria-label': `${isStart ? 'Start' : 'End'} of the day: ${title}. Change`, onclick: () => choosePoint(date, which) },
@@ -88,14 +92,14 @@ function choosePoint(date, which) {
 function stopRow(date, stop, index, next, compact) {
   const place = getPlace(stop.placeId);
   const isSelected = compact && selectedStop() === stop.id;
-  const row = el('div', { class: `item stop is-${stop.status}${stop === next ? ' is-next' : ''}${isSelected ? ' is-selected' : ''}`, 'data-id': stop.id });
+  const row = el('div', { class: `item stop is-${stop.status}${stop === next ? ' is-next' : ''}${isSelected ? ' is-selected' : ''}${stop.optional ? ' is-optional' : ''}`, 'data-id': stop.id });
   if (!place) { // the place left the dataset; the stop stays visible so nothing silently disappears
     row.append(el('div', { class: 'item__main' }, el('span', { class: 'stop__n num' }, String(index + 1)),
       el('span', { class: 'item__body' }, el('span', { class: 'item__name' }, el('span', {}, 'Place no longer in the app')))),
     iconButton('close', 'Remove', () => removeWithUndo(date, stop)));
     return row;
   }
-  const meta = [kindLabel(place), stop.time && `planned ${stop.time}`, stop.locked && 'kept in place', stop.status === 'arrived' && 'arrived', stop.status === 'skipped' && 'skipped'].filter(Boolean).join(' · ');
+  const meta = [stop.optional && 'Optional', kindLabel(place), stop.time && `planned ${stop.time}`, stop.locked && 'kept in place', stop.status === 'arrived' && 'arrived', stop.status === 'skipped' && 'skipped'].filter(Boolean).join(' · ');
   const done = stop.status === 'done';
   const skipped = stop.status === 'skipped';
   // Reordering without dragging: focus the handle and use the arrow keys.
@@ -203,6 +207,17 @@ function summary(date, stops, next) {
     dayOpts(date).undo && el('button', { class: 'text-link plan-sum__undo', type: 'button', onclick: () => undoOptimize(date) }, 'Undo optimization'));
 }
 
+/** A day loaded from a romantic itinerary says so, links back to the route's page and can take it off again. */
+function itinBanner(date) {
+  const id = dayOpts(date).itin;
+  if (!id) return null;
+  const it = getItinerary(id);
+  return el('div', { class: 'banner banner--route' },
+    el('span', {}, el('b', {}, it ? routeTitle(it) : 'Romantic itinerary'), it ? ` · ${it.name}` : ''),
+    el('button', { class: 'btn btn--small', type: 'button', onclick: () => openRoutes(id) }, 'Details'),
+    el('button', { class: 'btn btn--small', type: 'button', onclick: () => removeItinerary(date) }, 'Remove'));
+}
+
 function stayRow() {
   const stay = getStay();
   return el('div', { class: 'item stay-row' },
@@ -228,6 +243,7 @@ function render() {
       return el('button', { class: 'chip', type: 'button', 'aria-pressed': String(d === date), onclick: () => setPref('planView', d) },
         dayLabel(d), n ? el('span', { class: 'chip__count num' }, String(n)) : null);
     })),
+    itinBanner(date),
     stops.length ? summary(date, stops, next) : emptyState({
       kind: 'pin',
       stampLabel: dayLabel(date).toUpperCase(),

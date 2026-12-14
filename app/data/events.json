@@ -441,5 +441,37 @@
   "source": "https://www.piwnicapodbaranami.pl/nowości",
   "status": "confirmed",
   "verified": "2026-12-12"
+ },
+ {
+  "id": "palac-pod-baranami-candlelight-12-17-1800",
+  "placeId": "palac-pod-baranami",
+  "name": "Candlelight: Christmas Classics",
+  "date": "2026-12-17",
+  "start": "18:00",
+  "end": "19:00",
+  "type": "Concert · string quartet by candlelight",
+  "desc": "About an hour of carols and Christmas film and pop music by the Metanoia Quartet, among hundreds of candles.",
+  "price": "165 zł (Zone A; Zones B and C sold out on 13 Dec)",
+  "ticket": "https://feverup.com/m/199677/en",
+  "status": "confirmed",
+  "note": "Doors open 45 min before; no late entry; age 8+.",
+  "verified": "2026-12-13",
+  "source": "https://feverup.com/m/199677/en"
+ },
+ {
+  "id": "palac-pod-baranami-candlelight-12-17-2000",
+  "placeId": "palac-pod-baranami",
+  "name": "Candlelight: Christmas Classics",
+  "date": "2026-12-17",
+  "start": "20:00",
+  "end": "21:00",
+  "type": "Concert · string quartet by candlelight",
+  "desc": "About an hour of carols and Christmas film and pop music by the Metanoia Quartet, among hundreds of candles.",
+  "price": "165 zł (Zone A; Zones B and C sold out on 13 Dec)",
+  "ticket": "https://feverup.com/m/199677/en",
+  "status": "confirmed",
+  "note": "Doors open 45 min before; no late entry; age 8+.",
+  "verified": "2026-12-13",
+  "source": "https://feverup.com/m/199677/en"
  }
 ]

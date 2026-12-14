@@ -14,7 +14,7 @@ Five tabs:
 
 | Screen | What it does |
 |---|---|
-| **Home** | The closest place with a one-tap walk, category shortcuts (a place counts in every category it is classified in), **What's on** (events by day), recently viewed places. |
+| **Home** | The closest place with a one-tap walk, **Romantic Winter Itineraries** (see [below](#romantic-winter-itineraries)), category shortcuts (a place counts in every category it is classified in), **What's on** (events by day), recently viewed places. |
 | **Nearby** | Every place, nearest first, with one category filter. |
 | **Search** (from Home) | Name, dish, street or event; category and subcategory chips; a **Places / Events** switch with one chip per trip day when the category has events. |
 | **Plan** | One itinerary per trip day: add places from Search (or **Add to a day** on any place), order them by drag (or let **Optimize route** propose a shorter order), give each a planned time, choose where the day starts and ends (home by default), see the real walking legs between them and the day's totals, and **Start Exploring**. See [Daily plan, Stay and filters](#daily-plan-stay-and-filters). |
@@ -80,6 +80,41 @@ There is no explore mode: the map shows only places imported into the app, never
 
 **Opening hours** (`js/hours.js`). The `hours` text of each place (format in `content/SCHEMA.md`) is parsed into weekday periods: day ranges including wrapped ones (`Sun–Thu`), `Daily`, closed days, closing after midnight (`Fri–Sat 9:00–1:00`), a trailing note in parentheses. The status is worked out in Europe/Warsaw whatever the phone's timezone: open now (with the closing time), closed (with the next opening), or unknown when the text cannot be read or is missing. Unknown never counts as open: "Open now" and "Opening soon" (within 30, 60 or 90 minutes) exclude it. The place sheet shows the status labelled "by published hours": it is not live availability. Checked by `dev/selftest.html`.
 
+## Romantic Winter Itineraries
+
+Twenty ready-made romantic days from the Dec 2026 research (`Krakow_Romantic_Winter_Itineraries_HE.pdf`). Each one starts at the stay and ends there, or at its last stop with a taxi home.
+
+**Where they appear.**
+- **Home:** a section with the recommended route (20), the bad-weather alternative (10) and any route already on the plan.
+- **All 20 itineraries** (`js/screens/routes.js`): a list that can be sorted by best overall, most romantic, Christmas, cold weather, least walking or route number.
+- **A route's page:** its photo, score and rank, walking distance, duration and stops, the highlights, and the day hour by hour.
+  - Each stop has its arrival time and its walk to the next stop. Optional stops are marked.
+  - Meal and coffee breaks are listed, but no venue is named.
+  - The page ends with the walk home, or the taxi home with its pickup point and an estimate.
+  - It also has the weather alternative, ticket costs and the score breakdown.
+
+**On the map.** **Show on map** (or **Start Exploring**) loads the route into a trip day's plan. The default day is today during the trip, otherwise Thursday 17 Dec; the page lets you pick another day. From then on it is the plan's own map state 3:
+- numbered stops in order (optional ones white with a dashed ring);
+- the real walking legs with "8 min · 600 m" labels;
+- the planned arrival times;
+- tap a stop for its photo, description and **Details**;
+- Start Exploring, arrival, Complete stop and Skip.
+
+The sheet's header and the Plan tab name the route. The Plan tab can take it off the day (**Remove**).
+
+**Nothing is lost when switching.** The stops a day held before go to the plan's `stash`: the day's own stops under `day:<date>`, another route with its progress under its id. They come back when that route is opened again or the route is removed. A route already on a day opens on that day.
+
+**Tram and taxi legs.**
+- **Tram:** a stop reached by tram (Route 8's start, Route 17's light park and the ride back) carries `ride`. The plan doesn't walk, fetch, draw or count that leg; it shows how to ride instead, and **Directions** opens Apple Maps public transport.
+- **Taxi:** five routes (3, 6, 7, 8, 15) end at their last stop, with a taxi home recommended. Walking back would retrace the route or add 1.7–2.9 km. Their day ends there (`end: 'last'`, `opts.taxi`). The route's page shows the pickup point and a car estimate (OSRM routed-car, worked out on the phone). The day-complete card offers Apple Maps driving directions home.
+
+**Data.**
+- **`data/itineraries.json`:** the routes, their stops (app place ids, planned times, `optional`, `ride`, the walk to the next stop) and their schedule with breaks. It also holds the scores (the research's subjective assessment) and the totals between stops.
+- **`data/itinerary-routes.json`:** every stop-to-stop walking route as a polyline6. These were routed with OSRM foot between the app's own coordinates and checked against Valhalla. Opening a route seeds them into the plan's leg cache (`seedLegs`), so the route draws at once and offline.
+- **The stay's walks:** the walks from and to the stay are never in the repository. The phone works them out: the plan's legs, plus one walking table for the totals on the cards, kept in `krakow-travel:itin-home:v1`.
+
+Both files are built outside the repository by `research_notes/Krakow romantic winter itineraries/app/build_app.py`, from the research, `mapping.json` (research place → app place id) and the English texts. Re-run it after a place used by a route moves or is renamed.
+
 ## Flights and boarding passes
 
 **Flights & boarding passes** on Home (`js/flights.js`) shows the booking code (copy, link to manage the booking), each flight (times, route, terminal, gate closing, the airport timeline, passengers with seat and bags) and its boarding passes: tap one to see it full screen (swipe between passengers), **Save** opens the phone's share sheet (Save to Files, AirDrop) or downloads the original PDF.
@@ -137,7 +172,8 @@ Travel Application/
     js/shops.js            a shopping centre's store directory and store details (loads data/shops/<id>.json on demand)
     js/visit.js            the Tickets & visitor info card (loads data/visit.json on demand)
     js/events.js           event cards, status labels, Add to plan
-    js/screens/            home.js, nearby.js, plan.js, saved.js, search.js (no tab; opened from Home, also the Plan tab's picker)
+    js/screens/            home.js, nearby.js, plan.js, saved.js, search.js (no tab; opened from Home, also the Plan tab's picker), routes.js (the itineraries; no tab)
+    js/itineraries.js      the romantic itineraries: load one into a trip day's plan, stash and restore progress, figures that need the stay
     js/welcome.js          welcome screen: trip photos crossfading behind the title, first launch each day
     welcome/               welcome photos (created by the import tool's welcome command)
     data/places.json       the places (filled with content/tools/places.py)
@@ -145,6 +181,8 @@ Travel Application/
     data/shops/            one store directory per shopping centre (krakow-shops/1, written by content/tools/shops.py)
     data/events.json       dated events linked to places
     data/visit.json        tickets and visitor info per place
+    data/itineraries.json  the 20 romantic winter itineraries (built by the research's build_app.py)
+    data/itinerary-routes.json  their stop-to-stop walking routes (polyline6, OSRM checked with Valhalla)
     photos/<id>/           optimized place photos (created by the import tool)
     data/categories.json   category config
     data/trip.json         trip name, dates, map centre, contact, welcome photos
