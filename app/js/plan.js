@@ -100,6 +100,27 @@ export function moveStop(date, id, toIndex) {
   });
 }
 
+/**
+ * Clears one day completely: its stops, its start and end, the itinerary it held and its stashed own stops. No other
+ * day (and no other itinerary's saved progress) is touched. Returns a snapshot for Undo (restoreDay).
+ */
+export function resetDay(date) {
+  const plan = getPlan();
+  const snapshot = { stops: plan.days[date] ?? [], opts: plan.opts[date] ?? null, stash: plan.stash?.[`day:${date}`] ?? null };
+  updatePlan((p) => {
+    delete p.days[date];
+    delete p.opts[date];
+    if (p.stash) delete p.stash[`day:${date}`];
+  });
+  return snapshot;
+}
+
+export const restoreDay = (date, { stops, opts, stash }) => updatePlan((p) => {
+  if (stops.length) p.days[date] = stops;
+  if (opts) p.opts[date] = opts;
+  if (stash) (p.stash ??= {})[`day:${date}`] = stash;
+});
+
 export const setStopTime = (date, id, time) => edit(date, id, (s) => { s.time = time || null; });
 export const setStopStatus = (date, id, status) => edit(date, id, (s) => { s.status = status; });
 

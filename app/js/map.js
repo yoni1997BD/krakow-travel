@@ -43,7 +43,9 @@ let endMarkers = [];
 let bottomInset = 0;
 let following = false;
 let frameOnFirstFix = null;
+let followFrom = null; // a walk just started here: once you have moved away from it, the map starts following you
 let filteredAt = null; // the position the place markers were last filtered for
+const FOLLOW_AFTER_M = 40;
 
 let resolveReady;
 /** Resolves once the map exists and its style has loaded. The map is created the first time the screen is shown. */
@@ -98,6 +100,7 @@ function createMap() {
     if (!e.originalEvent) return; // only a real finger, not our own camera moves
     setFollowing(false);
     frameOnFirstFix = null;
+    followFrom = null;
   });
   map.on('error', onMapError);
   map.on('styleimagemissing', (e) => badges.has(e.id) && map.addImage(e.id, badges.get(e.id), { pixelRatio: BADGE_RATIO })); // after a full style rebuild
@@ -430,6 +433,9 @@ function onGps() {
   if (frameOnFirstFix) {
     frameOnFirstFix();
     frameOnFirstFix = null;
+  } else if (followFrom && distance(pos, followFrom) > FOLLOW_AFTER_M) {
+    followFrom = null;
+    recenter(); // you set off on the walk: follow from now on
   } else if (following) map.easeTo({ center: lngLat(pos), duration: 700, offset: cameraOffset() });
 }
 
@@ -477,6 +483,11 @@ function recenter() {
   frameOnFirstFix = null;
   setFollowing(true);
   map.easeTo({ center: lngLat(gps.position), zoom: Math.max(map.getZoom(), 16), duration: 600, offset: cameraOffset() });
+}
+
+/** A walk started (routing.js): the route is framed now; the map follows you once you have moved FOLLOW_AFTER_M from here. */
+export function followAfterMove() {
+  followFrom = gps.position;
 }
 
 /** The Map tab: start GPS and centre on the user now, or on the first fix if none yet. */

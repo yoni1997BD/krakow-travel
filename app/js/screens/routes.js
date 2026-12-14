@@ -10,17 +10,19 @@ import { thumbUrl, photoUrl } from '../gallery.js';
 import { tripDays, dayLabel } from '../plan.js';
 import { stayPlace, setupStay } from '../stay.js';
 import { loadItineraries, itineraryData, getItineraries, getItinerary, routeTitle, itineraryDay, activeDay, progress,
-  startItinerary, removeItinerary, homeLegs, walkTotals, taxiEstimate } from '../itineraries.js';
+  startItinerary, putItinerary, removeItinerary, homeLegs, walkTotals, taxiEstimate } from '../itineraries.js';
 
 let root;
 let current = null; // the route shown, or null for the list
 let sort = 'best';
 let day = null; // the day chosen on a route's page (default: itineraryDay())
+let forPlan = false; // opened from a day's page on the Plan tab: adding a route returns there instead of opening the map
 
-/** Opens the list, or one route's page. */
-export function openRoutes(id = null) {
+/** Opens the list, or one route's page. From the Plan tab, `day` is the day being planned and `toPlan` sends the route back there. */
+export function openRoutes(id = null, { day: chosen = null, toPlan = false } = {}) {
   current = id;
-  day = null;
+  day = chosen;
+  forPlan = toPlan;
   emit('go', 'routes');
   root.scrollTop = 0;
 }
@@ -55,7 +57,7 @@ export function routeCard(it, { compact = false } = {}) {
   const totals = walkTotals(it);
   const src = photoOf(it);
   const required = it.stops.filter((s) => !s.optional).length;
-  return el('button', { class: `rcard${compact ? ' rcard--compact' : ''}`, type: 'button', onclick: () => openRoutes(it.id), 'aria-label': `${routeTitle(it)}: ${it.name}` },
+  return el('button', { class: `rcard${compact ? ' rcard--compact' : ''}`, type: 'button', onclick: () => (compact ? openRoutes(it.id) : openRoutes(it.id, { day, toPlan: forPlan })), 'aria-label': `${routeTitle(it)}: ${it.name}` },
     el('span', { class: 'rcard__img' },
       src && el('img', { src, alt: '', loading: 'lazy', decoding: 'async', width: 720, height: 540, onerror: (e) => e.target.remove() }),
       el('span', { class: 'rcard__n num' }, String(it.n))),
@@ -86,9 +88,10 @@ function renderList() {
   const data = itineraryData();
   const list = [...getItineraries()].sort(SORTS[sort][1]);
   root.replaceChildren(
-    backBar('Home', () => emit('go', 'home')),
+    forPlan ? backBar(`Plan · ${dayLabel(day)}`, () => emit('go', 'plan')) : backBar('Home', () => emit('go', 'home')),
     el('div', { class: 'title-row' }, el('h1', { class: 'title' }, 'Romantic Winter Itineraries')),
-    el('p', { class: 'hint hint--tight' }, `${list.length} romantic days for ${dayLabel(data.date, true)}, each from your stay and back. Pick one to see it on the map and start.`),
+    el('p', { class: 'hint hint--tight' }, forPlan ? `${list.length} ready-made days, each from your stay and back. Pick one to put it on ${dayLabel(day, true)}; you can change its stops afterwards.`
+      : `${list.length} romantic days for ${dayLabel(data.date, true)}, each from your stay and back. Pick one to see it on the map and start.`),
     el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Sort' }, Object.entries(SORTS).map(([id, [label]]) =>
       el('button', { class: 'chip', type: 'button', 'aria-pressed': String(id === sort), onclick: () => { sort = id; render(); } }, label))),
     el('div', { class: 'rlist' }, list.map((it) => routeCard(it))),
@@ -168,7 +171,10 @@ function renderRoute(it) {
       !on && el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Day' }, tripDays().map((d) =>
         el('button', { class: 'chip', type: 'button', 'aria-pressed': String(d === chosen), onclick: () => { day = d; render(); } }, dayLabel(d))))),
     el('div', { class: 'ractions' },
-      el('button', { class: 'btn btn--primary', type: 'button', onclick: () => startItinerary(it, { date: chosen }) }, el('span', { html: icon('map') }), on ? 'Open on the map' : 'Show on map'),
+      // From a day's page the route goes onto that day and you are back on the Plan tab; from Home it opens on the map.
+      forPlan && !on
+        ? el('button', { class: 'btn btn--primary', type: 'button', onclick: () => putItinerary(it, chosen).then(() => emit('go', 'plan')) }, el('span', { html: icon('plan') }), `Add to ${dayLabel(chosen)}`)
+        : el('button', { class: 'btn btn--primary', type: 'button', onclick: () => startItinerary(it, { date: chosen }) }, el('span', { html: icon('map') }), on ? 'Open on the map' : 'Show on map'),
       el('button', { class: 'btn', type: 'button', onclick: () => startItinerary(it, { date: chosen, walk: true }) }, el('span', { html: icon('walk') }), p.done ? 'Continue' : 'Start Exploring')),
     on && el('button', { class: 'text-link', type: 'button', onclick: () => { removeItinerary(on); render(); } }, el('span', { html: icon('close', 'i i--sm') }), `Remove from ${dayLabel(on)} (progress is kept)`),
     el('div', { class: 'section-head' }, el('h2', {}, 'Highlights')),

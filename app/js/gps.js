@@ -1,7 +1,7 @@
 // GPS position and compass heading, published through store.js (`gps`).
 // Nothing here touches the map, so lists and routing work the same whether or not the map is open.
 
-import { gps, setGps, emit } from './store.js';
+import { gps, setGps, emit, getPref, setPref } from './store.js';
 import { toast } from './components.js';
 
 const HELP = {
@@ -25,7 +25,13 @@ export function startGps() {
 }
 
 function onFix({ coords }) {
+  if (!getPref('gpsOk')) setPref('gpsOk', true); // location worked once: later launches start it without a tap (resumeGps)
   setGps({ error: null, position: { lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy } });
+}
+
+/** At launch: once location has worked on this phone, start it straight away, so Home and Nearby are sorted without a tap. */
+export function resumeGps() {
+  if (getPref('gpsOk') && navigator.geolocation) startGps();
 }
 
 function onError(err) {

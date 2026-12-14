@@ -11,6 +11,7 @@ import { initPlan, activePlanDay, setPlanPanelVisible, planButton, fitDayOnce } 
 import { stayButton, openStay } from './stay.js';
 import { syncFlights } from './flights.js';
 import { filterButton } from './filters.js';
+import { resumeGps } from './gps.js';
 import home from './screens/home.js';
 import nearby from './screens/nearby.js';
 import plan, { timeline } from './screens/plan.js';
@@ -132,6 +133,7 @@ async function boot() {
   showWelcome(getTrip()); // over the first screen, once a day; walks never survive a relaunch, so none is interrupted
   if (!loaded) toast("Some data couldn't be loaded. Check your connection and reopen the app.");
 
+  resumeGps(); // the phone already shared its location once: pick it up again without a tap
   navigator.storage?.persist?.(); // ask the browser not to evict favorites when storage runs low
   syncFlights(); // a newer sealed flights file (new boarding passes) arrives without asking, once unlocked
   registerServiceWorker();

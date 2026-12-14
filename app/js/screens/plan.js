@@ -9,7 +9,7 @@ import { fmtDistance, fmtDuration } from '../geo.js';
 import { el, icon, categoryBadge, kindLabel, emptyState, toast, sheetDialog } from '../components.js';
 import { openSearch } from './search.js';
 import { tripDays, dayLabel, defaultDay, getStops, addStop, removeWithUndo, moveStop, setStopTime, setStopStatus, nextStop, legsOf, ensureLegs, dayTotals, setPlanDay, navigateTo, completeStop, skipStop,
-  dayOpts, setDayOpt, endpoint, select, selectedStop, selectedLeg, openOptimize, undoOptimize } from '../plan.js';
+  dayOpts, setDayOpt, endpoint, select, selectedStop, selectedLeg, openOptimize, undoOptimize, resetDay, restoreDay } from '../plan.js';
 import { getStay, setupStay, openStay } from '../stay.js';
 import { startGps } from '../gps.js';
 import { getItinerary, routeTitle, removeItinerary } from '../itineraries.js';
@@ -218,6 +218,23 @@ function itinBanner(date) {
     el('button', { class: 'btn btn--small', type: 'button', onclick: () => removeItinerary(date) }, 'Remove'));
 }
 
+/** Reset this day: asks first, then clears the day's stops, settings and itinerary, with Undo. Other days are never touched. */
+function confirmReset(date) {
+  const stops = getStops(date);
+  const itin = dayOpts(date).itin && getItinerary(dayOpts(date).itin);
+  const what = [stops.length && `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`, itin && `${routeTitle(itin)} (its progress)`, 'the start and end settings'].filter(Boolean);
+  const reset = el('button', { class: 'btn btn--primary btn--danger', type: 'button', onclick: () => {
+    dialog.close();
+    const snapshot = resetDay(date);
+    toast(`${dayLabel(date)} reset`, { undo: () => restoreDay(date, snapshot) });
+  } }, 'Reset day');
+  const dialog = sheetDialog({
+    title: `Reset ${dayLabel(date)}?`,
+    body: el('p', { class: 'hint' }, `This removes ${what.join(', ')} from ${dayLabel(date, true)}. Other days are not affected. You can undo for a few seconds afterwards.`),
+    actions: [el('button', { class: 'btn', type: 'button', onclick: () => dialog.close() }, 'Cancel'), reset],
+  });
+}
+
 function stayRow() {
   const stay = getStay();
   return el('div', { class: 'item stay-row' },
@@ -235,24 +252,32 @@ function render() {
   const next = nextStop(date);
   ensureLegs(date);
   const hint = [stops.length && `${stops.length} ${stops.length === 1 ? 'stop' : 'stops'}`, dayTotals(date).returnsHome && 'returns home'].filter(Boolean).join(' · ');
+  const pickRoute = () => openRoutes(null, { day: date, toPlan: true });
+  const hasOwn = stops.length > 0 || dayOpts(date).itin || dayOpts(date).start !== 'home' || dayOpts(date).end !== 'home';
 
   root.replaceChildren(...[
-    el('div', { class: 'title-row' }, el('h1', { class: 'title' }, 'Plan'), el('span', { class: 'hint num' }, hint)),
+    el('h1', { class: 'title' }, 'Plan'),
     el('div', { class: 'chip-row', role: 'group', 'aria-label': 'Day' }, tripDays().map((d) => {
       const n = getStops(d).length;
       return el('button', { class: 'chip', type: 'button', 'aria-pressed': String(d === date), onclick: () => setPref('planView', d) },
         dayLabel(d), n ? el('span', { class: 'chip__count num' }, String(n)) : null);
     })),
+    // Each day is its own page: everything below is this day only.
+    el('div', { class: 'section-head plan-day' }, el('h2', {}, dayLabel(date, true)), el('span', { class: 'hint num' }, hint)),
     itinBanner(date),
     stops.length ? summary(date, stops, next) : emptyState({
       kind: 'pin',
       stampLabel: dayLabel(date).toUpperCase(),
       title: 'Nothing planned yet',
-      text: 'Add places in the order you want to visit them. Reorder them any time.',
+      text: 'Add places in the order you want to visit them, or start from a ready-made romantic itinerary.',
       action: { label: 'Add a place', onclick: () => addPlace(date) },
     }),
+    !stops.length && el('button', { class: 'btn add-stop add-stop--route', type: 'button', onclick: pickRoute }, el('span', { html: icon('route', 'i i--sm') }), 'Use a romantic itinerary'),
     stops.length && timeline(date),
-    stops.length && el('button', { class: 'btn add-stop', type: 'button', onclick: () => addPlace(date) }, el('span', { html: icon('plus') }), 'Add a place'),
+    stops.length && el('div', { class: 'plan-add' },
+      el('button', { class: 'btn add-stop', type: 'button', onclick: () => addPlace(date) }, el('span', { html: icon('plus') }), 'Add a place'),
+      !dayOpts(date).itin && el('button', { class: 'btn add-stop', type: 'button', onclick: pickRoute }, el('span', { html: icon('route', 'i i--sm') }), 'Romantic itinerary')),
+    hasOwn && el('button', { class: 'text-link text-link--danger plan-reset', type: 'button', onclick: () => confirmReset(date) }, el('span', { html: icon('close', 'i i--sm') }), `Reset ${dayLabel(date)}`),
     el('div', { class: 'section-head' }, el('h2', {}, 'Stay')),
     stayRow(),
   ].filter(Boolean));

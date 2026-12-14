@@ -8,7 +8,7 @@
 import { on, emit, gps, isVisited } from './store.js';
 import { getCategory, getPlace, inTripArea } from './data.js';
 import { distance, fmtDistance, fmtClock, decodePolyline6, pathProgress, appleMapsUrl, walkMinutes } from './geo.js';
-import { getMapRoot, setRouteLine, setBottomInset, frame } from './map.js';
+import { getMapRoot, setRouteLine, setBottomInset, frame, followAfterMove } from './map.js';
 import { el, icon, categoryBadge, toggleVisit } from './components.js';
 import { startGps } from './gps.js';
 
@@ -24,6 +24,7 @@ const ARRIVED_M = 35;
 const ARRIVED_FIXES = 2;
 const ARRIVED_ACC_M = 50; // arrival needs at least this accuracy
 const DECISION_ACC_M = 100; // worse than this and a fix only updates the figures
+const HERE_M = 150; // within this, "I'm here" lets you arrive by hand when GPS is too poor to notice it
 
 // ---------- Service calls ----------
 
@@ -162,6 +163,8 @@ function renderPanel() {
     live.arrival = el('b', { class: 'num' }, fmtClock(now.arrival));
     live.bar = el('i', { style: `transform:scaleX(${1 - now.left})` });
     live.note = el('span', { class: 'route__note', hidden: true });
+    // Between tall facades GPS can stay 50 m off: once close, you can say you have arrived yourself.
+    live.here = el('button', { class: 'text-link', type: 'button', hidden: now.metres > HERE_M, onclick: arrive }, el('span', { html: icon('flag', 'i i--sm') }), "I'm here");
     panel.replaceChildren(
       header('Walking to'),
       el('div', { class: 'route__eta' },
@@ -170,7 +173,8 @@ function renderPanel() {
       el('div', { class: 'progress', role: 'progressbar', 'aria-label': 'Route progress' }, live.bar),
       el('div', { class: 'route__links' }, maps,
         // A planned stop can be skipped on the way; it stays in the plan (plan.js listens).
-        route.stopId ? el('button', { class: 'text-link', type: 'button', onclick: () => emit('stop-skip', route.stopId) }, el('span', { html: icon('skip', 'i i--sm') }), 'Skip stop') : ''),
+        route.stopId ? el('button', { class: 'text-link', type: 'button', onclick: () => emit('stop-skip', route.stopId) }, el('span', { html: icon('skip', 'i i--sm') }), 'Skip stop') : '',
+        live.here),
       live.note);
     updateNote();
   } else if (status === 'far') {
@@ -184,7 +188,7 @@ function renderPanel() {
       locating: ['Finding your location…', 'Allow location if your phone asks.'],
       loading: ['Finding a walking route…', ''],
       error: gps.position
-        ? ['No route available', 'Check your connection and try again, or use Apple Maps.']
+        ? ['No route available', `${place.name} is ≈ ${fmtDistance(distance(gps.position, place))} away in a straight line. Check your connection and try again, or use Apple Maps.`]
         : ['Location needed', 'Turn on location, or let Apple Maps guide you.'],
     }[status];
     panel.replaceChildren(
@@ -251,7 +255,11 @@ async function calculate() {
     current.pathLength = pathProgress({ lat, lng }, result.coords).remaining || 1;
     setRouteLine(current.coords);
     changed();
-    if (isFirst) frame([gps.position, current.place, ...current.coords.map(([la, ln]) => ({ lat: la, lng: ln }))]);
+    if (isFirst) {
+      // The whole route first; once you set off, the map follows you (until you move it by hand).
+      frame([gps.position, current.place, ...current.coords.map(([la, ln]) => ({ lat: la, lng: ln }))]);
+      followAfterMove();
+    }
   } catch (err) {
     console.warn('Walking route failed:', err.message);
     if (route !== current || mine !== seq) return;
@@ -282,6 +290,15 @@ export function walkTo(place, { stopId = null } = {}) {
   }
 }
 
+/** You are there: by GPS (onGps) or by your own say-so ("I'm here"). */
+function arrive() {
+  if (route?.status !== 'ok') return;
+  route.status = 'arrived';
+  setRouteLine(null);
+  changed();
+  frame([route.place]);
+}
+
 /** Ends navigation. reason: 'cancel' (the End button) or 'done' (after arriving). */
 export function endRoute(reason = 'cancel') {
   if (!route) return;
@@ -308,12 +325,7 @@ function onGps() {
   if (pos.accuracy <= DECISION_ACC_M) {
     // Arrival: close enough, accurate enough, on consecutive fixes.
     route.nearCount = distance(pos, route.place) < ARRIVED_M && pos.accuracy < ARRIVED_ACC_M ? route.nearCount + 1 : 0;
-    if (route.nearCount >= ARRIVED_FIXES) {
-      route.status = 'arrived';
-      setRouteLine(null);
-      changed();
-      return frame([route.place]);
-    }
+    if (route.nearCount >= ARRIVED_FIXES) return arrive();
     // Off route: clearly beside the line on consecutive fixes, and not more often than REROUTE_GAP_MS.
     const { off } = pathProgress(pos, route.coords);
     route.offCount = off > Math.max(OFF_ROUTE_M, pos.accuracy) ? route.offCount + 1 : 0;
@@ -330,6 +342,7 @@ function onGps() {
   live.metres.textContent = fmtDistance(now.metres);
   live.arrival.textContent = fmtClock(now.arrival);
   live.bar.style.transform = `scaleX(${1 - now.left})`;
+  live.here.hidden = now.metres > HERE_M;
   renderWalkbar();
 }
 

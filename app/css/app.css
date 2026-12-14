@@ -483,6 +483,13 @@ html[data-map="plan"] .map-notice { top: calc(var(--top) + 64px); }
 .stop.is-selected { background: var(--cobalt-tint); border-color: var(--cobalt); }
 .leg[aria-pressed="true"] { background: var(--cobalt-tint); color: var(--cobalt); }
 .add-stop { align-self: flex-start; margin-top: -8px; }
+.add-stop--route { margin-top: -10px; align-self: center; }
+.plan-add { display: flex; flex-wrap: wrap; gap: 10px; margin-top: -8px; }
+.plan-add .add-stop { margin-top: 0; }
+.plan-day { margin-top: -4px; }
+.plan-day h2 { font-size: 23px; }
+.plan-reset { align-self: flex-start; margin: -6px 0 -4px; }
+.btn--danger { background: var(--tomato); border-color: var(--ink); }
 
 /* ---------- Bottom sheet dialogs: filters, day picker, Stay setup (sheetDialog in js/components.js) ---------- */
 
@@ -866,7 +873,7 @@ html[data-screen="map"] .toast.is-on { transform: none; }
 .rrow__text { color: var(--ink-2); font-size: 14.5px; line-height: 1.4; }
 .rrow__via { display: inline-flex; align-items: center; gap: 6px; color: var(--cobalt); font-size: 13.5px; font-weight: 600; }
 .rrow__places { display: flex; flex-wrap: wrap; gap: 6px; }
-.rplace { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 6px 0 10px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; font-size: 13.5px; font-weight: 600; text-align: left; }
+.rplace { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 6px 0 10px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 10px; font-size: 13.5px; font-weight: 600; text-align: left; }
 .rplace .num { color: var(--muted); }
 .rplace:active { background: var(--cobalt-tint); }
 .rrow--meal .rrow__t { color: var(--muted); }

@@ -117,11 +117,17 @@ async function seedRoutes(it) {
   if (legs.length) seedLegs(legs.map((l) => ({ a: l.a, b: l.b, metres: l.metres, seconds: l.seconds, coords: decodePolyline6(l.poly) })));
 }
 
-/** Opens the route on the map, on `date` (default: itineraryDay()); with `walk`, also starts walking to its next stop. */
-export async function startItinerary(it, { date = itineraryDay(), walk = false } = {}) {
+/** Puts the route on a trip day's plan (default: itineraryDay()) without opening the map; resolves to the day it is on. */
+export async function putItinerary(it, date = itineraryDay()) {
   const day = load(it, date);
   await seedRoutes(it);
   setPref('planView', day); // the Plan tab shows the same day
+  return day;
+}
+
+/** Opens the route on the map, on `date` (default: itineraryDay()); with `walk`, also starts walking to its next stop. */
+export async function startItinerary(it, { date = itineraryDay(), walk = false } = {}) {
+  const day = await putItinerary(it, date);
   setPlanDay(day);
   emit('go', 'map');
   const next = nextStop(day);
